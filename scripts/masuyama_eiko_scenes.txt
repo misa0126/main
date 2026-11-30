@@ -1,0 +1,206 @@
+# 増山江威子の解説台本(masuyama_eiko.txt)の区切りと画像(2026年11月30日)
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
+#   ・開始行は、台本の空行を除いた行番号(「」の中で改行した続きの行も1行と数える)
+#   ・「#」で始まる行はメモとして無視される
+# 決め方:
+#   ・1つの話のまとまりに画像1枚。横に並べるのは、同じセリフで2〜3人・作品を並べて言う所だけ
+#     (不二子+バカボンのママ+ハニー、劇団山王の3人、エイトマン+アトム、ママ+ハニー+伊予の局、
+#      怪物くん+パーマン+オバQ、新キャスト3人、栗田貫一+小林清志)
+#   ・透かしの入っていない、本人・演じた役(アニメ)・話に出てくる人物・ゆかりの場所の写真を基本にする
+#   ・増山江威子は若い役のイメージを守るため人前に顔を出さなかったので、本人の写真はネットに少ない。
+#     本人の写真がなさそうな所は、演じた役の絵や話に出てくる人物の写真にした
+#   ・いらすとやは録音・先生・バレリーナ・抗議の手紙の4枚だけ
+# 人の写真には「|名前」を付けている。主人公の増山江威子には付けない
+
+## つかみ：録音した自分の声
+1: いらすとや 録音 自分の声 聞く=irasutoya listening to own recorded voice @録音
+
+## つかみ：三つの声は一人の女性
+8: 峰不二子 ルパン三世 アニメ=Fujiko Mine Lupin III anime @その不二子 + 天才バカボン バカボンのママ アニメ=Tensai Bakabon Bakabon's mama anime @バカボンのママ + キューティーハニー 如月ハニー 1973 アニメ=Cutie Honey 1973 Honey Kisaragi anime @キューティーハニー
+
+## 主人公の紹介
+19: 増山江威子 声優 写真=Eiko Masuyama voice actress photo @増山江威子
+
+## 品川区荏原に生まれる
+20: 荏原 品川区 戦前 古写真=Ebara Shinagawa prewar old photo @荏原
+
+## 話すのがゆっくりな子
+23: いらすとや 先生 注意 子供 落ち込む=irasutoya teacher scolding child sad @ゆっくり
+
+## バレリーナの夢
+34: いらすとや バレリーナ 女の子=irasutoya ballerina girl @バレリーナ
+
+## 新児童劇団と麻生美代子
+39: 増山江威子 若い頃 白黒写真=young Eiko Masuyama black and white photo @新児童劇団
+42: 麻生美代子 声優 写真=Miyoko Aso voice actress photo|麻生美代子 @麻生美代子
+
+## 王子様を演じる納谷悟朗
+57: 納谷悟朗 若い頃 俳優 写真=young Goro Naya actor photo|納谷悟朗 @役者
+
+## 劇団山王を立ち上げる
+64: 毒蝮三太夫 若い頃 写真=young Sandayu Dokumamushi photo|毒蝮三太夫 @仲間/毒蝮三太夫 + 影万里江 女優 写真=Marie Kage actress photo|影万里江 @仲間/影万里江 + 北浜晴子 女優 写真=Haruko Kitahama actress photo|北浜晴子 @仲間/北浜晴子
+
+## 劇団四季の浅利慶太
+69: 浅利慶太 若い頃 写真=young Keita Asari photo|浅利慶太 @浅利慶太
+
+## 四季へ移る
+72: 劇団四季 創立 昭和 白黒写真=Shiki Theatre Company early years 1950s photo @四季
+
+## ラジオドラマとアテレコ
+76: アテレコ 吹き替え 収録 昭和30年代 白黒写真=Japanese dubbing recording studio 1950s photo @アテレコ
+
+## 青二プロダクションへ
+88: 青二プロダクション ロゴ=Aoni Production logo @青二プロダクション
+
+## 本名の政田知子
+92: 増山江威子 女優 白黒写真=Eiko Masuyama actress black and white photo @政田知子
+
+## 高島易断で芸名を決める
+94: 高島易断 暦 本=Takashima Ekidan almanac book @高島易断
+
+## 『エイトマン』と『鉄腕アトム』
+102: エイトマン 1963 アニメ=Eightman 1963 anime @エイトマン + 鉄腕アトム 1963 アニメ=Astro Boy 1963 anime @鉄腕アトム
+
+## ルパン三世のパイロットフィルム
+108: ルパン三世 パイロットフィルム 1969 峰不二子=Lupin III pilot film 1969 Fujiko @1969年/パイロットフィルム
+
+## 第1シリーズ
+120: ルパン三世 1971 第1シリーズ 峰不二子=Lupin III 1971 first series Fujiko @第1シリーズ
+
+## 二階堂有希子に交代
+122: 二階堂有希子 声優 写真=Yukiko Nikaido voice actress photo|二階堂有希子 @二階堂有希子
+
+## おおすみ正秋が語る交代のわけ
+129: おおすみ正秋 アニメ演出家 写真=Masaaki Osumi anime director photo|おおすみ正秋 @おおすみ正秋
+
+## 本人にとっては笑えない出来事
+136: 増山江威子 30代 写真=Eiko Masuyama 1970s photo @本人
+
+## 第1シリーズにゲスト出演
+147: ルパン三世 エメラルドの秘密 キャサリン=Lupin III episode 14 Emerald Secret Catherine @ゲスト
+
+## 『天才バカボン』のママ
+173: 天才バカボン 1971 アニメ 家族=Tensai Bakabon 1971 anime family @当たり役/天才バカボン
+
+## 赤塚不二夫の願い
+184: 赤塚不二夫 漫画家 写真=Fujio Akatsuka manga artist photo|赤塚不二夫 @赤塚不二夫
+
+## 2000年までママを演じる
+190: レレレの天才バカボン 2000 アニメ=Rerere no Tensai Bakabon 1999 anime @2000年
+
+## 『キューティーハニー』
+194: キューティーハニー 永井豪 1973 アニメ 変身=Cutie Honey Go Nagai 1973 anime transformation @キューティーハニー
+
+## 『一休さん』の伊予の局とナレーション
+208: 一休さん アニメ 伊予の局=Ikkyu-san anime Iyo no Tsubone mother @一休さん
+
+## 3人の女性を演じ分ける
+219: 天才バカボン ママ 春 アニメ=Bakabon mama anime @ママ + 如月ハニー 色っぽい=Honey Kisaragi sexy @ハニー + 一休さん 母上 伊予の局=Ikkyu-san mother Iyo no Tsubone @伊予の局
+
+## 第2シリーズのオーディション
+226: ルパン三世 第2シリーズ 1977 峰不二子=Lupin III second series 1977 Fujiko @第2シリーズ
+
+## 視聴者からの抗議の手紙
+237: いらすとや 手紙 たくさん 抗議=irasutoya many letters complaint @抗議の手紙
+
+## 自分にしか出せない不二子
+247: 増山江威子 声優 アフレコ 写真=Eiko Masuyama voice acting photo @-
+
+## 健康的な色気
+253: 峰不二子 第2シリーズ セクシー=Fujiko Mine second series sexy @健康的な色気
+
+## 作品ごとに変わる絵柄
+259: ルパン三世 歴代 絵柄 比較=Lupin III art style comparison @絵柄
+
+## 劇場版『ルパンVS複製人間』
+265: ルパンVS複製人間 1978 ポスター=Lupin III The Mystery of Mamo 1978 poster @ルパンVS複製人間
+
+## 『カリオストロの城』
+266: カリオストロの城 峰不二子=The Castle of Cagliostro Fujiko Mine @カリオストロの城
+
+## ルパンのかわいさ
+272: ルパン三世 ルパン 峰不二子 アニメ=Lupin III Lupin and Fujiko anime @ルパン
+
+## 銭形警部の納谷悟朗
+277: 納谷悟朗 銭形警部 声優 写真=Goro Naya voice actor Zenigata photo|納谷悟朗 @共演者
+
+## 怪物くん・パーマン・オバQ
+284: 怪物くん 1980 アニメ 怪子ちゃん=Kaibutsu-kun 1980 anime @怪物くん + パーマン 1983 パー子=Perman 1983 Pako @パーマン + オバケのQ太郎 1985 U子=Obake no Q-taro 1985 U-ko @オバケのQ太郎
+
+## 寿司屋で出会った城下尊之
+290: 城下尊之 芸能リポーター 写真=Takayuki Shiroshita entertainment reporter photo|城下尊之 @城下尊之
+
+## 夫・政田一喜と『料理天国』
+310: 料理天国 TBS 番組=Ryori Tengoku TBS cooking show @TBS/料理天国
+
+## 毎年のテレビスペシャル
+315: ルパン三世 テレビスペシャル 1989 バイバイ・リバティー・危機一発=Lupin III Bye Bye Liberty Crisis 1989 @テレビスペシャル
+
+## 『それいけ!アンパンマン』
+319: それいけ!アンパンマン みみせんせい=Anpanman Mimi-sensei @アンパンマン
+
+## 山田康雄の死
+324: 山田康雄 声優 写真=Yasuo Yamada voice actor photo|山田康雄 @悲しみ/山田康雄
+
+## 2代目ルパン・栗田貫一
+327: 栗田貫一 ルパン三世 写真=Kanichi Kurita Lupin III photo|栗田貫一 @栗田貫一
+
+## 『Re:キューティーハニー』
+340: Re:キューティーハニー 2004=Re:Cutie Honey 2004 anime @現役/キューティーハニー
+
+## 宝塚で暮らす
+352: 宝塚大劇場=Takarazuka Grand Theater @宝塚大劇場
+
+## 顔を出さないこだわり
+366: 増山江威子 晩年 写真=Eiko Masuyama later years photo @-
+
+## 2011年の声優交代
+375: ルパン三世 峰不二子という女 2012=Lupin the Third The Woman Called Fujiko Mine 2012 @2011年/新作
+379: 沢城みゆき 声優 写真=Miyuki Sawashiro voice actress photo|沢城みゆき @沢城みゆき + 山寺宏一 声優 写真=Koichi Yamadera voice actor photo|山寺宏一 @山寺宏一 + 浪川大輔 声優 写真=Daisuke Namikawa voice actor photo|浪川大輔 @浪川大輔
+
+## 放送40年の世代交代
+384: ルパン三世 40周年=Lupin III 40th anniversary @40年
+387: 栗田貫一 声優 写真=Kanichi Kurita voice actor|栗田貫一 @栗田貫一 + 小林清志 声優 写真=Kiyoshi Kobayashi voice actor photo|小林清志 @小林清志
+
+## 後を継いだ沢城みゆき
+391: 沢城みゆき 峰不二子 写真=Miyuki Sawashiro Fujiko Mine|沢城みゆき @沢城みゆき
+
+## 誰かに託す形で
+396: 増山江威子 写真 晩年 声優=Eiko Masuyama elderly voice actress @-
+
+## 東京アニメアワードフェスティバル
+404: 東京アニメアワードフェスティバル 2017=Tokyo Anime Award Festival 2017 @東京アニメアワードフェスティバル
+406: 松本零士 漫画家 写真=Leiji Matsumoto manga artist photo|松本零士 @松本零士
+
+## 声優アワード功労賞
+407: 声優アワード 第十五回 功労賞=15th Seiyu Awards merit award 2021 @声優アワード
+
+## 夫を見送る
+412: 増山江威子 写真 2010年代=Eiko Masuyama 2010s photo @-
+
+## 毒蝮三太夫の『マムちゃんねる』
+417: 毒蝮三太夫 マムちゃんねる YouTube=Sandayu Dokumamushi YouTube Mam channel|毒蝮三太夫 @毒蝮三太夫
+
+## 最後の収録はやみの女王
+424: アンパンマン やみの女王=Anpanman Yami no Joou queen of darkness @やみの女王
+
+## 88歳で亡くなり、訃報が発表される
+430: 増山江威子 訃報=Eiko Masuyama death news @亡くなった
+
+## ルパンファミリーが全員この世を去る
+445: ルパン三世 声優 山田康雄 納谷悟朗 増山江威子 小林清志 井上真樹夫=Lupin III original voice cast Yamada Naya Masuyama Kobayashi Inoue|山田康雄・納谷悟朗・小林清志・井上真樹夫 @ファミリー
+
+## 声の仲間たちの追悼
+452: 平野文 声優 写真=Fumi Hirano voice actress photo|平野文 @平野文
+454: 山寺宏一 銭形警部 写真=Koichi Yamadera Zenigata photo|山寺宏一 @山寺宏一
+456: 沢城みゆき 声優 ナレーション 写真=Miyuki Sawashiro narrator photo|沢城みゆき @沢城みゆき
+458: 毒蝮三太夫 写真=Sandayu Dokumamushi photo|毒蝮三太夫 @毒蝮三太夫
+459: 叶姉妹 峰不二子 コスプレ=Kano sisters Fujiko Mine cosplay|叶姉妹 @叶姉妹
+
+## 三谷幸喜の思い出
+463: 三谷幸喜 脚本家 写真=Koki Mitani screenwriter photo|三谷幸喜 @三谷幸喜
+
+## しめくくり
+469: 峰不二子 ルパン三世 名シーン=Fujiko Mine Lupin III classic scene @少女
