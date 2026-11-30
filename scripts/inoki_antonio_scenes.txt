@@ -135,7 +135,7 @@
 321: 猪木 アリ 友情 写真=Inoki Muhammad Ali friendship photo|モハメド・アリ @友情
 
 ## アントン・ハイセル
-331: アントン・ハイセル 猪木 ブラジル=Anton Hi-Sel Inoki Brazil sugarcane @アントン・ハイセル
+331: サトウキビ ブラジル 収穫 1980年代 写真=sugarcane harvest Brazil 1980s photo @アントン・ハイセル
 
 ## 新日本の絶頂期とタイガーマスク
 351: タイガーマスク 佐山聡 1981 写真=Tiger Mask Satoru Sayama 1981 photo|タイガーマスク @絶頂期
@@ -168,7 +168,7 @@
 411: アントニオ猪木 参議院議員 1990 写真=Antonio Inoki politician 1990 photo @講演
 
 ## 人間の盾
-415: 湾岸危機 人間の盾 1990 写真=1990 Gulf crisis human shields Iraq photo @クウェート
+415: サダム・フセイン 大統領 1990 写真=Saddam Hussein president 1990 photo|サダム・フセイン @クウェート
 
 ## 平和の祭典の計画
 420: 猪木 イラク 平和の祭典 1990 写真=Antonio Inoki Iraq 1990 peace festival photo @平和の祭典
@@ -189,7 +189,7 @@
 466: 猪木 アリ 平壌 1995 写真=Inoki Ali Pyongyang 1995 photo|モハメド・アリ @アリ
 
 ## 落選
-471: アントニオ猪木 1995 参院選 写真=Antonio Inoki 1995 election photo @政治
+471: アントニオ猪木 1990年代 スーツ 写真=Antonio Inoki 1990s suit photo @政治
 
 ## 引退試合
 478: 猪木 ドン・フライ 引退試合 1998 写真=Inoki Don Frye retirement match 1998 photo|ドン・フライ @ドン・フライ
