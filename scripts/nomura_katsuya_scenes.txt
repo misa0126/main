@@ -1,0 +1,249 @@
+# 野村克也の解説台本(nomura_katsuya.txt)の区切りと画像(2026年11月30日)
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
+#   ・開始行は、台本の空行を除いた行番号(「」の中で改行した続きの行も1行と数える)
+#   ・「#」で始まる行はメモとして無視される
+# 決め方:
+#   ・1つの話のまとまりに画像1枚。横に並べる所はなし
+#   ・透かしのない、本人に関係ある写真(本人・話に出てくる選手や監督・ゆかりの場所・色紙)を基本にする
+#   ・野村克也は写真が多いので、同じ写真をくり返さず、時期・球団・出来事ごとに別の写真にした
+#   ・映画・ドラマの写真は使わない。いらすとやは3枚(貧乏・クビ・肩の痛み)
+# 人の写真には「|名前」を付けている。主人公の野村克也には付けない
+
+## つかみ：ひまわりと月見草
+1: 月見草 花 写真=evening primrose flower Oenothera tetraptera @月見草
+
+## 月見草と言い続けた男
+5: 野村克也 南海ホークス 捕手 白黒写真=Katsuya Nomura Nankai Hawks catcher @言い続けた男
+
+## 網野町に生まれる
+21: 網野町 丹後 昭和 古写真=Amino Tango Kyoto old photo @網野町
+
+## 父の出征と死
+29: 召集令状 赤紙 実物=Japanese draft notice akagami @召集令状
+
+## 母の病気と貧しい暮らし
+37: いらすとや 貧乏 家族=irasutoya poor family @母親/暮らし
+
+## 新聞配りと子守り
+41: 新聞配達 少年 昭和 白黒写真=newspaper boy Japan Showa 1940s @働き始めた/新聞配り
+
+## 兄の助けで峰山高校へ
+51: 野村克也 峰山高校 高校時代 写真=Katsuya Nomura Mineyama high school @兄の嘉明/峰山高校
+
+## 鶴岡一人への手紙
+64: 鶴岡一人 南海ホークス 監督 写真=Kazuto Tsuruoka Nankai Hawks manager|鶴岡一人 @鶴岡一人
+
+## テスト生として南海へ
+72: 大阪球場 南海ホークス 昭和 古写真=Osaka Stadium Nankai Hawks 1950s @南海に入った
+
+## ジャイアント馬場の巨人入団
+78: ジャイアント馬場 巨人 投手 時代 写真=Giant Baba Yomiuri Giants pitcher|ジャイアント馬場 @巨人に入団/ジャイアント馬場
+
+## 1年目は0安打
+84: 野村克也 若い頃 南海 入団 写真=young Katsuya Nomura Nankai rookie @18歳の野村
+
+## 戦力外
+90: いらすとや 解雇 クビ=irasutoya fired @戦力外/クビ
+
+## 「電車に飛び込んで死にます」
+93: 南海電鉄 電車 昭和30年代 白黒写真=Nankai Railway train 1950s photo @南海電鉄
+
+## 2年目、肩を痛める
+105: いらすとや 肩 痛い=irasutoya shoulder pain @肩を痛め
+
+## ブルペンで鍛えた目
+109: 野村克也 キャッチャー 南海 若手 白黒写真=Katsuya Nomura young catcher Nankai @鍛え直し/ブルペン
+
+## 背番号19と正捕手
+117: 野村克也 背番号19 南海 写真=Katsuya Nomura number 19 Nankai @背番号19
+
+## 1957年 初の本塁打王
+132: 野村克也 バッティング 南海 1950年代 写真=Katsuya Nomura batting Nankai 1950s @1957年/30本
+
+## 結婚と8年連続本塁打王
+143: 野村克也 南海 4番 1960年代 白黒写真=Katsuya Nomura Nankai slugger 1960s @バット/本塁打王
+
+## 1963年 52本塁打
+151: 野村克也 52本塁打 1963 写真=Katsuya Nomura 52 home runs 1963 @52本
+
+## 1965年 戦後初の三冠王
+156: 野村克也 三冠王 1965 写真=Katsuya Nomura triple crown 1965 @頂点/三冠王
+
+## 王貞治と長嶋茂雄
+165: 王貞治 長嶋茂雄 ON 1960年代 写真=Sadaharu Oh Shigeo Nagashima 1960s|王貞治・長嶋茂雄 @王貞治と長嶋茂雄
+
+## 王と並んだMVPの写真
+169: 野村克也 王貞治 MVP 1965 写真=Katsuya Nomura Sadaharu Oh MVP 1965|王貞治 @並んで写真
+
+## ささやき戦術
+177: 野村克也 キャッチャー マスク 構え 写真=Katsuya Nomura catcher mask crouch @ささやき戦術/マスク越し
+
+## MVP5回・ベストナイン19回
+187: 野村克也 表彰式 トロフィー 南海 写真=Katsuya Nomura award ceremony trophy @勲章/MVP
+
+## 衰えと南海の低迷
+195: 野村克也 南海 1960年代後半 打席 写真=Katsuya Nomura Nankai late 1960s at bat @衰え
+
+## 選手兼任監督に
+204: 野村克也 選手兼任監督 南海 1970 写真=Katsuya Nomura player-manager Nankai 1970 @任せる/プレイングマネージャー
+
+## 江本孟紀たちの再生
+218: 江本孟紀 南海ホークス 投手 写真=Takenori Emoto Nankai Hawks pitcher|江本孟紀 @くすぶっていた/江本孟紀
+
+## 沙知代さんとの出会い
+224: 野村沙知代 若い頃 写真=young Sachiyo Nomura|野村沙知代 @女性/沙知代
+
+## 1973年 リーグ優勝
+230: 南海ホークス 1973 リーグ優勝 胴上げ 野村克也=Nankai Hawks 1973 pennant Nomura @1973年/リーグ優勝
+
+## 日本シリーズで巨人に敗れる
+234: 日本シリーズ 1973 南海 巨人 写真=1973 Japan Series Nankai Giants @日本シリーズ/巨人
+
+## 「私は月見草だ」
+238: 野村克也 600本塁打 1975 写真=Katsuya Nomura 600th home run 1975 @1975年/600本塁打
+
+## 江夏豊がやってくる
+247: 江夏豊 阪神 エース 写真=Yutaka Enatsu Hanshin Tigers ace|江夏豊 @大投手/江夏豊
+
+## 「革命を起こせや」
+254: 江夏豊 野村克也 南海 写真=Yutaka Enatsu Katsuya Nomura Nankai|江夏豊 @心を開いた
+
+## 南海の監督を解任
+270: 野村克也 南海 監督 1977 写真=Katsuya Nomura Nankai manager 1977 @最後のシーズン/解任
+
+## ロッテで「生涯一捕手」
+281: 野村克也 ロッテオリオンズ 1978 写真=Katsuya Nomura Lotte Orions 1978 @ユニフォーム/ロッテ
+
+## 西武へ
+290: 野村克也 西武ライオンズ 1979 写真=Katsuya Nomura Seibu Lions 1979 @西武
+
+## 通算3000試合出場
+296: 野村克也 3000試合出場 1980 写真=Katsuya Nomura 3000 games 1980 @3000試合
+
+## 初めての代打
+305: 根本陸夫 西武 監督 写真=Rikuo Nemoto Seibu Lions manager|根本陸夫 @根本陸夫
+
+## 引退
+314: 野村克也 引退会見 1980 写真=Katsuya Nomura retirement press conference 1980 @引退
+
+## TBSの解説者
+321: 野村克也 解説者 1980年代 写真=Katsuya Nomura commentator 1980s @解説者
+
+## 野村スコープ
+329: 野村スコープ テレビ朝日 9分割=Nomura scope strike zone TV Asahi @野村スコープ
+
+## 野球殿堂入り
+336: 野村克也 野球殿堂 レリーフ=Katsuya Nomura Japanese Baseball Hall of Fame plaque @殿堂入り
+
+## ヤクルトの監督に
+341: 野村克也 ヤクルト 監督 就任 1990 写真=Katsuya Nomura Yakult Swallows manager 1990 @ヤクルトスワローズ
+
+## ID野球
+343: 野村克也 ID野球 ミーティング ヤクルト=Katsuya Nomura ID baseball meeting Yakult @ID野球
+
+## 古田敦也を正捕手に
+353: 古田敦也 ルーキー ヤクルト 1990 写真=Atsuya Furuta rookie Yakult 1990|古田敦也 @キャッチャーの起用/古田敦也
+
+## ドラフトで集めた選手
+366: 野村克也 ドラフト会議 ヤクルト 写真=Katsuya Nomura draft meeting Yakult @ドラフト
+
+## 1992年 リーグ優勝
+376: ヤクルト 1992 リーグ優勝 野村克也 胴上げ=Yakult Swallows 1992 pennant Nomura tossed @1992年/リーグ優勝
+
+## 高津臣吾のシンカー
+383: 高津臣吾 ヤクルト 1990年代 投手 写真=Shingo Takatsu Yakult Swallows 1990s|高津臣吾 @高津
+
+## 1993年 日本一
+393: ヤクルト 1993 日本一 日本シリーズ 野村克也=Yakult Swallows 1993 Japan Series champions Nomura @1993年/日本一
+
+## 古田のビールかけ
+396: ヤクルト 祝勝会 ビールかけ 野村克也 古田敦也=Yakult beer celebration Nomura Furuta|古田敦也 @祝勝会/ビール
+
+## 黄金時代
+399: ヤクルト 1997 日本一 野村克也 胴上げ=Yakult Swallows 1997 Japan Series Nomura @1997年/日本一
+
+## ナイス・カップル
+406: 野村克也 野村沙知代 夫婦 1990年代 写真=Katsuya Nomura Sachiyo Nomura couple 1990s|野村沙知代 @沙知代さん/ナイス・カップル
+
+## ヤクルト最後の試合
+413: 野村克也 ヤクルト 退任 1998 神宮球場=Katsuya Nomura Yakult farewell 1998 Jingu @神宮球場/最後の試合
+
+## 阪神の監督に
+420: 野村克也 阪神 監督 就任会見 1998=Katsuya Nomura Hanshin Tigers manager 1998 press conference @阪神タイガース
+
+## 純金の野村監督像
+427: 野村克也 純金 像 阪神=Katsuya Nomura pure gold statue Hanshin @純金
+
+## 最下位と「悪霊の1年」
+431: 野村克也 阪神 1999 ベンチ 写真=Katsuya Nomura Hanshin 1999 dugout @最下位/悪霊
+
+## ミッチー・サッチー騒動
+435: 浅香光代 女優 写真=Mitsuyo Asaka actress|浅香光代 @浅香光代/ミッチー
+
+## 阪神での3年
+439: 野村克也 阪神 監督 2001 写真=Katsuya Nomura Hanshin manager 2001 @3年連続/阪神
+
+## 新庄剛志を4番に
+445: 新庄剛志 阪神 野村克也 写真=Tsuyoshi Shinjo Hanshin Nomura|新庄剛志 @新庄剛志
+
+## 沙知代さんの逮捕と辞任
+449: 野村克也 辞任会見 阪神 2001=Katsuya Nomura resignation Hanshin 2001 @終わりを迎える/辞任
+
+## シダックスの監督に
+459: 野村克也 シダックス 監督 写真=Katsuya Nomura Shidax manager @社会人野球/シダックス
+
+## 都市対抗野球の決勝
+470: 都市対抗野球 シダックス 2003 決勝 野村克也=Shidax intercity baseball 2003 final Nomura @都市対抗/決勝
+
+## 楽天の監督に
+478: 野村克也 楽天イーグルス 監督 就任 2005=Katsuya Nomura Rakuten Eagles manager 2005 @楽天イーグルス
+
+## 田中将大の入団
+484: 田中将大 楽天 入団 ルーキー 2007 写真=Masahiro Tanaka Rakuten rookie 2007|田中将大 @ドラフト/田中将大
+
+## マー君、神の子、不思議な子
+490: 野村克也 田中将大 楽天 写真=Katsuya Nomura Masahiro Tanaka Rakuten|田中将大 @マー君
+
+## 2009年 初のAクラスと退任
+494: 野村克也 楽天 2009 クライマックスシリーズ=Katsuya Nomura Rakuten 2009 climax series @2009年/Aクラス
+
+## 選手の前で流した涙
+503: 野村克也 涙 楽天 2009 写真=Katsuya Nomura tears Rakuten 2009 @涙
+
+## 勝ちに不思議の勝ちあり
+513: 野村克也 色紙 勝ちに不思議の勝ちあり=Katsuya Nomura shikishi calligraphy @勝ちに不思議
+
+## 両チームからの胴上げ
+516: 野村克也 胴上げ 札幌ドーム 2009 稲葉篤紀=Katsuya Nomura tossed Sapporo Dome 2009 Inaba|稲葉篤紀 @稲葉篤紀/胴上げ
+
+## 名誉監督と大学教授
+521: 野村克也 名誉監督 楽天 2010 写真=Katsuya Nomura honorary manager Rakuten 2010 @名誉監督
+
+## 沙知代さんとの別れ
+525: 野村克也 野村沙知代 晩年 写真=Katsuya Nomura Sachiyo Nomura later years|野村沙知代 @沙知代さん
+
+## 長嶋茂雄との再会
+531: 野村克也 長嶋茂雄 2020 金田正一 お別れの会=Katsuya Nomura Shigeo Nagashima 2020 Kaneda farewell|長嶋茂雄 @長嶋茂雄
+
+## 最期
+538: 野村克也 晩年 写真=Katsuya Nomura later years portrait @2020年2月11日/倒れ
+
+## 息子・克則
+542: 野村克則 写真=Katsunori Nomura|野村克則 @克則
+
+## 背番号73の追悼試合
+548: 追悼試合 背番号73 野村克也 神宮 2021=Nomura memorial game number 73 Jingu 2021 @ヤクルトと阪神/追悼試合
+
+## 野村克也をしのぶ会
+556: 野村克也をしのぶ会 2021 神宮球場=Katsuya Nomura memorial 2021 Jingu @しのぶ会
+
+## 高津臣吾の弔辞
+561: 高津臣吾 弔辞 しのぶ会 2021=Shingo Takatsu eulogy Nomura memorial|高津臣吾 @ヤクルトの監督になっていた
+
+## 新庄剛志と形見のジャケット
+565: 新庄剛志 しのぶ会 ジャケット 2021=Tsuyoshi Shinjo Nomura memorial jacket|新庄剛志 @新庄剛志
+
+## しめくくり
+571: 野村克也 監督 笑顔 写真=Katsuya Nomura manager smiling @テスト生/野村の人生
