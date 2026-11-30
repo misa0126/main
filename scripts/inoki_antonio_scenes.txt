@@ -1,0 +1,246 @@
+# アントニオ猪木の解説台本(inoki_antonio.txt)の区切りと画像(2026年11月30日)
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
+#   ・開始行は、台本の空行を除いた行番号(「」の中で改行した続きの行も1行と数える)
+#   ・「#」で始まる行はメモとして無視される
+# 決め方:
+#   ・1つの話のまとまりに画像1枚。話に出てくる相手(力道山・馬場・アリ・ホーガンなど)の話になったらその人の写真
+#   ・猪木は写真が多いので、同じ写真をくり返さず、番号ごとに別の写真(試合・場面ごと)にした
+#   ・映画やドラマの場面写真は使わない
+#   ・いらすとやは、つかみの大金の1枚だけ
+# 人の写真には「|名前」を付けている。主人公の猪木には付けない
+
+## つかみ：18億円の使い道
+1: いらすとや 札束 大金=irasutoya money bundle @18億円
+
+## つかみ：モハメド・アリとの一戦
+9: 猪木 アリ 格闘技世界一決定戦 1976 写真=Inoki vs Muhammad Ali 1976 fight photo|モハメド・アリ @モハメド・アリ
+
+## 主人公の紹介
+20: アントニオ猪木 プロレスラー 写真=Antonio Inoki wrestler portrait photo @アントニオ猪木
+
+## 横浜・鶴見の生麦に生まれる
+21: 横浜 生麦 昭和 古写真=Namamugi Tsurumi Yokohama old photo Showa @本名
+
+## 父の死
+27: アントニオ猪木 幼少期 写真=Antonio Inoki childhood photo @5歳
+
+## 祖父とプロレス中継
+30: 街頭テレビ 力道山 プロレス中継 昭和 白黒写真=street television Rikidozan wrestling broadcast 1950s photo @祖父
+
+## 体の大きな少年
+34: 猪木寛至 少年時代 写真=young Kanji Inoki boyhood photo @猪木少年
+
+## 移民船でブラジルへ・祖父の死
+52: さんとす丸 移民船 写真=Santos Maru emigrant ship photo @さんとす丸
+
+## サンパウロの農園
+64: サンパウロ 日系移民 農園 1950年代 写真=Japanese immigrants coffee plantation Sao Paulo 1950s photo @サンパウロ
+
+## 重労働で鍛えた体と砲丸投げ
+70: アントニオ猪木 ブラジル時代 写真=Antonio Inoki Brazil teenager photo @重労働
+
+## 力道山にスカウトされる
+80: 力道山 猪木 ブラジル 1960 写真=Rikidozan Inoki Brazil 1960 photo|力道山 @力道山
+
+## ジャイアント馬場と同期入門
+92: 猪木 馬場 入門 1960 写真=Inoki Giant Baba 1960 rookies photo|ジャイアント馬場 @会見
+
+## デビュー戦
+97: 大木金太郎 プロレスラー 写真=Kintaro Oki wrestler photo|大木金太郎 @デビュー戦
+
+## 力道山の付き人
+100: 力道山 付き人 猪木 写真=Rikidozan with young Inoki attendant photo|力道山 @付き人
+
+## 馬場との待遇の差
+108: ジャイアント馬場 若い頃 写真=young Giant Baba 1960s photo|ジャイアント馬場 @馬場
+
+## 逃げなかった猪木
+113: アントニオ猪木 若手時代 日本プロレス 写真=young Antonio Inoki JWA 1960s photo @逃げなかった
+
+## アントニオ猪木の名前
+119: 豊登 プロレスラー 写真=Toyonobori wrestler photo|豊登 @新しい名前
+
+## アントニーノ・ロッカ
+124: アントニーノ・ロッカ プロレスラー=Antonino Rocca wrestler photo=Antonino Rocca lottatore|アントニーノ・ロッカ @アントニーノ・ロッカ
+
+## 力道山の死
+129: 力道山 死去 1963 報道写真=Rikidozan death 1963 news photo|力道山 @力道山
+
+## アメリカ武者修行
+138: アントニオ猪木 アメリカ遠征 1964 写真=Antonio Inoki USA 1964 Tokyo Tom photo @アメリカ
+
+## 東京プロレス
+143: 東京プロレス 猪木 1966 写真=Tokyo Pro Wrestling Inoki 1966 photo @東京プロレス
+
+## 日本プロレスに戻りBI砲
+149: BI砲 馬場 猪木 タッグ 写真=Giant Baba Antonio Inoki BI cannon tag team photo|ジャイアント馬場 @日本プロレス
+
+## 私生活とアメリカ人女性
+161: アントニオ猪木 1960年代 写真=Antonio Inoki late 1960s photo @私生活
+
+## 倍賞美津子との結婚
+166: 猪木 倍賞美津子 結婚 1971 写真=Antonio Inoki Mitsuko Baisho wedding 1971 photo|倍賞美津子 @出会い
+
+## 日本プロレスから追放
+171: アントニオ猪木 日本プロレス 除名 1971 記者会見=Antonio Inoki expelled JWA 1971 press conference @日本プロレス
+
+## 新日本プロレスの旗揚げ
+185: 新日本プロレス 旗揚げ 1972 写真=New Japan Pro-Wrestling founding 1972 Inoki photo @新日本プロレス
+
+## テレビ中継
+192: ワールドプロレスリング 1973 猪木 写真=World Pro Wrestling TV 1973 Inoki photo @テレビ中継
+
+## 新宿伊勢丹襲撃事件
+197: タイガー・ジェット・シン 猪木 1973 写真=Tiger Jeet Singh Inoki 1973 photo|タイガー・ジェット・シン @新宿伊勢丹
+
+## プロレス界のタブー
+214: 力道山 木村政彦 試合 1954 写真=Rikidozan vs Masahiko Kimura 1954 photo|木村政彦 @タブー
+
+## 昭和の巌流島
+217: 猪木 ストロング小林 1974 蔵前国技館 写真=Inoki vs Strong Kobayashi 1974 photo|ストロング小林 @ストロング小林
+
+## 燃える闘魂
+228: 舟橋慶一 アナウンサー 写真=Keiichi Funahashi announcer photo|舟橋慶一 @舟橋慶一
+
+## 大木金太郎との再戦
+232: 猪木 大木金太郎 1974 試合 写真=Inoki vs Kintaro Oki 1974 match photo|大木金太郎 @勝ちたい相手
+
+## 世界王者モハメド・アリ
+246: モハメド・アリ ボクサー 1970年代 写真=Muhammad Ali boxer 1970s photo|モハメド・アリ @世界
+
+## 新間寿の交渉
+254: 新間寿 写真=Hisashi Shinma photo|新間寿 @交渉
+
+## 藤原喜明とのスパーリング
+260: 藤原喜明 若い頃 写真=young Yoshiaki Fujiwara wrestler photo|藤原喜明 @重圧
+
+## アリの来日と計量
+266: 猪木 アリ 計量 1976 写真=Inoki Ali weigh-in 1976 photo|モハメド・アリ @アリ
+
+## 格闘技世界一決定戦
+277: 猪木 アリ 日本武道館 1976 寝転ぶ 蹴り 写真=Inoki Ali 1976 Budokan kicking legs photo|モハメド・アリ @日本武道館
+
+## 引き分けと酷評
+291: 猪木 アリ 引き分け 1976 試合後 写真=Inoki Ali 1976 draw after fight photo|モハメド・アリ @引き分け
+
+## パキスタンのアクラム・ペールワン
+307: 猪木 アクラム・ペールワン 1976 写真=Inoki Akram Pahalwan 1976 Karachi photo|アクラム・ペールワン @ペールワン
+
+## UFCの誕生と再評価
+314: UFC 1 1993 写真=UFC 1 1993 Denver photo @UFC
+
+## アリとの友情
+321: 猪木 アリ 友情 写真=Inoki Muhammad Ali friendship photo|モハメド・アリ @友情
+
+## アントン・ハイセル
+331: サトウキビ ブラジル 収穫 1980年代 写真=sugarcane harvest Brazil 1980s photo @アントン・ハイセル
+
+## 新日本の絶頂期とタイガーマスク
+351: タイガーマスク 佐山聡 1981 写真=Tiger Mask Satoru Sayama 1981 photo|タイガーマスク @絶頂期
+
+## 第1回IWGP決勝
+361: 猪木 ハルク・ホーガン IWGP 1983 写真=Inoki Hulk Hogan IWGP 1983 photo|ハルク・ホーガン @IWGP
+
+## 舌出し失神事件
+367: 猪木 舌出し失神 1983 写真=Inoki Hogan axe bomber 1983 knockout photo @アックスボンバー
+
+## 社内クーデター
+378: 藤波辰爾 長州力 1983 写真=Tatsumi Fujinami Riki Choshu 1983 photo|藤波辰爾・長州力 @クーデター
+
+## 巌流島の決闘
+384: 猪木 マサ斎藤 巌流島 1987 写真=Inoki Masa Saito Ganryujima 1987 photo|マサ斎藤 @巌流島
+
+## 倍賞美津子と離婚
+388: 倍賞美津子 1980年代 写真=Mitsuko Baisho 1980s actress photo|倍賞美津子 @倍賞美津子
+
+## 藤波との60分
+391: 猪木 藤波辰爾 1988 8.8 横浜文化体育館 写真=Inoki Fujinami 1988 Yokohama 60 minutes photo|藤波辰爾 @藤波
+
+## スポーツ平和党で国会へ
+397: 猪木 スポーツ平和党 1989 選挙 写真=Inoki Sports Peace Party 1989 election photo @国会
+
+## 初当選
+405: 猪木 初当選 1989 参議院 写真=Antonio Inoki elected House of Councillors 1989 photo @結果
+
+## 議員としての代償
+411: アントニオ猪木 参議院議員 1990 写真=Antonio Inoki politician 1990 photo @講演
+
+## 人間の盾
+415: サダム・フセイン 大統領 1990 写真=Saddam Hussein president 1990 photo|サダム・フセイン @クウェート
+
+## 平和の祭典の計画
+420: 猪木 イラク 平和の祭典 1990 写真=Antonio Inoki Iraq 1990 peace festival photo @平和の祭典
+
+## バグダッドでの祭典
+434: 猪木 バグダッド 1990 写真=Antonio Inoki Baghdad December 1990 photo @バグダッド
+
+## 人質の解放
+441: 猪木 人質解放 1990 写真=Inoki Japanese hostages released Iraq 1990 photo @解放
+
+## 師匠・力道山の故郷
+454: 力道山 ポートレート 写真=Rikidozan portrait photo|力道山 @北朝鮮
+
+## 平壌のプロレス興行
+461: 平壌 プロレス 1995 メーデースタジアム 写真=Pyongyang 1995 wrestling May Day Stadium photo @平壌
+
+## アリも見守った平壌
+466: 猪木 アリ 平壌 1995 写真=Inoki Ali Pyongyang 1995 photo|モハメド・アリ @アリ
+
+## 落選
+471: アントニオ猪木 1990年代 スーツ 写真=Antonio Inoki 1990s suit photo @政治
+
+## 引退試合
+478: 猪木 ドン・フライ 引退試合 1998 写真=Inoki Don Frye retirement match 1998 photo|ドン・フライ @ドン・フライ
+
+## 引退セレモニー
+481: 猪木 引退セレモニー 1998 アリ 写真=Inoki retirement ceremony 1998 Muhammad Ali photo|モハメド・アリ @ゲスト
+
+## スカイダイビング
+487: 猪木 スカイダイビング 2002 写真=Antonio Inoki skydiving 2002 photo @スカイダイビング
+
+## 新日本を離れIGFへ
+489: 猪木 IGF 2007 写真=Antonio Inoki IGF 2007 photo @IGF
+
+## WWE殿堂入り
+491: 猪木 WWE 殿堂 2010 写真=Antonio Inoki WWE Hall of Fame 2010 photo @WWE
+
+## 政界復帰
+494: 猪木 日本維新の会 2013 当選 写真=Antonio Inoki 2013 elected Japan Restoration Party photo @政治の世界
+
+## 北朝鮮へ33回
+497: 猪木 北朝鮮 訪問 平壌 写真=Antonio Inoki visits North Korea Pyongyang photo @北朝鮮
+
+## 生前葬と結婚
+505: 猪木 生前葬 2017 写真=Antonio Inoki living funeral 2017 photo @生前葬
+
+## 妻・田鶴子との別れ
+507: 猪木 田鶴子 夫人 写真=Antonio Inoki wife Tazuko photo|田鶴子 @田鶴子
+
+## 長州力にビンタ
+510: 猪木 長州力 ビンタ 2020 写真=Inoki slaps Riki Choshu 2020 photo|長州力 @77歳
+
+## 最後のリングと闘病の公表
+514: 猪木 デビュー60周年 2020 写真=Antonio Inoki 60th anniversary 2020 photo @60周年
+
+## 病気を見せる闘い
+516: 猪木 闘病 写真=Antonio Inoki illness amyloidosis photo @アミロイドーシス
+
+## 蔦温泉の墓
+525: 蔦温泉 猪木 墓 写真=Tsuta Onsen Antonio Inoki grave photo @蔦温泉
+
+## 最期
+531: アントニオ猪木 晩年 写真=Antonio Inoki late years photo @2022年
+
+## 赤い闘魂マフラー
+537: 猪木 赤いマフラー 写真=Antonio Inoki red scarf photo @マフラー
+
+## お別れ会
+543: 猪木 お別れ会 両国国技館 2023 写真=Antonio Inoki farewell ceremony Ryogoku 2023 photo @戒名
+
+## 總持寺の墓
+546: 總持寺 猪木 墓 写真=Sojiji temple Antonio Inoki grave photo @總持寺
+
+## 闘いに変えた男
+549: アントニオ猪木 ダー 写真=Antonio Inoki Daa pose photo @闘い
