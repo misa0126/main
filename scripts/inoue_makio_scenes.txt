@@ -1,0 +1,185 @@
+# 井上真樹夫の解説台本(inoue_makio.txt)の区切りと画像(2026年12月1日)
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
+#   ・開始行は、台本の空行を除いた行番号(「」の中で改行した続きの行も1行と数える)
+#   ・「#」で始まる行はメモとして無視される
+# 決め方:
+#   ・1つの話のまとまりに画像1枚。横に並べるのは、同じ話で2〜3作品を並べて言う所だけ
+#     (五ェ門+ハーロック、赤胴鈴之助+侍ジャイアンツ、ライディーン+キャンディ+ガイキング、
+#      富山敬+神谷明、ガンダム+999+カリオストロ、アルカディア+PART III)
+#   ・透かしの入っていない、本人・演じた役(アニメ)・話に出てくる人物・ゆかりの場所の写真を基本にする
+#   ・同じ写真をくり返し使わない。本人の写真はネットに少ないので、演じた役の絵でつなぐ
+#   ・いらすとやは声帯ポリープの1枚だけ
+# 人の写真には「|名前」を付けている。主人公の井上真樹夫には付けない
+
+## つかみ：マネしたアニメのキャラ
+1: 石川五ェ門 斬鉄剣 ルパン三世=Goemon Ishikawa Zantetsuken Lupin III @アニメのキャラ
++5: キャプテンハーロック 1978 アニメ=Space Pirate Captain Harlock 1978 anime @キャプテンハーロック
+
+## 主人公の紹介
+19: 井上真樹夫 声優 写真=Makio Inoue voice actor photo @井上真樹夫
+
+## 甲府に生まれる
+21: 甲府 昭和 古写真=Kofu Yamanashi old photo Showa @甲府
+
+## 甲府空襲で家と弟を失う
+26: 甲府空襲 1945 白黒写真=Kofu air raid 1945 photo @戦争
+
+## 村芝居との出会い
+41: 農村歌舞伎 村芝居 昭和 白黒写真=Japanese village kabuki rural theater Showa photo @宝物/村芝居
+
+## 手塚治虫を写して漫画を描く
+60: 手塚治虫 漫画家 若い頃 写真=young Osamu Tezuka manga artist photo|手塚治虫 @漫画/手塚治虫
+
+## 演劇部と都立文京高校
+69: 都立文京高校 旧校舎 古写真=Tokyo Metropolitan Bunkyo High School old photo @高校
+
+## 高校時代にテレビドラマ、夜間部へ
+77: 井上真樹夫 若い頃 白黒写真=young Makio Inoue black and white photo @テレビドラマ
+
+## アテネ・フランセ
+82: アテネ・フランセ 旧校舎 古写真=Athenee Francais Tokyo old building photo @アテネ・フランセ
+
+## 詩人を目指す
+85: 吉田一穂 詩人 写真=Issui Yoshida poet photo|吉田一穂 @詩人
+
+## 劇団を渡り歩く
+94: 文学座 アトリエ 昭和 白黒写真=Bungakuza theater atelier Showa photo @芝居の世界/文学座
+
+## 寺山修司
+100: 寺山修司 劇作家 写真=Shuji Terayama playwright photo|寺山修司 @寺山修司
+
+## 劇団表現座とお金の苦労
+104: 井上真樹夫 若い頃 舞台 俳優=young Makio Inoue stage actor @劇団表現座
+
+## 『ドビーの青春』で主役
+113: ドビーの青春 ドウェイン・ヒックマン=The Many Loves of Dobie Gillis Dwayne Hickman @ドビーの青春
+
+## 『鉄腕アトム』に出演
+127: 鉄腕アトム 1963 アニメ=Astro Boy 1963 anime @鉄腕アトム
+
+## 『巨人の星』の花形満
+137: 巨人の星 花形満=Star of the Giants Mitsuru Hanagata @当たり役/花形満
+
+## 古谷徹とのこと
+156: 古谷徹 声優 写真=Toru Furuya voice actor photo|古谷徹 @古谷徹
+
+## 美青年・ライバル役の依頼
+163: 井上真樹夫 声優 若い頃=young Makio Inoue voice actor @美青年
+167: 赤胴鈴之助 1972 アニメ=Akado Suzunosuke 1972 anime @赤胴鈴之助 + 侍ジャイアンツ アニメ=Samurai Giants anime 1973 @侍ジャイアンツ
+169: 勇者ライディーン アニメ=Brave Raideen anime 1975 @勇者ライディーン + キャンディ・キャンディ アニメ=Candy Candy anime 1976 @キャンディ・キャンディ
++171: 大空魔竜ガイキング アニメ=Great Space Dragon Gaiking anime 1976 @大空魔竜ガイキング
+
+## アイドルのような人気
+174: 井上真樹夫 1970年代 写真=Makio Inoue 1970s photo @人気
+
+## 声優御三家
+177: 富山敬 声優 写真=Kei Tomiyama voice actor photo|富山敬 @富山敬 + 神谷明 声優 写真=Akira Kamiya voice actor photo|神谷明 @神谷明
+
+## 『ルパン三世』第2シリーズへ
+194: ルパン三世 第2シリーズ 1977=Lupin III Part II 1977 anime @ルパン三世
+
+## 前の五ェ門は大塚周夫
+197: 大塚周夫 声優 写真=Chikao Otsuka voice actor photo|大塚周夫 @大塚周夫
+
+## 冷たい殺し屋から美しい剣士へ
+201: ルパン三世 第1シリーズ 石川五ェ門=Lupin III first series 1971 Goemon @監督/五ェ門
+
+## 作務衣を着て収録へ
+214: 作務衣 写真=samue Japanese work clothes photo @作務衣
+
+## キャプテンハーロック
+229: 宇宙海賊キャプテンハーロック 松本零士=Captain Harlock Leiji Matsumoto 1978 @大役/キャプテンハーロック
+
+## 声帯ポリープの手術
+241: いらすとや 喉の痛み=irasutoya sore throat @ポリープ
+
+## 代役・徳丸完
+244: 徳丸完 声優 写真=Kan Tokumaru voice actor photo|徳丸完 @徳丸完
+
+## ハーロックを最後まで
+248: アルカディア号 キャプテンハーロック=Arcadia ship Captain Harlock @ハーロック
+
+## 1979年の3つの大作
+259: 機動戦士ガンダム スレッガー・ロウ=Mobile Suit Gundam Sleggar Law @大作/ガンダム
++261: 銀河鉄道999 劇場版 1979 ポスター=Galaxy Express 999 1979 movie poster @銀河鉄道999
++263: ルパン三世 カリオストロの城 ポスター=Lupin III The Castle of Cagliostro poster @カリオストロ
+
+## 舞台に力を入れる
+277: 井上真樹夫 舞台 俳優=Makio Inoue stage play actor @舞台
+
+## 二つの当たり役は続く
+294: わが青春のアルカディア 無限軌道SSX=Arcadia of My Youth Endless Orbit SSX @無限軌道SSX
++296: ルパン三世 PART III 1984=Lupin III Part III 1984 @PART III
+
+## 『アニメージュ』で詩の連載
+300: アニメージュ 1980年代 表紙=Animage magazine 1980s cover @アニメージュ
+
+## 『風魔一族の陰謀』で総入れ替え
+305: ルパン三世 風魔一族の陰謀=Lupin III The Fuma Conspiracy 1987 @1987/風魔一族の陰謀
+
+## 五ェ門が井上に戻る
+313: ルパン三世 テレビスペシャル 石川五ェ門=Lupin III TV special Goemon @テレビスペシャル
+
+## 約20年演じたハーロック
+318: クイーン・エメラルダス OVA ハーロック=Queen Emeraldas OVA Harlock @ハーロック/クイーン・エメラルダス
+
+## ハーロックは山寺宏一へ
+322: 山寺宏一 声優 写真=Koichi Yamadera voice actor photo|山寺宏一 @山寺宏一
+
+## 『サムライチャンプルー』
+325: サムライチャンプルー アニメ=Samurai Champloo anime @サムライチャンプルー
+
+## 『キングダム ハーツ』のエラクゥス
+328: キングダムハーツ バースバイスリープ エラクゥス=Kingdom Hearts Birth by Sleep Eraqus @キングダム ハーツ
+
+## 最後の五ェ門『the Last Job』
+330: ルパン三世 the Last Job 2010=Lupin III The Last Job 2010 @Last Job
+
+## 五ェ門は浪川大輔へ
+336: 浪川大輔 声優 写真=Daisuke Namikawa voice actor photo|浪川大輔 @浪川大輔
+
+## 五ェ門を振り返る
+342: 井上真樹夫 石川五ェ門 声優=Makio Inoue Goemon voice actor @五ェ門
+
+## 70代で実写ドラマに
+351: 安堂ロイド 井上真樹夫=Ando Lloyd drama Makio Inoue @安堂ロイド
+
+## 禅の道と僧侶の顔
+365: 井上真樹夫 晩年 写真=Makio Inoue later years photo @禅
+
+## 作務衣に下駄で原付
+372: 井上真樹夫 作務衣=Makio Inoue samue @作務衣
+
+## なぜ禅の道に入ったのか
+377: 石川五ェ門 坐禅 修行=Goemon Ishikawa meditation training @禅/五ェ門
+
+## 8ビットのパソコン好き
+385: PC-8001 8ビット パソコン=NEC PC-8001 8-bit computer @趣味/パソコン
+
+## TwitterとYouTube
+392: 井上真樹夫 生涯現役プロジェクト YouTube=Makio Inoue YouTube channel @Twitter/YouTube
+
+## 空襲を語り始める
+401: 甲府空襲 焼け跡 白黒写真=Kofu after air raid ruins 1945 photo @空襲
+
+## 2019年の『キングダム ハーツIII』
+409: キングダムハーツIII エラクゥス=Kingdom Hearts III Eraqus @声の仕事/キングダム ハーツIII
+
+## 『銀河鉄道999』40周年
+412: 銀河鉄道999 40周年 記念上映=Galaxy Express 999 40th anniversary @40周年
+
+## 遺作『スーパーロボット大戦T』
+415: スーパーロボット大戦T=Super Robot Wars T @スーパーロボット大戦T
+
+## 80歳で亡くなる
+418: 井上真樹夫 死去 写真=Makio Inoue death news photo @息を引き取った
+
+## 『THE FIRST』の舞台あいさつ
+424: ルパン三世 THE FIRST 舞台挨拶=Lupin III The First stage greeting 2019 @THE FIRST
+426: 栗田貫一 写真=Kan'ichi Kurita photo|栗田貫一 @栗田貫一
+428: 小林清志 声優 写真=Kiyoshi Kobayashi voice actor photo|小林清志 @小林清志
+
+## まとめ
+432: 井上真樹夫 声優 白黒写真=Makio Inoue voice actor black and white photo @-
