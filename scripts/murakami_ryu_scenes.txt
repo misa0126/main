@@ -1,0 +1,212 @@
+# 村上龍の解説台本(murakami_ryu.txt)の区切りと画像(2026年12月1日)
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
+#   ・開始行は、台本の空行を除いた行番号(「」の中で改行した続きの行も1行と数える)
+#   ・「#」で始まる行はメモとして無視される
+# 決め方:
+#   ・1つの話のまとまりに画像1枚。横に並べるのは、同じセリフで2作品の名前を並べて言う所だけ(55歳からのハローライフ+オールド・テロリスト)
+#   ・透かしのない、本人に関係ある写真(本人・本の表紙・映画のポスター・話に出てくる人物・ゆかりの場所)。映画の場面写真は使わない
+#   ・1セリフしか出てこない人(林真理子以外の山田詠美の2回目、鈴木保奈美、冷泉彰彦の1回目など)は画像を足さない
+# 人の写真には「|名前」を付けている。主人公の村上龍には付けない
+
+## つかみ：送別会で泣くか
+1: いらすとや 送別会 花束=irasutoya farewell party bouquet @送別会
+
+## つかみ：最後の収録
+7: カンブリア宮殿 テレビ東京 ロゴ=Cambria Palace TV Tokyo logo @最後の収録
+
+## 主人公の紹介
+23: 村上龍 作家 写真=Ryu Murakami novelist photo @村上龍
+
+## 基地の街・佐世保
+24: 佐世保 米軍基地 昭和 白黒写真=Sasebo US naval base 1950s photo @佐世保
+
+## 本名・龍之助
+29: 大菩薩峠 中里介山 本=Daibosatsu Toge Nakazato Kaizan book @龍之助/本名
+
+## 先生の両親
+36: 村上龍 子供の頃 写真=Ryu Murakami childhood photo @-
+
+## 海軍の祖父
+38: 佐世保鎮守府 古写真=Sasebo Naval District old photo @海軍
+
+## ジャズと浪花節
+42: 佐世保 外人バー 米兵 昭和 白黒写真=Sasebo bar US sailors 1950s photo @ジャズ/アメリカ兵
+
+## 美人だった母
+61: いらすとや 古いアルバム=irasutoya old photo album @母親
+
+## 美術の父と数学の母
+68: 村上龍 少年時代 写真=Ryu Murakami boyhood photo @-
+
+## 佐世保北高校
+82: 佐世保北高校 古写真=Sasebo Kita High School old photo @佐世保北高校
+
+## バンド「シーラカンス」
+92: 村上龍 高校時代 写真=Ryu Murakami high school photo @シーラカンス/ドラム
+
+## 1969年の世界
+99: 安田講堂事件 1969 写真=Yasuda Auditorium incident 1969 photo @1969年
+
+## 屋上のバリケード封鎖
+109: 佐世保北高校 バリケード封鎖 1969=Sasebo Kita High School barricade 1969 @バリケード
+
+## 映画・劇団・ロックフェス
+131: 8ミリカメラ 昭和=8mm film camera 1960s Japan @8ミリ
+
+## 自伝的青春小説
+140: 69 sixty nine 村上龍 単行本=69 Sixty Nine Ryu Murakami novel cover @自伝的な青春小説
+
+## 東京へ、美学校
+146: 東京 1970年 白黒写真=Tokyo 1970 street black and white photo @東京
+
+## 福生と横田基地
+156: 福生 横田基地 1970年代 写真=Fussa Yokota Air Base 1970s photo @福生
+
+## 武蔵野美術大学
+169: 武蔵野美術大学 1970年代 写真=Musashino Art University 1970s photo @武蔵野美術大学
+
+## 幻の仮タイトル
+178: 村上龍 若い頃 白黒写真=young Ryu Murakami black and white photo @-
+
+## 山田詠美
+187: 山田詠美 作家 若い頃=young Amy Yamada novelist|山田詠美 @山田詠美
+
+## 限りなく透明に近いブルー
+191: 限りなく透明に近いブルー 講談社 単行本=Almost Transparent Blue Ryu Murakami Kodansha first edition @限りなく透明に近いブルー
+
+## 芥川賞
+197: 村上龍 芥川賞 1976=Ryu Murakami Akutagawa Prize 1976 @芥川賞
+
+## 350万部の大ヒット
+208: 限りなく透明に近いブルー 1976 ベストセラー=Almost Transparent Blue 1976 bestseller @100万部
+
+## 島田雅彦が打ちのめされる
+218: 島田雅彦 作家 若い頃=young Masahiko Shimada novelist|島田雅彦 @島田雅彦
+
+## 林真理子と驚きの声
+222: 林真理子 作家 若い頃=young Mariko Hayashi novelist|林真理子 @林真理子
+
+## 結婚
+230: 村上龍 1970年代 写真=Ryu Murakami 1970s photo @-
+
+## 自分で監督した映画
+234: 限りなく透明に近いブルー 映画 1979 ポスター=Almost Transparent Blue 1979 film poster @映画のカメラ
+
+## コインロッカー・ベイビーズ
+241: コインロッカー・ベイビーズ 単行本 1980=Coin Locker Babies Ryu Murakami 1980 book @コインロッカー・ベイビーズ
+
+## W村上
+257: 村上春樹 村上龍 対談=Haruki Murakami Ryu Murakami together|村上春樹 @W村上
+
+## 映画の失敗
+265: だいじょうぶマイ・フレンド 映画 ポスター=Daijobu My Friend 1983 film poster @だいじょうぶマイ・フレンド
+
+## すべての男は消耗品である
+270: すべての男は消耗品である 村上龍 本=Subete no Otoko wa Shomohin de Aru Ryu Murakami book @すべての男は消耗品である
+
+## 坂本龍一と対談
+276: 坂本龍一 村上龍 EV.Cafe=Ryuichi Sakamoto Ryu Murakami EV.Cafe|坂本龍一 @坂本龍一
+
+## 愛と幻想のファシズム
+283: 愛と幻想のファシズム 単行本=Ai to Genso no Fascism Ryu Murakami book @二つの長編/愛と幻想のファシズム
+
+## 69 sixty nine の映画
+287: 69 sixty nine 映画 2004 ポスター=69 Sixty Nine 2004 film poster @69 sixty nine
+
+## Ryu's Bar
+294: Ryu's Bar 気ままにいい夜 村上龍=Ryu's Bar Ryu Murakami TV show 1987 @Ryu's Bar
+
+## トパーズ
+300: トパーズ 村上龍 小説=Topaz Ryu Murakami novel @トパーズ
+
+## キューバとの出会い
+304: 村上龍 キューバ=Ryu Murakami Cuba @キューバ
+
+## NG・ラ・バンダ
+312: NG・ラ・バンダ=NG La Banda Cuban band=NG La Banda @NG・ラ・バンダ
+
+## 映画トパーズ
+321: トパーズ 映画 1992 ポスター=Tokyo Decadence Topaz 1992 film poster @トパーズ
+
+## 五分後の世界
+323: 五分後の世界 村上龍 単行本=Gofungo no Sekai Ryu Murakami book @五分後の世界
+
+## 映画 KYOKO
+325: KYOKO 映画 1996 村上龍 ポスター=Kyoko 1996 film Ryu Murakami poster @KYOKO
+
+## ラブ&ポップ
+330: ラブ&ポップ 映画 庵野秀明 ポスター=Love and Pop 1998 Hideaki Anno film poster @ラブ&ポップ
+
+## イン ザ・ミソスープ
+335: イン ザ・ミソスープ 村上龍 単行本=In the Miso Soup Ryu Murakami book @イン ザ・ミソスープ
+
+## 中田英寿
+345: 中田英寿 村上龍=Hidetoshi Nakata Ryu Murakami|中田英寿 @中田英寿
+
+## オーディション
+352: オーディション 映画 1999 三池崇史 ポスター=Audition 1999 Takashi Miike film poster @オーディション
+
+## メールマガジン JMM
+356: 村上龍 JMM 編集長=Ryu Murakami JMM Japan Mail Media @JMM
+
+## 希望の国のエクソダス
+373: 希望の国のエクソダス 単行本=Kibo no Kuni no Exodus Ryu Murakami book @希望の国のエクソダス
+
+## 共生虫と谷崎潤一郎賞
+386: 共生虫 村上龍 単行本=Kyoseichu Ryu Murakami book @共生虫
+
+## 13歳のハローワーク
+395: 13歳のハローワーク 本=13-sai no Hello Work Ryu Murakami book @13歳のハローワーク
+
+## テレビでの意見
+415: 村上龍 テレビ 2000年代 写真=Ryu Murakami TV 2000s photo @テレビ
+
+## 半島を出よ
+424: 半島を出よ 村上龍 単行本=Hanto wo Deyo Ryu Murakami book @半島を出よ
+
+## 芥川賞の選考委員
+432: 芥川賞 選考委員 村上龍 島田雅彦=Akutagawa Prize selection committee Ryu Murakami Masahiko Shimada @選考委員
+
+## カンブリア宮殿
+441: カンブリア宮殿 村上龍 小池栄子=Cambria Palace Ryu Murakami Eiko Koike|小池栄子 @カンブリア宮殿
+
+## 速水健朗の見方
+461: 速水健朗 評論家=Kenro Hayamizu critic|速水健朗 @速水健朗
+
+## 知りたかった
+468: 村上龍 インタビュー 写真=Ryu Murakami interview photo @-
+
+## 新13歳のハローワークと電子書籍
+473: 新13歳のハローワーク 本=Shin 13-sai no Hello Work book @新13歳のハローワーク
+
+## 東日本大震災
+475: 東日本大震災 2011 写真=Great East Japan Earthquake 2011 photo @東日本大震災/2011年
+
+## 60代の作品
+488: 55歳からのハローライフ 単行本=55-sai kara no Hello Life book @55歳からのハローライフ + オールド・テロリスト 単行本=Old Terrorist Ryu Murakami book @オールド・テロリスト
+
+## 冷泉彰彦が見た村上
+494: 冷泉彰彦 作家=Akihiko Reizei writer|冷泉彰彦 @冷泉彰彦
+
+## MISSING
+503: MISSING 村上龍 単行本=Missing Ryu Murakami 2020 book @MISSING
+
+## ユーチューバー
+508: ユーチューバー 村上龍 単行本=YouTuber Ryu Murakami 2023 book @ユーチューバー
+
+## 司会交代
+512: カンブリア宮殿 金原ひとみ ヒャダイン 司会=Cambria Palace Hitomi Kanehara Hyadain hosts|金原ひとみ・ヒャダイン @カンブリア宮殿
+
+## 最後の収録
+520: 村上龍 カンブリア宮殿 最後の収録=Ryu Murakami Cambria Palace last recording @最後の収録
+
+## 死去
+524: 村上龍 晩年 写真=Ryu Murakami later years photo @-
+
+## 砂川文次
+530: 砂川文次 芥川賞=Bunji Sunakawa Akutagawa Prize|砂川文次 @砂川文次
+
+## たった一つの言葉、希望
+535: 村上龍 作家 ポートレート=Ryu Murakami novelist portrait @-
