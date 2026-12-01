@@ -110,76 +110,76 @@
 277: 井上真樹夫 舞台 俳優=Makio Inoue stage play actor @舞台
 
 ## 二つの当たり役は続く
-294: わが青春のアルカディア 無限軌道SSX=Arcadia of My Youth Endless Orbit SSX @無限軌道SSX
-+296: ルパン三世 PART III 1984=Lupin III Part III 1984 @PART III
+293: わが青春のアルカディア 無限軌道SSX=Arcadia of My Youth Endless Orbit SSX @無限軌道SSX
++295: ルパン三世 PART III 1984=Lupin III Part III 1984 @PART III
 
 ## 『アニメージュ』で詩の連載
-300: アニメージュ 1980年代 表紙=Animage magazine 1980s cover @アニメージュ
+299: アニメージュ 1980年代 表紙=Animage magazine 1980s cover @アニメージュ
 
 ## 『風魔一族の陰謀』で総入れ替え
-305: ルパン三世 風魔一族の陰謀=Lupin III The Fuma Conspiracy 1987 @1987/風魔一族の陰謀
+304: ルパン三世 風魔一族の陰謀=Lupin III The Fuma Conspiracy 1987 @1987/風魔一族の陰謀
 
 ## 五ェ門が井上に戻る
-313: ルパン三世 テレビスペシャル 石川五ェ門=Lupin III TV special Goemon @テレビスペシャル
+312: ルパン三世 テレビスペシャル 石川五ェ門=Lupin III TV special Goemon @テレビスペシャル
 
 ## 約20年演じたハーロック
-318: クイーン・エメラルダス OVA ハーロック=Queen Emeraldas OVA Harlock @ハーロック/クイーン・エメラルダス
+317: クイーン・エメラルダス OVA ハーロック=Queen Emeraldas OVA Harlock @ハーロック/クイーン・エメラルダス
 
 ## ハーロックは山寺宏一へ
-322: 山寺宏一 声優 写真=Koichi Yamadera voice actor photo|山寺宏一 @山寺宏一
+321: 山寺宏一 声優 写真=Koichi Yamadera voice actor photo|山寺宏一 @山寺宏一
 
 ## 『サムライチャンプルー』
-325: サムライチャンプルー アニメ=Samurai Champloo anime @サムライチャンプルー
+324: サムライチャンプルー アニメ=Samurai Champloo anime @サムライチャンプルー
 
 ## 『キングダム ハーツ』のエラクゥス
-328: キングダムハーツ バースバイスリープ エラクゥス=Kingdom Hearts Birth by Sleep Eraqus @キングダム ハーツ
+327: キングダムハーツ バースバイスリープ エラクゥス=Kingdom Hearts Birth by Sleep Eraqus @キングダム ハーツ
 
 ## 最後の五ェ門『the Last Job』
-330: ルパン三世 the Last Job 2010=Lupin III The Last Job 2010 @Last Job
+329: ルパン三世 the Last Job 2010=Lupin III The Last Job 2010 @Last Job
 
 ## 五ェ門は浪川大輔へ
-336: 浪川大輔 声優 写真=Daisuke Namikawa voice actor photo|浪川大輔 @浪川大輔
+335: 浪川大輔 声優 写真=Daisuke Namikawa voice actor photo|浪川大輔 @浪川大輔
 
 ## 五ェ門を振り返る
-342: 井上真樹夫 石川五ェ門 声優=Makio Inoue Goemon voice actor @五ェ門
+341: 井上真樹夫 石川五ェ門 声優=Makio Inoue Goemon voice actor @五ェ門
 
 ## 70代で実写ドラマに
-351: 安堂ロイド 井上真樹夫=Ando Lloyd drama Makio Inoue @安堂ロイド
+350: 安堂ロイド 井上真樹夫=Ando Lloyd drama Makio Inoue @安堂ロイド
 
 ## 禅の道と僧侶の顔
-365: 井上真樹夫 晩年 写真=Makio Inoue later years photo @禅
+364: 井上真樹夫 晩年 写真=Makio Inoue later years photo @禅
 
 ## 作務衣に下駄で原付
-372: 井上真樹夫 作務衣=Makio Inoue samue @作務衣
+371: 井上真樹夫 作務衣=Makio Inoue samue @作務衣
 
 ## なぜ禅の道に入ったのか
-377: 石川五ェ門 坐禅 修行=Goemon Ishikawa meditation training @禅/五ェ門
+376: 石川五ェ門 坐禅 修行=Goemon Ishikawa meditation training @禅/五ェ門
 
 ## 8ビットのパソコン好き
-385: PC-8001 8ビット パソコン=NEC PC-8001 8-bit computer @趣味/パソコン
+384: PC-8001 8ビット パソコン=NEC PC-8001 8-bit computer @趣味/パソコン
 
 ## TwitterとYouTube
-392: 井上真樹夫 生涯現役プロジェクト YouTube=Makio Inoue YouTube channel @Twitter/YouTube
+391: 井上真樹夫 生涯現役プロジェクト YouTube=Makio Inoue YouTube channel @Twitter/YouTube
 
 ## 空襲を語り始める
-401: 甲府空襲 焼け跡 白黒写真=Kofu after air raid ruins 1945 photo @空襲
+400: 甲府空襲 焼け跡 白黒写真=Kofu after air raid ruins 1945 photo @空襲
 
 ## 2019年の『キングダム ハーツIII』
-409: キングダムハーツIII エラクゥス=Kingdom Hearts III Eraqus @声の仕事/キングダム ハーツIII
+408: キングダムハーツIII エラクゥス=Kingdom Hearts III Eraqus @声の仕事/キングダム ハーツIII
 
 ## 『銀河鉄道999』40周年
-412: 銀河鉄道999 40周年 記念上映=Galaxy Express 999 40th anniversary @40周年
+411: 銀河鉄道999 40周年 記念上映=Galaxy Express 999 40th anniversary @40周年
 
 ## 遺作『スーパーロボット大戦T』
-415: スーパーロボット大戦T=Super Robot Wars T @スーパーロボット大戦T
+414: スーパーロボット大戦T=Super Robot Wars T @スーパーロボット大戦T
 
 ## 80歳で亡くなる
-418: 井上真樹夫 死去 写真=Makio Inoue death news photo @息を引き取った
+417: 井上真樹夫 死去 写真=Makio Inoue death news photo @息を引き取った
 
 ## 『THE FIRST』の舞台あいさつ
-424: ルパン三世 THE FIRST 舞台挨拶=Lupin III The First stage greeting 2019 @THE FIRST
-426: 栗田貫一 写真=Kan'ichi Kurita photo|栗田貫一 @栗田貫一
-428: 小林清志 声優 写真=Kiyoshi Kobayashi voice actor photo|小林清志 @小林清志
+423: ルパン三世 THE FIRST 舞台挨拶=Lupin III The First stage greeting 2019 @THE FIRST
+425: 栗田貫一 写真=Kan'ichi Kurita photo|栗田貫一 @栗田貫一
+427: 小林清志 声優 写真=Kiyoshi Kobayashi voice actor photo|小林清志 @小林清志
 
 ## まとめ
-432: 井上真樹夫 声優 白黒写真=Makio Inoue voice actor black and white photo @-
+431: 井上真樹夫 声優 白黒写真=Makio Inoue voice actor black and white photo @-
