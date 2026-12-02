@@ -169,6 +169,34 @@ def white_to_alpha(img: Image.Image, tolerance: int = 24) -> Image.Image:
     return out
 
 
+def trim_border(img: Image.Image, tolerance: int = 40) -> Image.Image:
+    """表紙・ポスターのまわりの、ふちから続く一色の余白を切り落とす(ユーザーの希望「綺麗に切り取られたもの」)。
+
+    ふちの色(四辺の画素の中央値)と違う画素の範囲だけを残す。残る範囲が小さすぎるときは切らない。
+    """
+    rgb = img.convert("RGB")
+    w, h = rgb.size
+    px = rgb.load()
+    edge = [px[x, y] for x in range(0, w, max(1, w // 80)) for y in (0, h - 1)]
+    edge += [px[x, y] for y in range(0, h, max(1, h // 80)) for x in (0, w - 1)]
+    bg = tuple(sorted(c[i] for c in edge)[len(edge) // 2] for i in range(3))
+    # 切るのは白っぽい・黒っぽい余白(机や白い背景)だけ。黄色などの色のふちは表紙の一部なので切らない
+    if not (min(bg) >= 225 and max(bg) - min(bg) <= 20) and not max(bg) <= 30:
+        return img
+    from PIL import ImageChops, ImageFilter
+    diff = ImageChops.difference(rgb, Image.new("RGB", rgb.size, bg)).convert("L")
+    mask = diff.point(lambda v: 255 if v > tolerance else 0)
+    # 線のような小さなごみで範囲が広がらないよう、少しぼかしてから見る
+    mask = mask.filter(ImageFilter.MedianFilter(5)).point(lambda v: 255 if v > 128 else 0)
+    box = mask.getbbox()
+    if not box:
+        return img
+    bw, bh = box[2] - box[0], box[3] - box[1]
+    if bw * bh < 0.3 * w * h or (bw >= w - 2 and bh >= h - 2):
+        return img
+    return img.crop(box)
+
+
 def download_full(session: requests.Session, url: str, page: str) -> Image.Image | None:
     """元の大きさの画像を取る(画質を落とさないため。小さな見本の画像に落ちないように何度か試す)。
 
@@ -217,14 +245,15 @@ def cmd_fetch(work: Path) -> int:
         m = re.match(r"\s*(\d+)\s*:\s*([\d-]+)(?:\s+crop=([\d.]+),([\d.]+),([\d.]+),([\d.]+))?", line)
         if m:
             crop = tuple(float(v) for v in m.groups()[2:]) if m.group(3) else None
-            picks[m.group(1).lstrip("0") or "0"] = (m.group(2), crop)
+            # 「trim」: 本の表紙・映画のポスターのまわりの余白(白い背景・台など)を自動で切り落とす(ユーザーの希望)
+            picks[m.group(1).lstrip("0") or "0"] = (m.group(2), crop, bool(re.search(r"\btrim\b", line)))
     out = work / "選んだ画像"
     out.mkdir(exist_ok=True)
     session = requests.Session()
     session.headers["User-Agent"] = UA
     missing = []
     for key, item in sorted(data.items(), key=lambda kv: int(kv[0])):
-        pick, crop = picks.get(key, (None, None))
+        pick, crop, trim = picks.get(key, (None, None, False))
         stem = f"{int(key):03d}_{safe_name(item['ja'])}"
         if any(out.glob(f"{int(key):03d}_*")):
             continue
@@ -245,6 +274,8 @@ def cmd_fetch(work: Path) -> int:
             # 本や雑誌の、写真の所だけ切り抜く(文字を入れずに、写真に見えるようにする)
             l, t, r, b = crop
             img = img.crop((round(l * img.width), round(t * img.height), round(r * img.width), round(b * img.height)))
+        if trim:
+            img = trim_border(img)
         img.thumbnail((MAX_SIDE, MAX_SIDE))
         if img.mode != "RGBA" and "いらすとや" in item["ja"]:
             img = white_to_alpha(img)  # いらすとやは背景を透明にする(ユーザーの希望)
