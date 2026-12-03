@@ -1,0 +1,279 @@
+# 倉本聰の解説台本その2(kuramoto_so_2.txt)の区切りと画像(2026年12月3日)
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
+#   ・開始行は、台本の空行を除いた行番号(「」の中で改行した続きの行も1行と数える)
+#   ・「#」で始まる行はメモとして無視される
+# 決め方:
+#   ・1つの話のまとまりに画像1枚。横に並べるのは、同じセリフで2〜3の作品・人を並べて言う所だけ
+#     (小沢昭一+フランキー堺、黒澤明+小津安二郎、優しい時間+風のガーデン)
+#   ・透かしのない、本人に関係ある写真(本人・ポスター・DVD・ロケ地・話に出てくる人物・ゆかりの場所)。ドラマ・映画の場面写真は使わない
+#   ・北の国からのロケ地は「拾ってきた家」「石の家」「五郎の丸太小屋」などを番号ごとに分けて、同じ写真をくり返さない
+#   ・1セリフしか出てこない人(平木久子、田中絹代、笠智衆、本木雅弘など)は画像を足さない
+#   ・何を使えばいいか分からない所は、倉本聰のその頃の写真。いらすとやは2枚(つかみの停電、手紙)
+# 人の写真には「|名前」を付けている。主人公の倉本聰には付けない
+
+## つかみ：電気が止まった夜
+1: いらすとや 停電=irasutoya power outage @電気
+
+## 電気も水道もない家のドラマ(北の国から)
+10: 北の国から 拾ってきた家 麓郷 ロケ地=Kita no Kuni kara Hirotte Kita Ie Rokugo Furano @ドラマ
+
+## 主人公の紹介
+22: 倉本聰 脚本家 写真=So Kuramoto screenwriter portrait photo @倉本聰
+
+## 代々木の屋敷と大晦日の誕生
+23: 代々木駅 戦前 古写真=Yoyogi Station prewar old photo @本名/代々木
+
+## 父・山谷太郎と家族
+39: 倉本聰 子供の頃 写真=So Kuramoto childhood photo @-
+
+## 宮沢賢治の音読
+56: 宮沢賢治 写真=Kenji Miyazawa photo|宮沢賢治 @宮沢賢治
+
+## 上山への学童疎開
+66: 学童疎開 昭和19年 白黒写真=Japanese school children evacuation 1944 photo @疎開
+
+## 岡山・金光町と猟師のひっちゃん
+71: 金光町 岡山 古写真=Konko town Okayama old photo @金光町
+
+## 麻布中学と焼け野原
+86: 麻布中学 旧校舎 古写真=Azabu Junior High School old building photo @麻布中学
+
+## 演劇の先輩たち
+91: 小沢昭一 若い頃=young Shoichi Ozawa|小沢昭一 @小沢昭一 + フランキー堺 若い頃=young Frankie Sakai|フランキー堺 @フランキー堺
+
+## 家が苦しくなり父が倒れる
+96: 倉本聰 高校時代 写真=So Kuramoto high school photo @-
+
+## 浪人と新宿の映画館
+109: 新宿 映画館 昭和20年代 白黒写真=Shinjuku movie theater 1950s black and white photo @新宿
+
+## 東大への期待と脚本の冊子
+114: 倉本聰 若い頃 写真=young So Kuramoto photo @-
+
+## 東京大学と劇団仲間
+122: 東京大学 安田講堂 昭和30年代 白黒写真=University of Tokyo Yasuda Auditorium 1950s photo @東京大学
+
+## 青森の放送局でラジオドラマ
+127: 青森放送 開局 昭和 写真=Aomori Broadcasting RAB 1950s photo @脚本
+
+## ペンネーム「倉本聰」
+130: 倉本聰 学生時代 写真=So Kuramoto student days photo @倉本聰
+
+## フジテレビを受けてニッポン放送へ
+133: フジテレビ 開局 1959 河田町 白黒写真=Fuji TV opening 1959 Kawadacho black and white photo @1959年/フジテレビ
+
+## ニッポン放送に配属
+136: ニッポン放送 旧社屋 有楽町 古写真=Nippon Broadcasting System old building Yurakucho photo @ニッポン放送
+
+## 昼はAD、夜は脚本家
+139: 倉本聰 ニッポン放送 時代 写真=So Kuramoto Nippon Broadcasting era photo @本人
+
+## 『パパ起きて頂だい』でデビュー
+147: 日本テレビ 旧社屋 麹町 昭和30年代=Nippon TV old headquarters Kojimachi 1950s photo @日本テレビ
+
+## 会ってこい
+152: 倉本聰 1960年代 写真=So Kuramoto 1960s photo @倉本聰
+
+## 富士山の遭難事故の取材
+163: 富士山 昭和35年 白黒写真=Mount Fuji 1960 black and white photo @富士山
+
+## 平木久子と結婚
+167: 倉本聰 結婚 夫婦 写真=So Kuramoto wedding wife photo @結婚
+
+## 現代っ子で独立
+174: 現代っ子 日本テレビ ドラマ 1963=Gendaikko Nippon TV drama 1963 @現代っ子
+
+## 何でも書いた時代
+181: くノ一忍法 1964 映画 ポスター=Kunoichi Ninpo 1964 film poster @書きまくった
+
+## 日本シナリオ文学全集で黒澤明と小津安二郎を学ぶ
+188: 黒澤明 監督=Akira Kurosawa director|黒澤明 @黒澤明 + 小津安二郎 監督=Yasujiro Ozu director|小津安二郎 @小津安二郎
+
+## 石坂浩二と組む
+193: 石坂浩二 若い頃=young Koji Ishizaka|石坂浩二 @石坂浩二
+
+## 役者に厳しい・母の病気とひかりの中の海
+195: 倉本聰 脚本家 1970年代 白黒写真=So Kuramoto screenwriter 1970s black and white photo @倉本
+
+## 大河ドラマ『勝海舟』
+212: 大河ドラマ 勝海舟 1974 NHK=Katsu Kaishu NHK Taiga drama 1974 @大仕事/大河ドラマ
+
+## 週刊誌の記事と吊るし上げ
+220: NHK放送センター 1970年代 写真=NHK Broadcasting Center 1970s photo @週刊誌
+
+## 羽田から北海道へ
+228: 羽田空港 昭和40年代 白黒写真=Haneda Airport 1970s black and white photo @羽田空港
+
+## 逃げるなら北へ
+232: 倉本聰 インタビュー 写真=So Kuramoto interview photo @倉本
+
+## 札幌で降板・飲み歩き
+237: 札幌 すすきの 昭和40年代 白黒写真=Sapporo Susukino 1970s black and white photo @札幌
+
+## トラック運転手を覚悟
+252: 倉本聰 1970年代 札幌 写真=So Kuramoto Sapporo 1970s photo @-
+
+## フジテレビのプロデューサーと6羽のかもめ
+257: フジテレビ 河田町 旧社屋 昭和50年代=Fuji TV Kawadacho old headquarters 1970s photo @フジテレビ
+
+## 前略おふくろ様
+264: 前略おふくろ様 DVD=Zenryaku Ofukurosama DVD @前略おふくろ様
+
+## 萩原健一
+266: 萩原健一 若い頃=young Kenichi Hagiwara|萩原健一 @萩原健一
+
+## 田中絹代とりんりんと
+270: 田中絹代 晩年=Kinuyo Tanaka later years|田中絹代 @田中絹代
+
+## 北島三郎の付き人
+278: 北島三郎 1970年代 写真=Saburo Kitajima 1970s photo|北島三郎 @北島三郎
+
+## 高倉健と組む
+292: 高倉健 写真=Ken Takakura photo|高倉健 @高倉健
+
+## 富良野の森へ移住
+294: 富良野 麓郷 森=Furano Rokugo forest Hokkaido @富良野
+
+## 地元の若者たち
+302: 麓郷 富良野 昭和 写真=Rokugo Furano Showa era photo @地元
+
+## 便利な暮らしへの疑問
+311: 倉本聰 富良野 書斎 写真=So Kuramoto Furano study room photo @-
+
+## 『北の国から』の始まり
+320: 北の国から 1981 フジテレビ ポスター=Kita no Kuni kara 1981 Fuji TV poster @ドラマ
+
+## 五郎は倉本自身
+327: 倉本聰 富良野 写真=So Kuramoto Furano photo @黒板五郎
+
+## ロビンソン・クルーソー
+332: ロビンソン・クルーソー 挿絵 古い本=Robinson Crusoe old book illustration @ロビンソン・クルーソー
+
+## 父親の五郎へ・五郎役の候補
+336: 北の国から 五郎の石の家=Kita no Kuni kara Goro stone house Furano @五郎
+
+## いちばん情けない田中邦衛
+351: 田中邦衛 俳優=Kunie Tanaka actor|田中邦衛 @田中邦衛
+
+## 放送開始
+368: 北の国から 1981 DVD 初回=Kita no Kuni kara 1981 DVD @1981年
+
+## 電気もない家で暮らす家族
+375: 北の国から 丸太小屋 麓郷の森=Kita no Kuni kara log house Rokugo no Mori @ドラマ
+
+## 駅 STATION
+385: 駅 STATION 1981 映画 ポスター=Station 1981 film poster Ken Takakura @駅 STATION
+
+## 弟子にしてほしいという手紙
+393: いらすとや たくさんの手紙=irasutoya many letters @手紙
+
+## 富良野塾を開く
+397: 富良野塾 布礼別 写真=Furano Juku Fureibetsu photo @富良野塾
+
+## 塾生の暮らし
+402: 富良野塾 塾生 農作業=Furano Juku students farming @塾生
+
+## 塾をつくった理由と作と創
+408: 倉本聰 富良野塾 写真=So Kuramoto Furano Juku photo @倉本
+
+## 原始の日
+415: 富良野塾 跡地 写真=Furano Juku site photo @行事
+
+## 昨日、悲別で
+426: 昨日悲別で 1984 ドラマ DVD=Kino Kanashibetsu de 1984 drama DVD @悲別
+
+## 映画『時計』で監督
+428: 時計 Adieu l'Hiver 1986 映画 ポスター=Tokei Adieu l'Hiver 1986 film poster @時計
+
+## 中井貴一と波の盆
+435: 中井貴一 若い頃=young Kiichi Nakai|中井貴一 @中井貴一
+
+## スペシャルとして続く北の国から
+444: 北の国から 83冬 DVD=Kita no Kuni kara 83 Fuyu DVD @北の国から
+
+## 純と螢
+447: 吉岡秀隆 若い頃=young Hidetaka Yoshioka|吉岡秀隆 @純 + 中嶋朋子 若い頃=young Tomoko Nakajima|中嶋朋子 @螢
+
+## 2002遺言で完結
+456: 北の国から 2002遺言 DVD=Kita no Kuni kara 2002 Yuigon DVD @2002遺言
+
+## ニングルテラス
+460: ニングルテラス 富良野=Ningle Terrace Furano @ニングルテラス
+
+## 富良野自然塾
+462: 富良野自然塾 植樹 倉本聰=Furano Shizen Juku tree planting So Kuramoto @2006年/ゴルフ場/富良野自然塾
+
+## 優しい時間と風のガーデン
+474: 優しい時間 ドラマ DVD=Yasashii Jikan drama DVD @優しい時間
++476: 風のガーデン DVD=Kaze no Garden DVD @風のガーデン
+
+## 風のガーデンの物語
+480: 風のガーデン 新富良野プリンスホテル ガーデン=Kaze no Garden Shin Furano Prince Hotel garden @風のガーデン
+
+## 中井貴一と緒形拳
+482: 中井貴一 2008=Kiichi Nakai 2008|中井貴一 @中井貴一 + 緒形拳 晩年=Ken Ogata later years|緒形拳 @緒形拳
+
+## 富良野塾を閉じる
+490: 倉本聰 富良野塾 閉塾 2010=So Kuramoto Furano Juku closing 2010 @富良野塾
+
+## 舞台『屋根』
+498: 倉本聰 舞台 屋根 ポスター=So Kuramoto stage Yane poster @屋根
+
+## やすらぎの郷
+503: やすらぎの郷 テレビ朝日 ポスター=Yasuragi no Sato TV Asahi poster @テレビ朝日
+
+## テレビへの批判と続編
+511: 倉本聰 2017 記者会見=So Kuramoto 2017 press conference @倉本
+
+## やすらぎの刻～道
+515: やすらぎの刻 道 テレビ朝日 ポスター=Yasuragi no Toki Michi TV Asahi poster @やすらぎの刻
+
+## 田中邦衛の死と追悼
+519: 田中邦衛 晩年=Kunie Tanaka later years|田中邦衛 @相棒/田中邦衛
+
+## 北の国から2021ひとり
+523: 倉本聰 北の国から 2021 トークショー=So Kuramoto Kita no Kuni kara 2021 talk show @北の国から2021
+
+## 2冊の自伝
+535: 破れ星流れた 倉本聰 本=Yabure Boshi Nagareta So Kuramoto book @破れ星 + 破れ星燃えた 倉本聰 本=Yabure Boshi Moeta So Kuramoto book @燃えた
+
+## 父からの心の財産
+537: 倉本聰 晩年 写真=So Kuramoto later years photo @-
+
+## 海の沈黙
+544: 海の沈黙 2024 映画 ポスター=Umi no Chinmoku 2024 film poster @海の沈黙
+
+## 製作発表の冗談
+548: 倉本聰 海の沈黙 会見 2024=So Kuramoto Umi no Chinmoku press conference 2024 @会見
+
+## 森のアトリエとインタビュー
+551: 倉本聰 富良野 アトリエ 2026=So Kuramoto Furano atelier @アトリエ
+
+## 最後の公の場
+558: 富良野演劇工場=Furano Engeki Kojo theater @富良野演劇工場
+
+## 死去
+561: 倉本聰 晩年 2025 写真=So Kuramoto 2025 photo @倉本聰
+
+## 窓から見える森
+565: 倉本聰 自宅 富良野 森=So Kuramoto home Furano forest @-
+
+## 中島みゆきの言葉
+573: 中島みゆき 写真=Miyuki Nakajima photo|中島みゆき @中島みゆき
+
+## 中井貴一の言葉
+575: 中井貴一 写真=Kiichi Nakai photo|中井貴一 @中井貴一
+
+## 神様からの遺言
+577: テレビ朝日 本社 六本木=TV Asahi headquarters Roppongi @テレビ朝日
+
+## お別れの会
+580: 倉本聰 お別れの会 富良野=So Kuramoto farewell ceremony Furano @お別れの会
+
+## 創の一文字
+587: 倉本聰 色紙 創=So Kuramoto calligraphy So @創
+
+## しめくくり
+590: 倉本聰 富良野 森 写真=So Kuramoto Furano forest portrait photo @-
