@@ -5,3 +5,10 @@ imagehash>=4.3.1
 requests>=2.31.0
 PySide6>=6.6
 opencv-python-headless<5
+# 写真のふちの文字を消す(edge_text)の OCR に使う。rapidocr_onnxruntime 本体は opencv-python 5 を
+# 連れてきて opencv-python-headless<5 を壊すので、本体だけ別に: pip install --no-deps rapidocr_onnxruntime
+onnxruntime
+pyclipper
+Shapely
+PyYAML
+six
