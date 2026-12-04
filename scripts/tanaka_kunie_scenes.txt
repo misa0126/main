@@ -1,0 +1,189 @@
+# 田中邦衛の解説台本(tanaka_kunie.txt)の区切りと画像(2026年12月4日)
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
+#   ・開始行は、台本の空行を除いた行番号(「」の中で改行した続きの行も1行と数える)
+#   ・「#」で始まる行はメモとして無視される
+# 決め方:
+#   ・1つの話のまとまりに画像1枚。横に並べるのは、同じセリフで2〜3の作品・人を並べて言う所だけ
+#     (露口茂+井川比佐志+山本學、吉岡秀隆+中嶋朋子、居酒屋兆治+夜叉)
+#   ・透かしのない、本人に関係ある写真(本人・ポスター・DVD・ロケ地・話に出てくる人物・ゆかりの場所)。ドラマ・映画の場面写真は使わない
+#   ・本人の写真は多いので、番号ごとに年代を変えて同じ写真をくり返さない
+#   ・1セリフしか出てこない人(安部公房、ビートたけし、小堺一機など)と、6人の候補の名前を並べる所は画像を足さない
+#   ・いらすとやは4枚(つかみの挙手、ガキ大将、代用教員、2畳の部屋)
+# 人の写真には「|名前」を付けている。主人公の田中邦衛には付けない
+
+## つかみ：一番情けない男を挙手で決める
+1: いらすとや 多数決 手を挙げる=irasutoya raising hands vote @手を挙げる
+
+## 主人公の紹介
+22: 田中邦衛 俳優 写真=Kunie Tanaka actor portrait photo @田中邦衛
+
+## 土岐の窯元に生まれる
+23: 土岐 美濃焼 窯元 昭和 古写真=Toki Mino ware kiln old photo @土岐
+
+## 暴れん坊のガキ大将
+29: いらすとや ガキ大将=irasutoya bully boy @暴れん坊/ガキ大将
+
+## 千葉県柏市の高校へ
+37: 柏駅 昭和20年代 古写真=Kashiwa Station Chiba 1950s old photo @柏市
+
+## 麗澤短期大学の英語科
+45: 麗澤短期大学 旧校舎 古写真=Reitaku Junior College old campus photo @麗澤短期大学
+
+## 演劇との出会いと俳優座養成所の不合格
+57: 俳優座養成所 昭和 白黒写真=Haiyuza training school 1950s photo @演劇
+
+## 岐阜へ帰って焼き物を手伝う
+72: 美濃焼 窯焚き 昭和 白黒写真=Mino ware kiln firing old photo @焼き物
+
+## 代用教員になる
+74: いらすとや 先生 授業 黒板=irasutoya teacher classroom @先生
+
+## 『セールスマンの死』と滝沢修
+94: 滝沢修 セールスマンの死 劇団民藝 写真=Osamu Takizawa Death of a Salesman Mingei photo|滝沢修 @セールスマンの死/滝沢修
+
+## 先生を辞めて東京へ
+106: 田中邦衛 若い頃 写真=young Kunie Tanaka photo @-
+
+## 3度目で俳優座養成所に合格
+113: 田中邦衛 俳優座 養成所 写真=Kunie Tanaka Haiyuza 1950s photo @俳優座養成所
+
+## 試験官の東山千栄子
+115: 東山千栄子 女優 写真=Chieko Higashiyama actress photo|東山千栄子 @東山千栄子
+
+## 第7期の仲間
+120: 露口茂 若い頃=young Shigeru Tsuyuguchi|露口茂 @露口茂 + 井川比佐志 若い頃=young Hisashi Igawa|井川比佐志 @井川比佐志 + 山本學 若い頃=young Gaku Yamamoto actor|山本學 @山本學
+
+## 2畳の部屋
+127: いらすとや 狭い部屋 一人暮らし=irasutoya small room @2畳
+
+## 俳優座の座員になる
+135: 俳優座劇場 六本木 昭和 白黒写真=Haiyuza Theater Roppongi old photo @養成所/俳優座
+
+## 映画デビュー『純愛物語』
+143: 純愛物語 1957 今井正 ポスター=Junai Monogatari 1957 Tadashi Imai poster @デビュー/純愛物語
+
+## 稼げない日々
+149: 田中邦衛 1950年代 写真=Kunie Tanaka 1950s photo @-
+
+## 実家の焼き物を売って暮らす
+151: 美濃焼 器 茶碗 写真=Mino ware pottery bowls photo @岐阜の実家/焼き物
+
+## 『大学の若大将』の青大将
+159: 大学の若大将 1961 ポスター=Daigaku no Wakadaisho 1961 poster @大学の若大将
+
+## シリーズの常連に
+180: 若大将シリーズ 青大将 田中邦衛 写真=Wakadaisho series Aodaisho Kunie Tanaka photo @青大将
+
+## 加山雄三が部屋を見て帰る
+183: 加山雄三 若い頃 写真=young Yuzo Kayama photo|加山雄三 @加山
+
+## 結婚と妻の実家暮らし
+188: 田中邦衛 1960年代 写真=Kunie Tanaka 1960s photo @結婚
+
+## 『網走番外地』
+202: 網走番外地 1965 ポスター=Abashiri Bangaichi 1965 poster @大スター/網走番外地
+
+## 高倉健との名コンビ
+207: 高倉健 田中邦衛 写真=Ken Takakura Kunie Tanaka photo|高倉健 @尊敬/名コンビ
+
+## 『若者たち』で主演男優賞
+213: 若者たち 1967 映画 ポスター=Wakamonotachi 1967 film poster @若者たち
+
+## 『仁義なき戦い』の槇原政吉
+222: 仁義なき戦い 1973 ポスター=Battles Without Honor and Humanity 1973 poster @仁義なき戦い
+
+## 俳優座を出てフリーに
+243: 田中邦衛 1970年代 写真=Kunie Tanaka 1970s photo @-
+
+## 『新幹線大爆破』
+257: 新幹線大爆破 1975 ポスター=The Bullet Train 1975 Shinkansen Daibakuha poster @新幹線大爆破
+
+## 加山雄三の武道館リサイタル
+259: 加山雄三 1980 日本武道館 コンサート=Yuzo Kayama 1980 Budokan concert|加山雄三 @若大将/加山
+
+## 倉本聰の新しいドラマ
+271: 倉本聰 脚本家 1980年代 写真=So Kuramoto screenwriter 1980s photo|倉本聰 @倉本聰
+
+## 不満そうだった邦衛
+289: 田中邦衛 1980年代 写真=Kunie Tanaka 1980s photo @不満
+
+## 『北の国から』放送開始
+299: 北の国から 1981 ポスター=Kita no Kuni kara 1981 poster @北の国から
+
+## 真冬の富良野ロケ
+314: 北の国から 麓郷 冬 ロケ地=Kita no Kuni kara Rokugo Furano winter location @富良野
+
+## スペシャルドラマとして続く
+324: 北の国から 83冬 DVD=Kita no Kuni kara 83 Fuyu DVD @スペシャルドラマ
+
+## 吉岡秀隆と中嶋朋子
+326: 吉岡秀隆 子役 若い頃=young Hidetaka Yoshioka child actor|吉岡秀隆 @吉岡秀隆 + 中嶋朋子 子役 若い頃=young Tomoko Nakajima child actress|中嶋朋子 @中嶋朋子
+
+## ロケ地が観光名所に
+332: 北の国から 石の家 富良野=Kita no Kuni kara stone house Furano @観光名所/富良野
+
+## 『居酒屋兆治』と『夜叉』
+336: 居酒屋兆治 1983 ポスター=Izakaya Choji 1983 poster @居酒屋兆治 + 夜叉 1985 高倉健 ポスター=Yasha 1985 Ken Takakura poster @夜叉
+
+## 『学校』で最優秀助演男優賞
+343: 学校 1993 山田洋次 ポスター=Gakko 1993 Yoji Yamada poster @学校
+
+## 大正製薬のCM
+350: 大正漢方胃腸薬 田中邦衛 CM=Taisho Kampo stomach medicine Kunie Tanaka commercial @大正製薬
+
+## 紫綬褒章
+356: 田中邦衛 1990年代 写真=Kunie Tanaka 1990s photo @紫綬褒章
+
+## 『北の国から2002遺言』
+357: 北の国から 2002遺言 DVD=Kita no Kuni kara 2002 Yuigon DVD @2002遺言
+
+## 照れ屋で真面目
+369: 田中邦衛 2000年代 写真=Kunie Tanaka 2000s photo @邦衛
+
+## 長女の淳子さんと家の中の邦衛
+386: 田中淳子 NHK ワシントン支局長=Junko Tanaka NHK Washington bureau chief|田中淳子 @淳子
+
+## 山形と荒井幸博
+398: 荒井幸博 シネマパーソナリティ 山形=Yukihiro Arai cinema personality Yamagata|荒井幸博 @山形
+
+## 山形でのお茶目な邦衛
+416: 田中邦衛 笑顔 写真=Kunie Tanaka smiling photo @-
+
+## 香取慎吾と『新選組！』
+424: 香取慎吾 新選組 2004=Shingo Katori Shinsengumi 2004|香取慎吾 @香取慎吾
+
+## 米沢の田中邦衛映画祭
+428: 田中邦衛映画祭 米沢 2007=Kunie Tanaka film festival Yonezawa 2007 @田中邦衛映画祭/米沢
+
+## 『最後の忠臣蔵』
+439: 最後の忠臣蔵 2010 ポスター=Saigo no Chushingura 2010 poster @最後の忠臣蔵
+
+## 盟友・地井武男の死
+446: 地井武男 俳優 写真=Takeo Chii actor photo|地井武男 @地井武男
+
+## 地井武男のお別れの会
+448: 地井武男 お別れの会 田中邦衛 吉岡秀隆 2012=Takeo Chii farewell ceremony 2012 Kunie Tanaka Hidetaka Yoshioka|吉岡秀隆 @お別れの会
+
+## 引退報道と晩年
+458: 田中邦衛 晩年 写真=Kunie Tanaka later years photo @邦衛
+
+## 88歳で亡くなる
+475: 田中邦衛 訃報 2021 写真=Kunie Tanaka death 2021 photo @2021年
+
+## 吉岡秀隆と中嶋朋子のコメント
+482: 吉岡秀隆 俳優 写真=Hidetaka Yoshioka actor photo|吉岡秀隆 @共演者/吉岡
++484: 中嶋朋子 女優 写真=Tomoko Nakajima actress photo|中嶋朋子 @中嶋朋子
+
+## フジテレビの追悼放送
+486: 北の国から 87初恋 DVD=Kita no Kuni kara 87 Hatsukoi DVD @北の国から'87初恋/初恋
+
+## 杉田成道の言葉
+490: 杉田成道 演出家 写真=Shigemichi Sugita director photo|杉田成道 @杉田成道
+
+## 鎌倉霊園に眠る
+493: 鎌倉霊園 桜並木=Kamakura Reien cemetery cherry blossoms @納骨式/鎌倉霊園
+
+## まとめ
+499: 田中邦衛 俳優 晩年 ポートレート=Kunie Tanaka actor portrait @-
