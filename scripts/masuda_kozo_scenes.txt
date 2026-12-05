@@ -57,10 +57,10 @@
 117: 大山康晴 少年 入門=young Yasuharu Oyama boy|大山康晴 @12歳の少年/大山康晴
 
 ## 正反対の二人
-126: 木見金治郎 一門 升田幸三 大山康晴=Kimi school Masuda Oyama|大山康晴 @二人の性格
+126: 木見金治郎 師匠 写真=Kinjiro Kimi photo|木見金治郎 @二人の性格
 
 ## 打倒木村、香落ちで完勝
-133: 升田幸三 木村義雄 香落ち=Kozo Masuda Yoshio Kimura kyo-ochi @打倒木村
+133: 升田幸三 木村義雄 香落ち 棋譜=Masuda Kimura 1939 kyo-ochi kifu @打倒木村/香車1枚
 
 ## 召集令状
 141: 召集令状 赤紙=Japanese draft notice akagami @召集令状
