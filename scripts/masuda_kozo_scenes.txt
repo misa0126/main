@@ -1,0 +1,231 @@
+# 升田幸三の解説台本(masuda_kozo.txt)の区切りと画像
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
+#   ・1つの区切りに画像1枚。その区切りのあいだ表示し続ける想定
+#   ・開始行は、台本の空行を除いた行番号(1行目から数える)
+# 方針:
+#   ・話のまとまりごとに1枚。名前の出てくる人物の話になったら、その人の写真にする
+#   ・升田幸三は木村義雄・大山康晴と写った写真が多いので、対局・場面ごとにワードを変えて別の写真を当てる
+#   ・いらすとやは4枚(博打、家出、豆腐、病気)
+# 人の写真には「|名前」を付けている。主人公の升田幸三には付けない
+
+## つかみ：竹の物差し
+1: 竹の物差し 古い=old bamboo ruler @竹の物差し
+21: 升田幸三 名人 写真=Kozo Masuda shogi Meijin portrait @升田幸三
+
+## 三良坂町に生まれる
+22: 三良坂町 昭和 古写真=Mirasaka town Hiroshima old photo @三良坂町
+
+## 博打好きの父
+27: いらすとや ギャンブル 父親=irasutoya gambling father @博打
+
+## 土蔵で兄に将棋を教わる
+30: 升田幸三 生家 三良坂=Kozo Masuda birthplace Mirasaka @将棋を教えた
+
+## 13歳の家出
+51: いらすとや 家出 少年=irasutoya runaway boy @家を飛び出した
+
+## 物差しの誓い
+58: 升田幸三 物差し 名人に香車を引いて勝つ=Kozo Masuda ruler inscription @物差し
+
+## 広島まで50km
+73: 広島市 昭和初期 古写真=Hiroshima city 1930s old photo @歩いた/広島市内
+
+## 大道詰将棋
+78: 大道詰将棋 昭和 写真=street tsume shogi showa photo @大道詰将棋
+
+## 木見金治郎の内弟子に
+86: 木見金治郎 棋士=Kinjiro Kimi shogi|木見金治郎 @木見金治郎
+
+## 豆腐を落とす
+94: いらすとや 豆腐 落とす=irasutoya dropping tofu @豆腐
+
+## 初段、型破りの将棋
+103: 升田幸三 初段 若い頃=young Kozo Masuda shogi @初段
+
+## 坂田三吉の励まし
+107: 坂田三吉 棋士=Sankichi Sakata shogi|坂田三吉 @坂田三吉
+
+## 木村義雄という目標
+112: 木村義雄 名人 写真=Yoshio Kimura Meijin portrait|木村義雄 @東京の名人
+
+## 奨励会と新聞棋戦
+114: 升田幸三 若い頃 写真=Kozo Masuda young portrait @奨励会
+
+## 弟弟子・大山康晴
+117: 大山康晴 少年 入門=young Yasuharu Oyama boy|大山康晴 @12歳の少年/大山康晴
+
+## 正反対の二人
+126: 木見金治郎 一門 升田幸三 大山康晴=Kimi school Masuda Oyama|大山康晴 @二人の性格
+
+## 打倒木村、香落ちで完勝
+133: 升田幸三 木村義雄 香落ち=Kozo Masuda Yoshio Kimura kyo-ochi|木村義雄 @打倒木村
+
+## 召集令状
+141: 召集令状 赤紙=Japanese draft notice akagami @召集令状
+
+## 朝日新聞社の嘱託に
+152: 朝日新聞社 旧社屋 大阪=Asahi Shimbun old building Osaka @朝日新聞社
+
+## ポナペ島へ
+158: ポナペ島 日本軍 戦時中=Ponape island Japanese army WWII @二度目の召集/ポナペ
+
+## 歩哨の夜
+164: 日本兵 歩哨 南方 写真=Japanese soldier sentry South Pacific WWII @歩哨
+
+## 生きて帰国
+176: 復員 引揚船 昭和20年 写真=Japanese repatriation ship 1945 @日本へ帰ってくる
+
+## 復員服と口ひげ
+187: 升田幸三 ひげ 復員服=Kozo Masuda beard @見た目
+
+## 木村名人に3連勝
+197: 木村義雄 升田幸三 対局 戦後=Yoshio Kimura Kozo Masuda postwar game|木村義雄 @五番勝負
+
+## 順位戦でA級へ
+202: 升田幸三 八段=Kozo Masuda 8-dan @順位戦
+
+## GHQの呼び出し
+212: GHQ 本部 第一生命館 写真=GHQ headquarters Dai-ichi Seimei building @GHQ
+
+## チェスこそ捕虜虐殺
+220: 升田幸三 GHQ 将棋 チェス=Kozo Masuda GHQ shogi chess @切り返した
+
+## 高野山の決戦
+232: 高野山の決戦 升田幸三 大山康晴=Koyasan decisive game Masuda Oyama|大山康晴 @三番勝負
+
+## 錯覚いけない、よく見るよろし
+239: 升田幸三 錯覚いけないよく見るよろし=Kozo Masuda sakkaku ikenai @錯覚
+
+## 観戦した井上靖
+243: 井上靖 作家 若い頃=Yasushi Inoue writer young|井上靖 @井上靖
+
+## 名人はゴミ、自分は蝿
+246: 木村義雄 名人 和服=Yoshio Kimura Meijin kimono|木村義雄 @口の悪さ/全日本選手権
+
+## 王将戦と指し込み制度
+258: 王将戦 第1期 将棋=first Osho-sen shogi @王将戦
+
+## 第1期王将戦で木村に勝ち越す
+266: 升田幸三 木村義雄 王将戦=Kozo Masuda Yoshio Kimura Osho-sen|木村義雄 @第10期名人戦
+
+## 対局場・陣屋
+278: 陣屋 鶴巻温泉 旅館=Jinya ryokan Tsurumaki onsen @陣屋
+
+## 別の旅館で酒
+289: 鶴巻温泉 昭和 古写真=Tsurumaki onsen old photo @温泉街
+
+## 対局拒否
+300: 陣屋事件 升田幸三=Jinya incident Kozo Masuda @第6局は中止
+
+## 連盟の処分
+308: 陣屋事件 新聞 記事=Jinya incident newspaper @連盟
+
+## 木村名人の裁定
+318: 木村義雄 十四世名人=Yoshio Kimura 14th Meijin|木村義雄 @木村名人に一任
+
+## 第1期王将に
+328: 升田幸三 王将 第1期=Kozo Masuda first Osho @第7局
+
+## 陣屋との和解
+332: 陣屋 升田幸三 色紙=Jinya Kozo Masuda shikishi @陣屋を訪ねて
+
+## 陣太鼓
+336: 陣屋 陣太鼓=Jinya jin-daiko drum @陣太鼓
+
+## 大山が先に名人に
+344: 大山康晴 名人 若い頃=young Meijin Yasuharu Oyama|大山康晴 @大山が木村名人を破り
+
+## 体の不調
+354: いらすとや 病気 男性=irasutoya sick man @体の不調
+
+## 東京へ、オール八段戦
+359: 升田幸三 大山康晴 対局 昭和30年代=Kozo Masuda Yasuharu Oyama 1950s game|大山康晴 @東京
+
+## 第5期王将戦で3連勝
+363: 第5期王将戦 升田幸三 大山康晴=5th Osho-sen Masuda Oyama|大山康晴 @第5期王将戦
+
+## 名人に香車を引いて勝つ
+373: 升田幸三 大山康晴 香落ち 王将戦=Masuda Oyama kyo-ochi Osho-sen|大山康晴 @香車を落とした
+
+## 香一筋
+380: 升田幸三 香一筋 色紙=Kozo Masuda Kyo hitosuji shikishi @香車
+
+## 母カツノの言葉
+386: 升田幸三 王将=Kozo Masuda Osho @母カツノ
+
+## ハハシス
+396: 電報 昭和 古い=old Japanese telegram showa @母との別れ
+
+## 塚田正夫から九段を奪う
+409: 塚田正夫 棋士=Masao Tsukada shogi|塚田正夫 @塚田正夫
+
+## 名人戦で大山を破る
+413: 升田幸三 大山康晴 名人戦=Masuda Oyama Meijin-sen|大山康晴 @名人戦
+
+## 三冠王
+420: 升田幸三 三冠王=Kozo Masuda three crowns @名人の座/三冠王
+
+## 弟子・桐谷広人の証言
+424: 桐谷広人 棋士=Hiroto Kiritani shogi|桐谷広人 @桐谷広人
+
+## 名人就位式
+426: 升田幸三 名人就位式=Kozo Masuda Meijin ceremony @就位式
+
+## たどり来て、未だ山麓
+429: 升田幸三 たどり来て未だ山麓 色紙=Kozo Masuda tadorikite imada sanroku @未だ山麓
+
+## 犀北館で王将を失う
+433: 犀北館 長野 昭和=Saihokukan Hotel Nagano old @犀北館
+
+## 宿命のライバル
+440: 升田幸三 大山康晴 ライバル=Kozo Masuda Yasuharu Oyama rivals|大山康晴 @宿命のライバル
+
+## 記録係・米長邦雄
+450: 米長邦雄 若い頃=young Kunio Yonenaga|米長邦雄 @記録係
+
+## 升田のための棋聖戦
+454: 棋聖戦 升田幸三 大山康晴=Kisei-sen Masuda Oyama|大山康晴 @タイトル戦/棋聖戦
+
+## 映画『王将』の将棋指導
+466: 王将 1962 映画 ポスター 三國連太郎=Osho 1962 film poster Rentaro Mikuni @王将
+
+## 新手一生
+470: 升田幸三 新手一生 色紙=Kozo Masuda Shinte Issho shikishi @新手一生
+
+## 弟子・桐谷広人
+477: 桐谷広人 若い頃 棋士=young Hiroto Kiritani shogi|桐谷広人 @後輩/桐谷広人
+
+## 加藤一二三への励まし
+484: 加藤一二三 名人 1982=Hifumi Kato Meijin 1982|加藤一二三 @加藤一二三
+
+## 厳しい父親
+487: 升田幸三 家族 自宅=Kozo Masuda family home @家庭
+
+## 酒2升とタバコ200本
+495: 升田幸三 タバコ=Kozo Masuda smoking @タバコ
+
+## 引退
+500: 升田幸三 晩年 写真=Kozo Masuda later years @引き際
+
+## 自伝『名人に香車を引いた男』
+515: 名人に香車を引いた男 升田幸三 本 表紙=Meijin ni kyosha wo hiita otoko book cover @名人に香車を引いた男
+
+## 小池重明との最後の対局
+518: 升田幸三 小池重明 対局=Kozo Masuda Shigeaki Koike game|小池重明 @盤の前に座った/小池重明
+
+## 実力制第四代名人
+527: 升田幸三 実力制第四代名人=Kozo Masuda 4th Meijin @実力制第四代名人
+
+## 73歳で死去
+535: 升田幸三 晩年 和服=Kozo Masuda elderly kimono @この世を去った
+
+## 囲碁のアマ八段
+538: 升田幸三 囲碁=Kozo Masuda go game @囲碁
+
+## 升田幸三賞
+541: 升田幸三賞 授賞式=Kozo Masuda Prize award ceremony @升田幸三賞
+
+## 根を深く張れ
+549: 升田幸三 記念碑 三良坂=Kozo Masuda monument Mirasaka @若い人に向けて
