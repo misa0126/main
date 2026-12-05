@@ -1,4 +1,5 @@
 # 倉本聰の解説台本その2(kuramoto_so_2.txt)の区切りと画像(2026年12月3日)
+# 2026年12月5日: 作品の話でポスターと役の写真を使い分ける決まりに合わせて、役の話(サブ・おふくろ役・黒板五郎・純と螢・風のガーデンの父子)を役の姿の写真にし、田中邦衛の若大将の話を分けた
 # 書き方:
 #   ## 話題の見出し
 #   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
@@ -122,10 +123,10 @@
 264: 前略おふくろ様 DVD=Zenryaku Ofukurosama DVD @前略おふくろ様
 
 ## 萩原健一
-266: 萩原健一 若い頃=young Kenichi Hagiwara|萩原健一 @萩原健一
+266: 萩原健一 サブ 前略おふくろ様=Kenichi Hagiwara Sabu Zenryaku Ofukurosama|萩原健一 @萩原健一/サブ
 
 ## 田中絹代とりんりんと
-270: 田中絹代 晩年=Kinuyo Tanaka later years|田中絹代 @田中絹代
+270: 田中絹代 前略おふくろ様=Kinuyo Tanaka Zenryaku Ofukurosama|田中絹代 @田中絹代/おふくろ役
 
 ## 北島三郎の付き人
 278: 北島三郎 1970年代 写真=Saburo Kitajima 1970s photo|北島三郎 @北島三郎
@@ -152,10 +153,12 @@
 332: ロビンソン・クルーソー 挿絵 古い本=Robinson Crusoe old book illustration @ロビンソン・クルーソー
 
 ## 父親の五郎へ・五郎役の候補
-336: 北の国から 五郎の石の家=Kita no Kuni kara Goro stone house Furano @五郎
+336: 北の国から 1981 黒板五郎 純 螢 一家=Kita no Kuni kara 1981 Kuroita family Goro Jun Hotaru|田中邦衛 @五郎
 
 ## いちばん情けない田中邦衛
-351: 田中邦衛 俳優=Kunie Tanaka actor|田中邦衛 @田中邦衛
+351: 田中邦衛 黒板五郎 北の国から=Kunie Tanaka Goro Kuroita Kita no Kuni kara|田中邦衛 @田中邦衛
+358: 田中邦衛 青大将 若大将シリーズ=Kunie Tanaka Aodaisho Wakadaisho series|田中邦衛 @若大将
+365: 田中邦衛 五郎 北の国から 写真=Kunie Tanaka as Goro Kita no Kuni kara photo|田中邦衛 @父親
 
 ## 放送開始
 368: 北の国から 1981 DVD 初回=Kita no Kuni kara 1981 DVD @1981年
@@ -194,7 +197,7 @@
 444: 北の国から 83冬 DVD=Kita no Kuni kara 83 Fuyu DVD @北の国から
 
 ## 純と螢
-447: 吉岡秀隆 若い頃=young Hidetaka Yoshioka|吉岡秀隆 @純 + 中嶋朋子 若い頃=young Tomoko Nakajima|中嶋朋子 @螢
+447: 北の国から 純 螢 吉岡秀隆 中嶋朋子=Kita no Kuni kara Jun Hotaru Hidetaka Yoshioka Tomoko Nakajima|吉岡秀隆 中嶋朋子 @純/螢
 
 ## 2002遺言で完結
 456: 北の国から 2002遺言 DVD=Kita no Kuni kara 2002 Yuigon DVD @2002遺言
@@ -213,7 +216,7 @@
 480: 風のガーデン 新富良野プリンスホテル ガーデン=Kaze no Garden Shin Furano Prince Hotel garden @風のガーデン
 
 ## 中井貴一と緒形拳
-482: 中井貴一 2008=Kiichi Nakai 2008|中井貴一 @中井貴一 + 緒形拳 晩年=Ken Ogata later years|緒形拳 @緒形拳
+482: 風のガーデン 中井貴一 緒形拳=Kaze no Garden Kiichi Nakai Ken Ogata|中井貴一 緒形拳 @中井貴一/緒形拳
 
 ## 富良野塾を閉じる
 490: 倉本聰 富良野塾 閉塾 2010=So Kuramoto Furano Juku closing 2010 @富良野塾
