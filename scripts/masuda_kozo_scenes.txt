@@ -60,7 +60,7 @@
 126: 木見金治郎 一門 升田幸三 大山康晴=Kimi school Masuda Oyama|大山康晴 @二人の性格
 
 ## 打倒木村、香落ちで完勝
-133: 升田幸三 木村義雄 香落ち=Kozo Masuda Yoshio Kimura kyo-ochi|木村義雄 @打倒木村
+133: 升田幸三 木村義雄 香落ち=Kozo Masuda Yoshio Kimura kyo-ochi @打倒木村
 
 ## 召集令状
 141: 召集令状 赤紙=Japanese draft notice akagami @召集令状
@@ -125,9 +125,6 @@
 ## 木村名人の裁定
 318: 木村義雄 十四世名人=Yoshio Kimura 14th Meijin|木村義雄 @木村名人に一任
 
-## 第1期王将に
-328: 升田幸三 王将 第1期=Kozo Masuda first Osho @第7局
-
 ## 陣屋との和解
 332: 陣屋 升田幸三 色紙=Jinya Kozo Masuda shikishi @陣屋を訪ねて
 
@@ -186,7 +183,7 @@
 450: 米長邦雄 若い頃=young Kunio Yonenaga|米長邦雄 @記録係
 
 ## 升田のための棋聖戦
-454: 棋聖戦 升田幸三 大山康晴=Kisei-sen Masuda Oyama|大山康晴 @タイトル戦/棋聖戦
+454: 棋聖戦 升田幸三 大山康晴=Kisei-sen Masuda Oyama @タイトル戦/棋聖戦
 
 ## 映画『王将』の将棋指導
 466: 王将 1962 映画 ポスター 三國連太郎=Osho 1962 film poster Rentaro Mikuni @王将
