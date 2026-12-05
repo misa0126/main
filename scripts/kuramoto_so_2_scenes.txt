@@ -197,7 +197,7 @@
 444: 北の国から 83冬 DVD=Kita no Kuni kara 83 Fuyu DVD @北の国から
 
 ## 純と螢
-447: 吉岡秀隆 純 北の国から=Hidetaka Yoshioka Jun Kita no Kuni kara|吉岡秀隆 @純 + 中嶋朋子 螢 北の国から=Tomoko Nakajima Hotaru Kita no Kuni kara|中嶋朋子 @螢
+447: 北の国から 純 螢 吉岡秀隆 中嶋朋子=Kita no Kuni kara Jun Hotaru Hidetaka Yoshioka Tomoko Nakajima|吉岡秀隆 中嶋朋子 @純/螢
 
 ## 2002遺言で完結
 456: 北の国から 2002遺言 DVD=Kita no Kuni kara 2002 Yuigon DVD @2002遺言
@@ -216,7 +216,7 @@
 480: 風のガーデン 新富良野プリンスホテル ガーデン=Kaze no Garden Shin Furano Prince Hotel garden @風のガーデン
 
 ## 中井貴一と緒形拳
-482: 中井貴一 風のガーデン 白鳥貞美=Kiichi Nakai Kaze no Garden|中井貴一 @中井貴一 + 緒形拳 風のガーデン 白鳥貞三=Ken Ogata Kaze no Garden|緒形拳 @緒形拳
+482: 風のガーデン 中井貴一 緒形拳=Kaze no Garden Kiichi Nakai Ken Ogata|中井貴一 緒形拳 @中井貴一/緒形拳
 
 ## 富良野塾を閉じる
 490: 倉本聰 富良野塾 閉塾 2010=So Kuramoto Furano Juku closing 2010 @富良野塾
