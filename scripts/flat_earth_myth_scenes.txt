@@ -98,7 +98,7 @@
 234: ダーウィン 猿 風刺画 1871=Darwin ape caricature 1871 Hornet @進化論
 
 ## アーヴィングの本を読み直す
-245: ヘイトン ワシントン・アーヴィング=Darin Hayton Washington Irving Columbus flat earth myth @ヘイトン
+245: ダリン・ヘイトン 講義=Darin Hayton reading book lecture|ヘイトン @ヘイトン
 254: マクロビウス 気候帯 地図=Macrobius zonal map torrid zone @赤道
 
 ## ヒューウェル
@@ -120,7 +120,7 @@
 296: 地球は球ではない パララックス 本=Zetetic Astronomy Earth not a Globe Parallax book @パララックス
 
 ## ハンプデンの賭け
-299: ジョン・ハンプデン 平面説=John Hampden flat earth 1870|ハンプデン @ハンプデン
+299: ハンプデン 平面説 地図 1870年代=John Hampden flat earth map 1870s @ハンプデン
 
 ## ウォレスの実験と裁判
 305: ウォレス ベッドフォード 1870 実験 図=Wallace Bedford Level experiment 1870 diagram @ウォレスは同じ川
