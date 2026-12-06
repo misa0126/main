@@ -1,169 +1,175 @@
-# 第101警察予備大隊の解説台本(police_battalion_101.txt)の区切りと画像(2026年12月2日、改訂版の台本に合わせて作り直し)
+# 第101警察予備大隊の解説台本(police_battalion_101.txt)の区切りと画像(2026年12月6日、新しい台本に合わせて作り直し)
 # 書き方:
 #   ## 話題の見出し
 #   開始行: 画像の検索ワード(日本語)=英語=母語|名前 @きっかけ
 #   ・開始行は、台本の空行を除いた行番号(「」の中で改行した続きの行も1行と数える)
 #   ・「#」で始まる行はメモとして無視される
 # 決め方:
-#   ・1つの話のまとまりに画像1枚。横に並べるのは、ブラウニングとゴールドハーゲンの2人を同じセリフで並べて言う所だけ
+#   ・1つの話のまとまりに画像1枚。横に並べるのは、ブラウニングとゴールドハーゲンを同じセリフで並べて言う所だけ
 #   ・重い話なので、いらすとやは使わず当時の実写だけにする(本の表紙・今の明るい風景は使わない)。今のカラー写真は白黒にしてそろえる
-#   ・同じ写真をくり返さず、番号ごとに別の写真にする。映画・ドラマの場面写真は使わない(2026年11月28日のユーザーの希望)
-#   ・大隊の隊員の写真はUSHMMなどに多く残っている(ウォマジー・ウクフ・ミエンジジェツなど)ので、場面ごとに別の写真を当てる
+#   ・同じ写真をくり返さず、番号ごとに別の写真にする。映画・ドラマの場面写真は使わない
+#   ・大隊の隊員の写真はUSHMMなどに多く残っている(ウクフ・ミエンジジェツ・ウォマジー・コックなど)ので、場面ごとに別の写真を当てる
 #   ・銃撃や遺体の写真は使わない。森・追悼碑・隊員の顔・集められた人々の写真で場面を表す
 # 人の写真には「|名前」を付けている。大隊の隊員の集合写真には付けない
 
-## つかみ：1942年7月13日、ポーランドの村
-1: ユゼフフ 村 戦前 古写真 Józefów Biłgorajski=Jozefow Bilgoraj village prewar photo=Józefów Biłgorajski przed wojną zdjęcie @ポーランドの小さな村
+## つかみ：1942年7月13日、ユゼフフ
+1: ユゼフフ 村 戦前 古写真 Józefów Biłgorajski=Jozefow Bilgoraj village prewar photo=Józefów Biłgorajski przed wojną zdjęcie @ユゼフフ
 
-## 部隊の名前：第101警察予備大隊
-15: 第101警察予備大隊 隊員 集合写真=Reserve Police Battalion 101 group photo=Reserve-Polizei-Bataillon 101 Gruppenfoto @第101警察予備大隊
+## ごく普通の中年男性たち
+12: 第101警察予備大隊 隊員 集合写真=Reserve Police Battalion 101 group photo=Reserve-Polizei-Bataillon 101 Gruppenfoto @この男たち
 
-## 秩序警察とは
-22: 秩序警察 制服 警官 1940年代 白黒写真=Ordnungspolizei uniform policemen 1940s photo=Ordnungspolizei Polizisten 1940 Foto @秩序警察
+## 警察の部隊
+23: 通常警察 制服 警官 1940年代 白黒写真=Ordnungspolizei uniform policemen 1940s photo=Ordnungspolizei Polizisten 1940 Foto @警察
 
-## 1942年 ホロコーストの時代
-29: ホロコースト 1942 ポーランド ゲットー 移送 白黒写真=Holocaust Poland 1942 ghetto deportation photo=deportacja getto 1942 zdjęcie @ホロコースト
+## 1939年 ポーランド侵攻
+30: ドイツ ポーランド侵攻 1939 警察大隊 写真=German police battalion Poland 1939 invasion photo=Polizeibataillon Polen 1939 Foto @1939年
 
-## ハンブルクの男たち
-38: ハンブルク 港 1930年代 白黒写真=Hamburg harbor 1930s black and white photo=Hamburger Hafen 1930er Jahre Foto @ハンブルク
+## ポーランドの人々の追放
+32: ポーランド人 追放 1940 ヴァルテラント 写真=expulsion of Poles Warthegau 1940 photo=wysiedlenia Polaków 1940 Kraj Warty zdjęcie @追い出す
 
-## 平均年齢39歳の隊員たち
-40: 第101警察予備大隊 中年 隊員 写真=Reserve Police Battalion 101 middle-aged policemen photo=Reserve-Polizei-Bataillon 101 Polizisten Foto @平均年齢
+## ウッチのゲットー
+35: ウッチ ゲットー 柵 見張り 1940 写真=Lodz ghetto fence German police guard photo=getto łódzkie ogrodzenie wartownik zdjęcie @ウッチ
 
-## ナチ党員は約25%
-51: ナチ党 党員証 NSDAP=NSDAP membership book=NSDAP Mitgliedsbuch @ナチ党員
+## ハンブルクのユダヤ人を東へ
+39: ハンブルク ユダヤ人 移送 1941 白黒写真=Hamburg deportation of Jews 1941 photo=Deportation Hamburger Juden 1941 Foto @ハンブルク
 
-## 上に立つ将校たち
-56: 第101警察予備大隊 将校 写真=Reserve Police Battalion 101 officers photo=Reserve-Polizei-Bataillon 101 Offiziere @将校
+## 中年の予備警察官たち
+42: 第101警察予備大隊 中年 隊員 写真=Reserve Police Battalion 101 middle-aged reserve policemen photo=Reserve-Polizei-Bataillon 101 Reservisten Foto @顔ぶれ
+
+## ナチ党員は約4人に1人
+53: ナチ党 党員証 NSDAP=NSDAP membership book=NSDAP Mitgliedsbuch @入党
 
 ## 大隊長トラップ
-60: ヴィルヘルム・トラップ 少佐 写真=Wilhelm Trapp major Reserve Police Battalion 101=Wilhelm Trapp Major Polizei|ヴィルヘルム・トラップ @トラップ
+57: ヴィルヘルム・トラップ 少佐 写真=Wilhelm Trapp major Reserve Police Battalion 101=Wilhelm Trapp Major Polizei|ヴィルヘルム・トラップ @トラップ
 
-## ハンブルクからのユダヤ人の移送
-65: ハンブルク ユダヤ人 移送 1941 白黒写真=Hamburg deportation of Jews 1941 photo=Deportation Hamburger Juden 1941 Foto @移送
+## 中隊長の大尉
+60: ユリウス・ヴォーラウフ 大尉 写真=Julius Wohlauf captain Reserve Police Battalion 101=Julius Wohlauf Hauptmann|ユリウス・ヴォーラウフ @中隊長
+
+## 予備少尉たち
+62: 第101警察予備大隊 少尉 将校 写真=Reserve Police Battalion 101 officers lieutenants photo=Reserve-Polizei-Bataillon 101 Offiziere Leutnant @予備少尉
 
 ## ビウゴライへ
-71: ビウゴライ 戦前 古写真 Biłgoraj=Bilgoraj Poland prewar photo=Biłgoraj przed wojną zdjęcie @ビウゴライ
+67: ビウゴライ 戦前 古写真 Biłgoraj=Bilgoraj Poland prewar photo=Biłgoraj przed wojną zdjęcie @ビウゴライ
 
-## ユゼフフのユダヤ人と命令
-74: ユゼフフ ユダヤ人 シナゴーグ 戦前 写真=Jozefow Bilgoraj Jews synagogue prewar photo=Józefów Biłgorajski synagoga Żydzi @-
+## ユゼフフのユダヤ人
+70: ユゼフフ ユダヤ人 シナゴーグ 戦前 写真=Jozefow Bilgoraj Jews synagogue prewar photo=Józefów Biłgorajski synagoga Żydzi @命令の中身
 
-## ソビブルへの移送が止まった
-80: ソビブル 絶滅収容所 1943 写真=Sobibor extermination camp 1943 photo=Sobibór obóz zagłady 1943 zdjęcie @絶滅収容所
+## 命令の出どころ グロボチュニク
+74: オディロ・グロボチュニク SS 写真=Odilo Globocnik SS photo=Odilo Globočnik|オディロ・グロボチュニク @グロボチュニク
 
-## 断った少尉
-87: 第101警察予備大隊 少尉 写真=Reserve Police Battalion 101 lieutenant photo=Reserve-Polizei-Bataillon 101 Leutnant @将校たち
+## 前の日に断った少尉
+77: 第101警察予備大隊 将校 会議 写真=Reserve Police Battalion 101 officers meeting photo=Reserve-Polizei-Bataillon 101 Offiziere Besprechung @士官
 
 ## 夜中のトラック
-105: ドイツ 警察 トラック 1942 ポーランド 白黒写真=German police trucks Poland 1942 photo=Polizei Lastwagen 1942 Polen Foto @トラック
+85: ドイツ 警察 トラック 1942 ポーランド 白黒写真=German police trucks Poland 1942 photo=Polizei Lastwagen 1942 Polen Foto @トラック
 
-## 夜明けの申し出
-107: 第101警察予備大隊 整列 写真=Reserve Police Battalion 101 policemen lined up photo=Reserve-Polizei-Bataillon 101 Appell Foto @隊員たちを集めた
+## 隊員たちの前に立ったトラップ
+88: 第101警察予備大隊 整列 写真=Reserve Police Battalion 101 policemen lined up photo=Reserve-Polizei-Bataillon 101 Appell Foto @集められた隊員
 
-## 持ち場の割り当て
-122: ユゼフフ 市場 広場 古写真=Jozefow Bilgoraj market square old photo=Józefów Biłgorajski rynek stare zdjęcie @持ち場
+## あの申し出
+97: 第101警察予備大隊 隊員 小銃 写真=Reserve Police Battalion 101 policemen rifles photo=Reserve-Polizei-Bataillon 101 Gewehre Foto @申し出
 
-## 泣いていたトラップ
-130: ヴィルヘルム・トラップ 第101警察予備大隊 ウクフ=Wilhelm Trapp Lukow 1942=Wilhelm Trapp Łuków|ヴィルヘルム・トラップ @トラップ
+## その日の持ち場
+114: ユゼフフ 市場 広場 古写真=Jozefow Bilgoraj market square old photo=Józefów Biłgorajski rynek stare zdjęcie @ユゼフフ
 
-## 当時の隊員たちの目線
-137: 第101警察予備大隊 隊員 顔 写真=Reserve Police Battalion 101 policemen portrait=Reserve-Polizei-Bataillon 101 Männer Porträt @当時の隊員たち
+## 森で撃つ側の隊員たち
+124: ユゼフフ 森 ヴィニャルチコヴァ山=Jozefow forest Winiarczykowa Gora=Józefów las Winiarczykowa Góra @撃つ側
 
-## 家々から連れ出す
-147: ドイツ警察 ユダヤ人 連行 ポーランド 1942 写真=German police round up Jews Poland 1942 photo=łapanka Żydów 1942 policja niemiecka @ユダヤ人の住む地区
-
-## 森で撃つ役目の第1中隊
-155: ユゼフフ 森 ヴィニャルチコヴァ山=Jozefow forest Winiarczykowa Gora=Józefów las Winiarczykowa Góra @森で撃つ役目
-
-## 森の中へ
-166: ユゼフフ 森 集団墓地 追悼碑=Jozefow forest mass grave memorial=Józefów mogiła zbiorowa las pomnik @射殺が始まる
+## 途中で外してもらった者
+128: 第101警察予備大隊 隊員 顔 写真=Reserve Police Battalion 101 policemen portrait=Reserve-Polizei-Bataillon 101 Männer Porträt @途中で耐えられなく
 
 ## 配られた酒
-174: 第101警察予備大隊 酒 乾杯 写真=Reserve Police Battalion 101 drinking photo=Reserve-Polizei-Bataillon 101 trinken Foto @酒
+136: 第101警察予備大隊 酒 乾杯 写真=Reserve Police Battalion 101 drinking photo=Reserve-Polizei-Bataillon 101 trinken Foto @ウォッカ
 
-## 広場で待たされた人々
-179: ユダヤ人 広場 集められた ポーランド 1942 写真=Jews assembled market square Poland 1942 photo=Żydzi zebrani na rynku 1942 zdjęcie @市場の広場で待たされていた人々
+## 泣いていたトラップ
+138: ヴィルヘルム・トラップ 第101警察予備大隊 ウクフ=Wilhelm Trapp Lukow 1942=Wilhelm Trapp Łuków|ヴィルヘルム・トラップ @トラップ
 
-## 2回目の申し出
-187: 第101警察予備大隊 第2中隊 写真=Reserve Police Battalion 101 second company photo=Reserve-Polizei-Bataillon 101 Kompanie Foto @作業が遅すぎる
-
-## カッセルから来た人
-203: カッセル ユダヤ人 移送 1942 白黒写真=Kassel deportation of Jews 1942 photo=Deportation Kasseler Juden 1942 Foto @犠牲者
-
-## ユゼフフの日暮れ
-211: ユゼフフ 虐殺 追悼碑 1942=Jozefow massacre memorial 1942=Józefów Biłgorajski pomnik 1942 @ユゼフフのユダヤ人約1500人
-
-## ゲットーからトレブリンカへ
-217: ミエンジジェツ・ポドラスキ 移送 1942 写真=Miedzyrzec Podlaski deportation 1942 photo=Międzyrzec Podlaski deportacja 1942 @ルブリン地区の北部
-
-## トラヴニキの補助部隊
-221: トラヴニキ 補助部隊 1942 写真=Trawniki men 1942 photo=Trawniki Wachmänner 1942 @補助部隊
-
-## 包囲線にいただけ
-228: 第101警察予備大隊 包囲 ウクフ 写真=Reserve Police Battalion 101 Lukow cordon photo=Reserve-Polizei-Bataillon 101 Łuków Foto @包囲線
+## ユゼフフの犠牲者
+141: ユゼフフ 虐殺 追悼碑 森=Jozefow massacre memorial forest=Józefów Biłgorajski pomnik las 1942 @森で殺された
 
 ## ウォマジー
-246: ウォマジー 1942 第101警察予備大隊 写真=Lomazy 1942 Reserve Police Battalion 101 photo=Łomazy 1942 zdjęcie @ウォマジー
+145: ウォマジー 1942 第101警察予備大隊 写真=Lomazy 1942 Reserve Police Battalion 101 photo=Łomazy 1942 zdjęcie @ウォマジー
+
+## トラヴニキの補助兵
+148: トラヴニキ 補助部隊 1942 写真=Trawniki men 1942 photo=Trawniki Wachmänner 1942 @トラヴニキ
+
+## ハンブルクから移送されてきた人々
+150: ハンブルク ユダヤ人 移送 1942 ハノーファー駅=Hamburg Hannoverscher Bahnhof deportation 1942=Hannoverscher Bahnhof Deportation 1942 @ハンブルク
+
+## 申し出がなかったウォマジー
+153: ウォマジー ユダヤ人 1942 第101警察予備大隊 森=Lomazy Jews August 1942 Reserve Police Battalion 101=Łomazy Żydzi 1942 @ウォマジー
+
+## トレブリンカへの移送
+158: ミエンジジェツ・ポドラスキ 移送 1942 写真=Miedzyrzec Podlaski deportation 1942 photo=Międzyrzec Podlaski deportacja 1942 @トレブリンカ
+
+## ウクフなどの町
+160: ウクフ 1942 第101警察予備大隊 写真=Lukow 1942 Reserve Police Battalion 101 photo=Łuków 1942 Żydzi zdjęcie @ウクフ
 
 ## ユダヤ人狩り
-248: 森に隠れたユダヤ人 ポーランド 1943 写真=Jews hiding forest Poland 1943 photo=Żydzi ukrywający się w lesie 1943 @ユダヤ人狩り
+162: 森に隠れたユダヤ人 ポーランド 1943 写真=Jews hiding forest Poland 1943 photo=Żydzi ukrywający się w lesie 1943 @ユダヤ人狩り
 
 ## 収穫祭作戦
-254: マイダネク強制収容所 1943 写真=Majdanek concentration camp 1943 photo=Majdanek 1943 zdjęcie @収穫祭作戦
+166: マイダネク強制収容所 1943 写真=Majdanek concentration camp 1943 photo=Majdanek 1943 zdjęcie @収穫祭
 
 ## 16か月の犠牲
-258: トレブリンカ 追悼碑 石=Treblinka memorial stones=Treblinka pomnik kamienie @16か月
+172: トレブリンカ 追悼碑 石=Treblinka memorial stones=Treblinka pomnik kamienie @16か月
 
-## 定説チェック：命令に逆らえば処罰された？
-266: 第101警察予備大隊 銃 隊員 写真=Reserve Police Battalion 101 policemen rifles photo=Reserve-Polizei-Bataillon 101 Gewehre Foto @定説チェック
+## トラップの処刑
+180: ヴィルヘルム・トラップ 裁判 1948 シェドルツェ=Wilhelm Trapp trial 1948 Siedlce=Wilhelm Trapp Prozess 1948|ヴィルヘルム・トラップ @トラップ
 
-## 処罰の記録はない
-276: ハンブルク 裁判所 1960年代 白黒写真=Hamburg Landgericht 1960s photo=Landgericht Hamburg 1960er Foto @裁判の記録
+## ハンブルクの捜査と裁判
+186: ハンブルク 裁判所 1960年代 白黒写真=Hamburg Landgericht 1960s photo=Landgericht Hamburg Strafjustizgebäude 1960er Foto @ハンブルクの検察
 
-## 断った代償
-283: 第101警察予備大隊 見張り 写真=Reserve Police Battalion 101 guard photo=Reserve-Polizei-Bataillon 101 Wache Foto @代償
+## 定説チェック1：逆らえば殺された？
+201: ドイツ 警察大隊 ポーランド 1942 隊員 白黒写真=German police battalion men Poland 1942 photo=Polizeibataillon Männer Polen 1942 Foto @定説チェック
 
-## 少尉はハンブルクへ
-291: ハンブルク 1942 白黒写真 市街=Hamburg 1942 street photo=Hamburg 1942 Straße Foto @少尉
+## ハンブルクへ戻った少尉
+207: ハンブルク 1942 白黒写真 市街=Hamburg 1942 street photo=Hamburg 1942 Straße Foto @ハンブルク
 
-## トラップの申し出は意味をなさなかった
-298: ヴィルヘルム・トラップ 処刑 1948 ポーランド=Wilhelm Trapp trial 1948 Siedlce=Wilhelm Trapp Prozess 1948|ヴィルヘルム・トラップ @ユゼフフは特別
+## 定説チェック2：SSだった？
+213: SS 将校 警察 1942 白黒写真=SS officers police 1942 photo=SS Offiziere Polizei 1942 Foto @SS
 
-## ブラウニングと捜査記録
-308: クリストファー・ブラウニング 歴史家 写真=Christopher Browning historian portrait|クリストファー・ブラウニング @2人の研究者
+## 定説チェック3：拒んだのは12人だけ？
+220: 第101警察予備大隊 ミエンジジェツ 隊員 写真=Reserve Police Battalion 101 Miedzyrzec policemen photo=Reserve-Polizei-Bataillon 101 Międzyrzec Foto @500人
 
-## よくある説明を退ける
-318: クリストファー・ブラウニング 講演=Christopher Browning lecture|クリストファー・ブラウニング @よくある説明
+## 定説チェック4：選ばれた志願者？
+232: 通常警察 警察官 行進 1930年代 写真=Ordnungspolizei parade 1930s photo=Ordnungspolizei Parade 1930er Foto @志願者
 
-## 同調
-338: 第101警察予備大隊 仲間 集合写真 1942=Reserve Police Battalion 101 comrades 1942 photo=Reserve-Polizei-Bataillon 101 Kameraden 1942 @同調
+## 3つ目の世代
+239: 第101警察予備大隊 コック 隊員 写真=Reserve Police Battalion 101 Kock policemen photo=Reserve-Polizei-Bataillon 101 Kock Foto @第101大隊
 
-## 出世欲と材木の商売
-355: ハンブルク 材木 港 古写真=Hamburg timber harbor old photo=Hamburg Holzhafen alte Fotos @出世欲
+## 一人目 ブラウニング
+251: クリストファー・ブラウニング 歴史家 写真=Christopher Browning historian portrait|クリストファー・ブラウニング @歴史家
+
+## 同調圧力・出世欲・慣れ
+265: 第101警察予備大隊 仲間 集合写真 1942=Reserve Police Battalion 101 comrades 1942 photo=Reserve-Polizei-Bataillon 101 Kameraden 1942 @同調圧力
 
 ## 3つのグループ
-363: 第101警察予備大隊 ミエンジジェツ 隊員 写真=Reserve Police Battalion 101 Miedzyrzec policemen photo=Reserve-Polizei-Bataillon 101 Międzyrzec Foto @3つのグループ
+275: 第101警察予備大隊 ウクフ 隊員 白黒写真=Reserve Police Battalion 101 Lukow policemen black and white=Reserve-Polizei-Bataillon 101 Łuków Männer @3つのグループ
 
-## ゴールドハーゲン
-368: ダニエル・ゴールドハーゲン 政治学者 写真=Daniel Jonah Goldhagen political scientist portrait|ダニエル・ゴールドハーゲン @研究者
+## 断れたという事実
+285: クリストファー・ブラウニング 講演=Christopher Browning lecture|クリストファー・ブラウニング @-
 
-## 抹殺主義的反ユダヤ主義
-371: ユダヤ人商店 ボイコット 1933 写真=Nazi boycott Jewish shops 1933 photo=Boykott jüdischer Geschäfte 1933 @反ユダヤ主義
+## 二人目 ゴールドハーゲン
+292: ダニエル・ゴールドハーゲン 政治学者 写真=Daniel Jonah Goldhagen political scientist portrait|ダニエル・ゴールドハーゲン @ゴールドハーゲン
 
-## ブラウニング側の言い分
-383: クリストファー・ブラウニング 普通の人びと 1992=Christopher Browning historian 1990s|クリストファー・ブラウニング @ブラウニング側
+## 抹殺主義的な反ユダヤ主義
+305: ユダヤ人商店 ボイコット 1933 写真=Nazi boycott Jewish shops 1933 photo=Boykott jüdischer Geschäfte 1933 @ユダヤ人は排除
 
-## 2人の答え
-390: クリストファー・ブラウニング 歴史家=Christopher R. Browning historian UNC|クリストファー・ブラウニング @2人の意見 + ダニエル・ゴールドハーゲン=Daniel Goldhagen 1996 Germany debate|ダニエル・ゴールドハーゲン @2人の意見
+## 加害者が撮った写真
+309: 第101警察予備大隊 隊員が撮影 写真 アルバム=Reserve Police Battalion 101 photo album taken by policemen=Reserve-Polizei-Bataillon 101 Fotoalbum @写真
 
-## そうならない集団など、あるのだろうか
-404: 第101警察予備大隊 隊員 白黒写真 1942=Reserve Police Battalion 101 men 1942 black and white=Reserve-Polizei-Bataillon 101 Männer 1942 @本の最後に
+## 1996年の公開討論
+313: ホロコースト記念博物館 ワシントン 1993 開館=United States Holocaust Memorial Museum 1993 building @ホロコースト記念博物館
 
-## 魔理沙の考察
-411: 第101警察予備大隊 宿舎 写真=Reserve Police Battalion 101 barracks photo=Reserve-Polizei-Bataillon 101 Quartier Foto @考察
+## ドイツでの反響
+322: ダニエル・ゴールドハーゲン ドイツ 1996 討論=Daniel Goldhagen Germany 1996 debate|ダニエル・ゴールドハーゲン @ゴールドハーゲン
 
-## あの朝、あの場所にいたら
-421: ユゼフフ 追悼 プレート ユダヤ人=Jozefow Bilgoraj Jewish memorial plaque=Józefów Biłgorajski tablica pamiątkowa Żydzi @問いを渡したい
+## 二人の対立
+326: クリストファー・ブラウニング 教授=Christopher R. Browning professor UNC|クリストファー・ブラウニング @ブラウニング + ダニエル・ゴールドハーゲン ハーバード=Daniel Goldhagen Harvard|ダニエル・ゴールドハーゲン @ゴールドハーゲン
+
+## あの朝、あなたなら
+339: ユゼフフ 追悼 プレート ユダヤ人=Jozefow Bilgoraj Jewish memorial plaque=Józefów Biłgorajski tablica pamiątkowa Żydzi @あの朝
 
 ## 次回予告：スタンフォード監獄実験
-427: スタンフォード監獄実験 1971 写真=Stanford prison experiment 1971 photo @心理実験
+348: スタンフォード監獄実験 1971 写真=Stanford prison experiment 1971 photo @心理実験
