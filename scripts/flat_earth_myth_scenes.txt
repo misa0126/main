@@ -1,0 +1,143 @@
+# 「中世の人は、本当に地球が平らだと思っていたのか」の解説台本(flat_earth_myth.txt)の区切りと画像(2026年12月6日)
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
+#   ・開始行は、台本の空行を除いた行番号(「」の中で改行した続きの行も1行と数える)
+#   ・「#」で始まる行はメモとして無視される
+# 決め方:
+#   ・人物の生涯解説ではなく「神話がどう広まったか」の回なので、話に出てくる人物・本・絵・地図を1つずつ出す
+#   ・中世の写本・版画・肖像画は、絵でも「その物そのもの」なので使う。映画・ドラマの場面は使わない
+#   ・本の話は正面の表紙・タイトルページ(trim 付き)。同じ写真は2つの番号に使わない
+#   ・いらすとやは心理学の実験の所だけ(2枚)
+# 人の写真・肖像画には「|名前」を付けている
+
+## つかみ：沖へ遠ざかる船
+1: 水平線 船 マスト 隠れる 地球 丸い 図=ship disappearing over horizon hull first mast curvature diagram @船
+11: サクロボスコ 天球論 船 マスト 木版画=Sacrobosco De sphaera ship mast woodcut curvature of the earth @教科書
+
+## サクロボスコ『天球論』
+23: サクロボスコ 天球論 写本=Johannes de Sacrobosco De sphaera mundi manuscript @サクロボスコ
+
+## 古代ギリシアとエラトステネス
+29: エラトステネス 肖像=Eratosthenes portrait engraving|エラトステネス @古代ギリシア/エラトステネス
+
+## ベーダ
+35: ベーダ 修道士 写本 肖像=Venerable Bede manuscript illumination|ベーダ @ベーダ
+
+## 王の宝珠
+42: 宝珠 十字架 王 肖像画=king portrait holding globus cruciger orb painting @肖像画
+47: 神聖ローマ帝国 帝国宝珠 ウィーン=Imperial Orb Holy Roman Empire Reichsapfel Vienna Schatzkammer @神聖ローマ帝国
+
+## ラクタンティウス
+55: ラクタンティウス 肖像=Lactantius portrait|ラクタンティウス @ラクタンティウス
+
+## コスマスの箱の宇宙
+62: コスマス 宇宙図 幕屋=Cosmas Indicopleustes Christian Topography tabernacle universe @コスマス
+
+## 中世の知識人
+71: 中世 写本 球体の地球 天文学者=medieval manuscript spherical earth L'Image du monde astronomer @中世の学者
+
+## コロンブスとポルトガル王
+74: コロンブス 肖像画=Christopher Columbus portrait painting|コロンブス @コロンブス
+75: ジョアン2世 ポルトガル王 肖像=John II of Portugal portrait|ジョアン2世 @ポルトガル王
+
+## スペインの審査
+84: コロンブス イサベル女王 謁見 絵画=Columbus before Queen Isabella painting|コロンブス @スペイン
+86: エルナンド・デ・タラベラ 肖像=Hernando de Talavera portrait|タラベラ @タラベラ
+
+## コロンブスの計算
+87: コロンブス 想定 地図 実際 比較 大西洋=Columbus conception of the world map overlay actual Atlantic Cipangu @計算
+
+## モリソンの研究
+99: サミュエル・エリオット・モリソン 歴史家=Samuel Eliot Morison historian|モリソン @モリソン
+
+## 審査する側から見ると
+104: ベハイム 地球儀 1492=Behaim globe Erdapfel 1492 @海の広さ
+
+## アメリカ大陸に着く
+110: コロンブス 上陸 絵画=Landing of Columbus painting Vanderlyn @アメリカ大陸
+114: コロンブス 第3回航海 地図=Columbus third voyage 1498 map @3回目
+
+## ワシントン・アーヴィング
+122: ワシントン・アーヴィング 肖像=Washington Irving portrait|ワシントン・アーヴィング @作家/アーヴィング
+128: コロンブスの生涯と航海の歴史 アーヴィング 1828 本=Irving A History of the Life and Voyages of Christopher Columbus 1828 title page @コロンブスの生涯と航海の歴史
+
+## サラマンカの名場面
+133: コロンブス サラマンカ 会議 絵画=Columbus at the council of Salamanca painting @サラマンカ
+147: ワシントン・アーヴィング 写真=Washington Irving photograph daguerreotype|ワシントン・アーヴィング @アーヴィングの本
+
+## 会議の記録とスペインの反論
+153: サラマンカ大学 古写真=University of Salamanca old photograph 19th century @スペイン
+
+## ヘイトンの見方
+160: ダリン・ヘイトン 科学史家=Darin Hayton historian of science Haverford|ヘイトン @ヘイトン
+
+## ルトロンヌ
+168: ルトロンヌ 肖像=Jean-Antoine Letronne portrait|ルトロンヌ @ルトロンヌ
+
+## ドレイパー
+176: ジョン・ウィリアム・ドレイパー 化学者=John William Draper chemist portrait|ドレイパー @ドレイパー
+185: 宗教と科学の闘争史 ドレイパー 本=History of the Conflict between Religion and Science Draper book cover @同じ本
+
+## ホワイト
+191: アンドリュー・ディクソン・ホワイト=Andrew Dickson White portrait|アンドリュー・ディクソン・ホワイト @ホワイト
+193: キリスト教世界における科学と神学の戦いの歴史 ホワイト 本=A History of the Warfare of Science with Theology in Christendom book @1896
+
+## フラマリオンの版画
+198: フラマリオン 版画=Flammarion engraving 1888 @絵
+204: フラマリオン 大気 気象学 1888 本=Flammarion L'Atmosphère météorologie populaire 1888 book @気象学の本
+211: カミーユ・フラマリオン 天文学者=Camille Flammarion astronomer photograph|フラマリオン @フラマリオン自身
+
+## わざとか本気か
+215: ジョン・ウィリアム・ドレイパー 写真=John William Draper photograph|ドレイパー @書き手
+
+## ラッセル『平らな地球の発明』
+219: 平らな地球の発明 ラッセル 本=Inventing the Flat Earth Jeffrey Burton Russell book cover @ラッセル
+
+## 進化論の論争
+234: ダーウィン 猿 風刺画 1871=Darwin ape caricature 1871 Hornet @進化論
+
+## アーヴィングの本を読み直す
+245: ヘイトン ワシントン・アーヴィング=Darin Hayton Washington Irving Columbus flat earth myth @ヘイトン
+254: マクロビウス 気候帯 地図=Macrobius zonal map torrid zone @赤道
+
+## ヒューウェル
+261: ウィリアム・ヒューウェル=William Whewell portrait|ヒューウェル @ヒューウェル
+
+## 話が平らになっていく
+265: ドレイパー 晩年=John William Draper later years photo|ドレイパー @ドレイパー
++267: アンドリュー・ディクソン・ホワイト 写真=Andrew Dickson White photograph Cornell|ホワイト @ホワイト
+
+## ラッセルとヘイトン
+271: ジェフリー・バートン・ラッセル 歴史家=Jeffrey Burton Russell historian|ラッセル @ラッセル
+
+## ウォレス
+281: アルフレッド・ラッセル・ウォレス=Alfred Russel Wallace portrait|ウォレス @ダーウィンとは別/ウォレス
+
+## ローボサムの観測
+288: サミュエル・ローボサム=Samuel Rowbotham Parallax portrait|ローボサム @ローボサム
+290: ベッドフォード・レベル 実験 図=Bedford Level experiment Rowbotham diagram @望遠鏡
+296: 地球は球ではない パララックス 本=Zetetic Astronomy Earth not a Globe Parallax book @パララックス
+
+## ハンプデンの賭け
+299: ジョン・ハンプデン 平面説=John Hampden flat earth 1870|ハンプデン @ハンプデン
+
+## ウォレスの実験と裁判
+305: ウォレス ベッドフォード 1870 実験 図=Wallace Bedford Level experiment 1870 diagram @ウォレスは同じ川
+315: ウォレス 晩年=Alfred Russel Wallace old age photograph|ウォレス @ウォレスは後に
+316: 地球平面説 地図 1892 グリーソン=Gleason's new standard map of the world 1892 flat earth @運動
+
+## 教科書
+320: 19世紀 アメリカ 地理 教科書=19th century American geography school textbook @ラッセルが実際に調べている
+328: コロンブス・デー 古い ポスター=Columbus Day vintage poster @コロンブス・デー
+332: アメリカン・ページェント 教科書=The American Pageant textbook cover @アメリカン・ページェント
+334: コロンブス 船員 反乱 版画=Columbus mutiny crew engraving @反乱
+339: 先生が教えた嘘 ローウェン 本=Lies My Teacher Told Me Loewen book cover @ローウェン
+
+## 心理学の実験
+351: リン・ハッシャー 心理学者=Lynn Hasher psychologist|ハッシャー @ハッシャー
+353: いらすとや 大学生 アンケート=irasutoya university student questionnaire @大学生
+367: いらすとや うわさ話=irasutoya rumor gossip @真実性の錯覚効果
+
+## まとめ
+384: 地球 宇宙から 写真 ブルーマーブル=Blue Marble earth from space photo @なぜ広めた
