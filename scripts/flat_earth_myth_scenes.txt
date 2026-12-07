@@ -9,6 +9,7 @@
 #   ・中世の写本・版画・肖像画は、絵でも「その物そのもの」なので使う。映画・ドラマの場面は使わない
 #   ・本の話は正面の表紙・タイトルページ(trim 付き)。同じ写真は2つの番号に使わない
 #   ・いらすとやは心理学の実験の所だけ(2枚)
+#   ・数字・年表・理由の並び・2人の見方の比べなど、文字で見せたほうが分かりやすい所は図を自作した(「図 〜 自作」の番号。ユーザーの希望。2026年12月7日)
 # 人の写真・肖像画には「|名前」を付けている
 
 ## つかみ：沖へ遠ざかる船
@@ -47,6 +48,8 @@
 
 ## コロンブスの計算
 87: コロンブス 想定 地図 実際 比較 大西洋=Columbus conception of the world map overlay actual Atlantic Cipangu @計算
+
+95: 図 コロンブスの見積もりと実際の距離 自作=Columbus estimate vs actual distance chart @実際の距離
 
 ## モリソンの研究
 99: サミュエル・エリオット・モリソン 歴史家=Samuel Eliot Morison historian|モリソン @モリソン
@@ -94,12 +97,14 @@
 ## ラッセル『平らな地球の発明』
 219: 平らな地球の発明 ラッセル 本=Inventing the Flat Earth Jeffrey Burton Russell book cover @ラッセル
 
+228: 図 平らな地球の話が広まった流れ 年表 自作=flat earth myth spread timeline @出発点
+
 ## 進化論の論争
 234: ダーウィン 猿 風刺画 1871=Darwin ape caricature 1871 Hornet @進化論
 
 ## アーヴィングの本を読み直す
 245: ダリン・ヘイトン 講義=Darin Hayton reading book lecture|ヘイトン @ヘイトン
-254: マクロビウス 気候帯 地図=Macrobius zonal map torrid zone @赤道
+253: 図 アーヴィングの本に書かれた反対の理由 自作=objections list in Irving's book @反対した理由
 
 ## ヒューウェル
 261: ウィリアム・ヒューウェル=William Whewell portrait|ヒューウェル @ヒューウェル
@@ -109,7 +114,7 @@
 +267: アンドリュー・ディクソン・ホワイト 写真=Andrew Dickson White photograph Cornell|ホワイト @ホワイト
 
 ## ラッセルとヘイトン
-271: ジェフリー・バートン・ラッセル 歴史家=Jeffrey Burton Russell historian|ラッセル @ラッセル
+271: 図 ラッセルとヘイトンの見方 比較表 自作=Russell vs Hayton comparison table @ラッセル
 
 ## ウォレス
 281: アルフレッド・ラッセル・ウォレス=Alfred Russel Wallace portrait|ウォレス @ダーウィンとは別/ウォレス
@@ -137,6 +142,7 @@
 ## 心理学の実験
 351: リン・ハッシャー 心理学者=Lynn Hasher psychologist|ハッシャー @ハッシャー
 353: いらすとや 大学生 アンケート=irasutoya university student questionnaire @大学生
+359: 図 くり返しの実験の結果 イメージ図 自作=illusory truth repetition result chart @くり返し出てきた文
 367: いらすとや うわさ話=irasutoya rumor gossip @真実性の錯覚効果
 
 ## まとめ
