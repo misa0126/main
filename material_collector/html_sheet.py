@@ -18,6 +18,7 @@ from pathlib import Path
 
 from .preset_keywords import parse_keyword_items
 from .viewer import SPEAKER_PATTERN
+from .zukai import parse_overlay
 
 TEMPLATE_PATH = Path(__file__).with_name("html_sheet_template.html")
 START_PATTERN = re.compile(r"^\s*(\d+)\s*[:：]\s*(.*)$")
@@ -67,9 +68,12 @@ def parse_scene_table(text: str) -> list[dict]:
       ・「A + B」… AとBを同時に、横に並べて出す
       ・「+243: C」… 前の区切りの画像を出したまま、243行目からCを横の空いている所に足す
     「,」で区切ったものは、これまでどおり区切りのセリフを等分して順に出す。
+    「~行: 種類 …」は、区切りの画像の上に、その行から重ねて出す図解(イラスト・文字・矢印など。zukai.py を参照)。
+    図解の「絵」は検索して貼る画像なので、ふつうの画像と同じ通し番号が付く(keywords に入り、overlays の同じ位置に図解の指定が入る)。
     """
     segments: list[dict] = []
     topic = ""
+    order = 0
     for raw in text.splitlines():
         line = raw.strip()
         if not line:
@@ -78,6 +82,31 @@ def parse_scene_table(text: str) -> list[dict]:
             topic = line.lstrip("#").strip()
             continue
         if line.startswith("#"):
+            continue
+        if line[:1] in "~～〜":
+            match = START_PATTERN.match(line[1:].strip())
+            if not match:
+                raise ValueError(f"区切り表の書式が読めません: {raw.strip()!r}")
+            if not segments:
+                raise ValueError(f"「~」の行の前に、ふつうの区切りの行が要ります: {raw.strip()!r}")
+            seg = segments[-1]
+            at = int(match.group(1))
+            if at < seg["start"]:
+                raise ValueError(f"「~{at}:」は、前の区切り({seg['start']}行目から)より前の行です。")
+            spec = parse_overlay(at, match.group(2))
+            order += 1
+            spec["ord"] = order
+            if spec["kind"] == "絵":
+                words, _, caption = spec.pop("words").partition("|")
+                parsed = parse_keyword_items(words.replace(",", " ").replace("、", " "))
+                seg["keywords"].append(parsed[0])
+                seg["captions"].append(caption.strip())
+                seg["triggers"].append(spec["trigger"].split("/") if spec["trigger"] else None)
+                seg["joins"].append(False)
+                seg["ats"].append(None)
+                seg["overlay"].append(spec)
+            else:
+                seg["shapes"].append(spec)
             continue
         join_line = line[:1] in "+＋"
         if join_line:
@@ -108,9 +137,11 @@ def parse_scene_table(text: str) -> list[dict]:
                 raise ValueError(f"「+{start}:」は、前の区切り({seg['start']}行目から)より前の行です。")
             for key, values in (("keywords", keywords), ("captions", captions), ("triggers", triggers), ("joins", joins), ("ats", ats)):
                 seg[key].extend(values)
+            seg["overlay"].extend([None] * len(keywords))
             continue
         segments.append(
-            {"topic": topic, "start": start, "keywords": keywords, "captions": captions, "triggers": triggers, "joins": joins, "ats": ats}
+            {"topic": topic, "start": start, "keywords": keywords, "captions": captions, "triggers": triggers, "joins": joins, "ats": ats,
+             "overlay": [None] * len(keywords), "shapes": []}
         )
     starts = [s["start"] for s in segments]
     if starts != sorted(set(starts)):
@@ -120,13 +151,21 @@ def parse_scene_table(text: str) -> list[dict]:
         for at in seg["ats"]:
             if at is not None and end is not None and at > end:
                 raise ValueError(f"「+{at}:」は、{seg['start']}行目からの区切り({end}行目まで)の外です。次の区切りの行として書いてください。")
+        for spec in [o for o in seg["overlay"] if o] + seg["shapes"]:
+            if end is not None and spec["at"] > end:
+                raise ValueError(f"「~{spec['at']}:」は、{seg['start']}行目からの区切り({end}行目まで)の外です。")
+        if all(seg["overlay"]) and seg["keywords"]:
+            raise ValueError(f"{seg['start']}行目からの区切りに、下に敷く画像(写真や「図解の背景 古紙」)がありません。")
     return segments
 
 
 def image_groups(segment: dict) -> list[list[int]]:
-    """区切りの画像を、同時に並べて出すまとまりに分ける(番号は segment の keywords の位置)。"""
+    """区切りの画像を、同時に並べて出すまとまりに分ける(番号は segment の keywords の位置)。図解の「絵」は入れない。"""
     groups: list[list[int]] = []
+    overlay = segment.get("overlay") or [None] * len(segment["keywords"])
     for k, joined in enumerate(segment.get("joins") or [False] * len(segment["keywords"])):
+        if overlay[k]:
+            continue
         if joined and groups:
             groups[-1].append(k)
         else:
@@ -241,11 +280,17 @@ def build_sheet(
         triggers = segment.pop("triggers")
         joins = segment.pop("joins")
         ats = segment.pop("ats")
-        for keyword, caption, trigger, joined, at in zip(segment.pop("keywords"), captions, triggers, joins, ats):
+        overlay = segment.pop("overlay")
+        for keyword, caption, trigger, joined, at, ov in zip(segment.pop("keywords"), captions, triggers, joins, ats, overlay):
             number += 1
             # 「日本語=英語=母語」の3つ目は母語の検索ワード
             en, _, native = keyword.en.partition("=")
             images.append({"no": number, "ja": keyword.ja, "en": en.strip() or keyword.ja, "native": native.strip(), "caption": caption})
+            if ov:
+                # 図解の「絵」: 区切りの画像の上に、ov["at"] 行目から重ねて出す
+                images[-1]["ov"] = {k: v for k, v in ov.items() if k != "trigger"}
+                if ov["at"] > end:
+                    raise ValueError(f"「~{ov['at']}:」は、{segment['start']}行目からの区切り({end}行目まで)の外です。")
             if joined:
                 # 前の画像と同時に、横に並べて出す。at はその画像を出し始める行(なければ前の画像と同時)
                 images[-1]["with"] = True

@@ -1,0 +1,60 @@
+import unittest
+
+from material_collector.check_scenes import check
+from material_collector.html_sheet import build_sheet, image_groups, parse_scene_table
+from material_collector.zukai import parse_overlay
+
+SCRIPT = "魔理沙「船が沖へ行く」\n霊夢「小さくなる？」\n魔理沙「ところが下から隠れる」\n魔理沙「地球は丸い」\n魔理沙「教科書がある」\n"
+TABLE = """## 船
+1: 図解の背景 古紙=自作 @-
+~1: 絵 帆船 シルエット=sailing ship silhouette 左 大 @船
+~2: 文字「小さくなる？」 右上 @小さく
+~3: 矢印 ✕→ 中央 赤 @下から
+~3: 文字「下から」 右 黄 箱=紺 @下から
+~4: 消す
+~4: 絵 地球 アイコン=earth icon 中央 @地球
+## 本
+5: 天球論=Sphere @教科書
+~5: 枠 左 幅=40 高さ=80 @教科書
+"""
+
+
+class OverlayTest(unittest.TestCase):
+    def test_parse_kinds_and_options(self):
+        o = parse_overlay(3, "矢印 ✕→ 中央 赤 大 @下から")
+        self.assertEqual((o["kind"], o["mark"], o["dir"], o["color"], o["size"], o["pos"], o["trigger"]), ("矢印", "✕", "→", "赤", "大", [50, 50], "下から"))
+        o = parse_overlay(2, "文字「誤報\\n多い」 位置=30,40 箱=赤")
+        self.assertEqual((o["text"], o["pos"], o["box"]), ("誤報\n多い", [30.0, 40.0], "赤"))
+        o = parse_overlay(1, "絵 うつ病 シルエット=depression icon 左下 小")
+        self.assertEqual((o["words"], o["pos"], o["size"]), ("うつ病 シルエット=depression icon", [20, 80], "小"))
+        with self.assertRaises(ValueError):
+            parse_overlay(1, "矢印 中央")
+        with self.assertRaises(ValueError):
+            parse_overlay(1, "文字「あ」 どこか")
+
+    def test_pictures_are_numbered_but_not_grouped(self):
+        segs = parse_scene_table(TABLE)
+        self.assertEqual([k.ja for k in segs[0]["keywords"]], ["図解の背景 古紙", "帆船 シルエット", "地球 アイコン"])
+        self.assertEqual(image_groups(segs[0]), [[0]])
+        self.assertEqual([o["kind"] for o in segs[0]["shapes"]], ["文字", "矢印", "文字", "消す"])
+        self.assertEqual([o["kind"] for o in segs[1]["shapes"]], ["枠"])
+
+    def test_overlay_outside_segment_is_an_error(self):
+        with self.assertRaises(ValueError):
+            parse_scene_table("## a\n1: 甲\n~3: 文字「x」\n3: 乙\n")
+        with self.assertRaises(ValueError):
+            parse_scene_table("## a\n1: 甲\n~0: 文字「x」\n")
+
+    def test_sheet_numbers_and_checks(self):
+        html = build_sheet(SCRIPT, TABLE, "テスト")
+        self.assertIn('"ov": {', html)
+        self.assertIn('"shapes": [', html)
+        images = check(SCRIPT, TABLE)
+        self.assertEqual(sorted(i["no"] for i in images if isinstance(i["no"], int)), [1, 2, 3, 4])
+        self.assertFalse([i for i in images if i["warnings"]])
+        bad = TABLE.replace("~2: 文字「小さくなる？」 右上 @小さく", "~2: 文字「小さくなる？」 右上 @丸い")
+        self.assertTrue([i for i in check(SCRIPT, bad) if i["warnings"]])
+
+
+if __name__ == "__main__":
+    unittest.main()

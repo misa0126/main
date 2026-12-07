@@ -204,16 +204,20 @@ def plan_placements(
     placements: list[Placement] = []
     number = 0
     for i, segment in enumerate(segments):
+        base = number
         first = line_to_utterance[segment["start"] - 1]
         if i + 1 < len(segments):
             after = line_to_utterance[segments[i + 1]["start"] - 1]
         else:
             after = len(utterances)
-        keywords = segment["keywords"]
+        # 図解(「~行: 絵」)はコマンド版では置かない(画像リストの「YMM4に並べる」で置く)。番号だけ数える
+        keywords = [kw for kw, ov in zip(segment["keywords"], segment["overlay"]) if not ov]
         count = len(keywords)
         span = max(after - first, 1)
         for k, keyword in enumerate(keywords):
             number += 1
+            while segment["overlay"][number - 1 - base]:
+                number += 1
             start_u = first + (span * k) // count
             end_u = first + (span * (k + 1)) // count
             start = frame_of_utterance(start_u)
@@ -222,6 +226,7 @@ def plan_placements(
                 notes.append(f"{number}番({keyword.ja})は表示する長さが取れないので置きませんでした。")
                 continue
             placements.append(Placement(number, keyword.ja, start, end - start, image_files.get(number)))
+        number = base + len(segment["keywords"])
     return placements, notes
 
 

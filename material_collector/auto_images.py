@@ -35,6 +35,7 @@ import requests
 from PIL import Image, ImageDraw, ImageFont
 
 from .html_sheet import parse_scene_table
+from .zukai import is_background
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 PER_KEYWORD = 8
@@ -47,8 +48,9 @@ def numbered_keywords(table_text: str) -> list[dict]:
     """画像リストと同じ通し番号で、検索ワードと場面を返す。"""
     rows = []
     for seg in parse_scene_table(table_text):
-        for kw in seg["keywords"]:
-            rows.append({"no": len(rows) + 1, "ja": kw.ja, "en": kw.en, "topic": seg["topic"]})
+        for kw, ov in zip(seg["keywords"], seg["overlay"]):
+            # 図解の「絵」(overlay)は、背景を透明にして重ねる
+            rows.append({"no": len(rows) + 1, "ja": kw.ja, "en": kw.en, "topic": seg["topic"], "overlay": bool(ov)})
     return rows
 
 
@@ -107,6 +109,10 @@ def cmd_candidates(table: Path, work: Path) -> int:
     for row in rows:
         key = str(row["no"])
         if key in data and data[key]["cands"]:
+            continue
+        if is_background(row["ja"]):
+            # 図解の背景は検索せず、「python -m material_collector.zukai 背景」で作る
+            data[key] = {**row, "cands": []}
             continue
         cands = search_yahoo(session, row["ja"])
         if len(cands) < 4 and row["en"]:
@@ -277,7 +283,7 @@ def cmd_fetch(work: Path) -> int:
         if trim:
             img = trim_border(img)
         img.thumbnail((MAX_SIDE, MAX_SIDE))
-        if img.mode != "RGBA" and "いらすとや" in item["ja"]:
+        if img.mode != "RGBA" and ("いらすとや" in item["ja"] or item.get("overlay")):
             img = white_to_alpha(img)  # いらすとやは背景を透明にする(ユーザーの希望)
         if img.mode == "RGBA":
             img.save(out / f"{stem}.png")  # 透明な所があるので PNG のまま

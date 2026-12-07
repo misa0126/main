@@ -36,7 +36,7 @@ EDGE = 0.08  # 端からこの割合以内にある文字を「ふちの文字�
 MAX_CUT = 0.18  # 1辺で切り落としてよい割合
 MAX_INPAINT_AREA = 0.03  # 塗りつぶしてよい文字の大きさ(画像の面積に対する割合)
 MIN_SCORE = 0.5
-SKIP_WORDS = ("ポスター", "表紙", "書影", "DVD", "ジャケット", "CD", "色紙", "チラシ", "いらすとや", "本", "看板", "ロゴ", "雑誌")
+SKIP_WORDS = ("ポスター", "表紙", "書影", "DVD", "ジャケット", "CD", "色紙", "チラシ", "いらすとや", "本", "看板", "ロゴ", "雑誌", "図解", "アイコン", "シルエット")
 
 
 def skip_numbers(work: Path) -> set[int]:
@@ -48,6 +48,11 @@ def skip_numbers(work: Path) -> set[int]:
             m = re.match(r"\s*(\d+)\s*:", line)
             if m and re.search(r"\btrim\b", line):
                 out.add(int(m.group(1)))
+    # 図解の「絵」(イラスト・アイコン)は、文字もその絵の一部なので触らない
+    cands = work / "candidates.json"
+    if cands.exists():
+        import json
+        out |= {int(k) for k, v in json.loads(cands.read_text(encoding="utf-8")).items() if v.get("overlay")}
     return out
 
 

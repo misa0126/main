@@ -1,0 +1,203 @@
+"""図解(イラスト・文字・矢印を、セリフに合わせて1つずつ出す)の書き方と、図解の背景を作るコマンド。
+
+ユーザーの希望(2026年12月7日。るーいのゆっくり科学 @RuiScience のような、イラストとテキストに、いつもの人物・作品・風景の
+写真を組み合わせた画面。「画像を作るのではなく、途中で➔が出たり、タイミングを合わせてイラストを出したり」)。
+
+区切り表で、ふつうの区切りの行の下に「~行番号: 種類 …」と書くと、その区切りの画像(写真や図解の背景)の上に重ねて、
+その行のセリフが始まる所から区切りの終わりまで(または「~行: 消す」まで)出る。YMM4には1つずつ別のアイテムとして置くので、
+あとからYMM4で位置や長さを動かせる。
+
+    120: 図解の背景 古紙=自作 @うつ病
+    ~120: 絵 うつ病 シルエット アイコン=depression silhouette icon 左 @うつ病
+    ~120: 文字「うつ病」 左上 @うつ病
+    ~122: 絵 強迫性障害 シルエット アイコン=OCD silhouette icon 右 @強迫性障害
+    ~122: 文字「強迫性障害」 右上 @強迫性障害
+    ~124: 矢印 ✕→ 中央 赤 @逆
+    ~126: 文字「誤報 多い」 下 黄 箱=紺
+    ~127: 枠 左 幅=40 高さ=80 @こっち
+    ~130: 消す
+
+種類:
+  絵    … 検索ワードで探す画像(番号が付き、ふつうの画像と同じように貼る。背景は透明にする)。「|名前」も書ける
+  文字  … 「」の中の文字(「\\n」で改行)。箱=色 で色付きの箱の上に出す
+  矢印  … → ← ↑ ↓ ↔ ↗ ↘ ↙ ↖ のどれか。前に ✕ か ○ を付けると、矢印のまん中に✕・○が付く
+  枠    … 強調の四角い枠(幅=・高さ= は画像の枠に対する%)
+  消す  … この行で、それまでに出した図解を全部消す
+位置(どれか1つ。書かなければ中央): 左上 上 右上 左 中央 右 左下 下 右下、または 位置=横%,縦%(画像の枠の左上が0,0)
+大きさ: 特大 大 中 小(書かなければ中)
+色: 白 黄 赤 青 水色 ピンク 緑 オレンジ 紫 黒 紺 灰(文字・矢印の色。書かなければ白、枠は水色)
+
+図解の背景を作る(区切り表で「図解の背景 古紙」「図解の背景 宇宙」「図解の背景 黒板」「図解の背景 紺」の番号に):
+    python -m material_collector.zukai 背景 scripts/<名前>_scenes.txt <作業フォルダ>
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+from pathlib import Path
+
+POSITIONS = {
+    "左上": (20, 22), "上": (50, 20), "右上": (80, 22),
+    "左": (22, 52), "中央": (50, 50), "真ん中": (50, 50), "右": (78, 52),
+    "左下": (20, 80), "下": (50, 82), "右下": (80, 80),
+}
+SIZES = ("特大", "大", "中", "小")
+COLORS = {
+    "白": "FFFFFF", "黄": "FFE14D", "赤": "FF4D4D", "青": "4D9BFF", "水色": "4FE0E6", "ピンク": "FF8FB8",
+    "緑": "5FD86C", "オレンジ": "FFA53D", "紫": "B98CFF", "黒": "1A1A1A", "紺": "1F2E5C", "灰": "9A9A9A",
+}
+ARROWS = "→←↑↓↔↗↘↙↖"
+KINDS = ("絵", "文字", "矢印", "枠", "消す")
+BACKGROUND_PREFIX = "図解の背景"
+
+
+def is_background(ja: str) -> bool:
+    return ja.replace(" ", "").startswith(BACKGROUND_PREFIX)
+
+
+def _option(token: str, spec: dict) -> bool:
+    """token が位置・大きさ・色などの指定なら spec に入れて True。"""
+    if token in POSITIONS:
+        spec["pos"] = list(POSITIONS[token])
+    elif token in SIZES:
+        spec["size"] = token
+    elif token in COLORS:
+        spec["color"] = token
+    elif m := re.fullmatch(r"位置[=＝](\d+(?:\.\d+)?)[,，、](\d+(?:\.\d+)?)", token):
+        spec["pos"] = [float(m.group(1)), float(m.group(2))]
+    elif m := re.fullmatch(r"箱[=＝](\S+)", token):
+        if m.group(1) not in COLORS:
+            raise ValueError(f"箱の色「{m.group(1)}」が分かりません(使える色: {' '.join(COLORS)})")
+        spec["box"] = m.group(1)
+    elif m := re.fullmatch(r"(幅|高さ)[=＝](\d+(?:\.\d+)?)", token):
+        spec["w" if m.group(1) == "幅" else "h"] = float(m.group(2))
+    elif m := re.fullmatch(r"回転[=＝](-?\d+(?:\.\d+)?)", token):
+        spec["rot"] = float(m.group(1))
+    else:
+        return False
+    return True
+
+
+def parse_overlay(at: int, body: str) -> dict:
+    """「~行: 」の後ろを読む。絵なら "words"(検索ワードと「|名前」)が入る。"""
+    raw = body.strip()
+    text, has_at, trigger = raw.rpartition("@") if "@" in raw else (raw, "", "")
+    text = text.strip()
+    spec: dict = {"at": at, "pos": list(POSITIONS["中央"]), "size": "中", "color": "", "trigger": None}
+    if has_at:
+        spec["trigger"] = "/".join(t.strip() for t in trigger.split("/") if t.strip()) or "-"
+    kind = next((k for k in KINDS if text.startswith(k)), None)
+    if not kind:
+        raise ValueError(f"「~{at}:」の種類が分かりません(絵・文字・矢印・枠・消す のどれかで始める): {raw!r}")
+    spec["kind"] = kind
+    rest = text[len(kind):].strip()
+    if kind == "文字":
+        m = re.match(r"[「『](.*?)[」』](.*)$", rest)
+        if not m or not m.group(1):
+            raise ValueError(f"「~{at}: 文字」は 文字「〜」 の形で書いてください: {raw!r}")
+        spec["text"] = m.group(1).replace("\\n", "\n")
+        rest = m.group(2)
+    elif kind == "矢印":
+        m = re.match(rf"([✕×xX○〇]?)\s*([{ARROWS}])(.*)$", rest)
+        if not m:
+            raise ValueError(f"「~{at}: 矢印」の向き(→ ← ↑ ↓ ↔ など)がありません: {raw!r}")
+        spec["mark"] = {"×": "✕", "x": "✕", "X": "✕", "〇": "○"}.get(m.group(1), m.group(1))
+        spec["dir"] = m.group(2)
+        rest = m.group(3)
+    tokens = rest.split()
+    opts: list[str] = []
+    while tokens and _option(tokens[-1], spec):
+        opts.insert(0, tokens.pop())
+    spec["opts"] = " ".join(opts)
+    if kind == "絵":
+        if not tokens:
+            raise ValueError(f"「~{at}: 絵」に検索ワードがありません: {raw!r}")
+        spec["words"] = " ".join(tokens)
+    elif tokens:
+        raise ValueError(f"「~{at}: {kind}」の「{' '.join(tokens)}」が分かりません(位置・大きさ・色などを書く): {raw!r}")
+    if kind != "文字":
+        spec["src"] = (kind + " " + ((spec.get("mark", "") + spec["dir"] + " ") if kind == "矢印" else "") + spec["opts"]).strip()
+    else:
+        spec["src"] = f"文字「{spec['text']}」 {spec['opts']}".strip().replace("\n", "\\n")
+    return spec
+
+
+# ---------- 図解の背景を作る ----------
+
+BG_SIZE = (1600, 1000)  # 画像の枠(画面の横62%・縦69%)とほぼ同じ形
+
+
+def make_background(kind: str):
+    import numpy as np
+    from PIL import Image, ImageFilter
+
+    w, h = BG_SIZE
+    rng = np.random.default_rng(7)
+
+    def noise(scale: float, sigma: float) -> "np.ndarray":
+        small = rng.random((int(h / scale) + 2, int(w / scale) + 2))
+        img = Image.fromarray((small * 255).astype("uint8")).resize((w, h), Image.BICUBIC).filter(ImageFilter.GaussianBlur(sigma))
+        return np.asarray(img, dtype="float32") / 255.0
+
+    yy, xx = np.mgrid[0:h, 0:w]
+    vignette = 1 - 0.55 * (((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2) ** 1.4
+    vignette = np.clip(vignette, 0, 1)[..., None]
+    if kind in ("古紙", "羊皮紙", "紙"):
+        base = np.array([196, 178, 140], dtype="float32")
+        n = 0.55 * noise(40, 6) + 0.3 * noise(8, 1.5) + 0.15 * rng.random((h, w)).astype("float32")
+        img = base * (0.82 + 0.3 * n[..., None])
+        img = img * (0.62 + 0.38 * vignette)
+    elif kind == "宇宙":
+        base = np.array([8, 10, 28], dtype="float32")
+        neb = noise(120, 20)
+        img = base + np.stack([neb * 40, neb * 18, neb * 70], -1)
+        stars = rng.random((h, w)) > 0.9985
+        img[stars] = 255
+        img = img * (0.7 + 0.3 * vignette)
+    elif kind == "黒板":
+        base = np.array([38, 70, 52], dtype="float32")
+        img = base * (0.85 + 0.3 * noise(30, 8)[..., None]) * (0.7 + 0.3 * vignette)
+    elif kind in ("紺", "暗い"):
+        base = np.array([16, 26, 58], dtype="float32")
+        img = base * (0.85 + 0.3 * noise(60, 12)[..., None]) * (0.75 + 0.25 * vignette)
+    elif kind in ("白", "明るい"):
+        base = np.array([238, 236, 230], dtype="float32")
+        img = base * (0.95 + 0.06 * noise(30, 6)[..., None])
+    else:
+        raise ValueError(f"図解の背景「{kind}」は作れません(古紙・宇宙・黒板・紺・白)")
+    return Image.fromarray(np.clip(img, 0, 255).astype("uint8"), "RGB")
+
+
+def cmd_backgrounds(table: Path, work: Path) -> int:
+    from .auto_images import numbered_keywords, safe_name
+
+    out = work / "選んだ画像"
+    out.mkdir(parents=True, exist_ok=True)
+    made = 0
+    for row in numbered_keywords(table.read_text(encoding="utf-8")):
+        if not is_background(row["ja"]):
+            continue
+        kind = row["ja"].replace(" ", "")[len(BACKGROUND_PREFIX):] or "古紙"
+        path = out / f"{row['no']:03d}_{safe_name(row['ja'])}.png"
+        for old in out.glob(f"{row['no']:03d}_*"):
+            old.unlink()
+        make_background(kind).save(path)
+        made += 1
+        print(f"{row['no']:03d} 図解の背景({kind})を作りました")
+    print(f"図解の背景を {made} 枚作りました: {out}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="図解の背景を作る")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    bg = sub.add_parser("背景", help="区切り表の「図解の背景 〇〇」の番号に、背景の画像を作る")
+    bg.add_argument("table", type=Path)
+    bg.add_argument("work", type=Path)
+    args = parser.parse_args(argv)
+    return cmd_backgrounds(args.table, args.work)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

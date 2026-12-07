@@ -65,6 +65,7 @@ def check(script_text: str, table_text: str) -> list[dict]:
         raise ValueError(f"区切り表の開始行 {segments[-1]['start']} が、台本の行数 {total} を超えています。")
     images = []
     number = 0
+    base = 0
     for i, seg in enumerate(segments):
         end = segments[i + 1]["start"] - 1 if i + 1 < len(segments) else total
         span = max(end - seg["start"] + 1, 1)
@@ -74,7 +75,7 @@ def check(script_text: str, table_text: str) -> list[dict]:
             # YMM4に並べるときと同じく、1つの区切りに順に出すまとまりが2つあれば、セリフを等分して順に出す
             g_first, g_last = seg["start"] + span * g // count, seg["start"] + span * (g + 1) // count - 1
             for j, k in enumerate(group):
-                number += 1
+                number = base + k + 1
                 at = seg["ats"][k]
                 # 並べて出す画像(「+」)は、その画像を出し始める行から、まとまりの終わりまで
                 first = max(at, g_first) if at else g_first
@@ -82,6 +83,21 @@ def check(script_text: str, table_text: str) -> list[dict]:
                     "no": number, "topic": seg["topic"], "ja": seg["keywords"][k].ja, "triggers": seg["triggers"][k],
                     "first": first, "last": g_last, "seg_start": g == 0 and j == 0, "joined": j > 0,
                 })
+        # 図解(「~行:」)は、きっかけの言葉がその行のセリフに出てくるか見る
+        for k, ov in enumerate(seg["overlay"]):
+            if ov:
+                images.append({
+                    "no": base + k + 1, "topic": seg["topic"], "ja": "図解 " + seg["keywords"][k].ja, "triggers": seg["triggers"][k],
+                    "first": ov["at"], "last": ov["at"], "seg_start": False, "joined": True, "overlay": True,
+                })
+        for ov in seg["shapes"]:
+            if ov["kind"] != "消す":
+                images.append({
+                    "no": "図", "topic": seg["topic"], "ja": "図解 " + ov["src"], "triggers": ov["trigger"].split("/") if ov["trigger"] else ["-"],
+                    "first": ov["at"], "last": ov["at"], "seg_start": False, "joined": True, "overlay": True,
+                })
+        base += len(seg["keywords"])
+    images.sort(key=lambda img: (img["first"], 0 if not img.get("overlay") else 1))
     for idx, img in enumerate(images):
         first, last = img["first"], img["last"]
         warnings = []
@@ -100,8 +116,9 @@ def check(script_text: str, table_text: str) -> list[dict]:
             elif lines[hit - 1]["utt"] > lines[first - 1]["utt"]:
                 # 画像は、その話が出てくるセリフから出す(「ところがそうじゃなかった。」の次の「1900年、〇〇が発売」から。ユーザーの希望)
                 warnings.append(f"きっかけ「{'/'.join(words)}」は {hit} 行目で初めて出てくる → 切り替えが早すぎる(開始行を {lines.index(next(l for l in lines if l['utt'] == lines[hit - 1]['utt'])) + 1} に)")
-            if idx > 0 and img["seg_start"]:
-                prev = images[idx - 1]
+            prevs = [p for p in images[:idx] if not p.get("overlay")]
+            if prevs and img["seg_start"]:
+                prev = prevs[-1]
                 # 1つ前の画像の最後の2セリフ(出し始めの2セリフは除く)
                 last_utt = lines[prev["last"] - 1]["utt"]
                 head_utt = lines[prev["first"] - 1]["utt"] + HEAD
