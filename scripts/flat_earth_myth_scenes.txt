@@ -11,11 +11,12 @@
 #   ・いらすとやは心理学の実験の所だけ(2枚)
 #   ・数字・年表・理由の並び・2人の見方の比べなど、文字で見せたほうが分かりやすい所は図を自作した(「図 〜 自作」の番号。ユーザーの希望。2026年12月7日)
 #   ・ネットの今の地図・図解(ほかのサイトが作ったと分かるもの)は使わず、地図と図を自作した(1・87・114行。scripts/flat_earth_myth_maps.py。ユーザーの希望。2026年12月7日)
+#   ・自作の図・地図は、文字が重ならないように言葉を短く・字を大きくした(ユーザーの希望。2026年12月7日「文字被らないように 簡潔に 分かりやすく見やすく」)
 #     昔の本の図・当時の地図(ローボサムの図、1870年の実験の図、グリーソンの地図など)は「その物そのもの」なのでそのまま使う
 # 人の写真・肖像画には「|名前」を付けている
 
 ## つかみ：沖へ遠ざかる船
-1: 図 船が水平線に隠れていく 自作=ship hidden by the curve of the sea diagram @船
+1: 図 船が水平線に隠れていく 自作 見やすく=ship hidden by the curve of the sea diagram @船
 11: サクロボスコ 天球論 船 マスト 木版画=Sacrobosco De sphaera ship mast woodcut curvature of the earth @教科書
 
 ## サクロボスコ『天球論』
@@ -49,9 +50,9 @@
 86: エルナンド・デ・タラベラ 肖像=Hernando de Talavera portrait|タラベラ @タラベラ
 
 ## コロンブスの計算
-87: 地図 コロンブスの計算 カナリア諸島から日本 自作=Columbus estimate Canary Islands to Japan map @計算
+87: 地図 コロンブスの計算 カナリア諸島から日本 自作 見やすく=Columbus estimate Canary Islands to Japan map @計算
 
-95: 図 コロンブスの見積もりと実際の距離 自作=Columbus estimate vs actual distance chart @実際の距離
+95: 図 コロンブスの見積もりと実際の距離 自作 見やすく=Columbus estimate vs actual distance chart @実際の距離
 
 ## モリソンの研究
 99: サミュエル・エリオット・モリソン 歴史家=Samuel Eliot Morison historian|モリソン @モリソン
@@ -61,7 +62,7 @@
 
 ## アメリカ大陸に着く
 110: コロンブス 上陸 絵画=Landing of Columbus painting Vanderlyn @アメリカ大陸
-114: 地図 コロンブスの3回目の航海 1498 自作=Columbus third voyage 1498 map @3回目
+114: 地図 コロンブスの3回目の航海 1498 自作 見やすく=Columbus third voyage 1498 map @3回目
 
 ## ワシントン・アーヴィング
 122: ワシントン・アーヴィング 肖像=Washington Irving portrait|ワシントン・アーヴィング @作家/アーヴィング
@@ -99,14 +100,14 @@
 ## ラッセル『平らな地球の発明』
 219: 平らな地球の発明 ラッセル 本=Inventing the Flat Earth Jeffrey Burton Russell book cover @ラッセル
 
-228: 図 平らな地球の話が広まった流れ 年表 自作=flat earth myth spread timeline @出発点
+228: 図 平らな地球の話が広まった流れ 年表 自作 見やすく=flat earth myth spread timeline @出発点
 
 ## 進化論の論争
 234: ダーウィン 猿 風刺画 1871=Darwin ape caricature 1871 Hornet @進化論
 
 ## アーヴィングの本を読み直す
 245: ダリン・ヘイトン 講義=Darin Hayton reading book lecture|ヘイトン @ヘイトン
-253: 図 アーヴィングの本に書かれた反対の理由 自作=objections list in Irving's book @反対した理由
+253: 図 アーヴィングの本に書かれた反対の理由 自作 見やすく=objections list in Irving's book @反対した理由
 
 ## ヒューウェル
 261: ウィリアム・ヒューウェル=William Whewell portrait|ヒューウェル @ヒューウェル
@@ -116,7 +117,7 @@
 +267: アンドリュー・ディクソン・ホワイト 写真=Andrew Dickson White photograph Cornell|ホワイト @ホワイト
 
 ## ラッセルとヘイトン
-271: 図 ラッセルとヘイトンの見方 比較表 自作=Russell vs Hayton comparison table @ラッセル
+271: 図 ラッセルとヘイトンの見方 比較表 自作 見やすく=Russell vs Hayton comparison table @ラッセル
 
 ## ウォレス
 281: アルフレッド・ラッセル・ウォレス=Alfred Russel Wallace portrait|ウォレス @ダーウィンとは別/ウォレス
@@ -144,7 +145,7 @@
 ## 心理学の実験
 351: リン・ハッシャー 心理学者=Lynn Hasher psychologist|ハッシャー @ハッシャー
 353: いらすとや 大学生 アンケート=irasutoya university student questionnaire @大学生
-359: 図 くり返しの実験の結果 イメージ図 自作=illusory truth repetition result chart @くり返し出てきた文
+359: 図 くり返しの実験の結果 イメージ図 自作 見やすく=illusory truth repetition result chart @くり返し出てきた文
 367: いらすとや うわさ話=irasutoya rumor gossip @真実性の錯覚効果
 
 ## まとめ

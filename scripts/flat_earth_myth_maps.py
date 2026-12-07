@@ -32,11 +32,13 @@ def new_fig():
     return fig
 
 
-def title(fig, text, sub=None):
-    fig.text(0.5, 0.93, text, color=YEL, fontsize=44, ha="center", va="center", weight="bold")
-    fig.add_artist(plt.Line2D([0.1, 0.9], [0.878, 0.878], color=YEL, lw=3))
-    if sub:
-        fig.text(0.5, 0.05, sub, color=WHITE, fontsize=30, ha="center", va="center", weight="bold")
+import matplotlib.patheffects as pe
+
+
+def title(fig, text):
+    fig.text(0.5, 0.92, text, color=YEL, fontsize=48, ha="center", va="center", weight="bold",
+             path_effects=[pe.withStroke(linewidth=1.5, foreground=YEL)])
+    fig.add_artist(plt.Line2D([0.1, 0.9], [0.86, 0.86], color=YEL, lw=3))
 
 
 def map_axes(fig, rect, extent, central):
@@ -49,72 +51,69 @@ def map_axes(fig, rect, extent, central):
     return ax
 
 
-def dot(ax, lon, lat, color, size=14):
-    ax.plot(lon, lat, "o", color=color, markersize=size, markeredgecolor=WHITE, markeredgewidth=2,
+def dot(ax, lon, lat, color, size=18):
+    ax.plot(lon, lat, "o", color=color, markersize=size, markeredgecolor=WHITE, markeredgewidth=3,
             transform=ccrs.PlateCarree(), zorder=6)
 
 
-def label(ax, lon, lat, text, color=WHITE, size=26, ha="center", va="center", box=False):
-    kw = dict(color=color, fontsize=size, ha=ha, va=va, weight="bold", transform=ccrs.PlateCarree(), zorder=7)
-    if box:
-        kw["bbox"] = dict(boxstyle="round,pad=0.35", facecolor=CARD, edgecolor=color, linewidth=2)
-    ax.text(lon, lat, text, **kw)
+def label(ax, lon, lat, text, color=WHITE, size=32, ha="center", va="center"):
+    # 地図の上でも読めるように、紺のふちを付ける
+    ax.text(lon, lat, text, color=color, fontsize=size, ha=ha, va=va, weight="bold",
+            transform=ccrs.PlateCarree(), zorder=7,
+            path_effects=[pe.withStroke(linewidth=7, foreground=BG)])
+
+
+def legend(fig, y, items):
+    """地図の下に「線の色 = 意味」を並べる(地図の上に長い文字を置かない)。"""
+    n = len(items)
+    for i, (color, text) in enumerate(items):
+        x = (i + 0.5) / n
+        fig.add_artist(plt.Line2D([x - 0.19, x - 0.13], [y, y], color=color, lw=10, solid_capstyle="round"))
+        fig.text(x - 0.11, y, text, color=WHITE, fontsize=34, ha="left", va="center", weight="bold")
 
 
 # ---------- 1. コロンブスの見積もりと実際の距離(カナリア諸島から日本まで) ----------
 fig = new_fig()
-title(fig, "コロンブスの計算：カナリア諸島から日本まで")
-ax = map_axes(fig, [0.03, 0.13, 0.94, 0.72], [-232, 2, -22, 72], central=-115)
+title(fig, "コロンブスが考えた日本の位置")
+ax = map_axes(fig, [0.03, 0.15, 0.94, 0.69], [-228, 12, -12, 70], central=-108)
 canary = (-15.5, 28.2)
-japan = (139.7, 35.7)          # 東京あたり
-lat_line = 28.2
+japan = (139.7 - 360, 35.7)    # 東京あたり(地図では西へ回る)
 # 見積もり: 約2400海里。北緯28度で経度1度はおよそ 60*cos(28°)≒53海里 → 約45度西
-est_lon = canary[0] - 2400 / (60 * math.cos(math.radians(lat_line)))
-# 実際: カナリア諸島から西へ日本まで(地図では西へ回る線で表す)
-ax.plot([canary[0], japan[0] - 360], [canary[1], japan[1]], color=BLUE, lw=7, solid_capstyle="round",
+est_lon = canary[0] - 2400 / (60 * math.cos(math.radians(canary[1])))
+ax.plot([canary[0], japan[0]], [canary[1] - 1.2, japan[1]], color=BLUE, lw=8, solid_capstyle="round",
         transform=ccrs.PlateCarree(), zorder=4)
-ax.plot([canary[0], est_lon], [lat_line, lat_line], color=RED, lw=9, transform=ccrs.PlateCarree(), zorder=5)
-ax.annotate("", xy=(est_lon, lat_line), xytext=(est_lon + 3, lat_line),
-            xycoords=ccrs.PlateCarree()._as_mpl_transform(ax),
-            arrowprops=dict(arrowstyle="-|>,head_length=1.2,head_width=0.7", color=RED, lw=0), zorder=5)
-dot(ax, *canary, RED)
-dot(ax, japan[0] - 360, japan[1], BLUE)
-dot(ax, est_lon, lat_line, RED, size=12)
-label(ax, -11, 21, "カナリア諸島", WHITE, 24)
-label(ax, japan[0] - 360, japan[1] + 7, "日本", WHITE, 30)
-label(ax, est_lon, lat_line + 9, "コロンブスが考えた日本の位置", RED, 23, box=True)
-label(ax, -42, 8, "見積もり：約2400海里（約4500キロ）", RED, 23, box=True)
-label(ax, -150, 42, "実際の距離：約1万600海里（約1万9600キロ）", BLUE, 25, box=True)
-label(ax, -40, 52, "大西洋", GRAY, 28)
-label(ax, -165, 8, "太平洋", GRAY, 28)
-label(ax, -100, 55, "アメリカ大陸", WHITE, 24)
-fig.text(0.5, 0.06, "見積もりは、実際の4分の1以下だった", color=YEL, fontsize=34, ha="center", va="center", weight="bold")
+ax.plot([canary[0], est_lon], [canary[1] + 1.2, canary[1] + 1.2], color=RED, lw=10, solid_capstyle="round",
+        transform=ccrs.PlateCarree(), zorder=5)
+dot(ax, *canary, WHITE)
+dot(ax, *japan, BLUE)
+dot(ax, est_lon, canary[1] + 1.2, RED)
+label(ax, canary[0] + 2, canary[1] - 7, "カナリア諸島", WHITE, 30, ha="right")
+label(ax, japan[0] + 4, japan[1] + 8, "本当の日本", BLUE, 34, ha="left")
+label(ax, est_lon, canary[1] + 11, "コロンブスの日本", RED, 34)
+label(ax, -100, 50, "アメリカ大陸", GRAY, 30)
+label(ax, -150, 5, "太平洋", GRAY, 32)
+legend(fig, 0.075, [(RED, "見積もり 約2400海里"), (BLUE, "実際 約1万600海里")])
 fig.savefig(f"{OUT}/地図_コロンブスの計算.png", facecolor=BG)
 plt.close(fig)
 
 # ---------- 2. 1498年 コロンブスの3回目の航海 ----------
 fig = new_fig()
 title(fig, "1498年　コロンブスの3回目の航海")
-ax = map_axes(fig, [0.03, 0.12, 0.94, 0.74], [-80, 0, 2, 42], central=-40)
+ax = map_axes(fig, [0.03, 0.15, 0.94, 0.69], [-80, 2, 0, 42], central=-39)
 route = [(-6.35, 36.8), (-16.9, 32.7), (-17.2, 28.1), (-23.5, 15.0), (-40, 9.5),
          (-61.0, 10.1), (-62.4, 10.6), (-64.0, 11.2), (-69.9, 18.5)]
 lons, lats = zip(*route)
-ax.plot(lons, lats, color=YEL, lw=6, transform=ccrs.Geodetic(), zorder=5)
-for (x1, y1), (x2, y2) in zip(route[2:4], route[3:5]):
-    pass
+ax.plot(lons, lats, color=YEL, lw=7, transform=ccrs.Geodetic(), zorder=5)
 ax.annotate("", xy=route[-1], xytext=route[-2], xycoords=ccrs.PlateCarree()._as_mpl_transform(ax),
-            arrowprops=dict(arrowstyle="-|>,head_length=1.2,head_width=0.7", color=YEL, lw=6), zorder=6)
+            arrowprops=dict(arrowstyle="-|>,head_length=1.4,head_width=0.8", color=YEL, lw=7), zorder=6)
 dot(ax, *route[0], RED)
-label(ax, -4.5, 39.5, "スペイン", WHITE, 28)
-label(ax, -24, 29.5, "カナリア諸島", WHITE, 22, ha="right")
-label(ax, -26, 17.5, "カーボベルデ諸島", WHITE, 22, ha="right")
-label(ax, -58.5, 7.0, "トリニダード島", WHITE, 22)
-label(ax, -62, 3.5, "南アメリカ大陸", WHITE, 26)
-label(ax, -69.5, 21.5, "イスパニョーラ島", WHITE, 22)
-label(ax, -36, 26, "大西洋", GRAY, 30)
-label(ax, -10, 15, "アフリカ大陸", WHITE, 26)
-fig.text(0.5, 0.06, "この航海の報告に「地球は洋梨のような形」と書いた", color=YEL, fontsize=32,
-         ha="center", va="center", weight="bold")
+label(ax, -6.5, 40.0, "スペイン", WHITE, 34)
+label(ax, -62, 3.5, "南アメリカ大陸", WHITE, 34)
+label(ax, -69.5, 23.0, "イスパニョーラ島", WHITE, 30)
+label(ax, -36, 26, "大西洋", GRAY, 36)
+label(ax, -9, 16, "アフリカ大陸", GRAY, 32)
+fig.text(0.5, 0.075, "この航海の報告で「地球は洋梨の形」と書いた", color=YEL, fontsize=38,
+         ha="center", va="center", weight="bold", path_effects=[pe.withStroke(linewidth=1.2, foreground=YEL)])
 fig.savefig(f"{OUT}/地図_3回目の航海.png", facecolor=BG)
 plt.close(fig)
 
@@ -128,7 +127,7 @@ def f(size):
 
 
 def text(xy, s, size, fill=WHITE, anchor="mm"):
-    d.text(xy, s, font=f(size), fill=fill, anchor=anchor, stroke_width=(2 if size >= 50 else 0), stroke_fill=fill)
+    d.text(xy, s, font=f(size), fill=fill, anchor=anchor, stroke_width=(2 if size >= 60 else 1), stroke_fill=fill)
 
 
 def ship(cx, base_y, scale, clip_y=None, target=None, ghost=0):
@@ -150,41 +149,43 @@ def ship(cx, base_y, scale, clip_y=None, target=None, ghost=0):
     (target or im).paste(layer, (0, 0), layer)
 
 
-text((W // 2, 70), "船は下のほうから水平線に隠れていく", 58, YEL)
-d.line([(160, 120), (W - 160, 120)], fill=YEL, width=4)
+text((W // 2, 80), "船は下のほうから隠れていく", 66, YEL)
+d.line([(160, 140), (W - 160, 140)], fill=YEL, width=4)
 
-# 上: 横から見た図(海の表面が丸くふくらんでいる)
-cxE, cyE, R = 800, 1900, 1500           # 大きな円の一部を海に見立てる
-d.ellipse([cxE - R, cyE - R, cxE + R, cyE + R], fill=(40, 86, 140), outline=BLUE, width=5)
+# 上: 横から見た図(海の表面が丸くふくらんでいる)。下のこまと重ならないよう y=560 で切る
+cxE, cyE, R = 800, 2100, 1700
+sea = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+ImageDraw.Draw(sea).ellipse([cxE - R, cyE - R, cxE + R, cyE + R], fill=(40, 86, 140, 255), outline=BLUE, width=5)
+sea = sea.crop((0, 0, W, 560))
+im.paste(sea, (0, 0), sea)
 top = cyE - R                            # 円のいちばん上 = 400
 def sea_y(x):
     return cyE - math.sqrt(max(R * R - (x - cxE) ** 2, 0))
-eye = (300, top)                         # 見ている人の目の高さ = 海のいちばん高い所(x=800)と同じ
+eye = (230, top)
 d.ellipse([eye[0] - 26, eye[1] - 26, eye[0] + 26, eye[1] + 26], fill=WHITE)
 d.ellipse([eye[0] - 10, eye[1] - 10, eye[0] + 10, eye[1] + 10], fill=BG)
-d.rectangle([eye[0] - 6, eye[1] + 26, eye[0] + 6, sea_y(eye[0])], fill=WHITE)
-text((eye[0], eye[1] - 60), "見ている人", 34)
-# 目から海面にふれる線(x=800 より先は、この線より下が見えない)
-d.line([eye, (1560, top)], fill=YEL, width=4)
+d.rectangle([eye[0] - 6, eye[1] + 26, eye[0] + 6, 560], fill=WHITE)
+text((eye[0], eye[1] - 70), "見る人", 44)
+d.line([eye, (1560, top)], fill=YEL, width=5)
 ship(560, sea_y(560), 0.85)
-ship(1100, sea_y(1100), 0.85, clip_y=top, ghost=70)
-ship(1350, sea_y(1350), 0.85, clip_y=top, ghost=70)
-text((1050, 230), "黄色い線より下（うすい所）は、海のふくらみで見えない", 32, YEL)
+ship(1150, sea_y(1150), 0.85, clip_y=top, ghost=55)
+ship(1420, sea_y(1420), 0.85, clip_y=top, ghost=55)
+text((1300, 210), "線より下は見えない", 44, YEL)
 
 # 下: 見え方(3つのこま)
-panel_y0, panel_y1 = 640, 940
-labels = ["近いとき", "遠くなると", "もっと遠くなると"]
-notes = ["船全体が見える", "船体が隠れる", "帆柱のてっぺんだけ"]
+panel_y0, panel_y1 = 600, 960
+labels = ["近い", "遠い", "もっと遠い"]
+notes = ["全部見える", "船体が隠れる", "帆柱の先だけ"]
 hidden = [0, 50, 125]
 for i in range(3):
-    x0 = 180 + i * 430
-    x1 = x0 + 380
+    x0 = 110 + i * 480
+    x1 = x0 + 420
     d.rounded_rectangle([x0, panel_y0, x1, panel_y1], radius=18, fill=CARD, outline=GRAY, width=3)
-    horizon = panel_y0 + 190
+    horizon = panel_y0 + 230
     d.rectangle([x0 + 6, horizon, x1 - 6, panel_y1 - 70], fill=(40, 86, 140))
     d.line([(x0 + 6, horizon), (x1 - 6, horizon)], fill=BLUE, width=3)
-    ship((x0 + x1) // 2, horizon + hidden[i], 0.95, clip_y=horizon)
-    text(((x0 + x1) // 2, panel_y0 + 30), labels[i], 30, YEL)
-    text(((x0 + x1) // 2, panel_y1 - 35), notes[i], 32)
+    ship((x0 + x1) // 2, horizon + hidden[i], 1.0, clip_y=horizon)
+    text(((x0 + x1) // 2, panel_y0 + 40), labels[i], 44, YEL)
+    text(((x0 + x1) // 2, panel_y1 - 36), notes[i], 42)
 im.save(f"{OUT}/図_船が隠れていく.png")
 print("ok")
