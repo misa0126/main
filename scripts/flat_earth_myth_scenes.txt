@@ -10,10 +10,12 @@
 #   ・本の話は正面の表紙・タイトルページ(trim 付き)。同じ写真は2つの番号に使わない
 #   ・いらすとやは心理学の実験の所だけ(2枚)
 #   ・数字・年表・理由の並び・2人の見方の比べなど、文字で見せたほうが分かりやすい所は図を自作した(「図 〜 自作」の番号。ユーザーの希望。2026年12月7日)
+#   ・ネットの今の地図・図解(ほかのサイトが作ったと分かるもの)は使わず、地図と図を自作した(1・87・114行。scripts/flat_earth_myth_maps.py。ユーザーの希望。2026年12月7日)
+#     昔の本の図・当時の地図(ローボサムの図、1870年の実験の図、グリーソンの地図など)は「その物そのもの」なのでそのまま使う
 # 人の写真・肖像画には「|名前」を付けている
 
 ## つかみ：沖へ遠ざかる船
-1: 水平線 船 マスト 隠れる 地球 丸い 図=ship disappearing over horizon hull first mast curvature diagram @船
+1: 図 船が水平線に隠れていく 自作=ship hidden by the curve of the sea diagram @船
 11: サクロボスコ 天球論 船 マスト 木版画=Sacrobosco De sphaera ship mast woodcut curvature of the earth @教科書
 
 ## サクロボスコ『天球論』
@@ -47,7 +49,7 @@
 86: エルナンド・デ・タラベラ 肖像=Hernando de Talavera portrait|タラベラ @タラベラ
 
 ## コロンブスの計算
-87: コロンブス 想定 地図 実際 比較 大西洋=Columbus conception of the world map overlay actual Atlantic Cipangu @計算
+87: 地図 コロンブスの計算 カナリア諸島から日本 自作=Columbus estimate Canary Islands to Japan map @計算
 
 95: 図 コロンブスの見積もりと実際の距離 自作=Columbus estimate vs actual distance chart @実際の距離
 
@@ -59,7 +61,7 @@
 
 ## アメリカ大陸に着く
 110: コロンブス 上陸 絵画=Landing of Columbus painting Vanderlyn @アメリカ大陸
-114: コロンブス 第3回航海 地図=Columbus third voyage 1498 map @3回目
+114: 地図 コロンブスの3回目の航海 1498 自作=Columbus third voyage 1498 map @3回目
 
 ## ワシントン・アーヴィング
 122: ワシントン・アーヴィング 肖像=Washington Irving portrait|ワシントン・アーヴィング @作家/アーヴィング
