@@ -106,7 +106,7 @@ body.editing .seg { border-color: var(--accent); }
 .zk > .zkempty { position: absolute; inset: 0; display: grid; place-items: center; color: #ddd; font-size: 12px; }
 .zk > .zkel { position: absolute; transform: translate(-50%, -50%); max-width: none; }
 .zk > .zktext { position: absolute; transform: translate(-50%, -50%); font-weight: bold; white-space: pre; text-align: center; line-height: 1.2;
-  font-family: "Yu Gothic UI", "Meiryo", sans-serif; paint-order: stroke fill; }
+  font-family: "BIZ UDPGothic", "BIZ UDPゴシック", "Yu Gothic UI", "Meiryo", sans-serif; paint-order: stroke fill; }
 .zk > .zkmiss { position: absolute; transform: translate(-50%, -50%); background: rgb(255 255 255 / .75); color: #333; font-size: 11px; padding: 2px 6px; border-radius: 4px; border: 1px dashed #333; }
 @media (max-width: 860px) {
   .seg { grid-template-columns: 1fr; }
@@ -169,6 +169,10 @@ Claude に画像を選んで保存してもらったときは、右上の「<b>�
     <div class="row" style="margin-top:8px">
       <label><input type="checkbox" id="fadeOn"> 画像と名前にフェードイン・フェードアウトを付ける</label>
       <label>時間 <input type="number" id="fadeSec" step="0.1" min="0.1" max="5" style="width:60px">秒</label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <label>図解の文字のフォント <input type="text" id="zkFont" style="width:160px"></label>
+      <span style="font-size:12px;color:var(--muted)">(ふつうは BIZ UDPゴシック。箱の中の文字は、このフォントで箱と一緒に画像にします)</span>
     </div>
     <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">X・Y は YMM4 と同じ数字(画面の真ん中が 0、Y はマイナスで上)。名前のテロップは字幕と同じフォントで、白文字に黒い縁取りで入ります。「縁の太さ(追加)」は、ふつうの縁取りの外側にさらに足す黒い縁の太さです(0で足さない)。名前は番号ごとの「名前テロップ」の欄で変えられます。どの画像も「最大の横幅・高さ」の枠に収まる大きさにそろえます。変えた数字はこのブラウザに覚えておきます。</p>
   </details>
@@ -962,7 +966,12 @@ function zkInkShift(px, family) {
   if (!m.fontBoundingBoxAscent || !m.actualBoundingBoxAscent) return 0;
   return ((m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent)) / 2;
 }
-const ZK_PREVIEW_FONT = `"Yu Gothic UI", "Meiryo", sans-serif`;
+// 図解の文字のフォント(ユーザーの希望。2026年12月8日「フォントのせいで後ろの四角の文字帯が上の方だけ余白が多いままになってた。
+// フォントも勝手に選んでくれないのかな？」)。字幕のフォントを使うと、フォントによって字が箱の下に寄った。
+// BIZ UDPゴシック は Windows 10 以降に入っていて、字の上下の余白がそろっている。YMM4に並べるダイアログで変えられる
+const ZK_FONT_DEFAULT = "BIZ UDPゴシック";
+const ZK_PREVIEW_FONT = `"BIZ UDPGothic", "BIZ UDPゴシック", "Yu Gothic UI", "Meiryo", sans-serif`;
+const zkFamily = name => name && name !== ZK_FONT_DEFAULT ? `"${name}", ${ZK_PREVIEW_FONT}` : ZK_PREVIEW_FONT;
 // 文字のdiv(画像リストの見本)。箱のある文字は縁なし(YMM4と同じ)、箱のない文字は縁を付ける
 function zkTextEl(o, left, top, H, BW) {
   const px = zkFontPx(o, H), sc = "#" + zkEdge(o.color), shift = zkInkShift(px, ZK_PREVIEW_FONT);
@@ -970,7 +979,7 @@ function zkTextEl(o, left, top, H, BW) {
   return el("div", { class: "zktext", style: `left:${left};top:${top};margin-top:${(-shift / BW * 100).toFixed(3)}cqw;color:${zkColor(o.color, "白")};font-size:${px / BW * 100}cqw;${edge}` }, o.text);
 }
 // 矢印・枠・文字の箱を、画像(canvas)にする。BW・BH は画像の枠の大きさ(画素)
-function ovCanvas(o, BW, BH, H) {
+function ovCanvas(o, BW, BH, H, family = ZK_PREVIEW_FONT) {
   const c = document.createElement("canvas"), ctx = c.getContext("2d");
   if (o.kind === "矢印") {
     const len = BW * (ZK_ARROW[o.size] || ZK_ARROW["中"]), th = len * 0.13, head = len * 0.24, hw = len * 0.2;
@@ -1010,9 +1019,10 @@ function ovCanvas(o, BW, BH, H) {
     ctx.strokeRect(lw * 2, lw * 2, w, h);
     return c;
   }
-  // 文字の箱(o.box の色)。文字そのものはYMM4の文字アイテムにする(あとで直せるように)
+  // 文字の箱(o.box の色)。箱の中の文字も一緒に描く(YMM4の文字アイテムにすると、フォントによって字が箱の下に寄り、
+  // 上だけ余白が多く見えた。ここで字の形を測って、上下まん中に置く)
   const px = zkFontPx(o, H), lines = o.text.split("\n");
-  ctx.font = `bold ${px}px "Yu Gothic UI", "Meiryo", sans-serif`;
+  ctx.font = `bold ${px}px ${family}`;
   const tw = Math.max(...lines.map(t => ctx.measureText(t).width));
   // 上下の余白を同じにする: 字の形の高さ(行が増えた分は行の高さ)に、上下同じだけ足す
   const m = ctx.measureText("国あ漢字"), ink = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) || px;
@@ -1020,6 +1030,10 @@ function ovCanvas(o, BW, BH, H) {
   c.width = Math.ceil(w + lw * 2); c.height = Math.ceil(h + lw * 2);
   ctx.fillStyle = zkColor(o.box, "紺"); ctx.strokeStyle = "rgba(0,0,0,0.8)"; ctx.lineWidth = lw;
   ctx.beginPath(); ctx.roundRect(lw, lw, w, h, px * 0.12); ctx.fill(); ctx.stroke();
+  ctx.font = `bold ${px}px ${family}`; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = zkColor(o.color, "白");
+  const asc = m.actualBoundingBoxAscent || px * 0.85, top = lw + (h - ((lines.length - 1) * px * 1.2 + ink)) / 2;
+  lines.forEach((t, i) => ctx.fillText(t, c.width / 2, top + asc + i * px * 1.2));
   return c;
 }
 // 画像リストの見本: 区切りの画像の上に、図解を重ねた様子(「◆」の行ボタンで、その行のときの画面になる)
@@ -1069,7 +1083,6 @@ function drawPreview(wrap) {
     const c = ovCanvas(o, BW, BH, H);
     place(c.width, c.height);
     box.append(el("img", { class: "zkel", src: c.toDataURL(), alt: "", style: `left:${left};top:${top};width:${c.width / BW * 100}%` }));
-    if (o.kind === "文字") box.append(zkTextEl(o, left, top, H, BW));
   }
   wrap.replaceChildren(head, box);
 }
@@ -1079,9 +1092,9 @@ function zkFit(pos, w, h, BW, BH) {
   const fit = (p, size, full) => { const half = size / 2 / full * 100, lo = half + m * 100, hi = 100 - half - m * 100; return lo > hi ? 50 : Math.min(Math.max(p, lo), hi); };
   return [fit(pos[0], w, BW), fit(pos[1], h, BH)];
 }
-function zkTextSize(o, H) {
+function zkTextSize(o, H, family = ZK_PREVIEW_FONT) {
   const px = zkFontPx(o, H), ctx = document.createElement("canvas").getContext("2d");
-  ctx.font = `bold ${px}px "Yu Gothic UI", "Meiryo", sans-serif`;
+  ctx.font = `bold ${px}px ${family}`;
   const lines = o.text.split("\n");
   return [Math.max(...lines.map(t => ctx.measureText(t).width)) + px * 0.3, lines.length * px * 1.25];
 }
@@ -1387,23 +1400,22 @@ async function placeIntoYmm4(pickedFile) {
       continue;
     }
     if (o.kind !== "文字" || o.box) {
-      const c = ovCanvas(o, BW, BH, H);
+      const c = ovCanvas(o, BW, BH, H, zkFamily(L.zkFont));
       place(c.width, c.height);
       const blob = await new Promise(r => c.toBlob(r, "image/png"));
       zkCount++;
       const path = await zkSave(`zukai_${String(zkCount).padStart(3, "0")}.png`, blob);
       zkItems.push(zkImage(path, x, y, 100, p, takeLayer(p.start, p.start + p.length)));
-      if (o.kind !== "文字") continue;
+      continue;  // 箱の文字は箱の画像に描いてある
     }
-    // 文字(YMM4の文字アイテム。白い文字に黒い縁。あとでYMM4で書きかえられる)
-    if (!o.box) place(...zkTextSize(o, H));
-    // 字の形が箱のまん中に来るように、YMM4のフォントで上下のずれを測って直す
-    const inkShift = zkInkShift(zkFontPx(o, H), `"${font}", ${ZK_PREVIEW_FONT}`);
+    // 箱のない文字(YMM4の文字アイテム。縁付き。あとでYMM4で書きかえられる)
+    place(...zkTextSize(o, H, zkFamily(L.zkFont)));
+    const inkShift = zkInkShift(zkFontPx(o, H), zkFamily(L.zkFont));
     const text = {
-      $type: TEXT_TYPE, Text: o.text, Decorations: [], Font: font,
+      $type: TEXT_TYPE, Text: o.text, Decorations: [], Font: L.zkFont || ZK_FONT_DEFAULT,
       FontSize: animated(zkFontPx(o, H), shape), LineHeight2: animated(100, shape), LetterSpacing2: animated(0, shape),
       WordWrap: "NoWrap", MaxWidth: animated(W, shape), BasePoint: "CenterCenter",
-      FontColor: "#FF" + (ZK_COLORS[o.color] || "FFFFFF"), Style: o.box ? "Normal" : "Border", StyleColor: "#FF" + zkEdge(o.color), Bold: true, Italic: false,
+      FontColor: "#FF" + (ZK_COLORS[o.color] || "FFFFFF"), Style: "Border", StyleColor: "#FF" + zkEdge(o.color), Bold: true, Italic: false,
       IsTrimEndSpace: true, IsDevidedPerCharacter: false, DisplayInterval: 0, DisplayDirection: "FromFirst", HideInterval: 0, HideDirection: "FromFirst",
       X: animated(Math.round(x), shape), Y: animated(Math.round(y - inkShift), shape), Opacity: animated(100, shape), Zoom: animated(100, shape), Rotation: animated(0, shape),
       FadeIn: 0, FadeOut: 0, Blend: "Normal", IsInverted: false, IsAlwaysOnTop: false, VideoEffects: zkFade(), Group: 0,
@@ -1468,7 +1480,7 @@ async function placeIntoYmm4(pickedFile) {
   if (showZipButton) showZipButton();
 }
 // 画像の位置と大きさ(このブラウザに覚えておく)
-const LAYOUT_DEFAULT = { x: 0, y: -166, fitW: 62, fitH: 69, capSize: 52, capX: 0, capY: 190, capBorder: 4, capOn: true, fadeOn: true, fadeSec: 0.2 };
+const LAYOUT_DEFAULT = { x: 0, y: -166, fitW: 62, fitH: 69, capSize: 52, capX: 0, capY: 190, capBorder: 4, capOn: true, fadeOn: true, fadeSec: 0.2, zkFont: ZK_FONT_DEFAULT };
 const LAYOUT_FIELDS = { x: "posX", y: "posY", fitW: "fitW", fitH: "fitH", capSize: "capSize", capX: "capX", capY: "capY", capBorder: "capBorder", fadeSec: "fadeSec" };
 function readLayout() {
   const L = {};
@@ -1482,10 +1494,12 @@ function readLayout() {
   L.capOn = document.getElementById("capOn").checked;
   L.fadeSec = Math.min(Math.max(L.fadeSec, 0.1), 5);
   L.fadeOn = document.getElementById("fadeOn").checked;
+  L.zkFont = document.getElementById("zkFont").value.trim() || ZK_FONT_DEFAULT;
   return L;
 }
 function showLayout(L) {
   for (const [k, id] of Object.entries(LAYOUT_FIELDS)) document.getElementById(id).value = L[k];
+  document.getElementById("zkFont").value = L.zkFont || ZK_FONT_DEFAULT;
   document.getElementById("capOn").checked = L.capOn !== false;
   document.getElementById("fadeOn").checked = L.fadeOn !== false;
   document.getElementById("sumX").textContent = L.x; document.getElementById("sumY").textContent = L.y;
@@ -1502,7 +1516,7 @@ function showLayout(L) {
     localStorage.setItem("ymm4-capon-reset", "1");
   } catch (e) {}
   showLayout(Object.assign({}, LAYOUT_DEFAULT, saved));
-  for (const id of [...Object.values(LAYOUT_FIELDS), "capOn", "fadeOn"]) document.getElementById(id).addEventListener("change", () => {
+  for (const id of [...Object.values(LAYOUT_FIELDS), "capOn", "fadeOn", "zkFont"]) document.getElementById(id).addEventListener("change", () => {
     const L = readLayout(); showLayout(L);
     try { localStorage.setItem("ymm4-layout", JSON.stringify(L)); } catch (e) {}
   });
