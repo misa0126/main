@@ -22,7 +22,7 @@
 9: ウィーン総合病院 18世紀 版画=Vienna General Hospital Allgemeines Krankenhaus 1784 engraving @ウィーン
 ~11: 文字「医者の産科\n98.4人」 位置=27,30 大 箱=紺 @医者の産科
 ~12: 文字「助産師の産科\n36.2人」 位置=73,30 大 箱=紺 @助産師の産科
-~12: 文字「約3倍」 位置=50,58 赤 特大 @3倍
+~12: 文字「約3倍」 位置=50,58 赤 特大 箱=白 @3倍
 ~16: 文字「12.7人まで減った」 下 黄 大 箱=紺 @12.7人
 
 ## イグナーツ・ゼンメルワイス
@@ -150,11 +150,11 @@
 
 ## スカンツォーニへの反論
 224: Friedrich Wilhelm Scanzoni von Lichtenfels=Friedrich Wilhelm Scanzoni portrait|スカンツォーニ @スカンツォーニ
-~226: 文字「64ページ」 右下 赤 特大 箱=黒 @64ページ
+~226: 文字「64ページ」 右下 赤 特大 箱=白 @64ページ
 
 ## 公開書簡
 230: ゼンメルワイス 公開書簡 1862=Semmelweis Offener Brief an sämtliche Professoren der Geburtshilfe 1862 @公開書簡
-~232: 文字「殺人」 中央 赤 特大 @殺人
+~232: 文字「殺人」 中央 赤 特大 箱=白 @殺人
 
 ## 精神病院での最期
 237: ゼンメルワイス 晩年 写真 1864=Semmelweis 1864 photograph last @1865年

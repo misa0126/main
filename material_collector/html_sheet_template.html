@@ -106,7 +106,7 @@ body.editing .seg { border-color: var(--accent); }
 .zk > .zkempty { position: absolute; inset: 0; display: grid; place-items: center; color: #ddd; font-size: 12px; }
 .zk > .zkel { position: absolute; transform: translate(-50%, -50%); max-width: none; }
 .zk > .zktext { position: absolute; transform: translate(-50%, -50%); font-weight: bold; white-space: pre; text-align: center; line-height: 1.2;
-  font-family: "Yu Gothic UI", "Meiryo", sans-serif; -webkit-text-stroke: 0.18cqw #000; paint-order: stroke fill; text-shadow: 0 0 0.4cqw #000; }
+  font-family: "Yu Gothic UI", "Meiryo", sans-serif; paint-order: stroke fill; }
 .zk > .zkmiss { position: absolute; transform: translate(-50%, -50%); background: rgb(255 255 255 / .75); color: #333; font-size: 11px; padding: 2px 6px; border-radius: 4px; border: 1px dashed #333; }
 @media (max-width: 860px) {
   .seg { grid-template-columns: 1fr; }
@@ -950,6 +950,25 @@ function ovLabel(o) {
 }
 const zkColor = (name, def) => "#" + (ZK_COLORS[name] || ZK_COLORS[def] || "FFFFFF");
 const zkFontPx = (o, H) => Math.round((ZK_FONT[o.size] || ZK_FONT["中"]) * H / 1080);
+// 文字の縁の色: 明るい文字には黒、暗い文字(紺・黒など)には白(ユーザーの希望。2026年12月8日、ゼンメルワイスで
+// 「文字の色が背景と同化してみずらい」「文字がつぶれて読みずらい」。紺の文字に黒い縁と黒いぼかしで、つぶれて読めなかった)
+const zkLuma = name => { const h = ZK_COLORS[name] || "FFFFFF"; return parseInt(h.slice(0, 2), 16) * 0.299 + parseInt(h.slice(2, 4), 16) * 0.587 + parseInt(h.slice(4, 6), 16) * 0.114; };
+const zkEdge = name => zkLuma(name || "白") < 140 ? "FFFFFF" : "000000";  // 赤も白い縁(黒い縁だと、にじんで読めなかった)
+// 文字の見た目の上下のずれ(画素)。行の箱のまん中と、字の形のまん中の差(游ゴシックなどは字が下に寄り、箱の上だけ余白が多く見えた)
+function zkInkShift(px, family) {
+  const ctx = document.createElement("canvas").getContext("2d");
+  ctx.font = `bold ${px}px ${family}`;
+  const m = ctx.measureText("国あ漢字");
+  if (!m.fontBoundingBoxAscent || !m.actualBoundingBoxAscent) return 0;
+  return ((m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent)) / 2;
+}
+const ZK_PREVIEW_FONT = `"Yu Gothic UI", "Meiryo", sans-serif`;
+// 文字のdiv(画像リストの見本)。箱のある文字は縁なし(YMM4と同じ)、箱のない文字は縁を付ける
+function zkTextEl(o, left, top, H, BW) {
+  const px = zkFontPx(o, H), sc = "#" + zkEdge(o.color), shift = zkInkShift(px, ZK_PREVIEW_FONT);
+  const edge = o.box ? "text-shadow:none" : `-webkit-text-stroke:${(px * 0.13).toFixed(1)}px ${sc};text-shadow:0 0 ${(px * 0.12).toFixed(1)}px ${sc}99`;
+  return el("div", { class: "zktext", style: `left:${left};top:${top};margin-top:${(-shift / BW * 100).toFixed(3)}cqw;color:${zkColor(o.color, "白")};font-size:${px / BW * 100}cqw;${edge}` }, o.text);
+}
 // 矢印・枠・文字の箱を、画像(canvas)にする。BW・BH は画像の枠の大きさ(画素)
 function ovCanvas(o, BW, BH, H) {
   const c = document.createElement("canvas"), ctx = c.getContext("2d");
@@ -995,7 +1014,9 @@ function ovCanvas(o, BW, BH, H) {
   const px = zkFontPx(o, H), lines = o.text.split("\n");
   ctx.font = `bold ${px}px "Yu Gothic UI", "Meiryo", sans-serif`;
   const tw = Math.max(...lines.map(t => ctx.measureText(t).width));
-  const w = tw + px * 0.9, h = lines.length * px * 1.22 + px * 0.5, lw = Math.max(3, px * 0.07);
+  // 上下の余白を同じにする: 字の形の高さ(行が増えた分は行の高さ)に、上下同じだけ足す
+  const m = ctx.measureText("国あ漢字"), ink = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) || px;
+  const w = tw + px * 0.9, h = (lines.length - 1) * px * 1.2 + ink + px * 0.56, lw = Math.max(3, px * 0.07);
   c.width = Math.ceil(w + lw * 2); c.height = Math.ceil(h + lw * 2);
   ctx.fillStyle = zkColor(o.box, "紺"); ctx.strokeStyle = "rgba(0,0,0,0.8)"; ctx.lineWidth = lw;
   ctx.beginPath(); ctx.roundRect(lw, lw, w, h, px * 0.12); ctx.fill(); ctx.stroke();
@@ -1042,13 +1063,13 @@ function drawPreview(wrap) {
     }
     if (o.kind === "文字" && !o.box) {
       place(...zkTextSize(o, H));
-      box.append(el("div", { class: "zktext", style: `left:${left};top:${top};color:${zkColor(o.color, "白")};font-size:${zkFontPx(o, H) / BW * 100}cqw` }, o.text));
+      box.append(zkTextEl(o, left, top, H, BW));
       continue;
     }
     const c = ovCanvas(o, BW, BH, H);
     place(c.width, c.height);
     box.append(el("img", { class: "zkel", src: c.toDataURL(), alt: "", style: `left:${left};top:${top};width:${c.width / BW * 100}%` }));
-    if (o.kind === "文字") box.append(el("div", { class: "zktext", style: `left:${left};top:${top};color:${zkColor(o.color, "白")};font-size:${zkFontPx(o, H) / BW * 100}cqw;text-shadow:none` }, o.text));
+    if (o.kind === "文字") box.append(zkTextEl(o, left, top, H, BW));
   }
   wrap.replaceChildren(head, box);
 }
@@ -1376,13 +1397,15 @@ async function placeIntoYmm4(pickedFile) {
     }
     // 文字(YMM4の文字アイテム。白い文字に黒い縁。あとでYMM4で書きかえられる)
     if (!o.box) place(...zkTextSize(o, H));
+    // 字の形が箱のまん中に来るように、YMM4のフォントで上下のずれを測って直す
+    const inkShift = zkInkShift(zkFontPx(o, H), `"${font}", ${ZK_PREVIEW_FONT}`);
     const text = {
       $type: TEXT_TYPE, Text: o.text, Decorations: [], Font: font,
       FontSize: animated(zkFontPx(o, H), shape), LineHeight2: animated(100, shape), LetterSpacing2: animated(0, shape),
       WordWrap: "NoWrap", MaxWidth: animated(W, shape), BasePoint: "CenterCenter",
-      FontColor: "#FF" + (ZK_COLORS[o.color] || "FFFFFF"), Style: o.box ? "Normal" : "Border", StyleColor: "#FF000000", Bold: true, Italic: false,
+      FontColor: "#FF" + (ZK_COLORS[o.color] || "FFFFFF"), Style: o.box ? "Normal" : "Border", StyleColor: "#FF" + zkEdge(o.color), Bold: true, Italic: false,
       IsTrimEndSpace: true, IsDevidedPerCharacter: false, DisplayInterval: 0, DisplayDirection: "FromFirst", HideInterval: 0, HideDirection: "FromFirst",
-      X: animated(Math.round(x), shape), Y: animated(Math.round(y), shape), Opacity: animated(100, shape), Zoom: animated(100, shape), Rotation: animated(0, shape),
+      X: animated(Math.round(x), shape), Y: animated(Math.round(y - inkShift), shape), Opacity: animated(100, shape), Zoom: animated(100, shape), Rotation: animated(0, shape),
       FadeIn: 0, FadeOut: 0, Blend: "Normal", IsInverted: false, IsAlwaysOnTop: false, VideoEffects: zkFade(), Group: 0,
       Frame: p.start, Layer: takeLayer(p.start, p.start + p.length), Length: p.length, PlaybackRate: 100, ContentOffset: "00:00:00", IsLocked: false, IsHidden: false,
     };
