@@ -305,7 +305,7 @@ const ALL_LINES = DATA.segments.flatMap(s => s.lines);
 const LINE_U = DATA.lineU || ALL_LINES.map((_, i) => i);
 const isUttStart = n => n === 1 || LINE_U[n - 1] !== LINE_U[n - 2];
 const originalLayout = () => DATA.segments.map(s => ({ topic: s.topic, start: s.start, shapes: JSON.parse(JSON.stringify(s.shapes || [])),
-  images: s.images.map(i => ({ no: i.no, ja: i.ja, en: i.en, native: i.native, caption: i.caption, trigger: i.trigger, with: i.with, at: i.at, ov: i.ov })) }));
+  images: s.images.map(i => ({ no: i.no, ja: i.ja, en: i.en, native: i.native, caption: i.caption, capPos: i.capPos, trigger: i.trigger, with: i.with, at: i.at, ov: i.ov })) }));
 let layout = null;
 try {
   const saved = JSON.parse(localStorage.getItem(EDIT_KEY) || "null");
@@ -485,7 +485,7 @@ function sceneTableText() {
       if (img.en && img.en !== img.ja) w += "=" + img.en;
       if (img.native) w += (img.en && img.en !== img.ja ? "" : "=" + (img.ja || "")) + "=" + img.native;
       const cap = captionOf(img);
-      if (cap) w += "|" + cap;
+      if (cap) w += "|" + cap + (img.capPos ? ` 位置=${img.capPos[0]},${img.capPos[1]}` : "");
       return img.trigger ? w + " @" + img.trigger : w;
     });
     // 並べて出す画像は「A + B」(同時)か「+行: C」(途中から足す)で書く。図解は「~行: 〜」
@@ -1493,10 +1493,10 @@ async function placeIntoYmm4(pickedFile) {
     const boxW = W * L.fitW / 100, boxH = H * L.fitH / 100, cols = p.cols || 1;
     const colW = boxW / cols, dx = Math.round(-boxW / 2 + colW * ((p.col || 0) + 0.5));
     const fitW = cols > 1 ? colW * 0.96 : colW;
-    let zoom = 100;
+    let zoom = 100, bmpW = 0, bmpH = 0;
     // 図解の下地・背景は、画像の枠いっぱいに広げる(図解の位置が枠に合うように)
     const pick = (zkCover(p.img) || p.card) && cols === 1 ? Math.max : Math.min;
-    try { const bmp = await createImageBitmap(blob); zoom = Math.round(pick(fitW / bmp.width, boxH / bmp.height) * 1000) / 10; bmp.close(); } catch (e) {}
+    try { const bmp = await createImageBitmap(blob); bmpW = bmp.width; bmpH = bmp.height; zoom = Math.round(pick(fitW / bmp.width, boxH / bmp.height) * 1000) / 10; bmp.close(); } catch (e) {}
     const item = {
       $type: IMAGE_TYPE, FilePath: `${folderPath}\\${subName}\\${name}`,
       X: animated(L.x + dx, shape), Y: animated(L.y, shape), Opacity: animated(100, shape), Zoom: animated(zoom, shape), Rotation: animated(0, shape),
@@ -1508,6 +1508,14 @@ async function placeIntoYmm4(pickedFile) {
     const caption = captionOf(p.img);
     if (L.capOn && caption) {
       const size = Math.round(L.capSize * H / 1080 * (cols > 2 ? 0.75 : 1));
+      // 「|名前 位置=横%,縦%」: 何人か写っている写真では、名前をその人の所(テロップの下の端の真ん中)に置く
+      let capX = L.capX + dx, capY = L.capY;
+      if (p.img.capPos && bmpW && bmpH) {
+        const dw = bmpW * zoom / 100, dh = bmpH * zoom / 100;
+        const left = L.x + dx - dw / 2, top = L.y - dh / 2;
+        capX = Math.round(left + dw * p.img.capPos[0] / 100);
+        capY = Math.round(Math.min(top + dh - 4, Math.max(top + size + 4, top + dh * p.img.capPos[1] / 100)));
+      }
       // 文字そのものの縁取りに加えて、黒い縁取りエフェクトで縁を太くする
       const outline = L.capBorder > 0 ? [{
         $type: "YukkuriMovieMaker.Project.Effects.OutlineEffect, YukkuriMovieMaker",
@@ -1522,7 +1530,7 @@ async function placeIntoYmm4(pickedFile) {
         WordWrap: "NoWrap", MaxWidth: animated(W, shape), BasePoint: "CenterBottom",
         FontColor: "#FFFFFFFF", Style: "Border", StyleColor: "#FF000000", Bold: true, Italic: false,
         IsTrimEndSpace: true, IsDevidedPerCharacter: false, DisplayInterval: 0, DisplayDirection: "FromFirst", HideInterval: 0, HideDirection: "FromFirst",
-        X: animated(L.capX + dx, shape), Y: animated(L.capY, shape), Opacity: animated(100, shape), Zoom: animated(100, shape), Rotation: animated(0, shape),
+        X: animated(capX, shape), Y: animated(capY, shape), Opacity: animated(100, shape), Zoom: animated(100, shape), Rotation: animated(0, shape),
         FadeIn: 0, FadeOut: 0, Blend: "Normal", IsInverted: false, IsAlwaysOnTop: false, VideoEffects: shape ? outline.concat(fade()) : [], Group: 0,
         Frame: p.start, Layer: layer + 1, Length: p.length, PlaybackRate: 100, ContentOffset: "00:00:00", IsLocked: false, IsHidden: false,
       };

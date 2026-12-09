@@ -39,7 +39,7 @@ import requests
 from PIL import Image
 
 from .auto_images import UA, load_image, search_yahoo
-from .html_sheet import parse_scene_table
+from .html_sheet import parse_scene_table, split_caption_position
 
 MODEL_DIR = Path.home() / ".cache" / "material_collector"
 MODELS = {
@@ -59,13 +59,14 @@ def person_rows(table_text: str, main_name: str) -> list[dict]:
             no += 1
             if "いらすとや" in kw.ja:
                 continue
+            caption = split_caption_position(caption)[0]
             if caption:
                 names = split_names(caption)
             elif main_name and main_name in kw.ja.replace(" ", ""):
                 names = [main_name]
             else:
                 continue
-            rows.append({"no": no, "ja": kw.ja, "names": names})
+            rows.append({"no": no, "ja": kw.ja, "names": names, "captioned": bool(caption)})
     return rows
 
 
@@ -111,6 +112,13 @@ class FaceMatcher:
 
     def faces(self, img: Image.Image) -> list:
         """画像の顔ごとの特徴を返す。"""
+        return [feat for feat, _ in self.faces_with_places(img)]
+
+    def faces_with_places(self, img: Image.Image) -> list:
+        """画像の顔ごとに (特徴, 名前のテロップを置く位置[横%, 縦%]) を返す。
+
+        位置は、顔の真ん中の真下で、あごから顔の高さの半分ほど下(胸のあたり)。
+        """
         rgb = img.convert("RGB")
         rgb.thumbnail((DETECT_SIDE, DETECT_SIDE))  # 大きな写真のままだと顔が見つからないことがある
         if min(rgb.size) < 40:
@@ -120,7 +128,13 @@ class FaceMatcher:
         _, found = self.det.detect(arr)
         if found is None:
             return []
-        return [self.rec.feature(self.rec.alignCrop(arr, f)) for f in found]
+        h, w = arr.shape[:2]
+        out = []
+        for f in found:
+            x, y, fw, fh = (float(v) for v in f[:4])
+            place = [round(min(100.0, max(0.0, (x + fw / 2) / w * 100))), round(min(100.0, (y + fh * 1.6) / h * 100))]
+            out.append((self.rec.feature(self.rec.alignCrop(arr, f)), place))
+        return out
 
     def score(self, a, b) -> float:
         return float(self.rec.match(a, b, self.cv2.FaceRecognizerSF_FR_COSINE))
@@ -180,7 +194,8 @@ def check(work: Path, table: Path, main_name: str) -> tuple[list[str], bool]:
         files = sorted(chosen.glob(f"{row['no']:03d}_*"))
         if not files:
             continue
-        faces = matcher.faces(Image.open(files[0]))
+        placed = matcher.faces_with_places(Image.open(files[0]))
+        faces = [feat for feat, _ in placed]
         if not faces:
             lines.append(f"{row['no']:03d} {row['ja']}: 顔が見つからない(横顔・小さい顔・絵。画像を見て確かめる)")
             continue
@@ -194,6 +209,10 @@ def check(work: Path, table: Path, main_name: str) -> tuple[list[str], bool]:
             score = best_score(matcher, faces, ref)
             if score >= SAME:
                 lines.append(f"{row['no']:03d} {name}: 本人らしい({score:.2f})")
+                if row.get("captioned") and len(placed) > 1:
+                    # 何人か写っている写真: 名前のテロップをその人の下に置く位置を教える
+                    _, place = max(placed, key=lambda fp: max(matcher.score(fp[0], r) for r in ref))
+                    lines.append(f"      何人か写っている: 区切り表の「|{name}」の後ろに「 位置={place[0]},{place[1]}」を書くと、名前がこの人の下に出る")
                 continue
             suspicious = True
             lines.append(f"{row['no']:03d} {name}: ★別人の疑い({score:.2f}) {row['ja']}")
