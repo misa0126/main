@@ -46,6 +46,8 @@ class OverlayTest(unittest.TestCase):
         self.assertEqual(parse_overlay(1, "消す 吹き出し 文字")["targets"], ["吹き出し", "文字"])
         self.assertEqual(parse_overlay(1, "写真 右")["pos"], [78, 52])
         self.assertTrue(parse_overlay(1, "線 縦 長さ=60")["vertical"])
+        o = parse_overlay(1, "棒 位置=6,71 幅=82 高さ=11 赤")
+        self.assertEqual((o["kind"], o["pos"], o["w"], o["h"], o["color"]), ("棒", [6.0, 71.0], 82.0, 11.0, "赤"))
         with self.assertRaises(ValueError):
             parse_overlay(1, "絵 牛 色=金")
 

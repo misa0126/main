@@ -953,6 +953,7 @@ const zkFamily = () => {
   return (own && own.trim() ? `"${own.trim()}", ` : "") + (ZK_FONT ? '"ZKFont", ' : "") + '"Yu Gothic UI", "Meiryo", sans-serif';
 };
 // 色の明るさ(0〜1)。暗い文字には白い影(縁)、明るい文字には黒い影を付ける(2026年12月8日「文字の色が背景と同化してみずらい」)
+const zkShade = (hex, f) => { const n = parseInt(hex.slice(1), 16); return "#" + [16, 8, 0].map(b => Math.round((n >> b & 255) * f).toString(16).padStart(2, "0")).join(""); };
 const zkLight = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; };
 // 区切りの図解を、出す順(行・区切り表の順)に並べる。絵は貼った画像を使うので img を付ける
 function segOverlays(seg) {
@@ -1149,6 +1150,18 @@ async function ovRender(o, BW, BH, H) {
     ctx.shadowColor = col; ctx.shadowBlur = lw * 2.2; ctx.lineWidth = lw; ctx.strokeStyle = col;
     for (let i = 0; i < 2; i++) { ctx.beginPath(); if (round) ctx.ellipse(c.width / 2, c.height / 2, w / 2, h / 2, 0, 0, Math.PI * 2); else ctx.rect(pad, pad, w, h); ctx.stroke(); }
     return { c, ax: 0.5, ay: 0.5 };
+  }
+  // 棒グラフの棒: 位置= は棒の左の端(長さの違う棒の左がそろう)
+  if (o.kind === "棒") {
+    const w = BW * (o.w || 40) / 100, h = BH * (o.h || 9) / 100, pad = Math.max(10 * k, h * 0.35);
+    const col = zkColor(o.color, "黄");
+    const c = zkCanvas(w + pad * 2, h + pad * 2), ctx = c.getContext("2d");
+    const g = ctx.createLinearGradient(0, pad, 0, pad + h);
+    g.addColorStop(0, col); g.addColorStop(1, zkShade(col, 0.72));
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.75)"; ctx.shadowBlur = pad * 0.8; ctx.shadowOffsetY = pad * 0.15;
+    ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(pad, pad, w, h, Math.min(h * 0.18, 12 * k)); ctx.fill(); ctx.restore();
+    ctx.fillStyle = "rgba(255,255,255,0.28)"; ctx.beginPath(); ctx.roundRect(pad, pad, w, h * 0.42, Math.min(h * 0.18, 12 * k)); ctx.fill();
+    return { c, ax: pad / c.width, ay: 0.5 };
   }
   if (o.kind === "線") {
     const v = !!o.vertical, L = (v ? BH : BW) * (o.len || 70) / 100, lw = Math.max(4 * k, BH * 0.006), pad = 14 * k;
