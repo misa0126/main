@@ -78,3 +78,20 @@ class OverlayTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FigStyleTest(__import__("unittest").TestCase):
+    def test_draws_wide_figure(self):
+        import tempfile, os
+        from PIL import Image
+        from material_collector.fig_style import Fig
+        f = Fig("見出し")
+        f.panel((1100, 200, 1900, 800), accent="黄")
+        f.text((1150, 300), "1周 【230メートル】\n(小さく)", 44)
+        f.arrow((100, 500), (400, 500))
+        f.bar((100, 600, 600, 700), color="赤")
+        f.car((800, 500), angle=45)
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "a.png")
+            f.save(out)
+            self.assertEqual(Image.open(out).size, (2040, 1000))
