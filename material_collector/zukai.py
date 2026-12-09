@@ -183,7 +183,7 @@ def overlay_text(table_text: str) -> str:
 
 # ---------- 図解の背景を作る ----------
 
-BG_SIZE = (1600, 1000)  # 画像の枠(画面の横62%・縦69%)とほぼ同じ形
+BG_SIZE = (1920, 941)  # 図解の回の画像の枠(画面の横79%・縦69% = 1520×745)と同じ形
 
 
 def make_background(kind: str):
@@ -301,7 +301,7 @@ def readable_icon(icon, base, pos, size: str):
     if base is not None:
         b = np.asarray(base.convert("RGB"), dtype="float32")
         bh, bw = b.shape[:2]
-        # 画像の枠(1600×1000 の形)に収めたときの場所。下に敷く画像は枠に contain で入る
+        # 画像の枠(BG_SIZE の形)に収めたときの場所。下に敷く画像は枠に contain で入る
         fh, fw = PIC_SIZE.get(size, PIC_SIZE["中"])
         cx, cy, hw, hh = pos[0] / 100 * bw, pos[1] / 100 * bh, fw * bw / 2, fh * bh / 2
         x0, x1 = int(max(0, cx - hw)), int(min(bw, cx + hw))

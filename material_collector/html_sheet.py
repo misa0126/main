@@ -352,6 +352,8 @@ def build_sheet(
     if any(seg.get("shapes") or any("ov" in img for img in seg["images"]) for seg in segments):
         # 図解の文字の字体(M PLUS Rounded 1c Black)。使う文字だけを抜き出して入れる
         data["zkFont"] = font_subset(overlay_text(table_text))
+        # 人物の生涯解説ではない回なので、画像の枠を横79%に広げる(2026-12-09)
+        data["wide"] = True
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
     return template.replace("__TITLE__", title).replace("/*__DATA__*/null", payload)

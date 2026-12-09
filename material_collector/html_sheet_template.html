@@ -940,7 +940,12 @@ const ZK_PIC = { "特大": [0.66, 0.7], "大": [0.5, 0.5], "中": [0.38, 0.4], "
 const ZK_TEXT_PX = { "文字": 62, "見出し": 56, "吹き出し": 52, "注": 44 };                         // 1080pの画面での「中」の大きさ
 const ZK_DIR = { "→": 0, "↘": 45, "↓": 90, "↙": 135, "←": 180, "↖": 225, "↑": 270, "↗": 315, "↔": 0 };
 const ZK_REMARK = "図解自動配置";
-const ZK_PREVIEW = { w: 1190, h: 745 };  // 画像の枠(画面の横62%・縦69%)
+// 人物の生涯解説ではない回(図解のある画像リスト)は、画像の枠を横79%(1520×745)に広げる(ユーザーの希望。2026-12-09
+// 「人物解説の方はそのままでそれ以外はこのサイズで」)。人物の生涯解説は横62%のまま
+const WIDE = !!DATA.wide;
+const FIT_W_DEFAULT = WIDE ? 79 : 62;
+const ZK_PREVIEW = WIDE ? { w: 1520, h: 745 } : { w: 1190, h: 745 };  // 画像の枠(画面の横79%か62%・縦69%)
+const LAYOUT_KEY = WIDE ? "ymm4-layout-zukai" : "ymm4-layout";
 const ZK_FONT = DATA.zkFont ? "ZKFont" : null;
 const ZK_FONT_DEFAULT = "";
 const zkFontReady = (async () => {
@@ -1272,13 +1277,13 @@ async function drawPreview(wrap) {
   const line = zkStep[i] != null && steps.includes(zkStep[i]) ? zkStep[i] : (lastShow ? lastShow.at : steps[steps.length - 1]);
   const head = el("div", { class: "zkhead" }, "図解の見本(行を押すと、そのセリフのときの画面):");
   for (const n of steps) head.append(el("button", { type: "button", class: n === line ? "on" : "", onclick: () => { zkStep[i] = n; drawPreview(wrap); } }, `${n}行`));
-  const box = el("div", { class: "zk" });
+  const box = el("div", { class: "zk", style: `aspect-ratio:${ZK_PREVIEW.w} / ${ZK_PREVIEW.h}` });
   const base = seg.images.find(x => !x.ov);
   const blob = base && pasted.get(base.no);
-  if (blob && zkHasCard(seg)) box.append(el("img", { class: "zkbase", src: (await zkMuted(blob, 640, 400)).toDataURL(), alt: "" }));
+  if (blob && zkHasCard(seg)) box.append(el("img", { class: "zkbase", src: (await zkMuted(blob, 640, Math.round(640 * ZK_PREVIEW.h / ZK_PREVIEW.w))).toDataURL(), alt: "" }));
   else if (blob) box.append(el("img", { class: "zkbase", src: blobUrl(blob), alt: "", style: zkCover(base) ? "object-fit:cover" : "" }));
   else box.append(el("div", { class: "zkempty" }, `(${base ? disp(base.no) + "番の画像を貼ると、ここに出ます" : "下に敷く画像がありません"})`));
-  const { w: BW, h: BH } = ZK_PREVIEW, H = 1080 * BW / (1920 * 0.62);
+  const { w: BW, h: BH } = ZK_PREVIEW, H = 1080 * BW / (1920 * FIT_W_DEFAULT / 100);
   for (const o of ovVisible(list, line)) {
     const r0 = await ovRender(o, BW, BH, H), r = r0 && zkShrink(o, r0, BW, BH);
     if (!r) { box.append(el("div", { class: "zkmiss", style: `left:${o.pos[0]}%;top:${o.pos[1]}%` }, `絵${disp(o.img.no)}(未)`)); continue; }
@@ -1653,7 +1658,7 @@ async function placeIntoYmm4(pickedFile) {
   if (showZipButton) showZipButton();
 }
 // 画像の位置と大きさ(このブラウザに覚えておく)
-const LAYOUT_DEFAULT = { x: 0, y: -166, fitW: 62, fitH: 69, capSize: 52, capX: 0, capY: 190, capBorder: 4, capOn: true, fadeOn: true, fadeSec: 0.2, zkFont: ZK_FONT_DEFAULT };
+const LAYOUT_DEFAULT = { x: 0, y: -166, fitW: FIT_W_DEFAULT, fitH: 69, capSize: 52, capX: 0, capY: 190, capBorder: 4, capOn: true, fadeOn: true, fadeSec: 0.2, zkFont: ZK_FONT_DEFAULT };
 const LAYOUT_FIELDS = { x: "posX", y: "posY", fitW: "fitW", fitH: "fitH", capSize: "capSize", capX: "capX", capY: "capY", capBorder: "capBorder", fadeSec: "fadeSec" };
 function readLayout() {
   const L = {};
@@ -1679,23 +1684,23 @@ function showLayout(L) {
 }
 {
   let saved = {};
-  try { saved = JSON.parse(localStorage.getItem("ymm4-layout") || "{}"); } catch (e) {}
+  try { saved = JSON.parse(localStorage.getItem(LAYOUT_KEY) || "{}"); } catch (e) {}
   // 名前のテロップのチェックが、前に別の画像リストで外したまま残っていることがあったので、一度だけ入れ直す(2026-11-14)
   try {
     if (saved.capOn === false && !localStorage.getItem("ymm4-capon-reset")) {
       saved.capOn = true;
-      localStorage.setItem("ymm4-layout", JSON.stringify(saved));
+      localStorage.setItem(LAYOUT_KEY, JSON.stringify(saved));
     }
     localStorage.setItem("ymm4-capon-reset", "1");
   } catch (e) {}
   showLayout(Object.assign({}, LAYOUT_DEFAULT, saved));
   for (const id of [...Object.values(LAYOUT_FIELDS), "capOn", "fadeOn", "zkFont"]) document.getElementById(id).addEventListener("change", () => {
     const L = readLayout(); showLayout(L);
-    try { localStorage.setItem("ymm4-layout", JSON.stringify(L)); } catch (e) {}
+    try { localStorage.setItem(LAYOUT_KEY, JSON.stringify(L)); } catch (e) {}
   });
   document.getElementById("layoutReset").addEventListener("click", () => {
     showLayout(LAYOUT_DEFAULT);
-    try { localStorage.removeItem("ymm4-layout"); } catch (e) {}
+    try { localStorage.removeItem(LAYOUT_KEY); } catch (e) {}
   });
 }
 // Claudeのアプリの中のプレビューなど(別のページの中に入っている・ファイル保存の仕組みがない)で開いたときは、保存できないので最初に知らせる
