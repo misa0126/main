@@ -24,12 +24,14 @@
 
 ## 恐竜と『前世界史』、独学の古生物学
 27: 前世界史 横山又次郎=Zensekaishi Yokoyama Matajiro book @恐竜/前世界史
+32: 東京府立第四中学校 旧校舎 古写真=Tokyo Prefectural Fourth Middle School old photo @-
 
 ## 大蔵省に入る
 45: 大蔵省 旧庁舎 戦前 古写真=Ministry of Finance Japan old building prewar photo @大蔵省
+53: 法政大学 戦前 古写真=Hosei University prewar photo @法政大学
 
 ## 結婚と中野の家
-57: 中野駅 昭和初期 古写真=Nakano Station Tokyo early Showa old photo @-
+59: 中野駅 昭和初期 古写真=Nakano Station Tokyo early Showa old photo @中野区大和町
 
 ## 『財政』への短歌の投稿と佐佐木信綱
 70: 佐佐木信綱 歌人 写真=Nobutsuna Sasaki poet photo|佐佐木信綱 @佐佐木信綱
@@ -46,12 +48,14 @@
 
 ## 同期の入選者
 95: 山田風太郎 作家 写真=Futaro Yamada writer photo|山田風太郎 @山田風太郎 + 島田一男 作家 写真=Kazuo Shimada writer photo|島田一男 @島田一男
+97: オラン・ペンデクの復讐 宝石 掲載 挿絵=Oran Pendek Hoseki magazine illustration @香山の作品
 
 ## 選者の城昌幸
 99: 城昌幸 作家 写真=Masayuki Jo writer photo|城昌幸 @城昌幸
+106: 怪龍島 香山滋 表紙=Kairyuto Shigeru Kayama book cover @古生物/秘境
 
 ## 香山滋というペンネーム
-111: 香山滋 作家 白黒写真 立ち姿=Shigeru Kayama standing photo @ペンネーム
+111: 香山滋 山田鉀治 表札=Shigeru Kayama Yamada Koji nameplate @ペンネーム
 
 ## 43歳でデビュー
 122: 宝石 1947 雑誌 表紙=Hoseki magazine 1947 cover @宝石
@@ -62,15 +66,19 @@
 
 ## 『海鰻荘奇談』で探偵作家クラブ賞新人賞
 137: 海鰻荘奇談 香山滋 表紙=Kaimanso Kidan Shigeru Kayama book cover @海鰻荘奇談
+147: 大蔵省 庁舎 戦後 写真=Ministry of Finance Japan building postwar photo @大蔵省を辞めて
 
 ## 大蔵省を辞め、城昌幸に相談する
 151: 城昌幸 若い頃 写真=young Masayuki Jo photo|城昌幸 @城昌幸
+154: 岩谷書店 宝石 封筒=Iwaya Shoten Hoseki envelope @岩谷書店
 
 ## 江戸川乱歩に認められる
 159: 江戸川乱歩 写真=Edogawa Ranpo photo|江戸川乱歩 @大親分
+166: 妖蝶記 香山滋 表紙=Yochoki Shigeru Kayama book cover @怪奇小説
 
 ## 土曜会で酒を酌み交わす
 175: 江戸川乱歩 着物 写真=Edogawa Ranpo kimono photo|江戸川乱歩 @土曜会
+180: 香山滋 作家 酒席 写真=Shigeru Kayama drinking photo @酒好き
 
 ## 長編を次々に
 181: ソロモンの桃 香山滋 表紙=Solomon no Momo Shigeru Kayama book cover @ソロモンの桃 + 恐怖島 香山滋 表紙=Kyofu-to Shigeru Kayama book cover @恐怖島
@@ -87,7 +95,7 @@
 202: 三島由紀夫 若い頃 写真=young Yukio Mishima photo|三島由紀夫 @三島由紀夫
 
 ## 世界三ヤセ
-205: 香山滋 作家 酒席 写真=Shigeru Kayama drinking photo @痩せて
+205: 香山滋 作家 立ち姿 全身 写真=Shigeru Kayama standing full photo @痩せて
 +206: マハトマ・ガンジー 写真=Mahatma Gandhi photo|ガンジー @ガンジー
 +206: 本因坊秀哉 写真=Honinbo Shusai photo|本因坊秀哉 @本因坊秀哉
 
@@ -112,6 +120,7 @@
 
 ## 芹沢博士と北京大学
 278: 北京大学 戦前 古写真=Peking University 1920s old photo @北京大学
+281: 周口店 北京原人 遺址=Zhoukoudian Peking Man site @化石
 
 ## 原作にこめた本音と、小説版『怪獣ゴジラ』
 285: 怪獣ゴジラ 香山滋 岩谷書店 1954 表紙=Kaiju Gojira Shigeru Kayama 1954 Iwaya Shoten cover @原作
@@ -134,7 +143,9 @@
 366: 地球防衛軍 1957 ポスター=The Mysterians 1957 Japanese poster @地球防衛軍
 
 ## ゴジラのおじさん、ゴジラの香山という悩み
-369: 香山滋 山田鉀治 ゴジラ=Shigeru Kayama Godzilla nameplate @ゴジラのおじさん
+369: ゴジラ 香山滋 少年雑誌 絵物語=Godzilla Kayama boys magazine illustrated story @ゴジラのおじさん
+371: 香山滋 ゴジラ 自筆 イラスト 署名=Shigeru Kayama Godzilla drawing signature @愛着
+375: 香山滋集 魔境原人 ちくま文庫 表紙=Kayama Shigeru shu Makyo Genjin cover @秘境
 
 ## 『地球喪失』『臨海亭綺譚』
 382: 地球喪失 香山滋 表紙=Chikyu Soshitsu Shigeru Kayama book cover @地球喪失 + 臨海亭綺譚 香山滋 講談社 表紙=Rinkaitei Kitan Shigeru Kayama book cover @臨海亭綺譚
