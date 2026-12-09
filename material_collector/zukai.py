@@ -47,31 +47,53 @@ COLORS = {
     "白": "FFFFFF", "黄": "FFE14D", "赤": "FF4D4D", "青": "4D9BFF", "水色": "4FE0E6", "ピンク": "FF8FB8",
     "緑": "5FD86C", "オレンジ": "FFA53D", "紫": "B98CFF", "黒": "1A1A1A", "紺": "1F2E5C", "灰": "9A9A9A",
 }
-ARROWS = "→←↑↓↔↗↘↙↖"
-KINDS = ("絵", "文字", "矢印", "枠", "消す")
+ARROWS = "→←↑↓↔↗↘↙↖↷↶"
+# 文字を書く種類(「」の中が文字)。絵・矢印・枠・丸・線・消す は「」なし(矢印は「」でラベルを付けられる)
+TEXT_KINDS = ("見出し", "吹き出し", "文字", "注")
+KINDS = TEXT_KINDS + ("絵", "写真", "矢印", "枠", "丸", "線", "消す")
 BACKGROUND_PREFIX = "図解の背景"
+UNDERLAY_PREFIX = "下地"
 
 
 def is_background(ja: str) -> bool:
     return ja.replace(" ", "").startswith(BACKGROUND_PREFIX)
 
 
+def is_underlay(ja: str) -> bool:
+    """「下地 牛 牧場」: 図解の下に敷く写真。保存するときに灰色っぽく薄めて、ざらつきを足す(デルタのゆっくり科学 風)。"""
+    return ja.strip().startswith(UNDERLAY_PREFIX)
+
+
+def _color(name: str) -> str:
+    if name not in COLORS:
+        raise ValueError(f"色「{name}」が分かりません(使える色: {' '.join(COLORS)})")
+    return name
+
+
 def _option(token: str, spec: dict) -> bool:
     """token が位置・大きさ・色などの指定なら spec に入れて True。"""
     if token in POSITIONS:
         spec["pos"] = list(POSITIONS[token])
+        spec["posSet"] = True
     elif token in SIZES:
         spec["size"] = token
     elif token in COLORS:
         spec["color"] = token
+    elif token in ("左揃え", "右揃え"):
+        spec["align"] = "left" if token == "左揃え" else "right"
+    elif token in ("縦", "横"):
+        spec["vertical"] = token == "縦"
+    elif token == "キラキラ":
+        spec["sparkle"] = True
     elif m := re.fullmatch(r"位置[=＝](\d+(?:\.\d+)?)[,，、](\d+(?:\.\d+)?)", token):
         spec["pos"] = [float(m.group(1)), float(m.group(2))]
-    elif m := re.fullmatch(r"箱[=＝](\S+)", token):
-        if m.group(1) not in COLORS:
-            raise ValueError(f"箱の色「{m.group(1)}」が分かりません(使える色: {' '.join(COLORS)})")
-        spec["box"] = m.group(1)
-    elif m := re.fullmatch(r"(幅|高さ)[=＝](\d+(?:\.\d+)?)", token):
-        spec["w" if m.group(1) == "幅" else "h"] = float(m.group(2))
+        spec["posSet"] = True
+    elif m := re.fullmatch(r"(箱|光|色|強調)[=＝](\S+)", token):
+        spec[{"箱": "box", "光": "glow", "色": "tint", "強調": "emph"}[m.group(1)]] = _color(m.group(2))
+    elif m := re.fullmatch(r"しっぽ[=＝](上|下|左|右|なし)", token):
+        spec["tail"] = m.group(1)
+    elif m := re.fullmatch(r"(幅|高さ|長さ)[=＝](\d+(?:\.\d+)?)", token):
+        spec[{"幅": "w", "高さ": "h", "長さ": "len"}[m.group(1)]] = float(m.group(2))
     elif m := re.fullmatch(r"回転[=＝](-?\d+(?:\.\d+)?)", token):
         spec["rot"] = float(m.group(1))
     else:
@@ -87,25 +109,43 @@ def parse_overlay(at: int, body: str) -> dict:
     spec: dict = {"at": at, "pos": list(POSITIONS["中央"]), "size": "中", "color": "", "trigger": None}
     if has_at:
         spec["trigger"] = "/".join(t.strip() for t in trigger.split("/") if t.strip()) or "-"
-    kind = next((k for k in KINDS if text.startswith(k)), None)
+    kind = next((k for k in sorted(KINDS, key=len, reverse=True) if text.startswith(k)), None)
     if not kind:
-        raise ValueError(f"「~{at}:」の種類が分かりません(絵・文字・矢印・枠・消す のどれかで始める): {raw!r}")
+        raise ValueError(f"「~{at}:」の種類が分かりません({'・'.join(KINDS)} のどれかで始める): {raw!r}")
     spec["kind"] = kind
     rest = text[len(kind):].strip()
-    if kind == "文字":
-        m = re.match(r"[「『](.*?)[」』](.*)$", rest)
+    if kind in TEXT_KINDS:
+        # 「」の中の『』はそのまま(いちばん後ろの」までが文字)
+        m = re.match(r"「(.*)」(.*)$", rest) or re.match(r"『(.*)』(.*)$", rest)
         if not m or not m.group(1):
-            raise ValueError(f"「~{at}: 文字」は 文字「〜」 の形で書いてください: {raw!r}")
+            raise ValueError(f"「~{at}: {kind}」は {kind}「〜」 の形で書いてください: {raw!r}")
         spec["text"] = m.group(1).replace("\\n", "\n")
         rest = m.group(2)
-    elif kind == "矢印":
+        if kind == "注":
+            spec.update(pos=[97, 96], align="right", size="小")
+        elif kind == "見出し":
+            spec["pos"] = [50, 0]
+        elif kind == "吹き出し":
+            spec["tail"] = "上"
+    elif kind == "写真":
+        # 区切りの写真を、カードにして左(か右)に置く。後ろは同じ写真をぼかして薄めたものになる
+        spec["pos"] = list(POSITIONS["左"])
+    if kind == "矢印":
         m = re.match(rf"([✕×xX○〇]?)\s*([{ARROWS}])(.*)$", rest)
         if not m:
-            raise ValueError(f"「~{at}: 矢印」の向き(→ ← ↑ ↓ ↔ など)がありません: {raw!r}")
+            raise ValueError(f"「~{at}: 矢印」の向き(→ ← ↑ ↓ ↔ ↷ など)がありません: {raw!r}")
         spec["mark"] = {"×": "✕", "x": "✕", "X": "✕", "〇": "○"}.get(m.group(1), m.group(1))
         spec["dir"] = m.group(2)
         rest = m.group(3)
+        label = re.search(r"「(.*)」", rest)
+        if label:
+            spec["label"] = label.group(1).replace("\\n", "\n")
+            rest = rest[:label.start()] + rest[label.end():]
     tokens = rest.split()
+    if kind == "消す":
+        # 「消す」だけなら見出しのほかを全部、「消す 吹き出し 矢印」ならその種類だけ消す
+        spec["targets"] = [t for t in tokens if t in KINDS]
+        tokens = [t for t in tokens if t not in KINDS]
     opts: list[str] = []
     while tokens and _option(tokens[-1], spec):
         opts.insert(0, tokens.pop())
@@ -116,11 +156,22 @@ def parse_overlay(at: int, body: str) -> dict:
         spec["words"] = " ".join(tokens)
     elif tokens:
         raise ValueError(f"「~{at}: {kind}」の「{' '.join(tokens)}」が分かりません(位置・大きさ・色などを書く): {raw!r}")
-    if kind != "文字":
-        spec["src"] = (kind + " " + ((spec.get("mark", "") + spec["dir"] + " ") if kind == "矢印" else "") + spec["opts"]).strip()
+    if kind in TEXT_KINDS:
+        src = f"{kind}「{spec['text']}」 {spec['opts']}"
+    elif kind == "矢印":
+        src = f"矢印 {spec['mark']}{spec['dir']} " + (f"「{spec['label']}」 " if spec.get("label") else "") + spec["opts"]
+    elif kind == "消す":
+        src = " ".join(["消す"] + spec["targets"])
     else:
-        spec["src"] = f"文字「{spec['text']}」 {spec['opts']}".strip().replace("\n", "\\n")
+        src = f"{kind} {spec['opts']}"
+    spec["src"] = src.strip().replace("\n", "\\n")
+    spec.pop("posSet", None)
     return spec
+
+
+def overlay_text(table_text: str) -> str:
+    """区切り表の図解に出てくる文字(HTMLに入れる字体を、使う文字だけにするため)。"""
+    return "".join(re.findall(r"「(.*)」", "\n".join(l for l in table_text.splitlines() if l.strip()[:1] in "~～〜")))
 
 
 # ---------- 図解の背景を作る ----------
@@ -148,6 +199,12 @@ def make_background(kind: str):
         n = 0.55 * noise(40, 6) + 0.3 * noise(8, 1.5) + 0.15 * rng.random((h, w)).astype("float32")
         img = base * (0.82 + 0.3 * n[..., None])
         img = img * (0.62 + 0.38 * vignette)
+    elif kind in ("灰", "グレー", "コンクリート"):
+        # デルタのゆっくり科学 のような、青みのある灰色のざらついた壁
+        base = np.array([132, 146, 146], dtype="float32")
+        n = 0.5 * noise(90, 18) + 0.3 * noise(14, 2) + 0.2 * rng.random((h, w)).astype("float32")
+        img = base * (0.72 + 0.45 * n[..., None])
+        img = img * (0.7 + 0.3 * vignette)
     elif kind == "宇宙":
         base = np.array([8, 10, 28], dtype="float32")
         neb = noise(120, 20)
@@ -165,8 +222,30 @@ def make_background(kind: str):
         base = np.array([238, 236, 230], dtype="float32")
         img = base * (0.95 + 0.06 * noise(30, 6)[..., None])
     else:
-        raise ValueError(f"図解の背景「{kind}」は作れません(古紙・宇宙・黒板・紺・白)")
+        raise ValueError(f"図解の背景「{kind}」は作れません(灰・古紙・宇宙・黒板・紺・白)")
     return Image.fromarray(np.clip(img, 0, 255).astype("uint8"), "RGB")
+
+
+def mute_photo(img):
+    """図解の下に敷く写真(「下地 〇〇」)を、図解の文字が読みやすいように灰色っぽく薄め、ざらつきを足す。
+    画像の枠(横:縦 = 1.6)いっぱいになるように、まん中で切り取る。"""
+    import numpy as np
+    from PIL import Image, ImageEnhance, ImageOps
+
+    w, h = BG_SIZE
+    img = ImageOps.fit(img.convert("RGB"), (w, h), Image.LANCZOS)
+    gray = ImageOps.grayscale(img).convert("RGB")
+    img = Image.blend(img, gray, 0.75)
+    img = ImageEnhance.Contrast(img).enhance(0.55)
+    arr = np.asarray(img, dtype="float32")
+    tint = np.array([118, 132, 132], dtype="float32")
+    arr = arr * 0.55 + tint * 0.45
+    rng = np.random.default_rng(3)
+    arr += rng.normal(0, 9, (h, w, 1)).astype("float32")
+    yy, xx = np.mgrid[0:h, 0:w]
+    vignette = np.clip(1 - 0.35 * (((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2), 0, 1)[..., None]
+    arr = arr * (0.8 + 0.2 * vignette)
+    return Image.fromarray(np.clip(arr, 0, 255).astype("uint8"), "RGB")
 
 
 def cmd_backgrounds(table: Path, work: Path) -> int:
@@ -178,7 +257,7 @@ def cmd_backgrounds(table: Path, work: Path) -> int:
     for row in numbered_keywords(table.read_text(encoding="utf-8")):
         if not is_background(row["ja"]):
             continue
-        kind = row["ja"].replace(" ", "")[len(BACKGROUND_PREFIX):] or "古紙"
+        kind = row["ja"].replace(" ", "")[len(BACKGROUND_PREFIX):] or "灰"
         path = out / f"{row['no']:03d}_{safe_name(row['ja'])}.png"
         for old in out.glob(f"{row['no']:03d}_*"):
             old.unlink()

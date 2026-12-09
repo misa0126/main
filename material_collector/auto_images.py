@@ -35,7 +35,7 @@ import requests
 from PIL import Image, ImageDraw, ImageFont
 
 from .html_sheet import parse_scene_table
-from .zukai import is_background
+from .zukai import UNDERLAY_PREFIX, is_background, is_underlay, mute_photo
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 PER_KEYWORD = 8
@@ -114,7 +114,8 @@ def cmd_candidates(table: Path, work: Path) -> int:
             # 図解の背景は検索せず、「python -m material_collector.zukai 背景」で作る
             data[key] = {**row, "cands": []}
             continue
-        cands = search_yahoo(session, row["ja"])
+        query = row["ja"].strip()[len(UNDERLAY_PREFIX):].strip() if is_underlay(row["ja"]) else row["ja"]
+        cands = search_yahoo(session, query)
         if len(cands) < 4 and row["en"]:
             cands += search_yahoo(session, row["en"])
         data[key] = {**row, "cands": cands[:PER_KEYWORD]}
@@ -283,6 +284,8 @@ def cmd_fetch(work: Path) -> int:
         if trim:
             img = trim_border(img)
         img.thumbnail((MAX_SIDE, MAX_SIDE))
+        if is_underlay(item["ja"]):
+            img = mute_photo(img)  # 図解の下に敷く写真は、灰色っぽく薄めてざらつきを足す
         if img.mode != "RGBA" and ("いらすとや" in item["ja"] or item.get("overlay")):
             img = white_to_alpha(img)  # いらすとやは背景を透明にする(ユーザーの希望)
         if img.mode == "RGBA":

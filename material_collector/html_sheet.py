@@ -18,7 +18,7 @@ from pathlib import Path
 
 from .preset_keywords import parse_keyword_items
 from .viewer import SPEAKER_PATTERN
-from .zukai import parse_overlay
+from .zukai import overlay_text, parse_overlay
 
 TEMPLATE_PATH = Path(__file__).with_name("html_sheet_template.html")
 START_PATTERN = re.compile(r"^\s*(\d+)\s*[:：]\s*(.*)$")
@@ -328,9 +328,40 @@ def build_sheet(
                 raise ValueError(f"読みの直し表の {start} 行目はセリフの途中です。セリフの1行目の番号で書いてください。")
             readings[str(u)] = reading
         data["readings"] = readings
+    if any(seg.get("shapes") or any("ov" in img for img in seg["images"]) for seg in segments):
+        # 図解の文字の字体(M PLUS Rounded 1c Black)。使う文字だけを抜き出して入れる
+        data["zkFont"] = font_subset(overlay_text(table_text))
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
     return template.replace("__TITLE__", title).replace("/*__DATA__*/null", payload)
+
+
+ZUKAI_FONT = Path(__file__).with_name("zukai_assets") / "MPLUSRounded1c-Black.ttf"
+# 図解の文字に使う字体に、いつも入れておく文字(かな・英数字・記号)
+_BASE_CHARS = "".join(chr(c) for c in list(range(0x20, 0x7F)) + list(range(0x3041, 0x3097)) + list(range(0x30A1, 0x30FD)))
+_BASE_CHARS += "、。・ー〜！？（）「」『』【】％※→←↑↓…０１２３４５６７８９＋－×÷＝"
+
+
+def font_subset(text: str) -> str | None:
+    """図解の字体から、text に出てくる文字だけを抜き出した字体(data URL)。字体の仕組みがなければ None(ふつうの字体で書く)。"""
+    try:
+        from fontTools import subset
+    except ImportError:
+        return None
+    if not ZUKAI_FONT.exists():
+        return None
+    import io
+
+    options = subset.Options()
+    options.layout_features = ["*"]
+    options.name_IDs = ["*"]
+    font = subset.load_font(str(ZUKAI_FONT), options)
+    sub = subset.Subsetter(options)
+    sub.populate(text=text + _BASE_CHARS)
+    sub.subset(font)
+    out = io.BytesIO()
+    font.save(out)
+    return "data:font/ttf;base64," + base64.b64encode(out.getvalue()).decode()
 
 
 def load_images(folder: Path) -> dict[int, str]:

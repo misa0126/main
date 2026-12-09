@@ -32,6 +32,23 @@ class OverlayTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_overlay(1, "文字「あ」 どこか")
 
+    def test_new_kinds(self):
+        o = parse_overlay(1, "見出し「『地球が丸い証拠』を載せた教科書」 @教科書")
+        self.assertEqual((o["kind"], o["text"], o["pos"]), ("見出し", "『地球が丸い証拠』を載せた教科書", [50, 0]))
+        o = parse_overlay(1, "吹き出し「普段接しない\\n物質なら」 位置=70,80 しっぽ=左")
+        self.assertEqual((o["kind"], o["tail"], o["text"]), ("吹き出し", "左", "普段接しない\n物質なら"))
+        o = parse_overlay(1, "注「※複数の論文」")
+        self.assertEqual((o["align"], o["size"]), ("right", "小"))
+        o = parse_overlay(1, "矢印 ↓ 位置=63,56 小 「日本では」")
+        self.assertEqual((o["dir"], o["label"], o["size"]), ("↓", "日本では", "小"))
+        o = parse_overlay(1, "絵 牛 シルエット=cow 左 光=黄 色=紫 キラキラ")
+        self.assertEqual((o["glow"], o["tint"], o["sparkle"], o["words"]), ("黄", "紫", True, "牛 シルエット=cow"))
+        self.assertEqual(parse_overlay(1, "消す 吹き出し 文字")["targets"], ["吹き出し", "文字"])
+        self.assertEqual(parse_overlay(1, "写真 右")["pos"], [78, 52])
+        self.assertTrue(parse_overlay(1, "線 縦 長さ=60")["vertical"])
+        with self.assertRaises(ValueError):
+            parse_overlay(1, "絵 牛 色=金")
+
     def test_pictures_are_numbered_but_not_grouped(self):
         segs = parse_scene_table(TABLE)
         self.assertEqual([k.ja for k in segs[0]["keywords"]], ["図解の背景 古紙", "帆船 シルエット", "地球 アイコン"])
@@ -49,6 +66,7 @@ class OverlayTest(unittest.TestCase):
         html = build_sheet(SCRIPT, TABLE, "テスト")
         self.assertIn('"ov": {', html)
         self.assertIn('"shapes": [', html)
+        self.assertIn('"zkFont": "data:font/ttf;base64,', html)
         images = check(SCRIPT, TABLE)
         self.assertEqual(sorted(i["no"] for i in images if isinstance(i["no"], int)), [1, 2, 3, 4])
         self.assertFalse([i for i in images if i["warnings"]])

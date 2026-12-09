@@ -12,3 +12,4 @@ pyclipper
 Shapely
 PyYAML
 six
+fonttools>=4.40
