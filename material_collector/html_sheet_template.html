@@ -106,7 +106,7 @@ body.editing .seg { border-color: var(--accent); }
 .zk > .zkempty { position: absolute; inset: 0; display: grid; place-items: center; color: #ddd; font-size: 12px; }
 .zk > .zkel { position: absolute; transform: translate(-50%, -50%); max-width: none; }
 .zk > .zktext { position: absolute; transform: translate(-50%, -50%); font-weight: bold; white-space: pre; text-align: center; line-height: 1.2;
-  font-family: "Yu Gothic UI", "Meiryo", sans-serif; -webkit-text-stroke: 0.18cqw #000; paint-order: stroke fill; text-shadow: 0 0 0.4cqw #000; }
+  font-family: "BIZ UDPGothic", "BIZ UDPゴシック", "Yu Gothic UI", "Meiryo", sans-serif; paint-order: stroke fill; }
 .zk > .zkmiss { position: absolute; transform: translate(-50%, -50%); background: rgb(255 255 255 / .75); color: #333; font-size: 11px; padding: 2px 6px; border-radius: 4px; border: 1px dashed #333; }
 @media (max-width: 860px) {
   .seg { grid-template-columns: 1fr; }
@@ -169,6 +169,10 @@ Claude に画像を選んで保存してもらったときは、右上の「<b>�
     <div class="row" style="margin-top:8px">
       <label><input type="checkbox" id="fadeOn"> 画像と名前にフェードイン・フェードアウトを付ける</label>
       <label>時間 <input type="number" id="fadeSec" step="0.1" min="0.1" max="5" style="width:60px">秒</label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <label>図解の文字のフォント <input type="text" id="zkFont" style="width:160px" placeholder="(空なら丸ゴシック)"></label>
+      <span style="font-size:12px;color:var(--muted)">(空のままなら、画像リストに入っている太い丸ゴシック(M PLUS Rounded 1c)。パソコンのフォント名を書くと、そのフォントで図解の文字を画像にします)</span>
     </div>
     <p style="margin:6px 0 0;font-size:12px;color:var(--muted)">X・Y は YMM4 と同じ数字(画面の真ん中が 0、Y はマイナスで上)。名前のテロップは字幕と同じフォントで、白文字に黒い縁取りで入ります。「縁の太さ(追加)」は、ふつうの縁取りの外側にさらに足す黒い縁の太さです(0で足さない)。名前は番号ごとの「名前テロップ」の欄で変えられます。どの画像も「最大の横幅・高さ」の枠に収まる大きさにそろえます。変えた数字はこのブラウザに覚えておきます。</p>
   </details>
@@ -938,11 +942,18 @@ const ZK_DIR = { "→": 0, "↘": 45, "↓": 90, "↙": 135, "←": 180, "↖": 
 const ZK_REMARK = "図解自動配置";
 const ZK_PREVIEW = { w: 1190, h: 745 };  // 画像の枠(画面の横62%・縦69%)
 const ZK_FONT = DATA.zkFont ? "ZKFont" : null;
+const ZK_FONT_DEFAULT = "";
 const zkFontReady = (async () => {
   if (!DATA.zkFont) return;
   try { const f = new FontFace("ZKFont", `url(${DATA.zkFont})`); await f.load(); document.fonts.add(f); } catch (e) {}
 })();
-const zkFamily = () => (ZK_FONT ? '"ZKFont", ' : "") + '"Yu Gothic UI", "Meiryo", sans-serif';
+// 図解の文字の字体: ダイアログで名前を書いたらそれ、なければ画像リストに入れた丸ゴシック
+const zkFamily = () => {
+  const own = (document.getElementById("zkFont") || {}).value;
+  return (own && own.trim() ? `"${own.trim()}", ` : "") + (ZK_FONT ? '"ZKFont", ' : "") + '"Yu Gothic UI", "Meiryo", sans-serif';
+};
+// 色の明るさ(0〜1)。暗い文字には白い影(縁)、明るい文字には黒い影を付ける(2026年12月8日「文字の色が背景と同化してみずらい」)
+const zkLight = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; };
 // 区切りの図解を、出す順(行・区切り表の順)に並べる。絵は貼った画像を使うので img を付ける
 function segOverlays(seg) {
   const base = seg.images.find(x => !x.ov);
@@ -1001,7 +1012,7 @@ function zkTextBlock(text, px, color, emph, align) {
       for (const r of l.runs) {
         c.font = `900 ${r.px}px ${zkFamily()}`; c.fillStyle = r.color; c.textBaseline = "alphabetic";
         if (shadow) {
-          c.save(); c.shadowColor = "rgba(0,0,0,0.9)"; c.shadowBlur = px * 0.22; c.shadowOffsetX = px * 0.04; c.shadowOffsetY = px * 0.06;
+          c.save(); c.shadowColor = zkLight(r.color) < 0.45 ? "rgba(255,255,255,0.95)" : "rgba(0,0,0,0.9)"; c.shadowBlur = px * 0.22; c.shadowOffsetX = px * 0.04; c.shadowOffsetY = px * 0.06;
           c.fillText(r.t, x, base); c.fillText(r.t, x, base); c.restore();
         }
         c.fillText(r.t, x, base);
@@ -1603,7 +1614,7 @@ async function placeIntoYmm4(pickedFile) {
   if (showZipButton) showZipButton();
 }
 // 画像の位置と大きさ(このブラウザに覚えておく)
-const LAYOUT_DEFAULT = { x: 0, y: -166, fitW: 62, fitH: 69, capSize: 52, capX: 0, capY: 190, capBorder: 4, capOn: true, fadeOn: true, fadeSec: 0.2 };
+const LAYOUT_DEFAULT = { x: 0, y: -166, fitW: 62, fitH: 69, capSize: 52, capX: 0, capY: 190, capBorder: 4, capOn: true, fadeOn: true, fadeSec: 0.2, zkFont: ZK_FONT_DEFAULT };
 const LAYOUT_FIELDS = { x: "posX", y: "posY", fitW: "fitW", fitH: "fitH", capSize: "capSize", capX: "capX", capY: "capY", capBorder: "capBorder", fadeSec: "fadeSec" };
 function readLayout() {
   const L = {};
@@ -1617,10 +1628,12 @@ function readLayout() {
   L.capOn = document.getElementById("capOn").checked;
   L.fadeSec = Math.min(Math.max(L.fadeSec, 0.1), 5);
   L.fadeOn = document.getElementById("fadeOn").checked;
+  L.zkFont = document.getElementById("zkFont").value.trim() || ZK_FONT_DEFAULT;
   return L;
 }
 function showLayout(L) {
   for (const [k, id] of Object.entries(LAYOUT_FIELDS)) document.getElementById(id).value = L[k];
+  document.getElementById("zkFont").value = L.zkFont || ZK_FONT_DEFAULT;
   document.getElementById("capOn").checked = L.capOn !== false;
   document.getElementById("fadeOn").checked = L.fadeOn !== false;
   document.getElementById("sumX").textContent = L.x; document.getElementById("sumY").textContent = L.y;
@@ -1637,7 +1650,7 @@ function showLayout(L) {
     localStorage.setItem("ymm4-capon-reset", "1");
   } catch (e) {}
   showLayout(Object.assign({}, LAYOUT_DEFAULT, saved));
-  for (const id of [...Object.values(LAYOUT_FIELDS), "capOn", "fadeOn"]) document.getElementById(id).addEventListener("change", () => {
+  for (const id of [...Object.values(LAYOUT_FIELDS), "capOn", "fadeOn", "zkFont"]) document.getElementById(id).addEventListener("change", () => {
     const L = readLayout(); showLayout(L);
     try { localStorage.setItem("ymm4-layout", JSON.stringify(L)); } catch (e) {}
   });

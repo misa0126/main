@@ -29,6 +29,12 @@
 
 図解の背景を作る(区切り表で「図解の背景 古紙」「図解の背景 宇宙」「図解の背景 黒板」「図解の背景 紺」の番号に):
     python -m material_collector.zukai 背景 scripts/<名前>_scenes.txt <作業フォルダ>
+
+絵(アイコン)を、下に敷く画像の上で見えるようにする(fetch のあとに。直す前の画像は 作業フォルダ/絵の色前/):
+    python -m material_collector.zukai 絵の色 scripts/<名前>_scenes.txt <作業フォルダ>
+  ユーザーの希望(2026年12月8日、ゼンメルワイスで「イラストが背景と同化してる」「イラストも見やすいように背景の色を気を付けて」)。
+  黒いシルエットが紺・黒板・宇宙など暗い所に重なるときは白に(白いアイコンが明るい所に重なるときは黒に)変え、
+  まわりにアイコンと反対の色のふち(白か黒)を付ける。赤・青など色の付いた所は変えない。
 """
 
 from __future__ import annotations
@@ -268,13 +274,116 @@ def cmd_backgrounds(table: Path, work: Path) -> int:
     return 0
 
 
+# ---------- 絵(アイコン)を背景の上で見えるようにする ----------
+
+PIC_SIZE = {"特大": (0.66, 0.7), "大": (0.5, 0.5), "中": (0.38, 0.4), "小": (0.25, 0.3)}  # 画像リストの ZK_PIC と同じ(高さ・横幅)
+
+
+def _luma(rgb):
+    return rgb[..., 0] * 0.299 + rgb[..., 1] * 0.587 + rgb[..., 2] * 0.114
+
+
+def readable_icon(icon, base, pos, size: str):
+    """icon(RGBA)を、base(下に敷く画像。なければ None)の pos(%)の所に重ねても見えるように直す。(直した画像, 説明) を返す。"""
+    import numpy as np
+    from PIL import Image, ImageFilter
+
+    icon = icon.convert("RGBA")
+    a = np.asarray(icon, dtype="float32")
+    alpha = a[..., 3] / 255.0
+    if alpha.sum() < 1:
+        return icon, ""
+    rgb = a[..., :3]
+    lum = _luma(rgb)
+    icon_lum = float((lum * alpha).sum() / alpha.sum())
+    bg_lum = 128.0
+    if base is not None:
+        b = np.asarray(base.convert("RGB"), dtype="float32")
+        bh, bw = b.shape[:2]
+        # 画像の枠(1600×1000 の形)に収めたときの場所。下に敷く画像は枠に contain で入る
+        fh, fw = PIC_SIZE.get(size, PIC_SIZE["中"])
+        cx, cy, hw, hh = pos[0] / 100 * bw, pos[1] / 100 * bh, fw * bw / 2, fh * bh / 2
+        x0, x1 = int(max(0, cx - hw)), int(min(bw, cx + hw))
+        y0, y1 = int(max(0, cy - hh)), int(min(bh, cy + hh))
+        if x1 > x0 and y1 > y0:
+            bg_lum = float(_luma(b[y0:y1, x0:x1]).mean())
+    sat = rgb.max(-1) - rgb.min(-1)
+    gray = sat < 60  # 色の付いていない所(黒・白・灰)
+    note = []
+    if icon_lum < 110 and bg_lum < 120:
+        rgb = np.where(gray[..., None], 255 - rgb, rgb)
+        note.append("黒→白")
+    elif icon_lum > 160 and bg_lum > 150:
+        rgb = np.where(gray[..., None], 255 - rgb, rgb)
+        note.append("白→黒")
+    out_lum = float((_luma(rgb) * alpha).sum() / alpha.sum())
+    edge = (20, 20, 20) if out_lum > 128 else (255, 255, 255)
+    img = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), a[..., 3]]).astype("uint8"), "RGBA")
+    # まわりにふちを付ける(アイコンと反対の色)
+    t = max(3, round(max(img.size) * 0.018))
+    pad = t + 2
+    big = Image.new("RGBA", (img.width + pad * 2, img.height + pad * 2), (0, 0, 0, 0))
+    big.paste(img, (pad, pad))
+    ring = big.getchannel("A").point(lambda v: 255 if v > 40 else 0).filter(ImageFilter.MaxFilter(t * 2 + 1)).filter(ImageFilter.GaussianBlur(0.8))
+    out = Image.new("RGBA", big.size, edge + (0,))
+    out.putalpha(ring)
+    out.alpha_composite(big)
+    note.append("白いふち" if edge[0] == 255 else "黒いふち")
+    return out, "・".join(note) + f"(アイコンの明るさ{icon_lum:.0f}、背景{bg_lum:.0f})"
+
+
+def cmd_icon_colors(table: Path, work: Path) -> int:
+    from PIL import Image
+
+    from .html_sheet import parse_scene_table
+
+    folder = work / "選んだ画像"
+    backup = work / "絵の色前"
+    files = {int(p.name[:3]): p for p in folder.glob("[0-9][0-9][0-9]_*") if p.name[:3].isdigit()}
+    no, fixed = 0, 0
+    for seg in parse_scene_table(table.read_text(encoding="utf-8")):
+        nos = []
+        for ov in seg["overlay"]:
+            no += 1
+            nos.append((no, ov))
+        base_no = next((n for n, ov in nos if not ov), None)
+        base = None
+        if base_no in files:
+            base = Image.open(files[base_no])
+            base.load()
+        for n, ov in nos:
+            if not ov or n not in files:
+                continue
+            path = files[n]
+            backup.mkdir(parents=True, exist_ok=True)
+            src = backup / path.name
+            if not src.exists():
+                src.write_bytes(path.read_bytes())
+            icon = Image.open(src)
+            icon.load()
+            out, note = readable_icon(icon, base, ov.get("pos", [50, 50]), ov.get("size", "中"))
+            out_path = path.with_suffix(".png")
+            out.save(out_path)
+            if out_path != path:
+                path.unlink()
+            fixed += 1
+            print(f"{n:03d} {note}")
+    print(f"絵を {fixed} 枚直しました(直す前: {backup})")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="図解の背景を作る")
+    parser = argparse.ArgumentParser(description="図解の背景を作る・絵を見やすくする")
     sub = parser.add_subparsers(dest="cmd", required=True)
     bg = sub.add_parser("背景", help="区切り表の「図解の背景 〇〇」の番号に、背景の画像を作る")
     bg.add_argument("table", type=Path)
     bg.add_argument("work", type=Path)
+    ic = sub.add_parser("絵の色", help="図解の絵を、下に敷く画像の上で見えるように(暗い所の黒いアイコンは白に)し、ふちを付ける")
+    ic.add_argument("table", type=Path)
+    ic.add_argument("work", type=Path)
     args = parser.parse_args(argv)
+    if args.cmd == "絵の色":
+        return cmd_icon_colors(args.table, args.work)
     return cmd_backgrounds(args.table, args.work)
 
 

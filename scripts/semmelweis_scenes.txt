@@ -1,0 +1,238 @@
+# 「手洗いで命を救ったのに認められなかった医者 ゼンメルワイス」の解説台本(semmelweis.txt)の区切りと画像(2026年12月8日)
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
+#   ~行: 図解(絵・文字・矢印・枠・消す)。書き方は material_collector/zukai.py の先頭
+#   ・開始行は、台本の空行を除いた行番号(「」の中で改行した続きの行も1行と数える)
+# 決め方:
+#   ・ゼンメルワイスの生涯を追いつつ「証拠があるのに、なぜ受け入れられないのか」を考える回なので、図解入りにした
+#     (人物の生涯解説ではない回は図解入り。ユーザーの希望。2026年12月7日)
+#   ・数字の比べ(二つの産科、手洗いの前と後、今の手洗いの守られ方)と二つのチームの比べは図を自作した(「図 〜 自作」。scripts/semmelweis_figs.py)
+#   ・ゼンメルワイス本人の写真・肖像は番号ごとに別のものを当てる。映画・ドラマの場面は使わない
+#   ・いらすとやは使わない
+# 人の写真・肖像画には「|名前」を付けている(主人公には付けない)
+
+## つかみ：手洗いは何秒？
+1: 図解の背景 紺=自作 @-
+~1: 絵 手洗い シルエット アイコン=hand washing silhouette icon 中央 大 @手を洗う
+~3: 文字「5秒？」 右上 黄 大 @5秒
+~6: 文字「手を洗えば命が助かる」 下 黄 箱=紺 @手を洗えば命が助かる
+
+## ウィーン総合病院の二つの産科
+9: ウィーン総合病院 18世紀 版画=Vienna General Hospital Allgemeines Krankenhaus 1784 engraving @ウィーン
+~11: 文字「医者の産科\n98.4人」 位置=27,30 大 箱=紺 @医者の産科
+~12: 文字「助産師の産科\n36.2人」 位置=73,30 大 箱=紺 @助産師の産科
+~12: 文字「約3倍」 位置=50,58 赤 特大 箱=白 @3倍
+~16: 文字「12.7人まで減った」 下 黄 大 箱=紺 @12.7人
+
+## イグナーツ・ゼンメルワイス
+23: ゼンメルワイス 肖像 写真=Ignaz Semmelweis portrait photograph 1857 @ゼンメルワイス
+
+## 第一産科と第二産科
+29: ウィーン総合病院 中庭 古写真=Vienna Allgemeines Krankenhaus courtyard old photograph 19th century @職場/産科
+31: 図解の背景 黒板=自作 @第一産科
+~31: 文字「第一産科」 位置=27,22 大 黄 @第一産科
+~31: 文字「第二産科」 位置=73,22 大 黄 @第二産科
+~34: 絵 医者 シルエット アイコン=doctor silhouette icon 位置=27,58 @医者
+~34: 絵 助産師 シルエット アイコン=nurse midwife silhouette icon 位置=73,58 @助産師
+~35: 矢印 ↔ 位置=50,58 白 @交互
+~37: 文字「くじ引きと同じ」 下 黄 箱=紺 @くじ引き
+
+## 産褥熱
+43: 19世紀 産院 病室 版画 lying-in hospital=19th century lying-in hospital ward engraving @産褥熱
+
+## 悪い空気の説
+48: コレラ 瘴気 1831 Seymour=cholera miasma 1831 caricature Robert Seymour @大気
+
+## 死者の数を表にまとめる
+56: 図 二つの産科の死者 自作=two clinics mortality chart @表
+
+## 原因を一つずつ消していく
+59: 図解の背景 古紙=自作 @原因
+~60: 文字「混雑？」 位置=35,40 特大 黒 @混雑
+~61: 文字「✕」 位置=68,40 赤 特大 @混んでいた
+~61: 文字「混んでいたのは第二産科」 下 紺 @第二産科
+
+## 司祭の鈴
+63: Viaticum procession priest bell painting=viaticum priest bell sick call 19th century painting @司祭の鈴
+~68: 文字「死亡率は変わらなかった」 下 黄 大 箱=紺 @変わらなかった
+
+## 道端で産んだ女性たち
+73: 図解の背景 宇宙=自作 @道端
+~73: 絵 妊婦 シルエット アイコン=pregnant woman silhouette icon 左 大 @道端で産んでしまった女性
+~74: 文字「清潔とは言えない場所」 右上 @清潔とは言えない
+~75: 文字「産褥熱に\nかかりにくい」 右 黄 大 箱=紺 @かかりにくかった
+
+## 解剖室
+77: Leichenöffnung 19. Jahrhundert Wien Pathologie=19th century autopsy room pathology Vienna @部屋
+81: ロキタンスキー 病理学者 肖像=Carl von Rokitansky portrait|ロキタンスキー @ロキタンスキー
+83: 19世紀 解剖 講義 医学生 写真=19th century anatomy dissection lecture medical students photograph @医学生
+
+## コレチカの死
+86: ゼンメルワイス 肖像 リトグラフ=Ignaz Semmelweis lithograph 1860 portrait @ゼンメルワイス
+89: Jakob Kolletschka Gerichtsmediziner=Jakob Kolletschka portrait|ヤーコプ・コレチカ @コレチカ
+~90: 絵 メス シルエット アイコン=scalpel silhouette icon 右下 @メス
+
+## 医者の手が運んでいた
+94: 図解の背景 古紙=自作 @ゼンメルワイス
+~95: 文字「コレチカ」 位置=16,22 黒 @コレチカ
+~95: 文字「産婦たち」 位置=84,22 黒 @産婦たち
+~96: 矢印 ↔ 位置=50,22 赤 @同じ病気
+~96: 文字「同じ病気」 位置=50,38 赤 @同じ病気
+~99: 文字「解剖室」 位置=16,68 箱=紺 @解剖室
+~99: 矢印 → 位置=50,68 赤 大 @そのまま
+~99: 文字「産婦を診察」 位置=82,68 箱=紺 @産婦を診察
+~106: 消す
+~106: 絵 手 シルエット アイコン=hand palm silhouette icon 左 大 @ゼンメルワイスの結論
+~107: 文字「遺体の粒子」 右上 赤 大 @遺体の粒子
+~108: 文字「道端で産んだ女性\n＝ 無事」 右 黄 箱=紺 @道端で産んだ女性
+
+## 細菌は知らなかった
+113: 図解の背景 紺=自作 @細菌
+~113: 絵 細菌 アイコン=bacteria germ icon 左 大 @細菌
+~113: 文字「✕」 左 赤 特大 @知らない
+~115: 文字「腐った生き物から出る物質」 右上 黄 @腐った生き物
+~116: 絵 鼻 におい アイコン=nose smell icon 右 @臭い
+
+## 塩素の手洗い
+118: ゼンメルワイス 手洗い 絵画=Semmelweis hand washing chlorinated lime painting Robert Thom @臭い消し
+~122: 文字「石けん・お湯 → 爪 → 塩素」 下 黄 箱=紺 @石けん
+
+## 手洗いの結果
+126: 図 手洗いの前と後 自作=before and after handwashing chart @手洗いを始める前
+
+## 先にいた人たち
+133: アレクサンダー・ゴードン 産褥熱 論文 1795=Alexander Gordon Treatise on the Epidemic Puerperal Fever 1795 @最初ではない
+137: オリバー・ウェンデル・ホームズ 医師=Oliver Wendell Holmes Sr physician portrait|オリバー・ウェンデル・ホームズ @ホームズ
+139: ゼンメルワイス 写真 髭=Semmelweis photograph 1863 beard @ゼンメルワイス
+
+## 上司クラインの読み方
+141: Johann Klein Geburtshelfer Wien=Johann Klein obstetrician Vienna portrait|ヨハン・クライン @上司
+~146: 文字「流行の波が\nたまたま引いただけ」 下 黄 大 箱=紺 @たまたま
+
+## パリの医学誌
+150: Gazette médicale de Paris 1849=Gazette medicale de Paris journal @医学誌
+~153: 文字「別の事情かも」 下 黄 大 箱=紺 @退けた
+
+## 1848年の革命
+167: 1848年 ウィーン 革命 絵画=Vienna revolution 1848 barricades painting @1848年
+~168: 文字「ハンガリー人」 位置=22,82 箱=紺 @ハンガリー人
+~168: 文字「オーストリア人」 位置=78,82 箱=赤 @オーストリア人
+
+## 若い教授たちの味方
+177: ロキタンスキー 写真=Carl von Rokitansky photograph|ロキタンスキー @ロキタンスキー + Josef Škoda Arzt Porträt=Josef Skoda physician portrait|シュコダ @シュコダ + Ferdinand von Hebra Porträt=Ferdinand von Hebra dermatologist portrait|ヘブラ @ヘブラ
+
+## 任期は更新されず
+182: 図解の背景 古紙=自作 @任期
+~182: 文字「任期は更新されず」 中央 赤 特大 @更新されなかった
+~184: 文字「決めたのはクライン」 下 黒 大 @クライン
+185: Carl Braun von Fernwald Gynäkologe=Carl Braun von Fernwald obstetrician portrait|カール・ブラウン @カール・ブラウン
+190: 図解の背景 紺=自作 @22か月
+~190: 文字「22か月で入院 6495人」 上 大 @6495人
+~192: 文字「亡くなったのは142人」 中央 大 @142人
+~192: 文字「100人あたり 約2人」 下 黄 大 箱=紺 @100人あたり2人
+~194: 消す
+~194: 文字「手洗いをやめると\n死亡率が上がった」 中央 赤 特大 @死亡率が上がった
+
+## ウィーンでの講演
+198: ゼンメルワイス 肖像画 油彩=Semmelweis portrait painting @ゼンメルワイス
+201: シャーウィン・ヌーランド 外科医=Sherwin Nuland surgeon author|シャーウィン・ヌーランド @ヌーランド
+203: Pest Buda 19. század kőnyomat Lánchíd=Pest Buda 19th century lithograph Chain Bridge @ペスト
+
+## ペストでの日々
+206: Szent Rókus Kórház régi fotó=Szent Rokus hospital Budapest old photograph @聖ロフス病院
+207: Pesti Egyetem orvosi kar régi fotó=University of Pest medical faculty old photograph @ペスト大学
+208: Semmelweis Ignácné Weidenhoffer Mária=Semmelweis wife Maria Weidenhoffer|マリア @マリア
+
+## 主著『産褥熱の原因、概念、予防』
+213: Die Aetiologie der Begriff und die Prophylaxis des Kindbettfiebers 1861=Semmelweis Aetiologie Kindbettfieber 1861 title page @本にしていなかった
+~219: 文字「500ページ超」 右下 黄 大 箱=紺 @500ページ
+
+## スカンツォーニへの反論
+224: Friedrich Wilhelm Scanzoni von Lichtenfels=Friedrich Wilhelm Scanzoni portrait|スカンツォーニ @スカンツォーニ
+~226: 文字「64ページ」 右下 赤 特大 箱=白 @64ページ
+
+## 公開書簡
+230: ゼンメルワイス 公開書簡 1862=Semmelweis Offener Brief an sämtliche Professoren der Geburtshilfe 1862 @公開書簡
+~232: 文字「殺人」 中央 赤 特大 箱=白 @殺人
+
+## 精神病院での最期
+237: ゼンメルワイス 晩年 写真 1864=Semmelweis 1864 photograph last @1865年
+241: Landes-Irrenanstalt Wien 19. Jahrhundert=Vienna lunatic asylum 19th century Brunnlfeld @精神病院
+
+## パスツールとリスター
+249: ルイ・パスツール 実験室=Louis Pasteur laboratory photograph|ルイ・パスツール @パスツール
+251: ジョゼフ・リスター 外科医=Joseph Lister surgeon portrait|ジョゼフ・リスター @リスター
+254: Semmelweis szobor Budapest=Semmelweis statue Budapest Rokus @評価
+
+## よく語られる説明と「紳士の手」
+260: 図解の背景 古紙=自作 @ゼンメルワイスの死から
+~263: 文字「認めたくなかった？」 上 黒 大 @認めたくなかった
+~266: 文字「医者は紳士であり\n紳士の手は清潔だ」 中央 赤 特大 @紳士
+269: チャールズ・ミーグス 産科医=Charles Delucena Meigs obstetrician portrait|チャールズ・ミーグス @ミーグス
+273: Oliver Wendell Holmes Sr photograph poet physician=Oliver Wendell Holmes Sr photograph|オリバー・ウェンデル・ホームズ @ホームズ
+
+## 二つのチーム
+277: 図 二つのチーム 自作=two views comparison chart @二つのチーム
+281: 図解の背景 黒板=自作 @反論
+~282: 文字「死者が減った」 位置=17,40 @死者が減った
+~282: 矢印 ✕→ 位置=50,40 赤 @証拠にはならない
+~282: 文字「手洗いのおかげ」 位置=82,40 @手洗いのせいで
+284: Erna Lesky Medizinhistorikerin=Erna Lesky medical historian|エルナ・レスキー @レスキー
+
+## 手洗い前に下がっていた月
+289: 図解の背景 紺=自作 @月ごと
+~290: 文字「1846年11月～1847年3月」 上 大 @1846年11月
+~290: 文字「4.9％」 中央 黄 特大 @4.9％
+~293: 文字「代わりの助手ブライト\n解剖室にあまり行かない」 下 箱=紺 @ブライト
+
+## 原因はただ一つ
+302: 図解の背景 古紙=自作 @ただ一つ
+~302: 文字「原因はただ一つ」 位置=17,40 赤 @ただ一つ
+~303: 文字「いろいろな原因」 位置=83,40 黒 @いろいろな原因
+~304: 矢印 ✕↔ 位置=50,40 赤 小 @食い違って
+~305: 文字「この40年の神話」 下 紺 大 @神話
+
+## 本人の振る舞いを見るチーム
+310: アーヴィン・ラウドン 著書=Irvine Loudon Western Medicine book @ラウドン
+315: Joseph Skoda Lithographie=Joseph Skoda physician lithograph|シュコダ @教授たち
+318: シャーウィン・ヌーランド 写真=Sherwin B. Nuland photograph Yale|ヌーランド @ヌーランド
+
+## このチームへの反論
+322: ゼンメルワイス 写真 セピア=Semmelweis sepia photograph @気さくな人物
+326: 図解の背景 黒板=自作 @時代の理屈
+~326: 文字「時代の理屈」 位置=17,45 黄 @時代の理屈
+~326: 文字「本人の伝え方」 位置=83,45 水色 @本人の伝え方
+~327: 矢印 ↔ 位置=50,45 赤 小 @ぶつかり合っている
+
+## 1975年の実験
+331: リー・ロス 心理学者=Lee Ross Stanford psychologist|リー・ロス @ロス + マーク・レッパー 心理学者=Mark Lepper Stanford psychologist|マーク・レッパー @レッパー
+333: 図解の背景 紺=自作 @大学生
+~333: 絵 学生 テスト シルエット アイコン=student test silhouette icon 位置=50,68 @大学生
+~335: 文字「よくできました」 位置=22,25 緑 @よくできました
+~335: 文字「まるでだめでした」 位置=78,25 赤 @まるでだめでした
+
+## 種明かし
+339: 図解の背景 黒板=自作 @種明かし
+~339: 文字「種明かし」 上 黄 大 @種明かし
+~340: 文字「点数は作り物」 中央 特大 @作り物
+~342: 文字「それでも最初の印象が残る」 下 赤 箱=白 @最初の印象
+
+## 信念の固執
+349: 図解の背景 古紙=自作 @信念の固執
+~349: 文字「信念の固執」 上 赤 特大 @信念の固執
+~350: 文字「ビリーフ・パーセヴェランス」 中央 黒 @ビリーフ
+~353: 文字「説明すると ほぼ消えた」 下 紺 @ほぼ消えた
+
+## ゼンメルワイス反射
+364: ゼンメルワイス 肖像=Semmelweis portrait @ゼンメルワイスの名前
+367: ロバート・アントン・ウィルソン 作家=Robert Anton Wilson author|ロバート・アントン・ウィルソン @ロバート・アントン・ウィルソン
+368: Timothy Leary 1960s photograph=Timothy Leary photograph|ティモシー・リアリー @ティモシー・リアリー
+
+## 今の病院の手洗い
+373: 図 手洗いの決まりを守れた割合 2010年 自作=hand hygiene compliance 2010 chart @2010年
+380: 図 高所得国の手洗い 医師45％ 看護師52％ 自作=hand hygiene compliance high income chart @高所得国
+~382: 文字「見られているときちんと洗う」 下 黄 大 箱=紺 @見られている
+
+## まとめ
+391: ゼンメルワイス 胸像 記念碑=Semmelweis bust memorial monument @証拠があるのに
