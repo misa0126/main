@@ -1205,6 +1205,24 @@ async function ovRender(o, BW, BH, H) {
   return null;
 }
 // 置く場所(枠の中の割合、画像のまん中)。枠からはみ出さないようにずらす
+// 文字が枠に収まらないときは、横にずらす(となりの線や絵にかぶる)のではなく、置いた位置のまま小さくする
+// (2026年12月9日「右下のずれてる感じは何？」: 位置=45 の文字が右にはみ出し、左へ押されて縦線にかぶった)
+function zkShrink(o, r, BW, BH) {
+  if (!["文字", "吹き出し", "注"].includes(o.kind) || r.band) return r;
+  const w = r.c.width / BW * 100, h = r.c.height / BH * 100, lo = 1.5, hi = 98.5;
+  let s = 1;
+  const lim = (p, a, size) => {
+    if (a * size > 0 && p - a * size < lo) s = Math.min(s, (p - lo) / (a * size));
+    if ((1 - a) * size > 0 && p + (1 - a) * size > hi) s = Math.min(s, (hi - p) / ((1 - a) * size));
+  };
+  lim(o.pos[0], r.ax, w); lim(o.pos[1], r.ay, h);
+  s = Math.max(s, 0.55);
+  if (s >= 0.999) return r;
+  const c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(r.c.width * s)); c.height = Math.max(1, Math.round(r.c.height * s));
+  const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(r.c, 0, 0, c.width, c.height);
+  return Object.assign({}, r, { c });
+}
 function zkPlace(o, r, BW, BH) {
   const w = r.c.width, h = r.c.height;
   if (r.band) return [50, h / 2 / BH * 100];
@@ -1249,7 +1267,7 @@ async function drawPreview(wrap) {
   else box.append(el("div", { class: "zkempty" }, `(${base ? disp(base.no) + "番の画像を貼ると、ここに出ます" : "下に敷く画像がありません"})`));
   const { w: BW, h: BH } = ZK_PREVIEW, H = 1080 * BW / (1920 * 0.62);
   for (const o of ovVisible(list, line)) {
-    const r = await ovRender(o, BW, BH, H);
+    const r0 = await ovRender(o, BW, BH, H), r = r0 && zkShrink(o, r0, BW, BH);
     if (!r) { box.append(el("div", { class: "zkmiss", style: `left:${o.pos[0]}%;top:${o.pos[1]}%` }, `絵${disp(o.img.no)}(未)`)); continue; }
     const [x, y] = zkPlace(o, r, BW, BH);
     box.append(el("img", { class: "zkel", src: r.c.toDataURL(), alt: "", style: `left:${x}%;top:${y}%;width:${r.c.width / BW * 100}%` }));
@@ -1549,7 +1567,7 @@ async function placeIntoYmm4(pickedFile) {
   for (const p of zkPlan) {
     const o = p.o;
     // どの図解も画像(PNG)にして置く(字体・影・光・強調の大きさを、見本と同じ見た目にするため)
-    const r = await ovRender(o, BW, BH, H);
+    const r0 = await ovRender(o, BW, BH, H), r = r0 && zkShrink(o, r0, BW, BH);
     if (!r) { if (o.img) zkMissing.push(o.img); continue; }
     const [px, py] = zkPlace(o, r, BW, BH);
     const x = L.x - BW / 2 + BW * px / 100, y = L.y - BH / 2 + BH * py / 100;
