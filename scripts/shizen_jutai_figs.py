@@ -1,5 +1,5 @@
 # 「事故も工事もないのに、なぜ渋滞は起きるのか」の自作の図(7枚)を作るスクリプト。使い方: python scripts/shizen_jutai_figs.py <出力フォルダ>
-# 紺の背景に白と黄色の文字(IPAゴシック)、1600×1000。文字は台本の言葉・数字だけ。
+# 紺の背景に白と黄色の文字(IPAゴシック)、1600×1000 で描き、左右に紺を足して 2040×1000(図解の回の画像の枠 1520×745 と同じ形)で保存。文字は台本の言葉・数字だけ。
 import glob
 import math
 import sys
@@ -20,6 +20,13 @@ def font(s):
 
 def txt(d, xy, s, size, fill=WHITE, anchor="la"):
     d.text(xy, s, font=font(size), fill=fill, anchor=anchor, stroke_width=(2 if size >= 60 else 1), stroke_fill=fill)
+
+
+def save(im, path):
+    # 図解の回は画像の枠が横79%(1520×745)なので、左右に紺を足して枠の形にそろえる
+    wide = Image.new("RGB", (2040, H), BG)
+    wide.paste(im, ((2040 - W) // 2, 0))
+    wide.save(path)
 
 
 def base(title):
@@ -71,7 +78,7 @@ txt(d, (1020, 690), "空けすぎ", 48, BLUE, "lm")
 txt(d, (1020, 745), "すかすかで減る", 40, BLUE, "lm")
 d.rounded_rectangle([330, 905, 1270, 980], radius=18, fill=CARD)
 txt(d, (W // 2, 942), "通れる台数 ＝ 車の多さ × 速さ", 50, YEL, "mm")
-im.save(f"{OUT}/A_通れる台数の山.png")
+save(im, f"{OUT}/A_通れる台数の山.png")
 
 # すごろくの輪
 CX, CY, R, S = 520, 570, 300, 120
@@ -112,7 +119,7 @@ txt(d, (rx, 520), "前のマスが空いている", 44, WHITE, "lm")
 txt(d, (rx + 40, 585), "→ 1マス進む", 48, GREEN, "lm")
 txt(d, (rx, 690), "前のマスが埋まっている", 44, WHITE, "lm")
 txt(d, (rx + 40, 755), "→ その場で待つ", 48, RED, "lm")
-im.save(f"{OUT}/B_すごろくのルール.png")
+save(im, f"{OUT}/B_すごろくのルール.png")
 
 # C: 5個
 im, d = base("コマ5個（10マスの半分）")
@@ -122,7 +129,7 @@ d.rounded_rectangle([rx - 30, 330, 1480, 720], radius=20, fill=CARD)
 txt(d, (rx, 410), "みんな前が空いている", 44, WHITE, "lm")
 txt(d, (rx, 540), "全員進める", 72, YEL, "lm")
 txt(d, (rx, 650), "何回やっても同じ", 40, GRAY, "lm")
-im.save(f"{OUT}/C_コマ5個.png")
+save(im, f"{OUT}/C_コマ5個.png")
 
 # D: 6個
 im, d = base("コマを1個足して6個")
@@ -138,7 +145,7 @@ txt(d, (rx, 450), "平均で", 44, WHITE, "lm")
 txt(d, (rx, 530), "3個に1個が止まる", 60, YEL, "lm")
 txt(d, (rx, 660), "止まった固まりは", 44, WHITE, "lm")
 txt(d, (rx, 730), "後ろへずれていく", 56, RED, "lm")
-im.save(f"{OUT}/D_コマ6個.png")
+save(im, f"{OUT}/D_コマ6個.png")
 
 # E: コマの数と進めるコマ
 im, d = base("コマの数と進めるコマ（10マス）")
@@ -157,7 +164,7 @@ for i, (n, v, lab, c) in enumerate(rows):
         txt(d, (x0 + w + 30, y + 50), lab, 50, c, "lm")
 d.rounded_rectangle([230, 850, 1370, 950], radius=18, fill=CARD, outline=YEL, width=4)
 txt(d, (W // 2, 900), "半分を1個でも超えると固まりが生まれる", 54, YEL, "mm")
-im.save(f"{OUT}/E_コマの数.png")
+save(im, f"{OUT}/E_コマの数.png")
 # F・G: 円いコースの実験(22台)
 def big_ring(d, angles, stopped=()):
     cx, cy, r = 520, 575, 300
@@ -184,7 +191,7 @@ txt(d, (rx, 640), "一定の速さで走る", 44, WHITE, "lm")
 d.line([(rx, 715), (1450, 715)], fill=GRAY, width=2)
 txt(d, (rx, 780), "信号・合流・上り坂", 44, WHITE, "lm")
 txt(d, (rx, 845), "どれもない", 52, YEL, "lm")
-im.save(f"{OUT}/F_円いコース.png")
+save(im, f"{OUT}/F_円いコース.png")
 
 im, d = base("ひとりでにできた固まり")
 ang = []
@@ -205,5 +212,5 @@ txt(d, (rx, 520), "間隔のムラが大きく", 48, WHITE, "lm")
 arrow(d, rx + 60, 560, rx + 60, 630)
 txt(d, (rx, 690), "止まる固まりができた", 48, RED, "lm")
 txt(d, (rx, 800), "3分後の時点で5台", 40, GRAY, "lm")
-im.save(f"{OUT}/G_固まり.png")
+save(im, f"{OUT}/G_固まり.png")
 print("ok")
