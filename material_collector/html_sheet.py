@@ -24,6 +24,22 @@ TEMPLATE_PATH = Path(__file__).with_name("html_sheet_template.html")
 START_PATTERN = re.compile(r"^\s*(\d+)\s*[:：]\s*(.*)$")
 
 
+
+CAPTION_POSITION = re.compile(r"\s*位置\s*=\s*(-?\d+(?:\.\d+)?)\s*[,、，:：]\s*(-?\d+(?:\.\d+)?)\s*$")
+
+
+def split_caption_position(caption: str) -> tuple[str, list[float] | None]:
+    """「|名前 位置=横%,縦%」の位置を分ける。
+
+    何人か写っている写真で、名前のテロップをその人の所(写真の左上を0,0、右下を100,100 とした割合。
+    テロップの下の端の真ん中)に置くため。位置がなければ、これまでどおり画面の下に置く。
+    """
+    match = CAPTION_POSITION.search(caption)
+    if not match:
+        return caption.strip(), None
+    x, y = (max(0.0, min(100.0, float(v))) for v in match.groups())
+    return caption[:match.start()].strip(), [x, y]
+
 def script_utterances(script_text: str) -> tuple[list[str], list[int]]:
     """台本をセリフ単位にまとめる。
 
@@ -118,7 +134,9 @@ def parse_scene_table(text: str) -> list[dict]:
         # 「検索ワード=英語|名前 @きっかけ」の「|」の後ろは、人の写真に入れる名前のテロップ。
         # 「@」の後ろは、この画像を出すきっかけになる台本の言葉(区切りの見直し用。「/」で複数。HTMLには使わない)
         keywords, captions, triggers, joins, ats = [], [], [], [], []
-        for item in re.split(r"[,、，]", match.group(2)):
+        # 「|名前 位置=25,70」のカンマは画像の区切りではないので、先に「:」にしておく
+        body = re.sub(r"(位置\s*=\s*-?[\d.]+)\s*[,、，]\s*(?=-?\d)", r"\1:", match.group(2))
+        for item in re.split(r"[,、，]", body):
             for j, part in enumerate(re.split(r"\s*[+＋]\s*", item)):
                 part, at, trigger = part.partition("@")
                 words, _, caption = part.partition("|")
@@ -285,7 +303,10 @@ def build_sheet(
             number += 1
             # 「日本語=英語=母語」の3つ目は母語の検索ワード
             en, _, native = keyword.en.partition("=")
+            caption, cap_pos = split_caption_position(caption)
             images.append({"no": number, "ja": keyword.ja, "en": en.strip() or keyword.ja, "native": native.strip(), "caption": caption})
+            if cap_pos:
+                images[-1]["capPos"] = cap_pos
             if ov:
                 # 図解の「絵」: 区切りの画像の上に、ov["at"] 行目から重ねて出す
                 images[-1]["ov"] = {k: v for k, v in ov.items() if k != "trigger"}
