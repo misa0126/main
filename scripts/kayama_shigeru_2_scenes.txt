@@ -4,10 +4,12 @@
 #   ・1つの話のまとまりに画像1枚。横に並べるのは、同じセリフで2〜3の作品・人を並べて言う所だけ
 #     (恐怖島+悪霊島、世界三ヤセの3人、戦後派五人男のうち3人、幻影城+島田一男)
 #   ・透かしのない、本人に関係ある写真(本人・本の表紙・映画のポスター・話に出てくる人物・ゆかりの場所の当時の写真)
-#   ・本人の写真は少ないので、同じ年代の話なら同じ写真を何回か使ってよい(ユーザーの希望)
-#   ・山村正夫・竹内博・筏井嘉一・村田武雄は本人と確かめられる写真がなく、歌集『十年』は書影がないので、前の画像のままにした
-#   ・いらすとやは、つかみのお年玉の1枚だけ
-#   ・5歳のサバ読み(1904年→1909年)は図を自作した(scripts/kayama_shigeru_2_figs.py)
+#   ・同じ写真は3回まで(ユーザーの希望。2026年12月9日)。香山の写真は6種類(ネクタイ姿・晩年の顔・猫と笑顔・窓辺で猫を抱く・和服の人と並ぶ・熱海の宴会)しか見つからないので、
+#     それぞれ3回までにし、残りは話の物・場所の写真にするか、前の区切りにつなげた
+#   ・山村正夫・竹内博・筏井嘉一は本人と確かめられる写真がなく、歌集『十年』は書影がないので、前の画像のままにした
+#   ・村田武雄は、熱海の宴会の写真(本の写真の説明に「左から…香山滋、日高繁明、村田武雄…」とある)で出した
+#   ・いらすとやは、つかみのお年玉の1枚だけ(いらすとや・作品の絵はよい。ユーザーの希望)
+#   ・人物の生涯解説なので自作の図は使わない(5歳のサバ読みは香山の写真にした)
 # 人の写真には「|名前」を付けている。主人公の香山滋には付けない
 
 ## つかみ：お年玉がお菓子だったら
@@ -24,10 +26,8 @@
 25: 大蔵省 旧庁舎 大手町 戦前 古写真=Ministry of Finance Japan old building Otemachi prewar photo @大蔵省
 
 ## 5歳のサバ読み
-33: 図 1904年生まれ 1909年と名乗る 自作=Kayama birth year diagram @生まれ年
+33: 香山滋 和服の人と 写真=Shigeru Kayama with friend photo @生まれ年
 
-## 府立四中
-46: 府立四中 戦前 古写真=Tokyo Furitsu Daiyon Chugaku prewar photo @府立四中
 
 ## 『前世界史』に出会う
 48: 前世界史 横山又次郎 書影=Zensekaishi Yokoyama Matajiro book cover @前世界史
@@ -44,24 +44,22 @@
 ## 大蔵省に入る
 80: 大蔵省 庁舎 昭和初期 白黒写真=Ministry of Finance building early Showa black and white @大蔵省
 
-## 結婚
-90: 香山滋 肖像 写真=Shigeru Kayama portrait @結婚
 
 ## 中野区大和町に住む
 92: 中野 昭和初期 古写真=Nakano Tokyo early Showa old photo @中野
 
 ## 『財政』の短歌欄に入選、選者は佐佐木信綱
-96: 香山滋 ポートレート=Kayama Shigeru portrait photograph @短歌
+96: 雑誌 財政 大蔵財務協会 表紙=Zaisei magazine Okura zaimu kyokai cover @役所勤め
 99: 佐佐木信綱 歌人 写真=Nobutsuna Sasaki poet photo|佐佐木信綱 @佐佐木信綱
 
 ## 本名で発表、20年の粘り、『蒼生』
-104: 香山滋 歌人 写真=Shigeru Kayama photo tanka @山田鉀治
+104: 香山滋 和服の人と 写真 2=Shigeru Kayama with friend photo 2 @山田鉀治
 
 ## 斎藤茂吉
 117: 斎藤茂吉 歌人 写真=Mokichi Saito poet photo|斎藤茂吉 @斎藤茂吉
 
 ## 戦争の時代
-121: 香山滋 作家 写真 白黒=Shigeru Kayama black and white photo @戦争
+121: 防空演習 昭和 東京 白黒写真=air raid drill Tokyo 1940 black and white photo @戦争
 
 ## 終戦の翌年、短歌をやめる
 126: 終戦直後 東京 焼け跡 白黒写真=Tokyo 1946 postwar ruins black and white photo @終戦
@@ -72,8 +70,6 @@
 ## 『オラン・ペンデクの復讐』で入選
 136: オラン・ペンデクの復讐 香山滋 表紙=Oran Pendek no Fukushu Shigeru Kayama book cover @オラン・ペンデク
 
-## 43歳でデビュー
-145: 香山滋 作家 肖像 白黒写真=Shigeru Kayama portrait black and white @デビュー
 
 ## 選者の城昌幸
 158: 城昌幸 作家 写真=Masayuki Jo writer photo|城昌幸 @城昌幸
@@ -82,7 +78,7 @@
 161: 海鰻荘奇談 香山滋 河出文庫 書影=Kaimanso Kidan Shigeru Kayama Kawade bunko cover @海鰻荘奇談
 
 ## 大蔵省を辞める
-167: 香山滋 作家 肖像=Shigeru Kayama author portrait @大蔵省を辞めて
+167: 大蔵省 庁舎 霞が関 昭和20年代 写真=Ministry of Finance Kasumigaseki building 1940s photo @大蔵省を辞めて
 
 ## 岩谷書店の嘱託
 171: 宝石 岩谷書店 1948 表紙 書影=Hoseki Iwaya Shoten 1948 magazine cover @岩谷書店
@@ -91,7 +87,7 @@
 176: 三島由紀夫 若い頃 写真=young Yukio Mishima photo|三島由紀夫 @若い役人
 
 ## 短歌なら両立できた、小説で役所を降りる
-188: 香山滋 探偵作家 写真=Shigeru Kayama mystery writer photo @短歌
+188: 香山滋 猫と笑顔 写真=Shigeru Kayama smiling with cat photo @短歌
 
 ## 江戸川乱歩に認められる
 191: 江戸川乱歩 写真=Edogawa Ranpo photo|江戸川乱歩 @江戸川乱歩
@@ -99,8 +95,6 @@
 ## 戦後派五人男
 200: 山田風太郎 若い頃 写真=young Futaro Yamada photo|山田風太郎 @山田風太郎 + 高木彬光 作家 写真=Akimitsu Takagi writer photo|高木彬光 @高木彬光 + 島田一男 推理作家 昭和 写真=Kazuo Shimada mystery writer Showa photo|島田一男 @島田一男
 
-## 論争に加わらない
-204: 香山滋 作家 写真 昭和=Shigeru Kayama Showa photo @香山
 
 ## 中野の家がたまり場、鬼クラブ
 210: 中野区 昭和20年代 古写真=Nakano ward Tokyo 1940s old photo @中野区大和町
@@ -117,11 +111,9 @@
 231: 恐怖島 香山滋 光文社文庫 書影=Kyofu-to Shigeru Kayama Kobunsha cover @恐怖島 + 悪霊島 香山滋 光文社文庫 書影=Akuryo-to Shigeru Kayama Kobunsha cover @悪霊島
 
 ## 南の国には行ったことがない
-236: 香山滋 作家 写真 眼鏡=Shigeru Kayama glasses photo @南への憧れ
+236: 香山滋 和服の人と 写真 3=Shigeru Kayama with friend photo 3 @南への憧れ
 239: スマトラ島 密林 古写真=Sumatra jungle old photograph @スマトラ島
 
-## 行けなかったからこそ
-243: 香山滋 作家 写真 1950年代=Shigeru Kayama 1950s photo @役所勤め
 
 ## 世界三ヤセ
 250: 香山滋 作家 立ち姿 全身 写真=Shigeru Kayama standing full photo @痩せて
@@ -142,7 +134,7 @@
 267: 田中友幸 プロデューサー 写真=Tomoyuki Tanaka producer photo|田中友幸 @田中友幸
 
 ## 香山に原作を頼む、アポなしの訪問
-273: 香山滋 ゴジラ 原作者 写真=Shigeru Kayama Godzilla author photo @香山
+273: 香山滋 田無の家 窓辺 猫 写真=Shigeru Kayama Tanashi house window cats photo @田中が選んだのが香山
 
 ## 道玄坂の旅館にこもる
 287: 道玄坂 昭和20年代 白黒写真=Dogenzaka Shibuya 1950s black and white photo @道玄坂
@@ -151,10 +143,10 @@
 291: G作品検討用台本 ゴジラ 1954 台本=G Sakuhin Kento-yo Daihon Godzilla 1954 script @G作品
 
 ## 脚本の村田武雄が直す
-315: ゴジラ 決定稿 台本 表紙=Godzilla 1954 final draft script cover @脚本
+315: 村田武雄 香山滋 熱海 写真=Takeo Murata Kayama Atami photo|村田武雄 位置=61,72 @村田武雄
 
 ## 山根博士は香山の分身
-320: 香山滋 作家 写真 白黒 昭和=Shigeru Kayama Showa black and white photo @香山自身
+320: 香山滋 晩年の顔 写真=Shigeru Kayama later face photo @香山自身
 
 ## ジュラ紀
 324: ジュラ紀 恐竜 復元画=Jurassic dinosaurs paleoart illustration @ジュラ紀
@@ -181,7 +173,7 @@
 370: ゴジラの逆襲 1955 ポスター=Godzilla Raids Again 1955 Japanese poster @ゴジラの逆襲
 
 ## スタッフを熱海に招待
-378: 香山滋 作家 写真 昭和30年代=Shigeru Kayama 1955 photo @スタッフ
+378: ゴジラ スタッフ 熱海 香山滋 招待 写真=Godzilla staff Atami party Kayama photo @スタッフ
 
 ## 子ども向けの東京篇・大阪篇
 383: ゴジラ 東京篇 大阪篇 香山滋 島村出版=Gojira Tokyo-hen Osaka-hen Shigeru Kayama book @ゴジラの逆襲
@@ -190,26 +182,23 @@
 387: 獣人雪男 1955 ポスター=Half Human Jujin Yuki Otoko 1955 poster @獣人雪男
 
 ## 滅びていく生き物への同情
-397: 香山滋 作家 肖像 写真 昭和=Shigeru Kayama portrait Showa @香山
+397: ゴジラ 1954 白黒 スチール=Godzilla 1954 black and white still @滅びていく生き物
 
 ## 原水爆をなくす狙いは負けだった
-404: 香山滋 ゴジラ 原作者 1955 写真=Shigeru Kayama 1955 portrait @香山本人
+404: 香山滋 晩年の顔 写真 2=Shigeru Kayama later face photo 2 @香山本人
 
 ## 「ゴジラの香山」という悩み、続編を書かない
-417: 香山滋 作家 写真 晩年前=Shigeru Kayama portrait later photo @香山自身
+418: 小説ゴジラ 香山滋 表紙=Shosetsu Gojira Shigeru Kayama cover @ゴジラの香山
 
 ## その後の作品
 431: 香山滋全集 1 三一書房 書影=Kayama Shigeru Zenshu vol 1 San-ichi cover @秘境
-433: 香山滋 晩年 写真=Shigeru Kayama later years photo @1963年
 
 ## 田無の家での素顔
 442: 香山滋 火鉢 写真=Shigeru Kayama hibachi photo @田無の家
 
-## 人に会うのを避ける、竹内博
-454: 香山滋 晩年 写真 白黒=Shigeru Kayama later black and white @人に会う
 
-## 作品目録、病気と最期
-460: 香山滋 晩年 肖像=Shigeru Kayama later portrait @目録
+## 病気と最期
+464: 香山滋 晩年の顔 写真 3=Shigeru Kayama later face photo 3 @体調
 
 ## 島田一男の言葉
 472: 幻影城 1975年5月号 香山滋 追悼 書影=Gen'eijo magazine May 1975 cover @追悼 + 島田一男 猫 写真=Kazuo Shimada with cat photo|島田一男 @島田一男
