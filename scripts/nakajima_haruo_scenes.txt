@@ -1,0 +1,227 @@
+# 中島春雄の解説台本(nakajima_haruo.txt)の区切りと画像(2026年12月9日)
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
+#   ・開始行は、台本の空行を除いた行番号(「」の中で改行した続きの行も1行と数える)
+#   ・「#」で始まる行はメモとして無視される
+# 決め方:
+#   ・1つの話のまとまりに画像1枚。横に並べるのは、同じセリフで2〜3の作品・人を並べて言う所だけ
+#     (丹波哲郎+広瀬正一、地球防衛軍+モスラ、キングコング対ゴジラ+広瀬正一、ウルトラマン+ウルトラセブン)
+#   ・透かしのない、本人に関係ある写真(本人・ゴジラのスーツ・映画のポスター・話に出てくる人物・ゆかりの場所)
+#   ・中島春雄は着ぐるみの中の人なので、役の話(どう演じたか)は、本人が入ったスーツ・撮影中の写真にした。
+#     作品そのものの話(公開・ヒット)はポスターにした
+#   ・キングコングとゴジラと戦艦大和の大きさ比べは、図を自作した(178行。scripts/nakajima_haruo_figs.py)
+#   ・いらすとやは着ぐるみ・酒・クイズ番組・小惑星の4枚だけ
+# 人の写真には「|名前」を付けている。主人公の中島春雄には付けない
+
+## つかみ：夏の着ぐるみは暑い
+1: いらすとや 着ぐるみ 暑い=irasutoya costume hot @着ぐるみ
+
+## 正体はゴジラ
+19: 中島春雄 ゴジラ スーツ 写真=Haruo Nakajima Godzilla suit photo @ゴジラ
+
+## 生まれは酒田の肉屋
+23: 酒田 昭和初期 古写真=Sakata Yamagata early Showa old photo @酒田市
+
+## 海の町の子ども、父の死
+31: 酒田港 戦前 古写真=Sakata port prewar old photo @海の町
+
+## 14歳で海軍へ
+37: 海軍飛行予科練習生 昭和18年 写真=Yokaren naval aviation trainees 1943 photo @海軍
+
+## 戦艦大和
+53: 戦艦大和 写真=battleship Yamato photo @軍艦/戦艦大和
+
+## 空母信濃
+57: 空母信濃 写真=aircraft carrier Shinano photo @信濃
+
+## 震洋
+62: 震洋 特攻艇 写真=Shinyo suicide motorboat photo @震洋
+
+## 終戦
+67: 玉音放送 1945 写真=Japan surrender broadcast 1945 photo @戦争は終わった
+
+## 酒田に戻る
+70: 酒田 戦後 古写真=Sakata postwar old photo @酒田
+
+## 進駐軍のトラック運転手
+72: 進駐軍 トラック 写真=US occupation army truck Japan 1946 photo @進駐軍
+
+## 俳優学校へ
+84: 中島春雄 若い頃 写真=young Haruo Nakajima actor photo @春雄
+
+## 同期の丹波哲郎と広瀬正一
+92: 丹波哲郎 若い頃 写真=young Tetsuro Tamba photo|丹波哲郎 @丹波哲郎 + 広瀬正一 俳優=Shoichi Hirose actor|広瀬正一 @広瀬正一
+
+## 初めての映画『野良犬』
+96: 野良犬 1949 ポスター=Stray Dog 1949 Kurosawa poster @映画の仕事
++97: 黒澤明 監督 写真=Akira Kurosawa director photo|黒澤明 @黒澤明
+
+## 東宝に入社
+105: 東宝 砧撮影所 古写真=Toho Kinuta studio old photo @東宝
+
+## 時代劇の斬られ役
+110: 中島春雄 時代劇=Haruo Nakajima jidaigeki samurai film @時代劇
+
+## 『太平洋の鷲』の火だるま
+124: 太平洋の鷲 1953 ポスター=Eagle of the Pacific 1953 poster @大きな仕事
+134: 本多猪四郎 監督 写真=Ishiro Honda director photo|本多猪四郎 @本多監督
+
+## 『七人の侍』
+139: 七人の侍 ポスター=Seven Samurai 1954 poster @七人の侍
+140: 宮口精二 久蔵 七人の侍=Seiji Miyaguchi Kyuzo Seven Samurai|宮口精二 @宮口精二/久蔵
+
+## 『G作品』の台本
+144: ゴジラ 1954 台本 G作品=Godzilla 1954 script G project @台本
+
+## 円谷英二
+154: 円谷英二 特技監督 写真=Eiji Tsuburaya special effects director photo|円谷英二 @円谷英二
+
+## 着ぐるみで撮ると決まる
+164: キング・コング 1933 ポスター=King Kong 1933 poster @キング・コング
+166: ゴジラ 1954 ミニチュア 撮影 風景=Godzilla 1954 miniature set behind the scenes @ゴジラ
+
+## キング・コングのフィルムと大きさの違い
+176: キング・コング 1933 エンパイア・ステート・ビル=King Kong 1933 Empire State Building @キング・コング
+178: 図 キングコングとゴジラと戦艦大和の大きさ比べ 自作=size comparison King Kong Godzilla Yamato diagram @10メートル
+
+## 上野動物園で観察
+182: 上野動物園 昭和20年代 古写真=Ueno Zoo late 1940s old photo @上野動物園
+192: 上野動物園 ゾウ 昭和 白黒写真=Ueno Zoo elephant Showa black and white photo @ゾウ
+
+## 100キロのスーツ
+195: 初代ゴジラ スーツ 1954 写真=Godzilla 1954 suit photo @スーツ
+
+## もう一人のゴジラ役・手塚勝巳
+207: 手塚勝巳 俳優=Katsumi Tezuka actor|手塚勝巳 @もう一人の俳優
+211: 中島春雄 ゴジラ 撮影 1954=Haruo Nakajima Godzilla filming 1954 @春雄
+
+## 地獄の撮影
+217: 中島春雄 ゴジラ 頭 外す 汗=Haruo Nakajima Godzilla suit head off sweat @地獄
+
+## 歩き方を作る
+227: 円谷英二 ゴジラ 撮影 中島春雄=Eiji Tsuburaya directing Godzilla suit 1954|円谷英二 @ゴジラの動き
+
+## 服部時計店の時計塔
+241: ゴジラ 1954 服部時計店 時計塔=Godzilla 1954 Hattori clock tower Ginza @服部時計店
+
+## 第五福竜丸
+251: 第五福竜丸 写真=Daigo Fukuryu Maru photo @第五福竜丸
+
+## 『ゴジラ』公開
+258: ゴジラ 1954 ポスター=Godzilla 1954 original poster @公開
+260: 映画館 昭和30年代 子供 白黒写真=Japanese movie theater 1950s children audience photo @子どもたち
+
+## アメリカ版
+267: 怪獣王ゴジラ 1956 ポスター=Godzilla King of the Monsters 1956 poster @アメリカ版
+
+## 撮影所の冷たい目
+271: 中島春雄 ゴジラ 素顔 写真=Haruo Nakajima unmasked Godzilla actor photo @撮影所
+
+## 『ゴジラの逆襲』
+279: ゴジラの逆襲 1955 ポスター=Godzilla Raids Again 1955 poster @ゴジラの逆襲
+
+## 『空の大怪獣ラドン』
+289: 空の大怪獣ラドン 1956 ポスター=Rodan 1956 poster @ラドン
+
+## 『地球防衛軍』と『モスラ』
+295: 地球防衛軍 1957 ポスター=The Mysterians 1957 poster @地球防衛軍 + モスラ 1961 ポスター=Mothra 1961 poster @モスラ
+
+## 『大怪獣バラン』でやけど
+299: 大怪獣バラン 1958 ポスター=Varan the Unbelievable 1958 poster @バラン
+
+## 水中の撮影
+307: ゴジラ 着ぐるみ 水中 撮影 プール=Godzilla suit water tank filming Toho @水の中
+
+## 『キングコング対ゴジラ』
+312: キングコング対ゴジラ 1962 ポスター=King Kong vs Godzilla 1962 poster @キングコング対ゴジラ + 広瀬正一 キングコング 俳優=Shoichi Hirose King Kong actor|広瀬正一 @広瀬正一
+
+## 『モスラ対ゴジラ』
+315: モスラ対ゴジラ 1964 ポスター=Mothra vs Godzilla 1964 poster @モスラ対ゴジラ
+
+## ゴジラに入り続けた60年代
+320: 中島春雄 ゴジラ 1960年代 撮影=Haruo Nakajima Godzilla 1960s filming @ゴジラ映画
+
+## バラゴン
+323: フランケンシュタイン対地底怪獣 1965 ポスター=Frankenstein Conquers the World 1965 poster @フランケンシュタイン対地底怪獣
+
+## 全国を回る実演
+325: ゴジラ 着ぐるみ 実演 昭和40年代 子供=Godzilla suit live show children 1960s Japan @巡業/全国
+
+## ウルトラQ・ウルトラマン
+331: ウルトラQ ゴメス=Ultra Q Gomess @ウルトラQ/ゴメス
+333: ウルトラマン ネロンガ=Ultraman Neronga 1966 @ネロンガ + ウルトラセブン ユートム=Ultraseven Utom @ユートム
+
+## ガイラ
+340: サンダ対ガイラ ガイラ 中島春雄=War of the Gargantuas Gaira Haruo Nakajima @ガイラ
+
+## 『キングコングの逆襲』と『緯度0大作戦』
+346: キングコングの逆襲 1967 ポスター=King Kong Escapes 1967 poster @キングコングの逆襲
+348: 緯度0大作戦 1969 ポスター=Latitude Zero 1969 poster @緯度0大作戦
+
+## 怪獣を演じた22作
+350: 中島春雄 怪獣 スーツアクター 写真=Haruo Nakajima suit actor kaiju photo @22作
+
+## 大の酒好き
+353: いらすとや お酒 酔っぱらい=irasutoya drunk sake @酒好き
+
+## ハリウッドからの誘い
+357: 円谷英二 中島春雄 写真=Eiji Tsuburaya Haruo Nakajima together photo|円谷英二 @キングコング/ハリウッド
+
+## 円谷英二の死
+363: 円谷英二 晩年 写真=Eiji Tsuburaya late years photo|円谷英二 @円谷英二
+
+## 中野昭慶と『ゴジラ対ヘドラ』
+373: 中野昭慶 特技監督=Teruyoshi Nakano special effects director|中野昭慶 @中野昭慶
+374: ゴジラ対ヘドラ 1971 ポスター=Godzilla vs Hedorah 1971 poster @ゴジラ対ヘドラ
+
+## 最後のゴジラ
+382: 地球攻撃命令 ゴジラ対ガイガン 1972 ポスター=Godzilla vs Gigan 1972 poster @ガイガン
+384: 薩摩剣八郎 スーツアクター 写真=Kenpachiro Satsuma suit actor photo|薩摩剣八郎 @薩摩剣八郎
+
+## 着ぐるみから身を引く
+388: 中島春雄 1970年代 写真=Haruo Nakajima 1970s photo @-
+394: 日本沈没 1973 ポスター=Japan Sinks 1973 poster @日本沈没
+
+## ボウリング場で働く
+397: ボウリング場 昭和40年代 白黒写真=Japan bowling alley 1970s old photo @ボウリング場
+
+## クイズの問題になる
+408: いらすとや クイズ番組=irasutoya quiz show @テレビ番組
+
+## 海外で見つかる
+413: 中島春雄 アメリカ 雑誌 インタビュー=Haruo Nakajima G-FAN magazine interview @ファン
+418: 中島春雄 G-FEST=Haruo Nakajima G-FEST Chicago @G-FEST
+
+## ドキュメンタリーと薩摩剣八郎
+431: 中島春雄 薩摩剣八郎=Haruo Nakajima Kenpachiro Satsuma together|薩摩剣八郎 @ドキュメンタリー/薩摩剣八郎
+
+## 自伝『怪獣人生』
+435: 怪獣人生 中島春雄 表紙=Kaiju Jinsei Haruo Nakajima book cover @怪獣人生
+
+## 市民栄誉賞と酒田ふるさと栄誉賞
+436: 中島春雄 ロサンゼルス 2011=Haruo Nakajima Los Angeles 2011 @ロサンゼルス
+438: 中島春雄 酒田ふるさと栄誉賞=Haruo Nakajima Sakata honor award @酒田
+
+## 相模原の自宅
+441: 中島春雄 自宅 ゴジラ グッズ=Haruo Nakajima home Godzilla collection @自宅
+
+## ゴジラ60周年と宝田明
+443: 中島春雄 宝田明 2014=Haruo Nakajima Akira Takarada 2014|宝田明 @宝田明
+445: 中島春雄 宝田明 純金 ゴジラ ゴジラ展=Haruo Nakajima Akira Takarada gold Godzilla statue|宝田明 @純金
+
+## 横須賀に帰る
+447: 中島春雄 横須賀 基地 ゴジラ 2014=Haruo Nakajima Yokosuka base Godzilla 2014 @横須賀
+
+## 「自分のゴジラが一番」
+451: 中島春雄 2014 インタビュー=Haruo Nakajima 2014 interview @インタビュー
+
+## 晩年と死
+456: 中島春雄 晩年 写真=Haruo Nakajima late years photo @-
+
+## 小惑星とアカデミー賞の追悼
+467: いらすとや 小惑星=irasutoya asteroid @小惑星
+469: ゴジラ キング・オブ・モンスターズ ポスター=Godzilla King of the Monsters 2019 poster @キング・オブ・モンスターズ
+
+## 今もフィルムの中で生きている
+472: 中島春雄 ゴジラ 頭 抱える 写真=Haruo Nakajima holding Godzilla head photo @-
