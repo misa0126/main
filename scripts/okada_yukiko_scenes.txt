@@ -1,0 +1,182 @@
+# 岡田有希子の解説台本(okada_yukiko.txt)の区切りと画像(2026年12月10日)
+# 決め方:
+#   ・1つの話のまとまりに画像1枚。横に並べるのは、同じセリフで2〜3の作品・人を並べて言う所だけ
+#     (デビュー後の3曲、1984年の同期3人)
+#   ・透かしのない、本人に関係ある写真(本人・レコードのジャケット・話に出てくる人物・ゆかりの場所の当時の写真)
+#   ・同じ写真は3回まで。本人の写真は多いので、区切りごとに別の写真にする
+#   ・亡くなった場面は、本人の写真と事務所のあった四谷の写真だけにし、亡くなった時の写真・報道の写真は使わない
+#   ・いらすとやは、つかみのテストと母の条件の2枚だけ
+#   ・人物の生涯解説なので図解・自作の図は使わない
+# 人の写真には「|名前」を付けている。主人公の岡田有希子には付けない
+
+## つかみ：テストで学年1位
+1: いらすとや テスト 100点=test score illustration irasutoya @学年1位
+
+## 主人公の紹介
+19: 岡田有希子 アイドル 写真=Yukiko Okada idol photo @岡田有希子
+
+## 一宮市に生まれる、難産と未熟児
+20: 一宮市 昭和40年代 古写真=Ichinomiya Aichi 1960s old photo @一宮市
+
+## 名古屋市熱田区で育つ
+31: 熱田神宮 昭和 古写真=Atsuta Nagoya Showa old photo @熱田区
+
+## 絵に夢中
+36: 岡田有希子 絵 油絵 作品=Yukiko Okada painting artwork @絵
+
+## 河合奈保子の肖像画
+46: 河合奈保子 アイドル 1980年代 写真=Naoko Kawai idol 1980s photo|河合奈保子 @河合奈保子
+
+## 勉強もオール5
+49: 岡田有希子 中学時代 写真=Yukiko Okada junior high school photo @勉強
+
+## オーディションに応募、フレッシュギャル準グランプリ
+61: 岡田有希子 デビュー前 写真=Yukiko Okada before debut photo @オーディション
+
+## スター誕生!
+72: スター誕生 日本テレビ 番組=Star Tanjo Nippon TV audition show 1980s @スター誕生
+
+## 両親の反対とハンスト
+84: 岡田有希子 若い頃 写真=young Yukiko Okada photo @両親
+
+## 母の3つの条件
+99: いらすとや 受験勉強 女の子=studying girl illustration irasutoya @条件
+
+## 決戦大会
+117: スター誕生 決戦大会 岡田有希子=Star Tanjo final Yukiko Okada 1983 @決戦大会
+
+## 中森明菜『スローモーション』
+119: 中森明菜 スローモーション 1982 写真=Akina Nakamori 1982 photo|中森明菜 @中森明菜
+
+## 優勝、サンミュージックにスカウト
+125: 岡田有希子 スター誕生 優勝=Yukiko Okada Star Tanjo winner 1983 @優勝
+
+## 向陽高校に入学
+134: 名古屋市立向陽高校 校舎=Nagoya Koyo High School building @向陽高校
+
+## 芸名が決まる、上京
+139: 岡田有希子 1983 写真=Yukiko Okada 1983 photo @芸名
+
+## 相澤秀禎の家に下宿
+147: 相澤秀禎 サンミュージック 社長=Hidemasa Aizawa Sun Music president|相澤秀禎 @社長
+152: 相澤正久 サンミュージック 社長=Masahisa Aizawa Sun Music|相澤正久 @相澤正久
+
+## 堀越高校へ編入
+155: 堀越高校 校舎=Horikoshi High School Tokyo building @堀越高校
+
+## 初レコーディング
+156: 岡田有希子 レコーディング 写真=Yukiko Okada recording studio photo @レコーディング
+
+## 竹内まりや
+161: 竹内まりや 1980年代 写真=Mariya Takeuchi 1980s photo|竹内まりや @竹内まりや
+
+## デビュー曲『ファースト・デイト』と竹内作品
+165: ファースト・デイト 岡田有希子 ジャケット=First Date Yukiko Okada single cover @ファースト・デイト
++166: リトル プリンセス 岡田有希子 ジャケット=Little Princess Yukiko Okada single cover @リトル プリンセス
++166: 恋はじめまして 岡田有希子 ジャケット=Koi Hajimemashite Yukiko Okada single cover @はじめまして
+
+## 竹内まりやが一番多く曲を書いた歌手
+170: 竹内まりや シンガーソングライター 写真=Mariya Takeuchi singer songwriter portrait|竹内まりや @竹内まりや
+
+## 1984年の激戦
+175: 菊池桃子 アイドル 1984 写真=Momoko Kikuchi idol 1984|菊池桃子 @激戦
++176: 荻野目洋子 アイドル 1984 写真=Yoko Oginome idol 1984|荻野目洋子 @荻野目洋子
++176: 吉川晃司 1984 写真=Koji Kikkawa 1984|吉川晃司 @吉川晃司
+
+## 歌のうまさで頭ひとつ抜け出す
+180: 岡田有希子 歌う 写真=Yukiko Okada singing photo @頭ひとつ
+
+## ザ・ベストテン、ファンクラブ、初コンサート
+186: 岡田有希子 ザ・ベストテン=Yukiko Okada The Best Ten 1984 @デビュー直後
+
+## 舘ひろしのファンになる
+196: 舘ひろし 1980年代 写真=Hiroshi Tachi 1980s photo|舘ひろし @舘ひろし
+
+## 新人賞を総なめ
+203: 岡田有希子 最優秀新人賞 1984=Yukiko Okada best new artist award 1984 @賞レース
+
+## ポスト松田聖子
+214: 松田聖子 1980年代 写真=Seiko Matsuda 1980s photo|松田聖子 @松田聖子
+217: 岡田有希子 1985 写真=Yukiko Okada 1985 photo @ポスト松田聖子
+
+## 1985年、2本の全国ツアー
+222: 岡田有希子 コンサート 1985=Yukiko Okada concert 1985 @1985年
+
+## ヨーロッパで撮影
+241: 岡田有希子 ヨーロッパ 写真集=Yukiko Okada Europe photobook @ヨーロッパ
+
+## 『十月の人魚』と小室哲哉
+245: 十月の人魚 岡田有希子 アルバム ジャケット=Jugatsu no Ningyo Yukiko Okada album cover @十月の人魚
+247: 小室哲哉 1980年代 写真=Tetsuya Komuro 1980s photo|小室哲哉 @小室哲哉
+
+## 素顔は眼鏡、巨人ファン
+256: 岡田有希子 眼鏡 写真=Yukiko Okada glasses photo @眼鏡
+
+## 阪神の優勝を見届ける
+262: 阪神タイガース 1985 優勝 胴上げ=Hanshin Tigers 1985 championship @夜のヒットスタジオ
+
+## 体重を気にして1日1食
+268: 岡田有希子 グラビア 1985=Yukiko Okada gravure 1985 @苦労
+
+## ドラマ『禁じられたマリコ』
+281: 禁じられたマリコ 岡田有希子 ドラマ=Kinjirareta Mariko Yukiko Okada drama 1985 @禁じられたマリコ
+283: 峰岸徹 俳優 写真=Toru Minegishi actor photo|峰岸徹 @峰岸徹
+286: 岡田有希子 女優 写真=Yukiko Okada actress photo @1年半
+
+## 『くちびるNetwork』でオリコン1位
+290: くちびるNetwork 岡田有希子 ジャケット=Kuchibiru Network Yukiko Okada single cover @新曲
+
+## 堀越高校を卒業
+303: 岡田有希子 堀越高校 卒業=Yukiko Okada Horikoshi graduation 1986 @卒業
+
+## 南野陽子と補習
+310: 南野陽子 アイドル 1980年代 写真=Yoko Minamino idol 1980s|南野陽子 @南野陽子
+
+## 酒井法子へのプレゼント
+319: 酒井法子 デビュー 1986 写真=Noriko Sakai 1986 debut photo|酒井法子 @事務所の後輩
+
+## 南青山で一人暮らし
+325: 南青山 1980年代 写真=Minami Aoyama Tokyo 1980s photo @南青山
+
+## ツアー『Heart Jack』
+334: 渋谷公会堂 1980年代 写真=Shibuya Public Hall 1980s photo @渋谷公会堂
+
+## 1986年4月8日
+340: 岡田有希子 1986 写真=Yukiko Okada 1986 photo @1986年4月8日
+342: 四谷 サンミュージック 旧社屋 ビル=Sun Music building Yotsuya 1986 @四谷
+346: 岡田有希子 笑顔 写真=Yukiko Okada smile photo @岡田有希子
+
+## 理由は分かれる
+354: 相澤秀禎 記者会見=Hidemasa Aizawa press conference|相澤秀禎 @当時の社長
+355: 相澤正久 社長 写真=Masahisa Aizawa president photo|相澤正久 @現社長
+359: 岡田有希子 ポートレート=Yukiko Okada portrait @報道
+
+## 一人で抱え込んだ
+363: 岡田有希子 横顔 写真=Yukiko Okada profile photo @-
+
+## 過熱した報道とバブルの時代
+372: 岡田有希子 歌番組 写真=Yukiko Okada music show photo @受け止め方
+382: バブル景気 1986 東京 写真=Tokyo 1986 bubble economy photo @バブル景気
+
+## 峰岸徹のその後
+386: 峰岸徹 俳優 1980年代=Toru Minegishi actor 1980s|峰岸徹 @峰岸徹
+
+## ユッコ・シンドローム
+395: 岡田有希子 白黒写真=Yukiko Okada black and white photo @後を追う
+399: 国会議事堂 1980年代 写真=National Diet Building 1980s photo @国会
+
+## 葬儀と幻になった仕事
+409: 宝仙寺 中野=Hosenji temple Nakano Tokyo @宝仙寺
+411: 花のイマージュ 岡田有希子 ジャケット=Hana no Image Yukiko Okada cover @花のイマージュ
+
+## 今も出る作品
+417: 岡田有希子 CD 1999 ベスト=Yukiko Okada CD 1999 best album @1999年
+419: 岡田有希子 レコード ボックス 2024=Yukiko Okada vinyl box 2024 @ハイレゾ
+422: 岡田有希子 Mariya's Songbook=Yukiko Okada Mariya's Songbook 2019 @竹内まりや
+
+## お墓と佳桜忌
+426: 成満寺 愛西市 岡田有希子 墓=Joman-ji Aisai Yukiko Okada grave @成満寺
+431: 岡田有希子 没後40年 四谷 献花=Yukiko Okada 40th anniversary Yotsuya flowers @没後40年
+
+## 若い世代のファン、永遠の18歳
+435: 岡田有希子 笑顔 アイドル 写真=Yukiko Okada smiling idol photo @若い世代
