@@ -120,7 +120,7 @@
 
 ## ドラマ『禁じられたマリコ』
 281: 禁じられたマリコ 岡田有希子 ドラマ=Kinjirareta Mariko Yukiko Okada drama 1985 @禁じられたマリコ
-283: 峰岸徹 俳優 写真=Toru Minegishi actor photo|峰岸徹 @峰岸徹
+283: 峰岸徹 俳優 写真=Toru Minegishi actor photo|峰岸徹 位置=67,73 @峰岸徹
 286: 岡田有希子 女優 写真=Yukiko Okada actress photo @1年半
 
 ## 『くちびるNetwork』でオリコン1位
@@ -147,7 +147,7 @@
 346: 岡田有希子 笑顔 写真=Yukiko Okada smile photo @岡田有希子
 
 ## 理由は分かれる
-354: 相澤秀禎 記者会見=Hidemasa Aizawa press conference|相澤秀禎 @当時の社長
+354: 相澤秀禎 記者会見=Hidemasa Aizawa press conference|相澤秀禎 位置=69,42 @当時の社長
 355: 相澤正久 社長 写真=Masahisa Aizawa president photo|相澤正久 @現社長
 359: 岡田有希子 ポートレート=Yukiko Okada portrait @報道
 
