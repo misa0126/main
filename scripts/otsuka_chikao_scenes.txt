@@ -10,6 +10,7 @@
 #      エッグマン+フック船長)
 #   ・声優なので、役の話はその役(アニメ・ゲームの絵)、吹き替えの話はその俳優の写真にする
 #   ・本人の写真は少ないので、若い頃・晩年・親子・収録など番号ごとに別の写真にし、同じ写真は3回まで
+#   ・早野寿郎は本人と確かめられる写真がないので、主人公の写真のまま。父と子の2人の写真は見つからなかったので、メタルギアの絵と並んだ本人の写真にした
 #   ・1セリフしか出てこない人(富田耕生、熊倉一雄、神山卓三、井上真樹夫、尼子騒兵衛)は画像を足さない
 #   ・いらすとやは5枚(タップダンス、ボクシング、膝の痛み、泣いて止める妻、押し入れ)
 # 人の写真には「|名前」を付けている。主人公の大塚周夫には付けない
@@ -75,7 +76,7 @@
 155: リチャード・ウィドマーク 俳優 写真=Richard Widmark actor portrait|リチャード・ウィドマーク @俳優/リチャード・ウィドマーク
 
 ## 凄みのある悪役
-160: 死の接吻 ウィドマーク トミー・ユードー=Kiss of Death 1947 Richard Widmark Tommy Udo|リチャード・ウィドマーク @悪役
+160: 死の接吻 ウィドマーク トミー・ユードー=Kiss of Death 1947 Richard Widmark Tommy Udo|リチャード・ウィドマーク 位置=49,51 @悪役
 
 ## テレビ局へ売り込む
 166: 日本テレビ 麹町 旧社屋 白黒写真=old NTV headquarters Kojimachi photo @吹き替え放送/テレビ局
@@ -91,9 +92,6 @@
 
 ## 収入を手放す決断
 203: 大塚周夫 俳優 写真=Chikao Otsuka actor photo @欠かせない声
-
-## 尊敬する早野寿郎
-209: 早野寿郎 演出家 写真=Juro Hayano director|早野寿郎 @早野寿郎
 
 ## 俳優小劇場へ
 212: 小沢昭一 俳優小劇場 若い頃=young Shoichi Ozawa actor|小沢昭一 @小沢昭一/俳優小劇場
@@ -161,9 +159,6 @@
 ## マグロ漁船をあきらめる
 360: マグロ漁船 遠洋 写真=tuna fishing boat Japan photo @マグロ漁船
 
-## 父が声をかける
-365: 大塚周夫 大塚明夫 親子 写真=Chikao Otsuka Akio Otsuka father son|大塚明夫 @明夫
-
 ## 『機甲猟兵メロウリンク』でデビュー
 372: 機甲猟兵メロウリンク パッケージ=Armor Hunter Mellowlink OVA cover @メロウリンク
 
@@ -201,7 +196,7 @@
 445: メタルギアソリッド4 ビッグ・ボス=Metal Gear Solid 4 Big Boss @ビッグ・ボス
 
 ## 息子の動きに声を付ける
-449: 大塚周夫 大塚明夫 2ショット=Chikao Otsuka Akio Otsuka together|大塚明夫 @-
+449: 大塚周夫 大塚明夫 2ショット=Chikao Otsuka Akio Otsuka together @-
 
 ## 『ブラック・ジャック21』で共演
 460: ブラック・ジャック21 アニメ=Black Jack 21 anime @ブラック・ジャック21
@@ -211,6 +206,9 @@
 
 ## 『墓場鬼太郎』で40年ぶりの顔ぶれ
 470: 墓場鬼太郎 アニメ ねずみ男=Hakaba Kitaro 2008 anime Nezumi Otoko @墓場鬼太郎
+
+## 40年ぶりにそろった顔ぶれ
+472: 田の中勇 野沢雅子 大塚周夫 墓場鬼太郎=Isamu Tanonaka Masako Nozawa Chikao Otsuka Hakaba Kitaro|田の中勇・野沢雅子 @野沢雅子
 
 ## 東京アニメアワードの功労部門
 477: 東京アニメアワード 功労部門 大塚周夫=Tokyo Anime Award merit Chikao Otsuka @東京アニメアワード
