@@ -64,11 +64,8 @@
 ## 最優秀新人賞
 137: 中山美穂 日本レコード大賞 最優秀新人賞 1985=Miho Nakayama Japan Record Award best new artist 1985 @最優秀新人賞
 
-## 資生堂のキャンペーンガール
-145: 中山美穂 資生堂 1986 CM=Miho Nakayama Shiseido 1986 commercial @化粧品/資生堂
-
-## 『色・ホワイトブレンド』
-147: 色・ホワイトブレンド 中山美穂 ジャケット=Iro White Blend Miho Nakayama single cover @色・ホワイトブレンド
+## 資生堂の『色・ホワイトブレンド』
+145: 色・ホワイトブレンド 中山美穂 ジャケット=Iro White Blend Miho Nakayama single cover @化粧品/色・ホワイトブレンド
 
 ## 館林駅の発車メロディ
 150: 館林駅 駅舎 写真=Tatebayashi Station Tobu photo @館林駅
@@ -111,7 +108,7 @@
 212: 世界中の誰よりきっと ジャケット=Sekaijuu no Dare yori Kitto Miho Nakayama WANDS single cover @世界中の誰よりきっと
 
 ## WANDSの上杉昇
-214: 中山美穂 上杉昇 WANDS=Miho Nakayama Sho Uesugi WANDS|上杉昇 @上杉昇
+214: 中山美穂 上杉昇 WANDS=Miho Nakayama Sho Uesugi WANDS|上杉昇 位置=22,48 @上杉昇
 
 ## 自分で音楽を作る
 222: 中山美穂 1992 ライブ 写真=Miho Nakayama 1992 concert live photo @バンド
@@ -120,7 +117,7 @@
 229: 中山美穂 1990年代 ポートレート=Miho Nakayama 1990s portrait @商品
 
 ## 『もしも願いが叶うなら』
-248: もしも願いが叶うなら 1994 ドラマ 中山美穂=Moshimo Negai ga Kanau nara 1994 drama @もしも願いが叶うなら
+248: もしも願いが叶うなら 1994 ドラマ 中山美穂=Moshimo Negai ga Kanau nara 1994 drama|浜田雅功 位置=27,55 @もしも願いが叶うなら
 
 ## 『ただ泣きたくなるの』
 252: ただ泣きたくなるの 中山美穂 ジャケット=Tada Nakitaku naru no Miho Nakayama single cover @ただ泣きたくなるの
@@ -134,14 +131,8 @@
 ## 小樽で撮影
 291: 小樽 Love Letter ロケ地=Otaru Love Letter filming location @小樽
 
-## 物語のあらすじ
-292: Love Letter 岩井俊二 DVD=Love Letter Shunji Iwai DVD cover @物語
-
 ## 博子と樹の一人二役
 296: 中山美穂 Love Letter 藤井樹 博子=Miho Nakayama Love Letter Itsuki Fujii Hiroko @一人二役
-
-## 月9『For You』
-304: For You 1995 フジテレビ 中山美穂 ドラマ=For You 1995 Fuji TV drama Miho Nakayama @For You
 
 ## 公開と試写で泣き崩れる
 307: 中山美穂 1995 写真=Miho Nakayama 1995 photo @1995年
@@ -159,7 +150,7 @@
 337: 東京日和 1997 竹中直人 ポスター=Tokyo Biyori 1997 Naoto Takenaka poster @東京日和
 
 ## 写真家の妻・ヨーコ
-339: 中山美穂 東京日和 ヨーコ=Miho Nakayama Tokyo Biyori Yoko @写真家の妻
+339: 中山美穂 東京日和 ヨーコ=Miho Nakayama Tokyo Biyori Yoko|竹中直人 位置=72,45 @写真家の妻
 
 ## 『眠れる森』
 344: 眠れる森 1998 DVD=Nemureru Mori 1998 Fuji TV drama DVD @眠れる森
@@ -171,7 +162,7 @@
 352: 辻仁成 作家 写真=Hitonari Tsuji writer photo|辻仁成 @対談
 
 ## 電撃結婚
-362: 中山美穂 辻仁成 結婚 2002=Miho Nakayama Hitonari Tsuji wedding 2002|辻仁成 @交際
+362: 中山美穂 辻仁成 結婚 2002=Miho Nakayama Hitonari Tsuji wedding 2002|辻仁成 位置=79,38 @交際
 
 ## パリでの子育て
 365: パリ 街並み セーヌ川 写真=Paris Seine street photo @パリ
