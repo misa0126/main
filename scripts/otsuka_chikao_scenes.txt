@@ -1,0 +1,237 @@
+# 大塚周夫の解説台本(otsuka_chikao.txt)の区切りと画像(2026年12月11日)
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
+#   ・開始行は、台本の空行を除いた行番号(「」の中で改行した続きの行も1行と数える)
+#   ・「#」で始まる行はメモとして無視される
+# 決め方:
+#   ・1つの話のまとまりに画像1枚。横に並べるのは、同じセリフで2〜3の作品・人を並べて言う所だけ
+#     (ねずみ男+海原雄山、渡辺長男+朝倉文夫、田の中勇+野沢雅子、ブロンソン+パランス+セラーズ、
+#      エッグマン+フック船長)
+#   ・声優なので、役の話はその役(アニメ・ゲームの絵)、吹き替えの話はその俳優の写真にする
+#   ・本人の写真は少ないので、若い頃・晩年・親子・収録など番号ごとに別の写真にし、同じ写真は3回まで
+#   ・1セリフしか出てこない人(富田耕生、熊倉一雄、神山卓三、井上真樹夫、尼子騒兵衛)は画像を足さない
+#   ・いらすとやは5枚(タップダンス、ボクシング、膝の痛み、泣いて止める妻、押し入れ)
+# 人の写真には「|名前」を付けている。主人公の大塚周夫には付けない
+
+## つかみ：トイレに行けなくなったアニメ
+1: ガンバの冒険 ノロイ 白イタチ=Gamba no Boken Noroi white weasel anime @アニメ/イタチ
+
+## つかみ：ねずみ男と海原雄山
+6: ゲゲゲの鬼太郎 ねずみ男 アニメ=GeGeGe no Kitaro Nezumi Otoko anime @ねずみ男 + 美味しんぼ 海原雄山 アニメ=Oishinbo Yuzan Kaibara anime @海原雄山
+
+## つかみ：ぜんぶ同じ1人の声
+10: 大塚周夫 声優 写真=Chikao Otsuka voice actor photo @同じ1人の声
+
+## 世田谷に生まれる
+22: 世田谷 昭和初期 古写真=Setagaya Tokyo early Showa old photo @世田谷/1929年
+
+## 彫刻家の一族
+25: 渡辺長男 彫刻家 写真=Osao Watanabe sculptor|渡辺長男 @渡辺長男 + 朝倉文夫 彫刻家 写真=Fumio Asakura sculptor|朝倉文夫 @朝倉文夫
+
+## 4歳からタップダンス
+32: いらすとや タップダンス=irasutoya tap dance @ダンス
+
+## 戦争でダンスをやめる
+46: ダンスホール 閉鎖 昭和15年 白黒写真=1940 Japan dance hall closing photo @1940年
+
+## 中学でボクシング
+53: いらすとや ボクシング=irasutoya boxing @ボクシング
+
+## 工場で鋳造工として働く
+64: 学徒動員 軍需工場 白黒写真=wartime Japan student mobilization factory photo @工場
+
+## 進駐軍のキャバレーで踊る
+73: 進駐軍 キャバレー ダンス 白黒写真=occupied Japan GI cabaret dance photo @進駐軍
+
+## バレエと帝国劇場
+80: 帝国劇場 旧館 白黒写真=old Imperial Theatre Tokyo photo @バレエ/帝国劇場
+
+## 膝を壊してダンスをあきらめる
+86: いらすとや 膝 痛い=irasutoya knee pain @膝
+
+## 俳優に転向、劇団東芸へ
+92: 大塚周夫 若い頃 俳優 白黒写真=young Chikao Otsuka actor black and white photo @表現の世界
+
+## 劇団の仲間
+98: 田の中勇 声優 写真=Isamu Tanonaka voice actor|田の中勇 @田の中勇 + 野沢雅子 若い頃 写真=young Masako Nozawa|野沢雅子 @野沢雅子
+
+## テレビの生放送ドラマ
+104: テレビ放送開始 昭和28年 白黒写真=1953 Japan television broadcast start photo @テレビ放送
+
+## 殴られて吹っ飛ぶチンピラ役
+108: 大塚周夫 若い頃 写真=young Chikao Otsuka photo @悪役/チンピラ
+
+## 丹波哲郎に頼まれる
+118: 丹波哲郎 若い頃 俳優=young Tetsuro Tamba actor|丹波哲郎 @丹波哲郎
+
+## NHKラジオのガヤ、700円
+121: NHK 放送会館 内幸町 旧社屋 白黒写真=old NHK Broadcasting Hall Uchisaiwaicho photo @NHK
+
+## 吹き替えの話をきっぱり断る
+130: 外国映画 吹き替え 収録 昭和 白黒写真=1960s Japanese dubbing recording studio photo @外国の映画
+
+## リチャード・ウィドマークに惹かれる
+155: リチャード・ウィドマーク 俳優 写真=Richard Widmark actor portrait|リチャード・ウィドマーク @俳優/リチャード・ウィドマーク
+
+## 凄みのある悪役
+160: 死の接吻 ウィドマーク トミー・ユードー=Kiss of Death 1947 Richard Widmark Tommy Udo|リチャード・ウィドマーク @悪役
+
+## テレビ局へ売り込む
+166: 日本テレビ 麹町 旧社屋 白黒写真=old NTV headquarters Kojimachi photo @吹き替え放送/テレビ局
+
+## 『襲われた幌馬車』で初めての担当
+174: 襲われた幌馬車 ポスター=The Last Wagon 1956 poster @襲われた幌馬車
+
+## 持ち役が増える
+188: チャールズ・ブロンソン 写真=Charles Bronson portrait|チャールズ・ブロンソン @チャールズ・ブロンソン + ジャック・パランス 写真=Jack Palance portrait|ジャック・パランス @ジャック・パランス + ピーター・セラーズ 写真=Peter Sellers portrait|ピーター・セラーズ @ピーター・セラーズ
+
+## ブロンソンのかすれた声と間合い
+189: チャールズ・ブロンソン 1970年代 写真=Charles Bronson 1970s photo|チャールズ・ブロンソン @ブロンソン
+
+## 収入を手放す決断
+203: 大塚周夫 俳優 写真=Chikao Otsuka actor photo @欠かせない声
+
+## 尊敬する早野寿郎
+209: 早野寿郎 演出家 写真=Juro Hayano director|早野寿郎 @早野寿郎
+
+## 俳優小劇場へ
+212: 小沢昭一 俳優小劇場 若い頃=young Shoichi Ozawa actor|小沢昭一 @小沢昭一/俳優小劇場
+
+## 36歳で見習いに戻る
+215: 大塚周夫 若い頃 ポートレート=young Chikao Otsuka portrait @-
+
+## 妻が泣いて止める
+223: いらすとや 泣く 妻 反対=irasutoya crying wife @明夫/妻
+
+## 息子・明夫の目
+233: 大塚明夫 若い頃 写真=young Akio Otsuka|大塚明夫 @明夫
+
+## 赤ん坊を押し入れに
+240: いらすとや 押し入れ=irasutoya oshiire closet @押し入れ/小さい頃
+
+## 『ゲゲゲの鬼太郎』第1作
+251: ゲゲゲの鬼太郎 1968 第1作 白黒=GeGeGe no Kitaro 1968 first anime @ゲゲゲの鬼太郎
+
+## 劇団の仲間が集まる
+255: 野沢雅子 声優 写真=Masako Nozawa voice actor|野沢雅子 @野沢雅子 + 田の中勇 目玉おやじ 声優=Isamu Tanonaka Medama Oyaji|田の中勇 @田の中勇
+
+## ねずみ男の声を作る
+262: ねずみ男 1968 アニメ 白黒=Nezumi Otoko 1968 anime @高い音
+
+## 水木しげるのお墨付き
+264: 水木しげる 漫画家 写真=Shigeru Mizuki manga artist|水木しげる @水木しげる
+
+## アドリブで自由に演じる
+268: ねずみ男 ゲゲゲの鬼太郎 カラー=Nezumi Otoko GeGeGe no Kitaro color @ねずみ男
+
+## 人間観察と自分だけの型
+273: 大塚周夫 写真 中年=Chikao Otsuka middle age photo @人間観察
+
+## 『チキチキマシン猛レース』のブラック魔王
+283: チキチキマシン猛レース ブラック魔王 ケンケン=Wacky Races Dick Dastardly Muttley @アメリカ/チキチキマシン
+
+## 俳優小劇場の解散と芸能座
+295: 小沢昭一 芸能座 写真=Shoichi Ozawa Geinoza|小沢昭一 @俳優小劇場/芸能座
+
+## 初代の石川五ェ門
+300: ルパン三世 第1シリーズ 石川五ェ門=Lupin III 1971 Goemon Ishikawa @ルパン三世/五ェ門
+
+## 鬼太郎第2作と引っ張りだこ
+311: ゲゲゲの鬼太郎 第2作 1971 ねずみ男=GeGeGe no Kitaro 1971 second series Nezumi Otoko @第2作
+
+## 『バビル2世』のヨミ
+317: バビル2世 ヨミ アニメ=Babel II Yomi anime @バビル2世/ヨミ
+
+## 『ガンバの冒険』
+327: ガンバの冒険 1975 アニメ ガンバ=Gamba no Boken 1975 anime Gamba @ガンバの冒険
+
+## 白イタチのノロイ
+330: ガンバの冒険 ノロイ 赤い目=Gamba no Boken Noroi red eyes @ノロイ
+
+## 温かさを見せる悪役
+340: 大塚周夫 声優 ポートレート=Chikao Otsuka voice actor portrait @子どもたち
+
+## 『名探偵ホームズ』のモリアーティ教授
+350: 名探偵ホームズ モリアーティ教授=Sherlock Hound Professor Moriarty @名探偵ホームズ/モリアーティ
+
+## 明夫が声の世界へ
+357: 大塚明夫 若い頃 俳優=young Akio Otsuka actor|大塚明夫 @明夫
+
+## マグロ漁船をあきらめる
+360: マグロ漁船 遠洋 写真=tuna fishing boat Japan photo @マグロ漁船
+
+## 父が声をかける
+365: 大塚周夫 大塚明夫 親子 写真=Chikao Otsuka Akio Otsuka father son|大塚明夫 @明夫
+
+## 『機甲猟兵メロウリンク』でデビュー
+372: 機甲猟兵メロウリンク パッケージ=Armor Hunter Mellowlink OVA cover @メロウリンク
+
+## のちの大塚明夫
+374: 大塚明夫 声優 写真=Akio Otsuka voice actor|大塚明夫 @大塚明夫
+
+## 『美味しんぼ』
+378: 美味しんぼ アニメ DVD=Oishinbo anime DVD cover @美味しんぼ
+
+## 海原雄山
+381: 美味しんぼ 海原雄山 至高のメニュー=Oishinbo Yuzan Kaibara @雄山
+
+## マネージャーの裏切り
+392: 大塚周夫 晩年 写真=Chikao Otsuka later years photo @-
+
+## 青二プロダクションへ移籍
+400: 青二プロダクション ロゴ=Aoni Production logo @青二プロダクション
+
+## 『忍たま乱太郎』の山田伝蔵
+404: 忍たま乱太郎 山田伝蔵=Nintama Rantaro Denzo Yamada @山田伝蔵
+
+## 声優という職業はない
+414: 大塚周夫 インタビュー 写真=Chikao Otsuka interview photo @-
+
+## 70歳以上のへら鮒釣りの会
+428: へら鮒釣り 写真=herabuna fishing Japan photo @へら鮒
+
+## ゲームの声
+441: ソニック Dr.エッグマン=Sonic Doctor Eggman @エッグマン + キングダムハーツ フック船長=Kingdom Hearts Captain Hook @フック船長
+
+## 『メタルギアソリッド4』
+443: メタルギアソリッド4 パッケージ=Metal Gear Solid 4 cover @メタルギアソリッド4
+
+## ビッグ・ボスを演じる
+445: メタルギアソリッド4 ビッグ・ボス=Metal Gear Solid 4 Big Boss @ビッグ・ボス
+
+## 息子の動きに声を付ける
+449: 大塚周夫 大塚明夫 2ショット=Chikao Otsuka Akio Otsuka together|大塚明夫 @-
+
+## 『ブラック・ジャック21』で共演
+460: ブラック・ジャック21 アニメ=Black Jack 21 anime @ブラック・ジャック21
+
+## 親子の確執の噂
+465: 大塚明夫 大塚周夫 親子 共演=Akio Otsuka Chikao Otsuka father son|大塚明夫 @確執
+
+## 『墓場鬼太郎』で40年ぶりの顔ぶれ
+470: 墓場鬼太郎 アニメ ねずみ男=Hakaba Kitaro 2008 anime Nezumi Otoko @墓場鬼太郎
+
+## 東京アニメアワードの功労部門
+477: 東京アニメアワード 功労部門 大塚周夫=Tokyo Anime Award merit Chikao Otsuka @東京アニメアワード
+
+## 遺したものは血
+483: 大塚周夫 晩年 ポートレート=Chikao Otsuka elderly portrait @-
+
+## 最後まで現役
+491: 大塚周夫 声優 晩年=Chikao Otsuka veteran voice actor @-
+
+## 葬儀
+505: 大塚周夫 葬儀 青山葬儀所 祭壇=Chikao Otsuka funeral Aoyama @青山葬儀所
+
+## 弔辞
+506: 野沢雅子 晩年 写真=Masako Nozawa recent photo|野沢雅子 @野沢雅子
+
+## 役は息子へ
+509: 大塚明夫 声優 近影=Akio Otsuka recent photo|大塚明夫 @息子
+
+## 『新 美味しんぼ』
+511: 新 美味しんぼ 2027 アニメ=Shin Oishinbo 2027 anime @新 美味しんぼ
+
+## 締めくくり
+513: 大塚周夫 写真=Chikao Otsuka photo @大塚周夫
