@@ -1,0 +1,231 @@
+# 中山美穂の解説台本(nakayama_miho.txt)の区切りと画像(2026年12月11日)
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
+#   ・開始行は、台本の空行を除いた行番号(「」の中で改行した続きの行も1行と数える)
+#   ・「#」で始まる行はメモとして無視される
+# 決め方:
+#   ・1つの話のまとまりに画像1枚。横に並べるのは、同じセリフで2作品を並べて言う所だけ(『夏・体験物語』+『C』)
+#   ・透かしのない、本人に関係ある写真(本人・ポスター・DVD・ジャケット・役の姿・話に出てくる人物・ゆかりの場所)
+#   ・本人の写真は多いので、番号ごとに年代を変えて同じ写真をくり返さない(同じ写真は3回まで)
+#   ・作品そのものの話はポスター・ジャケット、役の話(森のどか、藤井樹、沓子など)はその役の本人の写真
+#   ・1セリフしか出てこない人(夏目雅子、薬師丸ひろ子、後藤久美子、木村拓哉、西島秀俊、渋谷慶一郎など)は画像を足さない
+#   ・いらすとやは使わない
+# 人の写真には「|名前」を付けている。主人公の中山美穂には付けない
+
+## つかみ：映画で泣く・『Love Letter』
+1: Love Letter 1995 映画 ポスター=Love Letter 1995 Shunji Iwai film poster @映画
+
+## 主人公の紹介
+12: 中山美穂 歌手 女優 写真=Miho Nakayama singer actress photo @中山美穂
+
+## 長野県に生まれる
+23: 長野県 佐久 昭和40年代 古写真=Saku Nagano 1970s old photo @長野県
+
+## 母と東京へ
+26: 東京 昭和40年代 白黒写真 街並み=Tokyo 1970s street old photo @東京
+
+## 妹と縄跳びのマイク
+32: キャンディーズ 写真=Candies Japanese idol group 1970s|キャンディーズ @妹との遊び/キャンディーズ
+
+## 原宿でスカウト
+39: 原宿 竹下通り 1980年代 写真=Harajuku Takeshita street 1980s photo @転機/原宿
+
+## 母を楽にさせたい
+46: 中山美穂 少女時代 写真=young Miho Nakayama childhood photo @面会
+
+## 少女モデルと3年のレッスン
+63: 中山美穂 デビュー前 モデル時代 写真=Miho Nakayama model before debut 1984 photo @少女モデル
+
+## 『毎度おさわがせします』
+76: 毎度おさわがせします 1985 DVD=Maido Osawagase Shimasu 1985 TBS drama DVD @毎度おさわがせします
+
+## 不良少女・森のどか
+78: 中山美穂 毎度おさわがせします 森のどか=Miho Nakayama Nodoka Mori Maido Osawagase Shimasu @森のどか
+
+## 一夜にして有名人に
+93: 中山美穂 1985 写真=Miho Nakayama 1985 photo @1985年
+
+## 『夏・体験物語』と『C』
+109: 夏・体験物語 1985 中山美穂 ドラマ=Natsu Taiken Monogatari 1985 drama Miho Nakayama @夏・体験物語 + 中山美穂 C シングル ジャケット=Miho Nakayama C 1985 single cover @『C』
+
+## 『ビー・バップ・ハイスクール』
+118: ビー・バップ・ハイスクール 1985 映画 ポスター=Be-Bop High School 1985 film poster @ツッパリ/ビー・バップ・ハイスクール
+
+## 小沢仁志に叩かれる
+123: 小沢仁志 若い頃 写真=young Hitoshi Ozawa actor photo|小沢仁志 @小沢仁志
+
+## 映画は大ヒット
+128: 中山美穂 ビー・バップ・ハイスクール 泉今日子=Miho Nakayama Be-Bop High School Kyoko Izumi @映画は大ヒット/皮肉
+
+## 第2シリーズ
+131: 毎度おさわがせします2 DVD=Maido Osawagase Shimasu 2 DVD @第2シリーズ
+
+## 最優秀新人賞
+137: 中山美穂 日本レコード大賞 最優秀新人賞 1985=Miho Nakayama Japan Record Award best new artist 1985 @最優秀新人賞
+
+## 資生堂のキャンペーンガール
+145: 中山美穂 資生堂 1986 CM=Miho Nakayama Shiseido 1986 commercial @化粧品/資生堂
+
+## 『色・ホワイトブレンド』
+147: 色・ホワイトブレンド 中山美穂 ジャケット=Iro White Blend Miho Nakayama single cover @色・ホワイトブレンド
+
+## 館林駅の発車メロディ
+150: 館林駅 駅舎 写真=Tatebayashi Station Tobu photo @館林駅
+
+## 中野サンプラザの初コンサート
+153: 中野サンプラザ 1980年代 写真=Nakano Sunplaza 1980s photo @中野サンプラザ
+
+## 『ママはアイドル!』
+155: ママはアイドル 1987 中山美穂 ドラマ=Mama wa Idol 1987 drama Miho Nakayama @ママはアイドル
+
+## 『おヒマなら来てよネ!』
+160: おヒマなら来てよネ 中山美穂 ドラマ=Ohima nara Kiteyone Miho Nakayama drama @おヒマなら来てよネ
+
+## ファンレターと過労
+168: 中山美穂 1987 写真=Miho Nakayama 1987 photo @ファンレター
+
+## 『CATCH ME』と『人魚姫』
+179: CATCH ME 中山美穂 ジャケット=Catch Me Miho Nakayama 1987 single cover @CATCH ME
+181: 人魚姫 中山美穂 ジャケット=Ningyo Hime mermaid Miho Nakayama 1988 single cover @人魚姫
+
+## 紅白初出場
+182: 中山美穂 紅白歌合戦 1988=Miho Nakayama Kohaku Uta Gassen 1988 @紅白
+
+## 『君の瞳に恋してる!』
+186: 君の瞳に恋してる 1989 フジテレビ 中山美穂=Kimi no Hitomi ni Koishiteru 1989 Fuji TV drama @君の瞳に恋してる
+
+## 石田純一とのキス
+191: 石田純一 若い頃 写真=young Junichi Ishida actor photo|石田純一 @プレイボーイ
+
+## 東京タワーの最終回
+197: 東京タワー 1980年代 写真=Tokyo Tower 1980s photo @東京タワー
+
+## 女性が憧れる存在に
+200: 中山美穂 1989 写真=Miho Nakayama 1989 photo @憧れる
+
+## 『Rosa』で作詞
+206: Rosa 中山美穂 ジャケット=Rosa Miho Nakayama 1991 single cover @Rosa
+
+## 『世界中の誰よりきっと』
+212: 世界中の誰よりきっと ジャケット=Sekaijuu no Dare yori Kitto Miho Nakayama WANDS single cover @世界中の誰よりきっと
+
+## WANDSの上杉昇
+214: 中山美穂 上杉昇 WANDS=Miho Nakayama Sho Uesugi WANDS|上杉昇 @上杉昇
+
+## 自分で音楽を作る
+222: 中山美穂 1992 ライブ 写真=Miho Nakayama 1992 concert live photo @バンド
+
+## 「あなたは商品だ」
+229: 中山美穂 1990年代 ポートレート=Miho Nakayama 1990s portrait @商品
+
+## 『もしも願いが叶うなら』
+248: もしも願いが叶うなら 1994 ドラマ 中山美穂=Moshimo Negai ga Kanau nara 1994 drama @もしも願いが叶うなら
+
+## 『ただ泣きたくなるの』
+252: ただ泣きたくなるの 中山美穂 ジャケット=Tada Nakitaku naru no Miho Nakayama single cover @ただ泣きたくなるの
+
+## 「演じることなんて大きらい」
+255: 中山美穂 1994 写真=Miho Nakayama 1994 photo @エッセイ
+
+## 新人監督・岩井俊二
+269: 岩井俊二 若い頃 映画監督 写真=young Shunji Iwai film director photo|岩井俊二 @新人監督
+
+## 小樽で撮影
+291: 小樽 Love Letter ロケ地=Otaru Love Letter filming location @小樽
+
+## 物語のあらすじ
+292: Love Letter 岩井俊二 DVD=Love Letter Shunji Iwai DVD cover @物語
+
+## 博子と樹の一人二役
+296: 中山美穂 Love Letter 藤井樹 博子=Miho Nakayama Love Letter Itsuki Fujii Hiroko @一人二役
+
+## 月9『For You』
+304: For You 1995 フジテレビ 中山美穂 ドラマ=For You 1995 Fuji TV drama Miho Nakayama @For You
+
+## 公開と試写で泣き崩れる
+307: 中山美穂 1995 写真=Miho Nakayama 1995 photo @1995年
+
+## 主演女優賞を総なめ
+317: 中山美穂 ブルーリボン賞 主演女優賞=Miho Nakayama Blue Ribbon Award best actress @ブルーリボン賞/評価
+
+## 韓国で大ヒット
+327: Love Letter 韓国 ポスター 러브레터=Love Letter Korean poster 1999 @韓国
+
+## 映画祭の舞台挨拶
+332: 中山美穂 2016 映画祭 舞台挨拶 韓国=Miho Nakayama 2016 film festival Korea stage greeting @舞台挨拶
+
+## 『東京日和』
+337: 東京日和 1997 竹中直人 ポスター=Tokyo Biyori 1997 Naoto Takenaka poster @東京日和
+
+## 写真家の妻・ヨーコ
+339: 中山美穂 東京日和 ヨーコ=Miho Nakayama Tokyo Biyori Yoko @写真家の妻
+
+## 『眠れる森』
+344: 眠れる森 1998 DVD=Nemureru Mori 1998 Fuji TV drama DVD @眠れる森
+
+## 『Love Story』
+347: Love Story 2001 TBS 中山美穂 豊川悦司=Love Story 2001 TBS drama Miho Nakayama Etsushi Toyokawa @Love Story
+
+## 辻仁成との対談
+352: 辻仁成 作家 写真=Hitonari Tsuji writer photo|辻仁成 @対談
+
+## 電撃結婚
+362: 中山美穂 辻仁成 結婚 2002=Miho Nakayama Hitonari Tsuji wedding 2002|辻仁成 @交際
+
+## パリでの子育て
+365: パリ 街並み セーヌ川 写真=Paris Seine street photo @パリ
+
+## 『サヨナライツカ』
+378: サヨナライツカ 2010 映画 ポスター=Sayonara Itsuka 2010 film poster @サヨナライツカ
+
+## 謎めいた女性・沓子
+380: 中山美穂 サヨナライツカ 沓子=Miho Nakayama Sayonara Itsuka Toko @沓子
+
+## 離婚
+396: 中山美穂 2014 写真=Miho Nakayama 2014 photo @予感/離婚
+
+## 『FNS歌謡祭』で19年ぶりに歌う
+419: 中山美穂 FNS歌謡祭 2015=Miho Nakayama FNS Kayosai 2015 @大舞台
+
+## 初主演舞台『魔術』
+435: 中山美穂 魔術 舞台 2016=Miho Nakayama Majutsu stage play 2016 @魔術
+
+## 歌を取り戻したい
+440: 中山美穂 2018 写真=Miho Nakayama 2018 photo @歌
+
+## 浜崎貴司のライブイベント
+447: 浜崎貴司 FLYING KIDS 写真=Takashi Hamazaki Flying Kids photo|浜崎貴司 @浜崎貴司
+
+## 20年ぶりのアルバム『Neuf Neuf』
+451: Neuf Neuf 中山美穂 アルバム ジャケット=Neuf Neuf Miho Nakayama 2019 album cover @Neuf Neuf
+
+## 50歳の記念コンサートと中止
+453: 中野サンプラザ 外観 写真=Nakano Sunplaza exterior photo @中野サンプラザ/50歳
+
+## 24年ぶりの全国ツアー
+458: 中山美穂 2023 ツアー ライブ=Miho Nakayama 2023 concert tour live @全国ツアー
+
+## 金髪で駆け抜けた2024年
+466: 中山美穂 2024 金髪 ライブ=Miho Nakayama 2024 blonde hair concert @19都市/金髪
+
+## ビルボードライブ横浜
+474: ビルボードライブ横浜=Billboard Live Yokohama venue photo @ビルボードライブ横浜
+
+## 突然の死
+478: 中山美穂 晩年 写真=Miho Nakayama later years photo @2024年12月6日
+
+## 妹・中山忍と家族葬
+494: 中山忍 女優 写真=Shinobu Nakayama actress photo|中山忍 @忍
+
+## お別れの会
+496: 中山美穂 お別れの会 東京国際フォーラム 2025=Miho Nakayama farewell ceremony Tokyo International Forum 2025 @お別れの会
+
+## 小泉今日子の「取り扱い注意」
+500: 小泉今日子 写真=Kyoko Koizumi singer actress photo|小泉今日子 @小泉今日子
+
+## 『Love Letter』4K
+506: Love Letter 4K リマスター 2025 ポスター=Love Letter 4K remaster 2025 poster @4K
+
+## まとめ
+512: 中山美穂 笑顔 ポートレート=Miho Nakayama smiling portrait @-
