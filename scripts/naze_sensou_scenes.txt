@@ -258,7 +258,7 @@
 318: 松木武彦 考古学者=Takehiko Matsugi archaeologist|松木武彦 @松木武彦
 
 ## 佐原真
-322: 佐原真 考古学者=Makoto Sahara archaeologist|佐原真 @佐原真
+322: 佐原真 考古学者=Makoto Sahara archaeologist @佐原真
 
 ## 戦争の6つの証拠
 325: 下地 弥生時代 武器 銅剣 展示=Yayoi period bronze swords weapons museum @6つ
@@ -411,7 +411,7 @@
 478: トルデシリャス条約 原本=Treaty of Tordesillas document @トルデシリャス条約
 
 ## 冷戦
-482: ケネディ フルシチョフ ウィーン会談 1961=Kennedy Khrushchev Vienna summit 1961|ケネディとフルシチョフ @冷戦
+482: ケネディ フルシチョフ ウィーン会談 1961=Kennedy Khrushchev Vienna summit 1961|フルシチョフとケネディ @冷戦
 
 ## 安全保障のジレンマ
 490: 下地 軍事パレード 戦車 白黒写真=military parade tanks black and white @安全保障のジレンマ
