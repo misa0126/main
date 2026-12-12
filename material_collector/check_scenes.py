@@ -91,7 +91,7 @@ def check(script_text: str, table_text: str) -> list[dict]:
                     "first": ov["at"], "last": ov["at"], "seg_start": False, "joined": True, "overlay": True,
                 })
         for ov in seg["shapes"]:
-            if ov["kind"] != "消す":
+            if ov["kind"] not in ("消す", "薄く"):
                 images.append({
                     "no": "図", "topic": seg["topic"], "ja": "図解 " + ov["src"], "triggers": ov["trigger"].split("/") if ov["trigger"] else ["-"],
                     "first": ov["at"], "last": ov["at"], "seg_start": False, "joined": True, "overlay": True,

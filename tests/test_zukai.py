@@ -51,6 +51,22 @@ class OverlayTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_overlay(1, "絵 牛 色=金")
 
+    def test_reference_style_kinds(self):
+        # 2026-12-12 参考の動画に合わせて足した書き方
+        o = parse_overlay(3, "薄く「炭水化物」「脂質」 @脂質")
+        self.assertEqual((o["kind"], o["match"], o["targets"]), ("薄く", ["炭水化物", "脂質"], []))
+        self.assertEqual(parse_overlay(3, "薄く 絵")["targets"], ["絵"])
+        o = parse_overlay(1, "引き出し「大量の蛋白質」 位置=20,25 先=30,40")
+        self.assertEqual((o["kind"], o["text"], o["to"]), ("引き出し", "大量の蛋白質", [30.0, 40.0]))
+        with self.assertRaises(ValueError):
+            parse_overlay(1, "引き出し「先がない」 位置=20,25")
+        o = parse_overlay(1, "円グラフ 割合=80,20 色分け=オレンジ,黄緑 小")
+        self.assertEqual((o["values"], o["colors"]), ([80.0, 20.0], ["オレンジ", "黄緑"]))
+        o = parse_overlay(1, r"文字「《栄養バランス》\n重要性［低］」 箱=札 丸=オレンジ 強調=緑")
+        self.assertEqual((o["box"], o["disc"], o["emph"]), ("札", "オレンジ", "緑"))
+        self.assertTrue(parse_overlay(1, "矢印 → 太")["fat"])
+        self.assertTrue(parse_overlay(1, "絵 ゾウ シルエット=elephant 特大 半透明")["faint"])
+
     def test_pictures_are_numbered_but_not_grouped(self):
         segs = parse_scene_table(TABLE)
         self.assertEqual([k.ja for k in segs[0]["keywords"]], ["図解の背景 古紙", "帆船 シルエット", "地球 アイコン"])

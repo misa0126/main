@@ -24,6 +24,17 @@
   枠    … 強調の四角い枠(幅=・高さ= は画像の枠に対する%)
   棒    … 数字をくらべる棒グラフの棒(塗った横長の四角。位置=は棒の左の端、幅=が長さ、高さ=が太さ。書かなければ黄)
   消す  … この行で、それまでに出した図解を全部消す
+  薄く  … この行で、それまでに出した図解を薄くする(次に出す物を目立たせる)。「薄く「脂質」」ならその文字の入った図解だけ、
+          「薄く 絵」ならその種類だけ。見出しと写真のカードは「薄く」だけでは薄くならない
+  引き出し … 文字の下に線を引き、斜めの線で 先=横%,縦% の点を指す(「大量の蛋白質」のような、物を指す説明)
+  円グラフ … 割合=30,70(上から時計回り)。色分け=オレンジ,黄緑 で色を決める(書かなければ オレンジ・黄緑・青…)
+参考の動画(2026年12月12日、ユーザーが送ったスクショ)に合わせた書き方:
+  文字の中の《〜》… 小さい白い文字を暗い板にのせる(2段の文字の上の段。「《栄養バランス》\n重要性［低］」)
+  文字の中の［〜］… 大きさはそのままで強調の色(【〜】は大きく強調の色)
+  箱=札 … 暗い半透明の板(角は丸めない)。箱=白札 は明るい半透明の板に黒い文字
+  丸=色 … 文字の後ろに色の付いた半透明の丸(「蛋白質」「炭水化物」の後ろの丸)
+  吹き出し … ふつうは暗い灰色の板に白い文字。箱=水色・箱=白(クリーム色)で明るい板に黒い文字
+  矢印 太 … 短く太い矢印(書かなければ黒)。 絵 半透明 … 文字の後ろにうすく置く大きなシルエット
 位置(どれか1つ。書かなければ中央): 左上 上 右上 左 中央 右 左下 下 右下、または 位置=横%,縦%(画像の枠の左上が0,0)
 大きさ: 特大 大 中 小(書かなければ中)
 色: 白 黄 赤 青 水色 ピンク 緑 オレンジ 紫 黒 紺 灰(文字・矢印の色。書かなければ白、枠は水色)
@@ -52,12 +63,15 @@ POSITIONS = {
 SIZES = ("特大", "大", "中", "小")
 COLORS = {
     "白": "FFFFFF", "黄": "FFE14D", "赤": "FF4D4D", "青": "4D9BFF", "水色": "4FE0E6", "ピンク": "FF8FB8",
-    "緑": "5FD86C", "オレンジ": "FFA53D", "紫": "B98CFF", "黒": "1A1A1A", "紺": "1F2E5C", "灰": "9A9A9A",
+    "緑": "8EF08A", "オレンジ": "FFBE6E", "紫": "B98CFF", "黒": "1A1A1A", "紺": "1F2E5C", "灰": "9A9A9A",
+    "黄緑": "C6E33A", "薄赤": "FF8C8C",
 }
+# 箱=札(暗い半透明の板。参考の動画の「セルロース」「適切な食事」のような文字の下の板)。箱=白札 は明るい半透明の板
+BOXES = ("札", "白札")
 ARROWS = "→←↑↓↔↗↘↙↖↷↶"
 # 文字を書く種類(「」の中が文字)。絵・矢印・枠・丸・線・消す は「」なし(矢印は「」でラベルを付けられる)
-TEXT_KINDS = ("見出し", "吹き出し", "文字", "注")
-KINDS = TEXT_KINDS + ("絵", "写真", "矢印", "枠", "丸", "線", "棒", "消す")
+TEXT_KINDS = ("見出し", "吹き出し", "文字", "注", "引き出し")
+KINDS = TEXT_KINDS + ("絵", "写真", "矢印", "枠", "丸", "線", "棒", "円グラフ", "消す", "薄く")
 BACKGROUND_PREFIX = "図解の背景"
 UNDERLAY_PREFIX = "下地"
 
@@ -92,11 +106,23 @@ def _option(token: str, spec: dict) -> bool:
         spec["vertical"] = token == "縦"
     elif token == "キラキラ":
         spec["sparkle"] = True
+    elif token == "半透明":
+        spec["faint"] = True
+    elif token == "太":
+        spec["fat"] = True
     elif m := re.fullmatch(r"位置[=＝](\d+(?:\.\d+)?)[,，、](\d+(?:\.\d+)?)", token):
         spec["pos"] = [float(m.group(1)), float(m.group(2))]
         spec["posSet"] = True
-    elif m := re.fullmatch(r"(箱|光|色|強調)[=＝](\S+)", token):
-        spec[{"箱": "box", "光": "glow", "色": "tint", "強調": "emph"}[m.group(1)]] = _color(m.group(2))
+    elif m := re.fullmatch(r"箱[=＝](札|白札)", token):
+        spec["box"] = m.group(1)
+    elif m := re.fullmatch(r"(箱|光|色|強調|丸)[=＝](\S+)", token):
+        spec[{"箱": "box", "光": "glow", "色": "tint", "強調": "emph", "丸": "disc"}[m.group(1)]] = _color(m.group(2))
+    elif m := re.fullmatch(r"先[=＝](\d+(?:\.\d+)?)[,，、](\d+(?:\.\d+)?)", token):
+        spec["to"] = [float(m.group(1)), float(m.group(2))]
+    elif m := re.fullmatch(r"割合[=＝]([\d.,，、]+)", token):
+        spec["values"] = [float(v) for v in re.split(r"[,，、]", m.group(1)) if v]
+    elif m := re.fullmatch(r"色分け[=＝](\S+)", token):
+        spec["colors"] = [_color(c) for c in re.split(r"[,，、]", m.group(1)) if c]
     elif m := re.fullmatch(r"しっぽ[=＝](上|下|左|右|なし)", token):
         spec["tail"] = m.group(1)
     elif m := re.fullmatch(r"(幅|高さ|長さ)[=＝](\d+(?:\.\d+)?)", token):
@@ -148,8 +174,12 @@ def parse_overlay(at: int, body: str) -> dict:
         if label:
             spec["label"] = label.group(1).replace("\\n", "\n")
             rest = rest[:label.start()] + rest[label.end():]
+    if kind == "薄く":
+        # 「薄く」だけなら見出しのほかを全部、「薄く「炭水化物」「脂質」」ならその文字の入った図解だけ薄くする
+        spec["match"] = [t.replace("\\n", "\n") for t in re.findall(r"「(.*?)」", rest)]
+        rest = re.sub(r"「.*?」", " ", rest)
     tokens = rest.split()
-    if kind == "消す":
+    if kind in ("消す", "薄く"):
         # 「消す」だけなら見出しのほかを全部、「消す 吹き出し 矢印」ならその種類だけ消す
         spec["targets"] = [t for t in tokens if t in KINDS]
         tokens = [t for t in tokens if t not in KINDS]
@@ -163,12 +193,16 @@ def parse_overlay(at: int, body: str) -> dict:
         spec["words"] = " ".join(tokens)
     elif tokens:
         raise ValueError(f"「~{at}: {kind}」の「{' '.join(tokens)}」が分かりません(位置・大きさ・色などを書く): {raw!r}")
+    if kind == "引き出し" and "to" not in spec:
+        raise ValueError(f"「~{at}: 引き出し」は 先=横%,縦% (線の先の点の位置)を書いてください: {raw!r}")
+    if kind == "円グラフ" and not spec.get("values"):
+        raise ValueError(f"「~{at}: 円グラフ」は 割合=30,70 のように書いてください: {raw!r}")
     if kind in TEXT_KINDS:
         src = f"{kind}「{spec['text']}」 {spec['opts']}"
     elif kind == "矢印":
         src = f"矢印 {spec['mark']}{spec['dir']} " + (f"「{spec['label']}」 " if spec.get("label") else "") + spec["opts"]
-    elif kind == "消す":
-        src = " ".join(["消す"] + spec["targets"])
+    elif kind in ("消す", "薄く"):
+        src = " ".join([kind] + spec["targets"] + [f"「{t}」" for t in spec.get("match", [])])
     else:
         src = f"{kind} {spec['opts']}"
     spec["src"] = src.strip().replace("\n", "\\n")
@@ -234,24 +268,27 @@ def make_background(kind: str):
 
 
 def mute_photo(img):
-    """図解の下に敷く写真(「下地 〇〇」)を、図解の文字が読みやすいように灰色っぽく薄め、ざらつきを足す。
-    画像の枠(横:縦 = 1.6)いっぱいになるように、まん中で切り取る。"""
+    """図解の下に敷く写真(「下地 〇〇」)を、図解の文字が読みやすいように薄める。
+    ユーザーの希望(2026年12月12日、参考の動画のスクショを見せて「真似して」): 灰色一色にせず、写真の色を少し残したまま、
+    コントラストを下げ、少し暗くして、うすい霞をかける(オックスフォード大学の建物・スーパーの棚・麦畑の写真のような見え方)。
+    画像の枠(横:縦 = 1920:941)いっぱいになるように、まん中で切り取る。"""
     import numpy as np
     from PIL import Image, ImageEnhance, ImageOps
 
     w, h = BG_SIZE
     img = ImageOps.fit(img.convert("RGB"), (w, h), Image.LANCZOS)
-    gray = ImageOps.grayscale(img).convert("RGB")
-    img = Image.blend(img, gray, 0.75)
-    img = ImageEnhance.Contrast(img).enhance(0.55)
+    img = ImageEnhance.Color(img).enhance(0.55)
     arr = np.asarray(img, dtype="float32")
-    tint = np.array([118, 132, 132], dtype="float32")
-    arr = arr * 0.55 + tint * 0.45
+    mean = arr.mean()
+    arr = mean + (arr - mean) * 0.5          # コントラストを半分に
+    haze = np.array([118, 122, 128], dtype="float32")
+    arr = arr * 0.62 + haze * 0.38            # 青みのある灰色の霞
+    arr = arr * (112.0 / max(arr.mean(), 1))  # 明るさをそろえる(白い文字が読める明るさ)
     rng = np.random.default_rng(3)
-    arr += rng.normal(0, 9, (h, w, 1)).astype("float32")
+    arr += rng.normal(0, 5, (h, w, 1)).astype("float32")
     yy, xx = np.mgrid[0:h, 0:w]
-    vignette = np.clip(1 - 0.35 * (((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2), 0, 1)[..., None]
-    arr = arr * (0.8 + 0.2 * vignette)
+    vignette = np.clip(1 - 0.3 * (((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2), 0, 1)[..., None]
+    arr = arr * (0.82 + 0.18 * vignette)
     return Image.fromarray(np.clip(arr, 0, 255).astype("uint8"), "RGB")
 
 
@@ -311,7 +348,8 @@ def readable_icon(icon, base, pos, size: str):
     sat = rgb.max(-1) - rgb.min(-1)
     gray = sat < 60  # 色の付いていない所(黒・白・灰)
     note = []
-    if icon_lum < 110 and bg_lum < 120:
+    # 2026年12月12日(参考の動画は、中くらいの明るさの写真の上でも黒いシルエットのまま白い光のふち): 黒→白は、とても暗い所だけ
+    if icon_lum < 110 and bg_lum < 70:
         rgb = np.where(gray[..., None], 255 - rgb, rgb)
         note.append("黒→白")
     elif icon_lum > 160 and bg_lum > 150:
@@ -325,7 +363,11 @@ def readable_icon(icon, base, pos, size: str):
     pad = t + 2
     big = Image.new("RGBA", (img.width + pad * 2, img.height + pad * 2), (0, 0, 0, 0))
     big.paste(img, (pad, pad))
-    ring = big.getchannel("A").point(lambda v: 255 if v > 40 else 0).filter(ImageFilter.MaxFilter(t * 2 + 1)).filter(ImageFilter.GaussianBlur(0.8))
+    # ふちは、くっきりした細い線の外に、やわらかい光を足す(参考の動画の白く光るシルエット)
+    hard = big.getchannel("A").point(lambda v: 255 if v > 40 else 0).filter(ImageFilter.MaxFilter(t + 1 if t % 2 == 0 else t))
+    soft = big.getchannel("A").point(lambda v: 255 if v > 40 else 0).filter(ImageFilter.MaxFilter(t * 2 + 1)).filter(ImageFilter.GaussianBlur(t * 0.9))
+    from PIL import ImageChops
+    ring = ImageChops.lighter(hard.filter(ImageFilter.GaussianBlur(0.8)), soft.point(lambda v: int(v * 0.85)))
     out = Image.new("RGBA", big.size, edge + (0,))
     out.putalpha(ring)
     out.alpha_composite(big)
