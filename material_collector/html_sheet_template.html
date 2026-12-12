@@ -107,6 +107,9 @@ body.editing .seg { border-color: var(--accent); }
 .zk > .zkel { position: absolute; transform: translate(-50%, -50%); max-width: none; }
 .zk > .zktext { position: absolute; transform: translate(-50%, -50%); font-weight: bold; white-space: pre; text-align: center; line-height: 1.2;
   font-family: "BIZ UDPGothic", "BIZ UDPゴシック", "Yu Gothic UI", "Meiryo", sans-serif; paint-order: stroke fill; }
+.zk > .zkmock { position: absolute; pointer-events: none; }
+.zk > .zkmock.bar { left: 0; right: 0; bottom: 0; height: 24.5%; background: rgb(0 0 0 / .55); color: #ffe95a; display: grid; place-items: center; font-weight: 900; font-size: 2.6cqw; text-shadow: 0 0 4px #000; }
+.zk > .zkmock.chara { bottom: 22%; width: 13%; aspect-ratio: 1; border-radius: 50%; border: 2px dashed rgb(255 255 255 / .7); background: rgb(0 0 0 / .25); color: #fff; display: grid; place-items: center; font-size: 1.4cqw; }
 .zk > .zkmiss { position: absolute; transform: translate(-50%, -50%); background: rgb(255 255 255 / .75); color: #333; font-size: 11px; padding: 2px 6px; border-radius: 4px; border: 1px dashed #333; }
 @media (max-width: 860px) {
   .seg { grid-template-columns: 1fr; }
@@ -932,21 +935,24 @@ function alignVoices(items, voices, fps) {
 // デルタのゆっくり科学に寄せて作り直し): 灰色に薄めた写真の上に、見出しの帯・丸ゴシックの太い文字(影付き、大事な言葉は大きく黄色)・
 // 吹き出し・注・ラベル付きの矢印・光るアイコンを、セリフに合わせて1つずつ出す。
 // どれも画像(PNG)にして、YMM4には別々のアイテムとして置く(あとでYMM4で動かせる)
-const ZK_COLORS = { "白": "FFFFFF", "黄": "FFE14D", "赤": "FF4D4D", "青": "4D9BFF", "水色": "4FE0E6", "ピンク": "FF8FB8",
-  "緑": "8EF08A", "オレンジ": "FFBE6E", "紫": "B98CFF", "黒": "1A1A1A", "紺": "1F2E5C", "灰": "9A9A9A", "黄緑": "C6E33A", "薄赤": "FF8C8C" };
+const ZK_COLORS = { "白": "FFFFFF", "黄": "FFF36B", "赤": "FF5A5A", "青": "5AA9F0", "水色": "5EF0E6", "ピンク": "F7B5C4",
+  "緑": "9CF59C", "オレンジ": "FFC27A", "紫": "C9A2FF", "黒": "1A1A1A", "紺": "1F2E5C", "灰": "9A9A9A", "黄緑": "C6E33A", "薄赤": "FF8A8A",
+  "薄ピンク": "FFE3F1", "クリーム": "FFF8C4" };
 const ZK_PIE = ["#E2603A", "#C6E33A", "#5AA9F0", "#F2C94C", "#B98CFF", "#8EF08A"];
-const ZK_POS_NAMES = { "20,22": "左上", "50,20": "上", "80,22": "右上", "22,52": "左", "50,50": "中央", "78,52": "右", "20,80": "左下", "50,82": "下", "80,80": "右下", "50,0": "上の帯", "97,96": "右下のすみ" };
-const ZK_SCALE = { "特大": 1.45, "大": 1.2, "中": 1, "小": 0.72 };
-const ZK_PIC = { "特大": [0.66, 0.7], "大": [0.5, 0.5], "中": [0.38, 0.4], "小": [0.25, 0.3] };   // 絵: 枠の高さ・横幅に対する最大
-const ZK_TEXT_PX = { "文字": 62, "見出し": 56, "吹き出し": 52, "注": 44 };                         // 1080pの画面での「中」の大きさ
+const ZK_POS_NAMES = { "22,18": "左上", "50,14": "上", "78,18": "右上", "26,42": "左", "50,42": "中央", "74,42": "右", "26,64": "左下", "50,64": "下", "74,64": "右下", "50,0": "上の帯", "82,67": "右下のすみ" };
+const ZK_SCALE = { "特大": 1.55, "大": 1.25, "中": 1, "小": 0.72 };
+const ZK_PIC = { "特大": [0.6, 0.42], "大": [0.44, 0.32], "中": [0.32, 0.24], "小": [0.2, 0.15] };   // 絵: 画面の高さ・横幅に対する最大
+const ZK_TEXT_PX = { "文字": 84, "見出し": 58, "吹き出し": 64, "注": 40 };                         // 1080pの画面での「中」の大きさ(参考の動画の文字の大きさ)
 const ZK_DIR = { "→": 0, "↘": 45, "↓": 90, "↙": 135, "←": 180, "↖": 225, "↑": 270, "↗": 315, "↔": 0 };
 const ZK_REMARK = "図解自動配置";
 // 人物の生涯解説ではない回(図解のある画像リスト)は、画像の枠を横79%(1520×745)に広げる(ユーザーの希望。2026-12-09
 // 「人物解説の方はそのままでそれ以外はこのサイズで」)。人物の生涯解説は横62%のまま
 const WIDE = !!DATA.wide;
-const FIT_W_DEFAULT = WIDE ? 79 : 62;
-const ZK_PREVIEW = WIDE ? { w: 1520, h: 745 } : { w: 1190, h: 745 };  // 画像の枠(画面の横79%か62%・縦69%)
-const LAYOUT_KEY = WIDE ? "ymm4-layout-zukai" : "ymm4-layout";
+// 2026-12-12 ユーザーが参考の動画のスクショを送り「元々の型を忘れて丸パクリするくらいこの型を真似して」: 図解の回は、
+// 画面全体(1920×1080)に下地の写真を敷き、図解も画面全体に置く。字幕と霊夢・魔理沙はその上に出る(YMM4ではキャラより下のレイヤーに置く)
+const FIT_W_DEFAULT = WIDE ? 100 : 62;
+const ZK_PREVIEW = WIDE ? { w: 1920, h: 1080 } : { w: 1190, h: 745 };  // 画像の枠(図解の回は画面全体)
+const LAYOUT_KEY = WIDE ? "ymm4-layout-zukai-full" : "ymm4-layout";
 const ZK_FONT = DATA.zkFont ? "ZKFont" : null;
 const ZK_FONT_DEFAULT = "";
 const zkFontReady = (async () => {
@@ -964,12 +970,19 @@ const zkLight = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (
 // 区切りの図解を、出す順(行・区切り表の順)に並べる。絵は貼った画像を使うので img を付ける
 function segOverlays(seg) {
   const base = seg.images.find(x => !x.ov);
+  // 図解の回で、下地ではない写真(人物・作品・絵)1枚の区切りは、ぼかした背景の上に写真のカードを真ん中に置く
+  const auto = zkAutoCard(seg) ? [{ kind: "写真", pos: [50, 40], size: "中", at: seg.start, ord: -1, src: "写真", trigger: "-" }] : [];
   return seg.images.filter(x => x.ov).map(img => Object.assign({}, img.ov, { img }))
-    .concat((seg.shapes || []).map(o => o.kind === "写真" ? Object.assign({}, o, { img: base }) : o))
+    .concat((seg.shapes || []).concat(auto).map(o => o.kind === "写真" ? Object.assign({}, o, { img: base }) : o))
     .sort((a, b) => (a.at - b.at) || ((a.ord || 0) - (b.ord || 0)));
 }
 // 「~行: 写真」のある区切りは、下に敷く写真をぼかして薄めた背景にする(写真そのものはカードにして重ねる)
-const zkHasCard = seg => (seg.shapes || []).some(o => o.kind === "写真");
+const zkAutoCard = seg => {
+  if (!WIDE || (seg.shapes || []).some(o => o.kind === "写真")) return false;
+  const bases = seg.images.filter(x => !x.ov);
+  return bases.length === 1 && !zkCover(bases[0]);
+};
+const zkHasCard = seg => (seg.shapes || []).some(o => o.kind === "写真") || zkAutoCard(seg);
 async function zkMuted(blob, W, H) {
   const bmp = await createImageBitmap(blob);
   const c = zkCanvas(W, H), ctx = c.getContext("2d");
@@ -1026,18 +1039,19 @@ function zkTextBlock(text, px, color, emph, align) {
         if (r.plate) {
           // 暗い半透明の板(角は丸めない)に、小さい白い文字
           const ph = r.px * 1.38, py = base - l.h * 0.88 + (l.h - ph) / 2;
-          c.fillStyle = "rgba(30,30,33,0.72)"; c.fillRect(x, py, r.w, ph);
+          c.fillStyle = "rgba(48,48,50,0.74)"; c.fillRect(x, py, r.w, ph);
           c.fillStyle = r.color; tx = x + r.px * 0.35;
           c.fillText(r.t, tx, py + ph * 0.5 + r.px * 0.36);
           x += r.w; continue;
         }
         if (shadow) {
           // 参考の動画のような、太くやわらかい暗いふち(明るい文字)・白いふち(暗い文字)
+          // 参考の動画: 淡い色の文字に、細い暗いふちと、やわらかい暗い影
           const dark = zkLight(r.color) < 0.45;
           c.save(); c.lineJoin = "round"; c.miterLimit = 2;
-          c.shadowColor = dark ? "rgba(255,255,255,0.9)" : "rgba(0,0,0,0.85)"; c.shadowBlur = r.px * 0.2; c.shadowOffsetY = r.px * 0.04;
-          c.lineWidth = r.px * 0.17; c.strokeStyle = dark ? "rgba(255,255,255,0.95)" : "rgba(22,22,26,0.88)";
-          c.strokeText(r.t, tx, base); c.restore();
+          c.shadowColor = dark ? "rgba(255,255,255,0.85)" : "rgba(0,0,0,0.7)"; c.shadowBlur = r.px * 0.3; c.shadowOffsetY = r.px * 0.03;
+          c.lineWidth = r.px * 0.1; c.strokeStyle = dark ? "#FFFFFF" : "#2A2A2E";
+          c.strokeText(r.t, tx, base); c.strokeText(r.t, tx, base); c.restore();
         }
         c.fillText(r.t, tx, base);
         x += r.w;
@@ -1052,9 +1066,30 @@ function zkStar(c, x, y, r, color) {
   for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, rr = k % 2 ? r * 0.22 : r; c.lineTo(x + rr * Math.cos(a - Math.PI / 2), y + rr * Math.sin(a - Math.PI / 2)); }
   c.closePath(); c.fill(); c.restore();
 }
+// 泡=色: 絵・文字を、しっぽの付いた丸い吹き出しの中に入れる(参考の動画の「?」・ゴキブリ・麦の丸い吹き出し)
+function zkBubble(r, color, tail, k) {
+  const src = r.c, d = Math.max(src.width, src.height) * 1.05, tl = d * 0.22, pad = d * 0.1;
+  const c = zkCanvas(d + pad * 2 + tl, d + pad * 2 + tl), ctx = c.getContext("2d");
+  const t = tail || "下", left = t === "左", up = t === "上";
+  const cx = pad + d / 2 + (left ? tl : 0), cy = pad + d / 2 + (up ? tl : 0), R = d / 2;
+  const tip = { "下": [cx - R * 0.15, cy + R + tl], "上": [cx - R * 0.15, cy - R - tl], "左": [cx - R - tl, cy + R * 0.2], "右": [cx + R + tl, cy + R * 0.2] }[t] || [cx, cy + R + tl];
+  const shape = () => {
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+    if (t !== "なし") { const a = Math.atan2(tip[1] - cy, tip[0] - cx); ctx.beginPath(); ctx.moveTo(cx + R * 0.86 * Math.cos(a - 0.22), cy + R * 0.86 * Math.sin(a - 0.22)); ctx.lineTo(tip[0], tip[1]); ctx.lineTo(cx + R * 0.86 * Math.cos(a + 0.22), cy + R * 0.86 * Math.sin(a + 0.22)); ctx.closePath(); ctx.fill(); }
+  };
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.45)"; ctx.shadowBlur = pad * 0.7; ctx.shadowOffsetY = pad * 0.1; ctx.fillStyle = color; shape(); ctx.restore();
+  ctx.fillStyle = color; shape();
+  const sc = Math.min(R * 1.5 / src.width, R * 1.5 / src.height, 1);
+  ctx.drawImage(src, cx - src.width * sc / 2, cy - src.height * sc / 2, src.width * sc, src.height * sc);
+  return { c, ax: cx / c.width, ay: cy / c.height };
+}
 // 図解1つを画像(canvas)にする。BW・BH は画像の枠の大きさ(画素)、H は画面の高さ。戻り値の anchor は、
 // 位置(o.pos)に合わせる点(画像の中の割合。文字の左揃えなら左の端)
 async function ovRender(o, BW, BH, H) {
+  const r = await ovRender0(o, BW, BH, H);
+  return r && o.bubble ? zkBubble(r, zkColor(o.bubble, "白"), o.tail, H / 1080) : r;
+}
+async function ovRender0(o, BW, BH, H) {
   const k = H / 1080, sc = ZK_SCALE[o.size] || 1;
   const pxOf = kind => ZK_TEXT_PX[kind] * sc * k;
   if (o.kind === "文字" || o.kind === "注") {
@@ -1070,7 +1105,7 @@ async function ovRender(o, BW, BH, H) {
     if (disc) { ctx.fillStyle = zkColor(o.disc) + "CC"; ctx.beginPath(); ctx.arc(c.width / 2, c.height / 2, disc / 2, 0, Math.PI * 2); ctx.fill(); }
     const ox = (c.width - tb.w - bx * 2) / 2, oy = (c.height - tb.h - by * 2) / 2;
     if (plate) {
-      ctx.fillStyle = whitePlate ? "rgba(255,255,255,0.78)" : "rgba(30,30,33,0.66)"; ctx.fillRect(ox, oy, tb.w + bx * 2, tb.h + by * 2);
+      ctx.fillStyle = whitePlate ? "rgba(255,255,255,0.78)" : "rgba(48,48,50,0.74)"; ctx.fillRect(ox, oy, tb.w + bx * 2, tb.h + by * 2);
     } else if (o.box) {
       ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.6)"; ctx.shadowBlur = px * 0.3; ctx.shadowOffsetY = px * 0.06;
       ctx.fillStyle = zkColor(o.box, "紺"); ctx.beginPath(); ctx.roundRect(ox, oy, tb.w + bx * 2, tb.h + by * 2, px * 0.14); ctx.fill(); ctx.restore();
@@ -1088,12 +1123,14 @@ async function ovRender(o, BW, BH, H) {
     return { c, ax: 0.5, ay: 0, band: true };
   }
   if (o.kind === "吹き出し") {
-    const px = pxOf("吹き出し"), padIn = px * 0.5, glow = px * 0.5, tailL = px * 0.7, tailW = px * 0.9;
+    const px = pxOf("吹き出し"), padIn = px * 0.42, glow = px * 0.5, tailL = px * 0.85, tailW = px * 0.55;
     // 参考の動画に合わせて、ふつうは暗い灰色の板に白い文字(「蛋白質 不足」「消化酵素を調整」)。
     // 箱=水色(「餌を調整」)・箱=白(クリーム色。「本質的」)は明るい板に黒い文字
     const light = o.box && !["黒", "紺", "灰", "札"].includes(o.box) && zkLight(zkColor(o.box)) > 0.55;
-    const fill = !o.box || o.box === "札" ? "rgba(46,46,50,0.92)" : o.box === "白" ? "#FFF8C4" : zkColor(o.box);
-    const tb = zkTextBlock(o.text, px, zkColor(o.color, light ? "黒" : "白"), zkColor(o.emph, light ? "赤" : "黄"), o.align || "center");
+    const cream = o.box === "白" || o.box === "クリーム";
+    const fill = !o.box || o.box === "札" ? "rgba(58,58,60,0.94)" : cream ? "#FFF8C4" : zkColor(o.box);
+    // 参考の動画: 水色の板の上の文字は白にふち(「餌を調整」)、クリーム色の板は黒い文字(「本質的」)
+    const tb = zkTextBlock(o.text, px, zkColor(o.color, cream ? "黒" : "白"), zkColor(o.emph, cream ? "赤" : "黄"), o.align || "center");
     const bw = tb.w + padIn * 2, bh = tb.h + padIn * 2;
     const tail = o.tail || "上";
     const ox = glow + (tail === "左" ? tailL : 0), oy = glow + (tail === "上" ? tailL : 0);
@@ -1112,9 +1149,10 @@ async function ovRender(o, BW, BH, H) {
       if (tail === "左") { ctx.lineTo(x0, cy + tailW / 2); ctx.lineTo(x0 - tailL, cy); ctx.lineTo(x0, cy - tailW / 2); }
       ctx.closePath();
     };
-    ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = glow * 0.8; ctx.shadowOffsetY = px * 0.05; path(); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
-    if (light) { path(); ctx.lineWidth = Math.max(2, px * 0.05); ctx.strokeStyle = "rgba(0,0,0,0.25)"; ctx.lineJoin = "miter"; ctx.stroke(); }
-    tb.draw(ctx, ox + padIn, oy + padIn, false);
+    // 角は丸めず、まわりにうすい白い光(参考の「蛋白質 不足」「消化酵素を調整」)
+    ctx.save(); ctx.shadowColor = "rgba(255,255,255,0.6)"; ctx.shadowBlur = glow * 0.7; path(); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+    path(); ctx.fillStyle = fill; ctx.fill();
+    tb.draw(ctx, ox + padIn, oy + padIn, !cream && light);
     // 位置に合わせる点は、しっぽの先(上の物を指す)ではなく箱のまん中
     return { c, ax: (ox + bw / 2) / c.width, ay: (oy + bh / 2) / c.height };
   }
@@ -1140,7 +1178,7 @@ async function ovRender(o, BW, BH, H) {
     }
     // 太: 参考の動画の黒い太い矢印(➡)。短く太く、頭が大きい
     const len = o.fat ? BW * 0.11 * sc * (o.len ? o.len / 11 : 1) : BW * 0.2 * sc * (o.len ? o.len / 20 : 1);
-    const th = o.fat ? len * 0.42 : Math.max(6 * k, len * 0.075), head = o.fat ? len * 0.5 : th * 2.4, hw = o.fat ? th * 2.1 : th * 2.8;
+    const th = o.fat ? len * 0.42 : Math.max(8 * k, len * 0.1), head = o.fat ? len * 0.5 : th * 2.1, hw = o.fat ? th * 2.1 : th * 2.6;
     const ang = ((ZK_DIR[o.dir] || 0) + (o.rot || 0)) * Math.PI / 180;
     const lbl = o.label ? zkTextBlock(o.label, ZK_TEXT_PX["文字"] * 0.7 * k * sc, zkColor(o.color === "黒" ? "白" : o.color, "白"), zkColor(o.emph, "黄"), "center") : null;
     const horiz = Math.abs(Math.cos(ang)) >= 0.7;
@@ -1166,10 +1204,10 @@ async function ovRender(o, BW, BH, H) {
       else lbl.draw(ctx, cx + hw / 2 + 14 * k, cy - lbl.h / 2, true);
     }
     if (o.mark) {
-      const r = th * 1.5;
+      const r = Math.max(th * 1.5, 26 * k);
       ctx.lineCap = "round";
       if (o.mark === "✕") {
-        for (const [w, col2] of [[r * 0.7, "#000"], [r * 0.42, "#FF3B3B"]]) {
+        for (const [w, col2] of [[r * 0.78, "#FFFFFF"], [r * 0.48, "#E8363A"]]) {
           ctx.lineWidth = w; ctx.strokeStyle = col2; ctx.beginPath();
           ctx.moveTo(cx - r, cy - r); ctx.lineTo(cx + r, cy + r); ctx.moveTo(cx + r, cy - r); ctx.lineTo(cx - r, cy + r); ctx.stroke();
         }
@@ -1253,7 +1291,7 @@ async function ovRender(o, BW, BH, H) {
     if (!blob) return null;
     const bmp = await createImageBitmap(blob);
     const f = ({ "特大": 1.25, "大": 1.12, "中": 1, "小": 0.8 }[o.size] || 1);
-    const s = Math.min(BW * 0.44 * f / bmp.width, BH * 0.78 * f / bmp.height), w = bmp.width * s, h = bmp.height * s;
+    const s = WIDE ? Math.min(BW * 0.4 * f / bmp.width, BH * 0.5 * f / bmp.height) : Math.min(BW * 0.44 * f / bmp.width, BH * 0.78 * f / bmp.height), w = bmp.width * s, h = bmp.height * s;
     const bd = Math.max(4, h * 0.012), pad = h * 0.06;
     const c = zkCanvas(w + (bd + pad) * 2, h + (bd + pad) * 2), ctx = c.getContext("2d");
     ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.7)"; ctx.shadowBlur = pad * 0.8; ctx.shadowOffsetY = pad * 0.2;
@@ -1268,7 +1306,7 @@ async function ovRender(o, BW, BH, H) {
     const bmp = await createImageBitmap(blob);
     const [fh, fw] = ZK_PIC[o.size] || ZK_PIC["中"];
     const s = Math.min(BH * fh / bmp.height, BW * fw / bmp.width), w = bmp.width * s, h = bmp.height * s;
-    const pad = (o.glow || o.sparkle ? 0.22 : 0.06) * Math.max(w, h);
+    const pad = (o.glow || o.sparkle ? 0.22 : 0.1) * Math.max(w, h);
     const c = zkCanvas(w + pad * 2, h + pad * 2), ctx = c.getContext("2d");
     // 色=: 絵の形はそのままで、色だけ塗りかえる(黒いシルエットを紫に、など)
     let src = bmp;
@@ -1279,7 +1317,7 @@ async function ovRender(o, BW, BH, H) {
     }
     if (o.faint) {
       // 半透明: 後ろにうすく置く大きなシルエット(参考の動画の、文字の後ろのゾウ・ゴキブリ)
-      ctx.globalAlpha = 0.38; ctx.drawImage(src, pad, pad, w, h); bmp.close && bmp.close();
+      ctx.globalAlpha = 0.42; ctx.drawImage(src, pad, pad, w, h); bmp.close && bmp.close();
       return { c, ax: 0.5, ay: 0.5 };
     }
     if (o.glow) {
@@ -1287,7 +1325,14 @@ async function ovRender(o, BW, BH, H) {
       for (let i = 0; i < 3; i++) ctx.drawImage(src, pad, pad, w, h);
       ctx.restore();
     } else {
-      ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = pad * 0.6; ctx.shadowOffsetY = pad * 0.15; ctx.drawImage(src, pad, pad, w, h); ctx.restore();
+      // 参考の動画: 黒いシルエットのまわりに、やわらかい白い光(明るい絵には暗い光)
+      const probe = zkCanvas(24, 24).getContext("2d"); probe.drawImage(src, 0, 0, 24, 24);
+      const px4 = probe.getImageData(0, 0, 24, 24).data; let sum = 0, n = 0;
+      for (let q = 0; q < px4.length; q += 4) if (px4[q + 3] > 128) { sum += 0.299 * px4[q] + 0.587 * px4[q + 1] + 0.114 * px4[q + 2]; n++; }
+      const darkIcon = n ? sum / n < 115 : true;
+      ctx.save(); ctx.shadowColor = darkIcon ? "rgba(255,255,255,0.95)" : "rgba(0,0,0,0.8)"; ctx.shadowBlur = Math.max(10 * k, pad * 0.32);
+      for (let i = 0; i < 3; i++) ctx.drawImage(src, pad, pad, w, h);
+      ctx.restore();
     }
     ctx.drawImage(src, pad, pad, w, h);
     if (o.sparkle) {
@@ -1349,7 +1394,7 @@ function ovVisible(list, line) {
   }
   return shown;
 }
-const zkCover = img => img && /^(下地|図解の背景)/.test((img.ja || "").trim());
+function zkCover(img) { return !!img && /^(下地|図解の背景)/.test((img.ja || "").trim()); }
 async function drawPreview(wrap) {
   await zkFontReady;
   const i = Number(wrap.dataset.seg), seg = layout[i];
@@ -1374,6 +1419,8 @@ async function drawPreview(wrap) {
     const [x, y] = zkPlace(o, r, BW, BH);
     box.append(el("img", { class: "zkel", src: r.c.toDataURL(), alt: "", style: `left:${x}%;top:${y}%;width:${r.c.width / BW * 100}%` + (o.dim ? `;opacity:${ZK_DIM}` : "") }));
   }
+  // 図解の回の見本には、字幕の帯と霊夢・魔理沙の場所の目安を重ねる(YMM4には置かない)
+  if (WIDE) box.append(el("div", { class: "zkmock bar" }, "(字幕)"), el("div", { class: "zkmock chara", style: "left:1.5%" }, "霊夢"), el("div", { class: "zkmock chara", style: "right:1.5%" }, "魔理沙"));
   if (wrap._ticket === ticket) wrap.replaceChildren(head, box);
 }
 const blobUrls = new WeakMap();
@@ -1579,8 +1626,10 @@ async function placeIntoYmm4(pickedFile) {
       Value: 0.0, IsInEffect: true, IsOutEffect: true, EffectTimeSeconds: L.fadeSec, EasingType: "Linear", EasingMode: "Out", IsEnabled: true, Remark: "",
     }] : [];
     // 同時に出す画像が2枚以上なら、画像の枠を横に等分して並べる(1枚ならこれまでどおり枠いっぱい)
-    const boxW = W * L.fitW / 100, boxH = H * L.fitH / 100, cols = p.cols || 1;
-    const colW = boxW / cols, dx = Math.round(-boxW / 2 + colW * ((p.col || 0) + 0.5));
+    // 図解の回(画面全体)で、下地でもカードでもない写真(並べる写真など)は、字幕と霊夢・魔理沙をよけた上の所に収める
+    const inner = WIDE && !zkCover(p.img) && !p.card;
+    const boxW = W * L.fitW / 100 * (inner ? 0.78 : 1), boxH = H * L.fitH / 100 * (inner ? 0.66 : 1), cols = p.cols || 1;
+    const colW = boxW / cols, dx = Math.round(-boxW / 2 + colW * ((p.col || 0) + 0.5)), dy = inner ? -Math.round(H * 0.12) : 0;
     const fitW = cols > 1 ? colW * 0.96 : colW;
     let zoom = 100, bmpW = 0, bmpH = 0;
     // 図解の下地・背景は、画像の枠いっぱいに広げる(図解の位置が枠に合うように)
@@ -1588,7 +1637,7 @@ async function placeIntoYmm4(pickedFile) {
     try { const bmp = await createImageBitmap(blob); bmpW = bmp.width; bmpH = bmp.height; zoom = Math.round(pick(fitW / bmp.width, boxH / bmp.height) * 1000) / 10; bmp.close(); } catch (e) {}
     const item = {
       $type: IMAGE_TYPE, FilePath: `${folderPath}\\${subName}\\${name}`,
-      X: animated(L.x + dx, shape), Y: animated(L.y, shape), Opacity: animated(100, shape), Zoom: animated(zoom, shape), Rotation: animated(0, shape),
+      X: animated(L.x + dx, shape), Y: animated(L.y + dy, shape), Opacity: animated(100, shape), Zoom: animated(zoom, shape), Rotation: animated(0, shape),
       FadeIn: 0, FadeOut: 0, Blend: "Normal", IsInverted: false, IsAlwaysOnTop: false, VideoEffects: fade(), Group: 0,
       Frame: p.start, Layer: layer, Length: p.length, PlaybackRate: 100, ContentOffset: "00:00:00", IsLocked: false, IsHidden: false,
     };
@@ -1697,12 +1746,36 @@ async function placeIntoYmm4(pickedFile) {
   if (zkMissing.length) missing.push(...zkMissing);
 
   if (!added.length && !fixed.length) { log("まだ画像が1枚も貼られていません。画像を貼ってからもう一度押してください。", "ng"); return; }
+  // 図解の回: 画面全体の下地と図解は、霊夢・魔理沙(立ち絵)とセリフ(字幕)より下のレイヤーに入れる。
+  // それより上にあったものは、入れる分だけ上へずらす(前に入れたときの空いたレイヤーがあれば、そこを使う)
+  let off = 0;
+  if (WIDE) {
+    const ours = [...added, ...captions, ...zkItems];
+    const top = Math.max(layer, ...ours.map(i => i.Layer));
+    const need = top - layer + 1;
+    const charLayers = kept.filter(i => /TachieItem|VoiceItem/.test(i.$type || "")).map(i => i.Layer || 0);
+    if (charLayers.length) {
+      const ins = Math.min(...charLayers);
+      const used = new Set(kept.map(i => i.Layer || 0).concat(labels.filter(l => !["画像", "名前", "図解"].includes(l.Label)).map(l => l.Layer || 0)));
+      let free = 0;
+      while (ins - 1 - free >= 0 && !used.has(ins - 1 - free)) free++;
+      const shift = Math.max(0, need - free), base = ins - Math.min(free, need);
+      if (shift) {
+        for (const i of kept) if ((i.Layer || 0) >= ins) i.Layer += shift;
+        for (const l of labels) if ((l.Layer || 0) >= ins) l.Layer += shift;
+      }
+      for (const l of labels.filter(l => ["画像", "名前", "図解"].includes(l.Label))) l.Layer = -1;
+      off = base - layer;
+      for (const i of ours) i.Layer += off;
+    }
+  }
+  for (let q = labels.length - 1; q >= 0; q--) if (labels[q].Layer === -1) labels.splice(q, 1);
   timeline.Items = kept.concat(added, captions, zkItems);
-  timeline.MaxLayer = Math.max(timeline.MaxLayer || 0, layer + (captions.length ? 1 : 0), zkEnds.length ? zkLayer0 + zkEnds.length - 1 : 0);
-  if (labels.length) zkEnds.forEach((_, k) => { if (!labels.some(l => l.Layer === zkLayer0 + k)) labels.push(Object.assign(JSON.parse(JSON.stringify(labels[0])), { Layer: zkLayer0 + k, Label: "図解", IsHidden: false })); });
+  timeline.MaxLayer = Math.max(timeline.MaxLayer || 0, ...timeline.Items.map(i => i.Layer || 0));
+  if (labels.length) zkEnds.forEach((_, k) => { if (!labels.some(l => l.Layer === zkLayer0 + k + off)) labels.push(Object.assign(JSON.parse(JSON.stringify(labels[0])), { Layer: zkLayer0 + k + off, Label: "図解", IsHidden: false })); });
   if (Number.isInteger(timeline.Length)) timeline.Length = Math.max(timeline.Length, ...timeline.Items.map(i => (i.Frame || 0) + (i.Length || 0)));
-  if (labels.length && !labels.some(l => l.Layer === layer)) labels.push(Object.assign(JSON.parse(JSON.stringify(labels[0])), { Layer: layer, Label: "画像", IsHidden: false }));
-  if (captions.length && labels.length && !labels.some(l => l.Layer === layer + 1)) labels.push(Object.assign(JSON.parse(JSON.stringify(labels[0])), { Layer: layer + 1, Label: "名前", IsHidden: false }));
+  if (labels.length && !labels.some(l => l.Layer === layer + off)) labels.push(Object.assign(JSON.parse(JSON.stringify(labels[0])), { Layer: layer + off, Label: "画像", IsHidden: false }));
+  if (captions.length && labels.length && !labels.some(l => l.Layer === layer + 1 + off)) labels.push(Object.assign(JSON.parse(JSON.stringify(labels[0])), { Layer: layer + 1 + off, Label: "名前", IsHidden: false }));
 
   const outName = dir ? outBase + ".ymmp" : "open_in_ymm4.ymmp";
   let showZipButton = null;
@@ -1732,7 +1805,7 @@ async function placeIntoYmm4(pickedFile) {
       logBox.append(el("div", {}, btn)); logBox.scrollTop = logBox.scrollHeight;
     };
   }
-  log(`できました！ 画像${added.length}枚を並べました。` + (zkItems.length ? `図解(絵・文字・矢印など)を${zkItems.length}個重ねました(レイヤー${zkLayer0}から)。` : "") + (captions.length ? `名前のテロップを${captions.length}か所入れました。` : "") + (fixed.length ? `読みを${fixed.length}か所直しました。` : "") + (resized ? `読みの長さが変わった${resized}か所は、声の長さを読みに合わせて変え、後ろをずらしました。` : ""), "ok");
+  log(`できました！ 画像${added.length}枚を並べました。` + (zkItems.length ? `図解(絵・文字・矢印など)を${zkItems.length}個重ねました(レイヤー${zkLayer0 + off}から)。` : "") + (captions.length ? `名前のテロップを${captions.length}か所入れました。` : "") + (fixed.length ? `読みを${fixed.length}か所直しました。` : "") + (resized ? `読みの長さが変わった${resized}か所は、声の長さを読みに合わせて変え、後ろをずらしました。` : ""), "ok");
   // 名前のテロップが入らなかったときは、理由を出す
   const named = plan.filter(p => captionOf(p.img)).length;
   if (!captions.length && named) {
@@ -1745,12 +1818,12 @@ async function placeIntoYmm4(pickedFile) {
     for (const f of fixed) log(`・「${f.serif.slice(0, 30)}」\n　${f.before} → ${f.after}` + (f.lengthAfter ? `\n　声の長さ ${f.lengthBefore} → ${f.lengthAfter} フレーム` : ""));
   }
   if (skipped.length) log(`YMM4の側でセリフが分かれている・書きかえられているため、読みを直さなかったセリフ: ${skipped.length}個`);
-  if (dir) log(`YMM4で、同じフォルダの「${outName}」を開いてください。(画像はレイヤー${layer}${captions.length ? `、名前はレイヤー${layer + 1}` : ""}、画像ファイルは「${subName}」フォルダに入っています)`);
+  if (dir) log(`YMM4で、同じフォルダの「${outName}」を開いてください。(画像はレイヤー${layer + off}${captions.length ? `、名前はレイヤー${layer + 1 + off}` : ""}、画像ファイルは「${subName}」フォルダに入っています)`);
   if (missing.length) log(`まだ貼っていない番号(${missing.length}個。その場所は空いています): ` + missing.map(m => disp(m.no)).join(", ") + "\n貼ってからもう一度押せば、作り直せます。");
   if (showZipButton) showZipButton();
 }
 // 画像の位置と大きさ(このブラウザに覚えておく)
-const LAYOUT_DEFAULT = { x: 0, y: -166, fitW: FIT_W_DEFAULT, fitH: 69, capSize: 52, capX: 0, capY: 190, capBorder: 4, capOn: true, fadeOn: true, fadeSec: 0.2, zkFont: ZK_FONT_DEFAULT };
+const LAYOUT_DEFAULT = { x: 0, y: WIDE ? 0 : -166, fitW: FIT_W_DEFAULT, fitH: WIDE ? 100 : 69, capSize: 52, capX: 0, capY: 190, capBorder: 4, capOn: true, fadeOn: true, fadeSec: 0.2, zkFont: ZK_FONT_DEFAULT };
 const LAYOUT_FIELDS = { x: "posX", y: "posY", fitW: "fitW", fitH: "fitH", capSize: "capSize", capX: "capX", capY: "capY", capBorder: "capBorder", fadeSec: "fadeSec" };
 function readLayout() {
   const L = {};

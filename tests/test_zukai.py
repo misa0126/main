@@ -22,11 +22,11 @@ TABLE = """## 船
 class OverlayTest(unittest.TestCase):
     def test_parse_kinds_and_options(self):
         o = parse_overlay(3, "矢印 ✕→ 中央 赤 大 @下から")
-        self.assertEqual((o["kind"], o["mark"], o["dir"], o["color"], o["size"], o["pos"], o["trigger"]), ("矢印", "✕", "→", "赤", "大", [50, 50], "下から"))
+        self.assertEqual((o["kind"], o["mark"], o["dir"], o["color"], o["size"], o["pos"], o["trigger"]), ("矢印", "✕", "→", "赤", "大", [50, 42], "下から"))
         o = parse_overlay(2, "文字「誤報\\n多い」 位置=30,40 箱=赤")
         self.assertEqual((o["text"], o["pos"], o["box"]), ("誤報\n多い", [30.0, 40.0], "赤"))
         o = parse_overlay(1, "絵 うつ病 シルエット=depression icon 左下 小")
-        self.assertEqual((o["words"], o["pos"], o["size"]), ("うつ病 シルエット=depression icon", [20, 80], "小"))
+        self.assertEqual((o["words"], o["pos"], o["size"]), ("うつ病 シルエット=depression icon", [26, 64], "小"))
         with self.assertRaises(ValueError):
             parse_overlay(1, "矢印 中央")
         with self.assertRaises(ValueError):
@@ -44,7 +44,7 @@ class OverlayTest(unittest.TestCase):
         o = parse_overlay(1, "絵 牛 シルエット=cow 左 光=黄 色=紫 キラキラ")
         self.assertEqual((o["glow"], o["tint"], o["sparkle"], o["words"]), ("黄", "紫", True, "牛 シルエット=cow"))
         self.assertEqual(parse_overlay(1, "消す 吹き出し 文字")["targets"], ["吹き出し", "文字"])
-        self.assertEqual(parse_overlay(1, "写真 右")["pos"], [78, 52])
+        self.assertEqual(parse_overlay(1, "写真 右")["pos"], [70, 38])
         self.assertTrue(parse_overlay(1, "線 縦 長さ=60")["vertical"])
         o = parse_overlay(1, "棒 位置=6,71 幅=82 高さ=11 赤")
         self.assertEqual((o["kind"], o["pos"], o["w"], o["h"], o["color"]), ("棒", [6.0, 71.0], 82.0, 11.0, "赤"))

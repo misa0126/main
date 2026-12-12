@@ -35,9 +35,12 @@
   丸=色 … 文字の後ろに色の付いた半透明の丸(「蛋白質」「炭水化物」の後ろの丸)
   吹き出し … ふつうは暗い灰色の板に白い文字。箱=水色・箱=白(クリーム色)で明るい板に黒い文字
   矢印 太 … 短く太い矢印(書かなければ黒)。 絵 半透明 … 文字の後ろにうすく置く大きなシルエット
-位置(どれか1つ。書かなければ中央): 左上 上 右上 左 中央 右 左下 下 右下、または 位置=横%,縦%(画像の枠の左上が0,0)
+  泡=色 … 文字・絵を丸い吹き出しに入れる(「?」をピンクの丸に)
+  写真1枚だけの区切りは、何も書かなくても、ぼかした同じ写真の上にカードで真ん中に出る
+位置(どれか1つ。書かなければ中央): 左上 上 右上 左 中央 右 左下 下 右下、または 位置=横%,縦%(画面全体 1920×1080 の左上が0,0。
+  下の25%は字幕、左右の下のすみ(横16%まで・縦55%より下)は霊夢・魔理沙なので、縦は55%くらいまでに置く)
 大きさ: 特大 大 中 小(書かなければ中)
-色: 白 黄 赤 青 水色 ピンク 緑 オレンジ 紫 黒 紺 灰(文字・矢印の色。書かなければ白、枠は水色)
+色: 白 黄 緑 水色 薄赤 オレンジ 赤 青 ピンク 紫 黄緑 クリーム 薄ピンク 黒 紺 灰(文字・矢印の色。書かなければ白、枠は水色)
 
 図解の背景を作る(区切り表で「図解の背景 古紙」「図解の背景 宇宙」「図解の背景 黒板」「図解の背景 紺」の番号に):
     python -m material_collector.zukai 背景 scripts/<名前>_scenes.txt <作業フォルダ>
@@ -55,16 +58,18 @@ import argparse
 import re
 from pathlib import Path
 
+# 位置は画面全体(1920×1080)の割合。下の25%は字幕、左右の下のすみは霊夢・魔理沙なので、図解は上の4分の3に置く
+# (2026-12-12 参考の動画に合わせて、図解の回は画面全体に下地と図解を置くようにした)
 POSITIONS = {
-    "左上": (20, 22), "上": (50, 20), "右上": (80, 22),
-    "左": (22, 52), "中央": (50, 50), "真ん中": (50, 50), "右": (78, 52),
-    "左下": (20, 80), "下": (50, 82), "右下": (80, 80),
+    "左上": (22, 18), "上": (50, 14), "右上": (78, 18),
+    "左": (26, 42), "中央": (50, 42), "真ん中": (50, 42), "右": (74, 42),
+    "左下": (26, 64), "下": (50, 64), "右下": (74, 64),
 }
 SIZES = ("特大", "大", "中", "小")
 COLORS = {
-    "白": "FFFFFF", "黄": "FFE14D", "赤": "FF4D4D", "青": "4D9BFF", "水色": "4FE0E6", "ピンク": "FF8FB8",
-    "緑": "8EF08A", "オレンジ": "FFBE6E", "紫": "B98CFF", "黒": "1A1A1A", "紺": "1F2E5C", "灰": "9A9A9A",
-    "黄緑": "C6E33A", "薄赤": "FF8C8C",
+    "白": "FFFFFF", "黄": "FFF36B", "赤": "FF5A5A", "青": "5AA9F0", "水色": "5EF0E6", "ピンク": "F7B5C4",
+    "緑": "9CF59C", "オレンジ": "FFC27A", "紫": "C9A2FF", "黒": "1A1A1A", "紺": "1F2E5C", "灰": "9A9A9A",
+    "黄緑": "C6E33A", "薄赤": "FF8A8A", "薄ピンク": "FFE3F1", "クリーム": "FFF8C4",
 }
 # 箱=札(暗い半透明の板。参考の動画の「セルロース」「適切な食事」のような文字の下の板)。箱=白札 は明るい半透明の板
 BOXES = ("札", "白札")
@@ -81,7 +86,7 @@ def is_background(ja: str) -> bool:
 
 
 def is_underlay(ja: str) -> bool:
-    """「下地 牛 牧場」: 図解の下に敷く写真。保存するときに灰色っぽく薄めて、ざらつきを足す(デルタのゆっくり科学 風)。"""
+    """「下地 牛 牧場」: 図解の下に敷く写真。保存するときに灰色っぽく薄めて、ざらつきを足す(参考の動画のように、色を少し残してコントラストを下げる)。"""
     return ja.strip().startswith(UNDERLAY_PREFIX)
 
 
@@ -115,8 +120,8 @@ def _option(token: str, spec: dict) -> bool:
         spec["posSet"] = True
     elif m := re.fullmatch(r"箱[=＝](札|白札)", token):
         spec["box"] = m.group(1)
-    elif m := re.fullmatch(r"(箱|光|色|強調|丸)[=＝](\S+)", token):
-        spec[{"箱": "box", "光": "glow", "色": "tint", "強調": "emph", "丸": "disc"}[m.group(1)]] = _color(m.group(2))
+    elif m := re.fullmatch(r"(箱|光|色|強調|丸|泡)[=＝](\S+)", token):
+        spec[{"箱": "box", "光": "glow", "色": "tint", "強調": "emph", "丸": "disc", "泡": "bubble"}[m.group(1)]] = _color(m.group(2))
     elif m := re.fullmatch(r"先[=＝](\d+(?:\.\d+)?)[,，、](\d+(?:\.\d+)?)", token):
         spec["to"] = [float(m.group(1)), float(m.group(2))]
     elif m := re.fullmatch(r"割合[=＝]([\d.,，、]+)", token):
@@ -155,7 +160,7 @@ def parse_overlay(at: int, body: str) -> dict:
         spec["text"] = m.group(1).replace("\\n", "\n")
         rest = m.group(2)
         if kind == "注":
-            spec.update(pos=[97, 96], align="right", size="小")
+            spec.update(pos=[82, 67], align="right", size="小")
         elif kind == "見出し":
             spec["pos"] = [50, 0]
         elif kind == "吹き出し":
@@ -207,6 +212,9 @@ def parse_overlay(at: int, body: str) -> dict:
         src = f"{kind} {spec['opts']}"
     spec["src"] = src.strip().replace("\n", "\\n")
     spec.pop("posSet", None)
+    if kind == "写真" and spec["pos"] in ([26, 42], [74, 42]):
+        # 写真のカードは、下のすみの霊夢・魔理沙にかからないよう、少し内側・上に置く
+        spec["pos"] = [30, 38] if spec["pos"][0] < 50 else [70, 38]
     return spec
 
 
@@ -217,7 +225,7 @@ def overlay_text(table_text: str) -> str:
 
 # ---------- 図解の背景を作る ----------
 
-BG_SIZE = (1920, 941)  # 図解の回の画像の枠(画面の横79%・縦69% = 1520×745)と同じ形
+BG_SIZE = (1920, 1080)  # 図解の回は、画面全体に下地を敷く(2026-12-12)
 
 
 def make_background(kind: str):
@@ -271,24 +279,24 @@ def mute_photo(img):
     """図解の下に敷く写真(「下地 〇〇」)を、図解の文字が読みやすいように薄める。
     ユーザーの希望(2026年12月12日、参考の動画のスクショを見せて「真似して」): 灰色一色にせず、写真の色を少し残したまま、
     コントラストを下げ、少し暗くして、うすい霞をかける(オックスフォード大学の建物・スーパーの棚・麦畑の写真のような見え方)。
-    画像の枠(横:縦 = 1920:941)いっぱいになるように、まん中で切り取る。"""
+    画像の枠(横:縦 = 1920:1080)いっぱいになるように、まん中で切り取る。"""
     import numpy as np
     from PIL import Image, ImageEnhance, ImageOps
 
     w, h = BG_SIZE
     img = ImageOps.fit(img.convert("RGB"), (w, h), Image.LANCZOS)
-    img = ImageEnhance.Color(img).enhance(0.55)
+    img = ImageEnhance.Color(img).enhance(0.45)
     arr = np.asarray(img, dtype="float32")
     mean = arr.mean()
-    arr = mean + (arr - mean) * 0.5          # コントラストを半分に
-    haze = np.array([118, 122, 128], dtype="float32")
-    arr = arr * 0.62 + haze * 0.38            # 青みのある灰色の霞
-    arr = arr * (112.0 / max(arr.mean(), 1))  # 明るさをそろえる(白い文字が読める明るさ)
+    arr = mean + (arr - mean) * 0.6          # コントラストを下げる
+    haze = np.array([128, 130, 134], dtype="float32")
+    arr = arr * 0.7 + haze * 0.3             # 灰色の霞
+    arr = arr * (122.0 / max(arr.mean(), 1))  # 明るさをそろえる(参考の動画の下地くらい)
     rng = np.random.default_rng(3)
     arr += rng.normal(0, 5, (h, w, 1)).astype("float32")
     yy, xx = np.mgrid[0:h, 0:w]
     vignette = np.clip(1 - 0.3 * (((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2), 0, 1)[..., None]
-    arr = arr * (0.82 + 0.18 * vignette)
+    arr = arr * (0.88 + 0.12 * vignette)
     return Image.fromarray(np.clip(arr, 0, 255).astype("uint8"), "RGB")
 
 
@@ -314,7 +322,7 @@ def cmd_backgrounds(table: Path, work: Path) -> int:
 
 # ---------- 絵(アイコン)を背景の上で見えるようにする ----------
 
-PIC_SIZE = {"特大": (0.66, 0.7), "大": (0.5, 0.5), "中": (0.38, 0.4), "小": (0.25, 0.3)}  # 画像リストの ZK_PIC と同じ(高さ・横幅)
+PIC_SIZE = {"特大": (0.6, 0.42), "大": (0.44, 0.32), "中": (0.32, 0.24), "小": (0.2, 0.15)}  # 画像リストの ZK_PIC と同じ(高さ・横幅)
 
 
 def _luma(rgb):
@@ -358,21 +366,9 @@ def readable_icon(icon, base, pos, size: str):
     out_lum = float((_luma(rgb) * alpha).sum() / alpha.sum())
     edge = (20, 20, 20) if out_lum > 128 else (255, 255, 255)
     img = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), a[..., 3]]).astype("uint8"), "RGBA")
-    # まわりにふちを付ける(アイコンと反対の色)
-    t = max(3, round(max(img.size) * 0.018))
-    pad = t + 2
-    big = Image.new("RGBA", (img.width + pad * 2, img.height + pad * 2), (0, 0, 0, 0))
-    big.paste(img, (pad, pad))
-    # ふちは、くっきりした細い線の外に、やわらかい光を足す(参考の動画の白く光るシルエット)
-    hard = big.getchannel("A").point(lambda v: 255 if v > 40 else 0).filter(ImageFilter.MaxFilter(t + 1 if t % 2 == 0 else t))
-    soft = big.getchannel("A").point(lambda v: 255 if v > 40 else 0).filter(ImageFilter.MaxFilter(t * 2 + 1)).filter(ImageFilter.GaussianBlur(t * 0.9))
-    from PIL import ImageChops
-    ring = ImageChops.lighter(hard.filter(ImageFilter.GaussianBlur(0.8)), soft.point(lambda v: int(v * 0.85)))
-    out = Image.new("RGBA", big.size, edge + (0,))
-    out.putalpha(ring)
-    out.alpha_composite(big)
-    note.append("白いふち" if edge[0] == 255 else "黒いふち")
-    return out, "・".join(note) + f"(アイコンの明るさ{icon_lum:.0f}、背景{bg_lum:.0f})"
+    # ふち・光は画像リストが描く(黒いシルエットには、参考の動画のようなやわらかい白い光。2026-12-12)
+    note.append("そのまま" if len(note) == 0 else "")
+    return img, "・".join(n for n in note if n) + f"(アイコンの明るさ{icon_lum:.0f}、背景{bg_lum:.0f})"
 
 
 def cmd_icon_colors(table: Path, work: Path) -> int:
