@@ -67,9 +67,9 @@ POSITIONS = {
 }
 SIZES = ("特大", "大", "中", "小")
 COLORS = {
-    "白": "FFFFFF", "黄": "FFF36B", "赤": "FF5A5A", "青": "5AA9F0", "水色": "5EF0E6", "ピンク": "F7B5C4",
-    "緑": "9CF59C", "オレンジ": "FFC27A", "紫": "C9A2FF", "黒": "1A1A1A", "紺": "1F2E5C", "灰": "9A9A9A",
-    "黄緑": "C6E33A", "薄赤": "FF8A8A", "薄ピンク": "FFE3F1", "クリーム": "FFF8C4",
+    "白": "FFFFFF", "黄": "FAF65A", "赤": "E8303A", "青": "4294F5", "水色": "5CF2F0", "ピンク": "F7C3EE",
+    "緑": "6EF56E", "オレンジ": "FFB347", "紫": "D116B1", "黒": "1A1A1A", "紺": "1F2E5C", "灰": "9A9A9A",
+    "黄緑": "C8E62A", "薄赤": "FF6B6B", "薄ピンク": "FFE3F1", "クリーム": "FFF8C4", "朱": "D9502F",
 }
 # 箱=札(暗い半透明の板。参考の動画の「セルロース」「適切な食事」のような文字の下の板)。箱=白札 は明るい半透明の板
 BOXES = ("札", "白札")
@@ -277,26 +277,29 @@ def make_background(kind: str):
 
 def mute_photo(img):
     """図解の下に敷く写真(「下地 〇〇」)を、図解の文字が読みやすいように薄める。
-    ユーザーの希望(2026年12月12日、参考の動画のスクショを見せて「真似して」): 灰色一色にせず、写真の色を少し残したまま、
-    コントラストを下げ、少し暗くして、うすい霞をかける(オックスフォード大学の建物・スーパーの棚・麦畑の写真のような見え方)。
+    ユーザーの希望(2026年12月12日、参考の動画のスクショを見せて「真似して」。そのあと「参考のほうが彩豊かに見える」「あなたがつくった方は彩が全部一緒に見える」):
+    灰色にしない。写真の色(青い空・茶色の土・木の緑)はほぼそのまま残し、コントラストを下げて少しぼかし、明るさだけそろえる。
+    参考の動画の下地は、画面ごとに青っぽい・茶色っぽい・暗い灰色、と色がちがう(灰色の霞をかけると、どの画面も同じ灰色になった)。
     画像の枠(横:縦 = 1920:1080)いっぱいになるように、まん中で切り取る。"""
     import numpy as np
-    from PIL import Image, ImageEnhance, ImageOps
+    from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
     w, h = BG_SIZE
     img = ImageOps.fit(img.convert("RGB"), (w, h), Image.LANCZOS)
-    img = ImageEnhance.Color(img).enhance(0.45)
+    img = ImageEnhance.Color(img).enhance(0.85)
+    sat = np.asarray(img.convert("HSV"), dtype="float32")[..., 1].mean() / 255
+    if sat > 0.3:  # 青い海などの色の強すぎる写真は、参考の動画の下地くらい(彩度0.3まで)に落とす
+        img = ImageEnhance.Color(img).enhance(0.3 / sat)
+    img = img.filter(ImageFilter.GaussianBlur(1.6))
     arr = np.asarray(img, dtype="float32")
     mean = arr.mean()
-    arr = mean + (arr - mean) * 0.6          # コントラストを下げる
-    haze = np.array([128, 130, 134], dtype="float32")
-    arr = arr * 0.7 + haze * 0.3             # 灰色の霞
-    arr = arr * (122.0 / max(arr.mean(), 1))  # 明るさをそろえる(参考の動画の下地くらい)
+    arr = mean + (arr - mean) * 0.7          # コントラストを下げる(色はそのまま)
+    arr = arr * float(np.clip(120.0 / max(arr.mean(), 1), 0.7, 1.25))  # 明るさをそろえる(明るすぎ・暗すぎだけ直す)
     rng = np.random.default_rng(3)
-    arr += rng.normal(0, 5, (h, w, 1)).astype("float32")
+    arr += rng.normal(0, 3, (h, w, 1)).astype("float32")
     yy, xx = np.mgrid[0:h, 0:w]
     vignette = np.clip(1 - 0.3 * (((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2), 0, 1)[..., None]
-    arr = arr * (0.88 + 0.12 * vignette)
+    arr = arr * (0.85 + 0.15 * vignette)
     return Image.fromarray(np.clip(arr, 0, 255).astype("uint8"), "RGB")
 
 
