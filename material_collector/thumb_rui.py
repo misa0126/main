@@ -17,7 +17,8 @@
     強調: 戦争                   ← この言葉だけ色のグラデーションにする(「/」で複数。なくてもよい)
     強調色: 赤                   ← 赤 / 青 / 黄 / 緑
     帯: 小さい文字               ← その行を色の帯にのせる(帯の色: 赤 / 黒 / 青 / 黄)
-    キャラ: 下の両すみ           ← 下の両すみ / 右下 / 左下 / 右上 / 左上(2人並べる)
+    キャラ: 下の両すみ           ← 下の両すみ / 右下 / 左下 / 右上 / 左上(2人並べる。「右下 魔理沙が先」で並びを入れかえ)
+    反転: 両方                   ← 霊夢 / 魔理沙 / 両方(左右反転して同じ方向を向かせる)
     顔の大きさ: 0.3              ← 画面の高さに対する割合
     フォント: ZenOldMincho       ← 書かなければ源ノ明朝の極太(Noto Serif JP 900)
     色の濃さ: 1.3 / 明るさ: 1.08 ← 背景の絵を色濃く・明るくする
@@ -156,9 +157,16 @@ def band(layer: Image.Image, color: str) -> Image.Image:
     return out
 
 
-def face(name: str, mood: str, height: int) -> Image.Image:
+MARISA_H = 385   # 魔理沙の顔の元の高さ。霊夢も同じ倍率にして、顔の大きさをそろえる
+
+
+def face(name: str, mood: str, height: int, flip: bool = False) -> Image.Image:
+    """height は魔理沙の顔の高さ。霊夢は同じ倍率で小さめになる(ユーザー「霊夢の顔大きいから魔理沙に合わせて」)"""
     im = Image.open(ASSETS / f"{name}_{mood}.png").convert("RGBA")
-    im = im.resize((int(im.width * height / im.height), height), Image.LANCZOS)
+    if flip:
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    k = height / MARISA_H
+    im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
     r = max(3, height // 48)
     pad = r * 2
     c = Image.new("RGBA", (im.width + pad * 2, im.height + pad * 2), (0, 0, 0, 0))
@@ -190,13 +198,15 @@ def place_faces(where: str, re_: Image.Image, ma: Image.Image) -> list[tuple[Ima
     m = int(W * 0.012)
     if where in ("", "下の両すみ", "両すみ"):
         return [(re_, m, H - re_.height - m), (ma, W - ma.width - m, H - ma.height - m)]
-    gap = -int(re_.width * 0.12)          # 2人を少し重ねて並べる
+    gap = -int(re_.width * 0.1)           # 2人を少し重ねて並べる
     total = re_.width + ma.width + gap
     x0 = m if "左" in where else W - total - m
     top = "上" in where
     out = []
     for im, x in ((re_, x0), (ma, x0 + re_.width + gap)):
         out.append((im, x, m if top else H - im.height - m))
+    if "魔理沙が先" in where:            # 並びを入れかえる
+        out = [(ma, x0, out[1][2]), (re_, x0 + ma.width + gap, out[0][2])]
     return out
 
 
@@ -232,9 +242,10 @@ def render(plan: dict, base_dir: Path) -> Image.Image:
     font = plan.get("フォント", "")
     bands = plan.get("帯", "")            # 「上の文字」「文字」「小さい文字」のどれを帯にのせるか
     band_col = plan.get("帯の色", "赤")
-    fh = int(H * float(plan.get("顔の大きさ", 0.3)))
-    re_ = face("reimu", plan.get("霊夢", "ふつう"), fh)
-    ma = face("marisa", plan.get("魔理沙", "ふつう"), fh)
+    fh = int(H * float(plan.get("顔の大きさ", 0.32)))
+    flip = plan.get("反転", "")       # 霊夢 / 魔理沙 / 両方(同じ方向を向かせる)
+    re_ = face("reimu", plan.get("霊夢", "ふつう"), fh, flip in ("霊夢", "両方"))
+    ma = face("marisa", plan.get("魔理沙", "ふつう"), fh, flip in ("魔理沙", "両方"))
     faces = place_faces(plan.get("キャラ", ""), re_, ma)
     boxes = [(x, y, x + im.width, y + im.height) for im, x, y in faces]
     # 文字の後ろを薄く暗くする(明るい絵を残すため弱め)
