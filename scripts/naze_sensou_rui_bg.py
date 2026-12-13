@@ -1,4 +1,7 @@
+# 背景の絵を作る(sd-turbo で 768x432 を作り、1280x720 に広げて img2img でもう一度描き込み、くっきりさせる)
+# python scripts/naze_sensou_rui_bg.py 出力フォルダ h_eras h_two ...
 import sys, torch
+OUT = sys.argv[1]
 from diffusers import AutoPipelineForText2Image, AutoPipelineForImage2Image
 t2i = AutoPipelineForText2Image.from_pretrained("stabilityai/sd-turbo", torch_dtype=torch.float32)
 i2i = AutoPipelineForImage2Image.from_pipe(t2i)
@@ -10,12 +13,12 @@ P = {
  "h_two": "two big armies of soldiers charging at each other on a battlefield, red uniforms versus blue uniforms, sunny sky, smoke",
  "h_tribe": "prehistoric humans tribes fighting each other with spears and stones on a bright sunlit savanna, blue sky",
 }
-for k in sys.argv[1:]:
+for k in sys.argv[2:]:
     for s in range(3):
         g = torch.Generator().manual_seed(s * 11 + 5)
         im = t2i(P[k] + STY, num_inference_steps=4, guidance_scale=0.0, width=768, height=432, generator=g).images[0]
-        im.save(f"bg/{k}_{s}_small.png")
+        im.save(f"{OUT}/{k}_{s}_small.png")
         big = im.resize((1280, 720), resample=3)
         g = torch.Generator().manual_seed(s)
         im2 = i2i(P[k] + STY, image=big, num_inference_steps=4, strength=0.5, guidance_scale=0.0, width=1280, height=720, generator=g).images[0]
-        im2.save(f"bg/{k}_{s}.png"); print(k, s, flush=True)
+        im2.save(f"{OUT}/{k}_{s}.png"); print(k, s, flush=True)
