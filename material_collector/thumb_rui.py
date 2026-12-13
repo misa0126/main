@@ -445,15 +445,40 @@ def main(argv: list[str] | None = None) -> int:
     argv = [a for a in argv if a not in ("--ymm4", "--jpgだけ")]
     table, out = Path(argv[0]), Path(argv[1])
     out.mkdir(parents=True, exist_ok=True)
+    made = []
     for n, p in enumerate(parse(table.read_text(encoding="utf-8")), 1):
+        zp = None
         if ymm4:
             folder = "an" + (re.match(r"[A-Za-z0-9]+", p["名前"]) or [str(n)])[0]
-            print("YMM4用を作りました:", export_ymm4(p, table.parent, out / "YMM4用", folder))
+            zp = export_ymm4(p, table.parent, out / "YMM4用", folder)
+            print("YMM4用を作りました:", zp)
         im = render(p, table.parent)
         dst = out / f"{p['名前']}.jpg"
         im.save(dst, quality=93)
+        made.append((p["名前"], im, zp))
         print("作成しました:", dst)
+    if made:
+        print("一覧を作りました:", contact_sheet(made, out / "一覧_見本とZIP.jpg"))
     return 0
+
+
+def contact_sheet(made: list, dst: Path) -> Path:
+    """案ごとの見本と、対応するZIPの名前を並べた1枚(ユーザーの希望。2026年12月13日
+    「ymm4用のファイルと一緒に参考画像も並べるようにしてて ダウンロードファイルだけだと不便」)"""
+    cw, chh, lab = 640, 360, 56
+    cols = 2 if len(made) > 1 else 1
+    rows = (len(made) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * cw + (cols + 1) * 16, rows * (chh + lab) + (rows + 1) * 16), (30, 32, 40))
+    d = ImageDraw.Draw(sheet)
+    f = ImageFont.truetype(load_font(), 26)
+    for i, (name, im, zp) in enumerate(made):
+        x = 16 + (i % cols) * (cw + 16)
+        y = 16 + (i // cols) * (chh + lab + 16)
+        sheet.paste(im.resize((cw, chh), Image.LANCZOS), (x, y))
+        label = name + (f"  →  {zp.name}" if zp else "")
+        d.text((x + 4, y + chh + 12), label, font=f, fill=(255, 255, 255))
+    sheet.save(dst, quality=92)
+    return dst
 
 
 if __name__ == "__main__":
