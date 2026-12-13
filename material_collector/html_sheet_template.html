@@ -119,8 +119,8 @@ body.editing .seg { border-color: var(--accent); }
 .zk > .zktext { position: absolute; transform: translate(-50%, -50%); font-weight: bold; white-space: pre; text-align: center; line-height: 1.2;
   font-family: "BIZ UDPGothic", "BIZ UDPゴシック", "Yu Gothic UI", "Meiryo", sans-serif; paint-order: stroke fill; }
 .zk > .zkmock { position: absolute; pointer-events: none; }
-.zk > .zkmock.bar { left: 0; right: 0; bottom: 0; height: 24.5%; background: rgb(0 0 0 / .55); color: #ffe95a; display: grid; place-items: center; font-weight: 900; font-size: 2.6cqw; text-shadow: 0 0 4px #000; }
-.zk > .zkmock.chara { bottom: 22%; width: 13%; aspect-ratio: 1; border-radius: 50%; border: 2px dashed rgb(255 255 255 / .7); background: rgb(0 0 0 / .25); color: #fff; display: grid; place-items: center; font-size: 1.4cqw; }
+.zk > .zkmock.bar { left: 0; right: 0; bottom: 0; height: 28.5%; background: rgb(0 0 0 / .55); color: #ffe95a; display: grid; place-items: center; font-weight: 900; font-size: 2.6cqw; text-shadow: 0 0 4px #000; }
+.zk > .zkmock.chara { bottom: 28.5%; width: 15%; aspect-ratio: 1; border-radius: 50%; border: 2px dashed rgb(255 255 255 / .7); background: rgb(0 0 0 / .25); color: #fff; display: grid; place-items: center; font-size: 1.4cqw; }
 .zk > .zkmiss { position: absolute; transform: translate(-50%, -50%); background: rgb(255 255 255 / .75); color: #333; font-size: 11px; padding: 2px 6px; border-radius: 4px; border: 1px dashed #333; }
 @media (max-width: 860px) {
   .seg { grid-template-columns: 1fr; }
@@ -982,7 +982,7 @@ const zkLight = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (
 function segOverlays(seg) {
   const base = seg.images.find(x => !x.ov);
   // 図解の回で、下地ではない写真(人物・作品・絵)1枚の区切りは、ぼかした背景の上に写真のカードを真ん中に置く
-  const auto = zkAutoCard(seg) ? [{ kind: "写真", pos: [50, 36], size: "中", auto: true, at: seg.start, ord: -1, src: "写真", trigger: "-" }] : [];
+  const auto = zkAutoCard(seg) ? [{ kind: "写真", pos: [50, 35.5], size: "中", auto: true, at: seg.start, ord: -1, src: "写真", trigger: "-" }] : [];
   return seg.images.filter(x => x.ov).map(img => Object.assign({}, img.ov, { img }))
     .concat((seg.shapes || []).concat(auto).map(o => o.kind === "写真" ? Object.assign({}, o, { img: base }) : o))
     .sort((a, b) => (a.at - b.at) || ((a.ord || 0) - (b.ord || 0)));
@@ -1307,8 +1307,9 @@ async function ovRender0(o, BW, BH, H) {
     if (!blob) return null;
     const bmp = await createImageBitmap(blob);
     const f = ({ "特大": 1.25, "大": 1.12, "中": 1, "小": 0.8 }[o.size] || 1);
-    // 写真1枚だけの区切りは大きく(画面の横52%・縦66%。ユーザーの参考の画面。2026年12月13日「画像だけの時はもっと大きく」)
-    const s = WIDE && o.auto ? Math.min(BW * 0.52 / bmp.width, BH * 0.66 / bmp.height)
+    // 写真1枚だけの区切りは大きく(画面の横52%・縦58%。ユーザーの参考の画面。2026年12月13日「画像だけの時はもっと大きく」)
+    // 字幕の帯(縦71.5%より下)にかからないよう、その上の真ん中に置く(同じ日「下のテロップ枠に被らないように真ん中設置」)
+    const s = WIDE && o.auto ? Math.min(BW * 0.52 / bmp.width, BH * 0.58 / bmp.height)
       : WIDE ? Math.min(BW * 0.4 * f / bmp.width, BH * 0.5 * f / bmp.height) : Math.min(BW * 0.44 * f / bmp.width, BH * 0.78 * f / bmp.height), w = bmp.width * s, h = bmp.height * s;
     const bd = Math.max(4, h * 0.012), pad = h * 0.06;
     const c = zkCanvas(w + (bd + pad) * 2, h + (bd + pad) * 2), ctx = c.getContext("2d");
@@ -1385,7 +1386,32 @@ function zkPlace(o, r, BW, BH) {
   if (r.band) return [50, h / 2 / BH * 100];
   let x = o.pos[0] + (0.5 - r.ax) * w / BW * 100, y = o.pos[1] + (0.5 - r.ay) * h / BH * 100;
   const fit = (p, size, full) => { const half = size / 2 / full * 100, lo = half + 1.5, hi = 100 - half - 1.5; return lo > hi ? 50 : Math.min(Math.max(p, lo), hi); };
-  return [fit(x, w, BW), fit(y, h, BH)];
+  x = fit(x, w, BW); y = fit(y, h, BH);
+  // 図解の回: 字幕の帯と霊夢・魔理沙にかかる分は、自動で内側・上へ寄せる(色の付いた所で測る。影は除く)
+  // (ユーザーの希望。2026年12月13日「霊夢と魔理沙にテキスト被らないようにして」。場所はユーザーのYMM4の画面で測った)
+  if (WIDE && !o.auto && !r.band) {
+    const t = r._tight || (r._tight = zkTight(r.c));
+    if (t) {
+      const L0 = x - w / 2 / BW * 100, T0 = y - h / 2 / BH * 100;
+      let L = L0 + t[0] / BW * 100, R = L0 + t[2] / BW * 100, T = T0 + t[1] / BH * 100, B = T0 + t[3] / BH * 100;
+      const up = (d) => { d = Math.min(d, T - 1.5); if (d > 0) { y -= d; T -= d; B -= d; } };
+      if (B > ZK_SAFE.bottom) up(B - ZK_SAFE.bottom);
+      const hitL = () => B > ZK_SAFE.leftY && L < ZK_SAFE.leftX, hitR = () => B > ZK_SAFE.rightY && R > ZK_SAFE.rightX;
+      if (R - L > ZK_SAFE.rightX - ZK_SAFE.leftX && (hitL() || hitR())) up(B - Math.min(ZK_SAFE.leftY, ZK_SAFE.rightY));
+      if (hitL()) { const d = ZK_SAFE.leftX - L; x += d; L += d; R += d; }
+      if (hitR()) { const d = R - ZK_SAFE.rightX; x -= d; L -= d; R -= d; }
+      if (hitL() || hitR()) up(B - (hitL() ? ZK_SAFE.leftY : ZK_SAFE.rightY));
+    }
+  }
+  return [x, y];
+}
+// 字幕の帯と霊夢・魔理沙の場所(画面の%)。ユーザーのYMM4の画面で測った(2026年12月13日。帯は縦71.8%から、霊夢は横15%・縦48%から、魔理沙は横81%・縦45%から)
+const ZK_SAFE = { bottom: 70.5, leftX: 16.5, leftY: 46, rightX: 79.5, rightY: 43 };
+function zkTight(c) {
+  const g = c.getContext("2d"), d = g.getImageData(0, 0, c.width, c.height).data;
+  let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < c.height; y += 2) for (let x = 0; x < c.width; x += 2) if (d[(y * c.width + x) * 4 + 3] > 150) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  return x1 < 0 ? null : [x0, y0, x1, y1];
 }
 // 写真のカードの、写真の下の端の真ん中(枠の%)。名前のテロップを写真の前(カードの下の端)に置くため
 // (ユーザーの希望。2026年12月13日「名前は画像の前に」)
@@ -1458,7 +1484,7 @@ async function drawPreview(wrap) {
     if (o.kind === "写真" && base && captionOf(base) && r.inner) {
       const top = y - r.c.height / 2 / BH * 100, left = x - r.c.width / 2 / BW * 100;
       const fx = left + (r.inner.x + r.inner.w / 2) / BW * 100, fy = top + (r.inner.y + r.inner.h) / BH * 100;
-      box.append(el("div", { class: "zkcap", style: `left:${fx}%;top:${fy - 0.8}%` }, captionOf(base)));
+      box.append(el("div", { class: "zkcap", style: `left:${fx}%;top:${fy - 2.2}%` }, captionOf(base)));
     }
   }
   // 図解の回の見本には、字幕の帯と霊夢・魔理沙の場所の目安を重ねる(YMM4には置かない)
@@ -1500,9 +1526,10 @@ async function zkAudit() {
       const name = o => o.kind + (o.text != null ? "「" + o.text.replace(/\n/g, " ").slice(0, 14) + "」" : o.kind === "絵" ? (o.img ? disp(o.img.no) : "") : o.kind === "矢印" ? o.dir : "");
       for (let a = 0; a < boxes.length; a++) {
         const A = boxes[a].r;
-        if (WIDE && boxes[a].o.kind !== "写真") {
-          if (A[3] > 75.5) out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)} が字幕の帯(縦75.5%より下)にかかる(下の端 ${A[3].toFixed(1)}%)`);
-          if (A[3] > 57 && (A[0] < 15 || A[2] > 85)) out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)} が霊夢・魔理沙の場所にかかる`);
+        if (WIDE) {
+          // 字幕の帯と霊夢・魔理沙の場所は、ユーザーのYMM4の画面で測った(2026年12月13日。帯は縦71.8%から、霊夢は横15%・縦48%から、魔理沙は横81%・縦45%から)
+          if (A[3] > 71) out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)} が字幕の帯(縦71%より下)にかかる(下の端 ${A[3].toFixed(1)}%)`);
+          if ((A[3] > ZK_SAFE.leftY + 0.3 && A[0] < ZK_SAFE.leftX - 0.3) || (A[3] > ZK_SAFE.rightY + 0.3 && A[2] > ZK_SAFE.rightX + 0.3)) out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)} が霊夢・魔理沙の場所にかかる`);
         }
         for (let b = a + 1; b < boxes.length; b++) {
           const B = boxes[b].r;
@@ -1767,7 +1794,7 @@ async function placeIntoYmm4(pickedFile) {
       if (foot) {
         // 写真のカードの下の端に、写真の前に重ねて出す
         capX = Math.round(L.x - W * L.fitW / 200 + W * L.fitW / 100 * foot.x / 100);
-        capY = Math.round(L.y - H * L.fitH / 200 + H * L.fitH / 100 * foot.y / 100 - H * 0.008);
+        capY = Math.round(L.y - H * L.fitH / 200 + H * L.fitH / 100 * foot.y / 100 - H * 0.022);
       } else if (p.img.capPos && bmpW && bmpH) {
         const dw = bmpW * zoom / 100, dh = bmpH * zoom / 100;
         const left = L.x + dx - dw / 2, top = L.y - dh / 2;
