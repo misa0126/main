@@ -172,9 +172,9 @@ def render(plan: dict, base_dir: Path) -> Image.Image:
         lines = [x for x in (top_t, main_t) if x]
         if tiny:
             items.append((text_layer(tiny, 64, int(W * 0.8), emph), 0.2 if len(lines) == 2 else 0.3))
-        ys = [0.4, 0.66] if len(lines) == 2 else [0.52]
+        ys = [0.31, 0.56] if len(lines) == 2 else [0.48]
         for t, y in zip(lines, ys):
-            items.append((text_layer(t, 185 if len(lines) == 2 else 230, int(W * 0.95), emph), y))
+            items.append((text_layer(t, 170 if len(lines) == 2 else 230, int(W * 0.95), emph), y))
     for layer, y in items:
         canvas.alpha_composite(layer, ((W - layer.width) // 2, int(H * y - layer.height / 2)))
     canvas.alpha_composite(re_, (int(W * 0.01), H - re_.height - int(H * 0.015)))
