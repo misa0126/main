@@ -27,7 +27,7 @@
     魔理沙: ふつう
 
     python -m material_collector.thumb_rui 表.txt 出力フォルダ
-    python -m material_collector.thumb_rui 表.txt 出力フォルダ --ymm4   ← YMM4で編集できるZIP(案ごと)
+    (出力フォルダに案ごとのJPGと、出力フォルダ/YMM4用/ に YMM4で編集できるZIP(案ごと)ができる。JPGだけなら --jpgだけ)
       ZIPを C:\\rui_thumb に「すべて展開」→ 中の thumb.ymmp をYMM4で開く。
       背景・暗くする幕・文字の行・霊夢・魔理沙が別々のレイヤーの画像になっている。
       文字を打ちかえたいときは、非表示のテキスト(フォントはZIPの NotoSerifJP-Black.ttf を入れる)を表示する。
@@ -440,15 +440,15 @@ def main(argv: list[str] | None = None) -> int:
     if len(argv) < 2:
         print(__doc__)
         return 1
-    ymm4 = "--ymm4" in argv
-    argv = [a for a in argv if a != "--ymm4"]
+    # 毎回、JPGと一緒にYMM4で編集できるZIPも作る(ユーザーの希望。2026年12月13日「毎回こんな感じでymm4で編集できるようにでるようにしといて」)
+    ymm4 = "--jpgだけ" not in argv
+    argv = [a for a in argv if a not in ("--ymm4", "--jpgだけ")]
     table, out = Path(argv[0]), Path(argv[1])
     out.mkdir(parents=True, exist_ok=True)
     for n, p in enumerate(parse(table.read_text(encoding="utf-8")), 1):
         if ymm4:
             folder = "an" + (re.match(r"[A-Za-z0-9]+", p["名前"]) or [str(n)])[0]
-            print("YMM4用を作りました:", export_ymm4(p, table.parent, out, folder))
-            continue
+            print("YMM4用を作りました:", export_ymm4(p, table.parent, out / "YMM4用", folder))
         im = render(p, table.parent)
         dst = out / f"{p['名前']}.jpg"
         im.save(dst, quality=93)
