@@ -13,8 +13,14 @@
     上の文字: 人類はなぜ         ← 1行目(なくてもよい)
     文字: 戦争をやめない?        ← 2行目(いちばん大きい)
     小さい文字: 本能か、仕組みか   ← いちばん上に小さく(なくてもよい)
-    配置: 上下                   ← 上下(1行目を上、2行目を下に置き、真ん中に絵を見せる) / 中央(2行を真ん中に重ねる)
-    強調: 戦争                   ← この言葉だけ赤いグラデーションにする(なくてもよい)
+    配置: 上下                   ← 上下(1行目を上、2行目を下) / 中央(2行を真ん中に重ねる) / 斜め(1行目は左上、2行目は右寄せ)
+    強調: 戦争                   ← この言葉だけ色のグラデーションにする(「/」で複数。なくてもよい)
+    強調色: 赤                   ← 赤 / 青 / 黄 / 緑
+    帯: 小さい文字               ← その行を色の帯にのせる(帯の色: 赤 / 黒 / 青 / 黄)
+    キャラ: 下の両すみ           ← 下の両すみ / 右下 / 左下 / 右上 / 左上(2人並べる)
+    顔の大きさ: 0.3              ← 画面の高さに対する割合
+    フォント: ZenOldMincho       ← 書かなければ源ノ明朝の極太(Noto Serif JP 900)
+    色の濃さ: 1.3 / 明るさ: 1.08 ← 背景の絵を色濃く・明るくする
     霊夢: 驚き
     魔理沙: ふつう
 
@@ -56,28 +62,53 @@ def small_char(ch: str) -> bool:
     return ch in "、。・"
 
 
-def text_layer(text: str, size: int, max_w: int, emph: str = "") -> Image.Image:
-    """銀のグラデーションに黒ふち・黒い影の文字を、透明な画像で返す"""
-    fp = str(font_path())
+EMPH_COLORS = {   # 強調の色(上→下のグラデーション)
+    "赤": ((255, 90, 70), (215, 20, 20)),
+    "青": ((120, 200, 255), (30, 110, 235)),
+    "黄": ((255, 245, 120), (255, 175, 20)),
+    "緑": ((170, 255, 120), (40, 185, 60)),
+}
+
+
+def load_font(name: str = "") -> str:
+    """フォント: の名前かファイル。書かなければ源ノ明朝の極太(Noto Serif JP 900)"""
+    if name:
+        p = Path(name)
+        if p.exists():
+            return str(p)
+        for q in (ASSETS.parent / "zukai_assets", Path.home() / ".cache" / "material_collector"):
+            for f in q.glob(f"*{name}*.ttf"):
+                return str(f)
+    return str(font_path())
+
+
+def text_layer(text: str, size: int, max_w: int, emph: str = "", emph_color: str = "赤",
+               font: str = "") -> Image.Image:
+    """明るい銀(ほぼ白)に太い黒ふち・黒い影の文字を、透明な画像で返す"""
+    fp = load_font(font)
+    # 半角の?!は形がくずれて見える(ユーザー「フォントの？がきもい」)ので全角にする
+    text = text.replace("?", "？").replace("!", "！")
     emph_idx = set()
-    if emph:
-        for m in re.finditer(re.escape(emph), text):
+    for w_ in [e for e in emph.split("/") if e]:
+        for m in re.finditer(re.escape(w_), text):
             emph_idx.update(range(m.start(), m.end()))
     while True:
         chars = []
         x = 0
         for i, ch in enumerate(text):
-            half = ch in "?!" or unicodedata.east_asian_width(ch) in ("Na", "H")
+            half = unicodedata.east_asian_width(ch) in ("Na", "H")
             s = int(size * (0.72 if small_char(ch) else 0.8 if half else 1.0))
             f = ImageFont.truetype(fp, s)
             w = f.getlength(ch)
+            if ch in "？！":
+                w *= 0.82   # 全角の？！は右に余白が多いので詰める
             chars.append((ch, f, s, x, w, i in emph_idx))
             x += w - size * 0.02
         if x <= max_w or size < 20:
             break
         size = int(size * max_w / x * 0.98)
     tw = int(x)
-    stroke = max(4, int(size * 0.075))
+    stroke = max(5, int(size * 0.09))
     pad = stroke * 4
     cw, ch_ = tw + pad * 2, int(size * 1.35) + pad * 2
     base = pad + int(size * 1.02)          # 文字の下の線
@@ -89,28 +120,40 @@ def text_layer(text: str, size: int, max_w: int, emph: str = "") -> Image.Image:
             if not on:
                 continue
             ImageDraw.Draw(m).text((pad + x0, base), ch, font=f, fill=255, anchor="ls", stroke_width=sw, stroke_fill=255)
-    # 銀: 上は白、下に行くほど少し灰色に(明るめ。ユーザー「文字の色はもっと明るく」)
+    # ほぼ白: 上は真っ白、下だけほんの少し明るい灰色(ユーザー「文字もっと明るくよみやすく」)
     top, bot = pad + int(size * 0.05), base
+    c1, c2 = EMPH_COLORS.get(emph_color, EMPH_COLORS["赤"])
     grad = Image.new("RGB", (1, ch_))
     gred = Image.new("RGB", (1, ch_))
     for y in range(ch_):
         t = min(1, max(0, (y - top) / max(1, bot - top)))
-        v = 255 - 48 * t ** 1.5 - (8 if 0.5 < t < 0.56 else 0)
-        grad.putpixel((0, y), (int(v), int(v), int(v + 6 * t)))
-        gred.putpixel((0, y), (255, int(70 - 40 * t), int(60 - 40 * t)))
+        v = 255 - 30 * max(0, t - 0.35) ** 1.3
+        grad.putpixel((0, y), (int(v), int(v), int(min(255, v + 4))))
+        gred.putpixel((0, y), tuple(int(a + (b - a) * t) for a, b in zip(c1, c2)))
     grad = grad.resize((cw, ch_))
     gred = gred.resize((cw, ch_))
     layer = Image.new("RGBA", (cw, ch_), (0, 0, 0, 0))
-    shadow = out_mask.filter(ImageFilter.GaussianBlur(stroke * 1.6))
-    shadow = shadow.point(lambda v: min(255, int(v * 1.6)))
+    shadow = out_mask.filter(ImageFilter.GaussianBlur(stroke * 1.4))
+    shadow = shadow.point(lambda v: min(255, int(v * 1.8)))
     layer.paste((0, 0, 0, 255), (0, 0), shadow)
-    layer.paste((8, 8, 12, 255), (0, 0), out_mask)
+    layer.paste((0, 0, 0, 255), (0, 0), out_mask)
     layer.paste(grad, (0, 0), mask)
     layer.paste(gred, (0, 0), mask_e)
-    # 文字の上のふちに細い明るい線(浮き出て見える)
-    hi = ImageChops.subtract(mask, mask.transform(mask.size, Image.AFFINE, (1, 0, 0, 0, 1, -2)))
-    layer.paste((255, 255, 255, 255), (0, 0), hi.point(lambda v: v // 2))
     return layer
+
+
+def band(layer: Image.Image, color: str) -> Image.Image:
+    """文字を色の帯にのせる(参考のサムネの赤い帯・黒い帯)"""
+    cols = {"赤": (205, 25, 35), "黒": (15, 15, 20), "青": (25, 80, 190), "黄": (250, 200, 20)}
+    c = cols.get(color, cols["赤"])
+    bb = layer.getchannel("A").point(lambda v: 255 if v > 200 else 0).getbbox() or (0, 0, layer.width, layer.height)
+    px = int((bb[3] - bb[1]) * 0.25)
+    out = Image.new("RGBA", (bb[2] - bb[0] + px * 2 + 12, bb[3] - bb[1] + px + 12), (0, 0, 0, 0))
+    d = ImageDraw.Draw(out)
+    d.rectangle((6, 6, out.width - 6, out.height - 6), fill=(0, 0, 0, 255))
+    d.rectangle((10, 10, out.width - 10, out.height - 10), fill=c + (255,))
+    out.alpha_composite(layer, (px + 6 - bb[0], px // 2 + 6 - bb[1]))
+    return out
 
 
 def face(name: str, mood: str, height: int) -> Image.Image:
@@ -129,56 +172,132 @@ def face(name: str, mood: str, height: int) -> Image.Image:
     return c
 
 
-def background(path: Path) -> Image.Image:
+def background(path: Path, vivid: float = 1.3, bright: float = 1.08) -> Image.Image:
+    from PIL import ImageEnhance
     im = Image.open(path).convert("RGB")
     s = max(W / im.width, H / im.height)
     im = im.resize((int(im.width * s + 0.5), int(im.height * s + 0.5)), Image.LANCZOS)
     l, t = (im.width - W) // 2, (im.height - H) // 2
-    return im.crop((l, t, l + W, t + H))
+    im = im.crop((l, t, l + W, t + H))
+    # 色を濃く・明るく(ユーザー「画像は彩よくor明るく目を引く感じで」)
+    im = ImageEnhance.Color(im).enhance(vivid)
+    im = ImageEnhance.Brightness(im).enhance(bright)
+    return ImageEnhance.Contrast(im).enhance(1.08)
+
+
+def place_faces(where: str, re_: Image.Image, ma: Image.Image) -> list[tuple[Image.Image, int, int]]:
+    """キャラ: 下の両すみ / 右下 / 左下 / 右上 / 左上(2人並べる)"""
+    m = int(W * 0.012)
+    if where in ("", "下の両すみ", "両すみ"):
+        return [(re_, m, H - re_.height - m), (ma, W - ma.width - m, H - ma.height - m)]
+    gap = -int(re_.width * 0.12)          # 2人を少し重ねて並べる
+    total = re_.width + ma.width + gap
+    x0 = m if "左" in where else W - total - m
+    top = "上" in where
+    out = []
+    for im, x in ((re_, x0), (ma, x0 + re_.width + gap)):
+        out.append((im, x, m if top else H - im.height - m))
+    return out
+
+
+def free_span(y0: int, y1: int, boxes: list[tuple[int, int, int, int]]) -> tuple[int, int]:
+    """y0〜y1 の高さで、顔の箱にかからないいちばん広い横の範囲"""
+    m = int(W * 0.02)
+    edges = [(m, m)]
+    for bx0, by0, bx1, by1 in boxes:
+        if by1 > y0 and by0 < y1:
+            edges.append((bx0, bx1))
+    edges.append((W - m, W - m))
+    edges.sort()
+    best, cur = (m, W - m), None
+    spans = []
+    right = m
+    for a, b in edges:
+        if a > right:
+            spans.append((right, a))
+        right = max(right, b)
+    if not spans:
+        return best
+    return max(spans, key=lambda s: s[1] - s[0])
 
 
 def render(plan: dict, base_dir: Path) -> Image.Image:
-    bg = background((base_dir / plan["背景"]) if not Path(plan["背景"]).is_absolute() else Path(plan["背景"]))
+    bg_p = Path(plan["背景"])
+    bg = background(bg_p if bg_p.is_absolute() else base_dir / bg_p,
+                    float(plan.get("色の濃さ", 1.3)), float(plan.get("明るさ", 1.08)))
     canvas = bg.convert("RGBA")
     layout = plan.get("配置", "上下")
     top_t, main_t, tiny = plan.get("上の文字", ""), plan.get("文字", ""), plan.get("小さい文字", "")
-    emph = plan.get("強調", "")
-    # 文字の後ろを少し暗くする(上下の帯 / 真ん中の帯)
-    dark = Image.new("L", (W, H), 0)
-    d = ImageDraw.Draw(dark)
-    if layout == "上下":
-        for y in range(H):
-            t = min(1, abs(y - H / 2) / (H / 2))
-            d.line([(0, y), (W, y)], fill=int(150 * t ** 2.2))
-    else:
-        for y in range(H):
-            t = max(0, 1 - abs(y - H * 0.5) / (H * 0.42))
-            d.line([(0, y), (W, y)], fill=int(130 * t))
-    canvas.paste((0, 0, 0, 255), (0, 0), dark)
-    items = []
-    # 霊夢と魔理沙(下の左右のすみ)。下の行の文字は2人の間に収める(参考のサムネと同じ)
-    fh = int(H * 0.27)
+    emph, ecol = plan.get("強調", ""), plan.get("強調色", "赤")
+    font = plan.get("フォント", "")
+    bands = plan.get("帯", "")            # 「上の文字」「文字」「小さい文字」のどれを帯にのせるか
+    band_col = plan.get("帯の色", "赤")
+    fh = int(H * float(plan.get("顔の大きさ", 0.3)))
     re_ = face("reimu", plan.get("霊夢", "ふつう"), fh)
     ma = face("marisa", plan.get("魔理沙", "ふつう"), fh)
-    between = W - 2 * (max(re_.width, ma.width) + int(W * 0.01))
-    if layout == "上下":
+    faces = place_faces(plan.get("キャラ", ""), re_, ma)
+    boxes = [(x, y, x + im.width, y + im.height) for im, x, y in faces]
+    # 文字の後ろを薄く暗くする(明るい絵を残すため弱め)
+    dark = Image.new("L", (W, H), 0)
+    d = ImageDraw.Draw(dark)
+    for y in range(H):
+        if layout == "中央":
+            t = max(0, 1 - abs(y - H * 0.47) / (H * 0.4))
+            d.line([(0, y), (W, y)], fill=int(85 * t))
+        else:
+            t = min(1, abs(y - H / 2) / (H / 2))
+            d.line([(0, y), (W, y)], fill=int(95 * t ** 2.4))
+    canvas.paste((0, 0, 0, 255), (0, 0), dark)
+
+    # (キー, 文字, 大きさ, 縦の中心, 寄せ)
+    specs = []
+    if layout == "中央":
+        lines = [("上の文字", top_t), ("文字", main_t)]
+        lines = [x for x in lines if x[1]]
+        ys = [0.27, 0.5] if len(lines) == 2 else [0.45]
         if tiny:
-            items.append((text_layer(tiny, 62, int(W * 0.8), emph), 0.085))
+            specs.append(("小さい文字", tiny, 64, 0.08 if len(lines) == 2 else 0.26, "中"))
+        for (k, t), y in zip(lines, ys):
+            specs.append((k, t, 170 if len(lines) == 2 else 230, y, "中"))
+    elif layout == "斜め":                # 1行目は左上、2行目は右下(参考のサムネの段違い)
+        if tiny:
+            specs.append(("小さい文字", tiny, 60, 0.08, "左"))
         if top_t:
-            items.append((text_layer(top_t, 150, int(W * 0.92), emph), 0.2 if not tiny else 0.25))
+            specs.append(("上の文字", top_t, 150, 0.24 if tiny else 0.2, "左"))
         if main_t:
-            items.append((text_layer(main_t, 175, between, emph), 0.8))
-    else:
-        lines = [x for x in (top_t, main_t) if x]
+            specs.append(("文字", main_t, 185, 0.62, "右"))
+    else:                                 # 上下
         if tiny:
-            items.append((text_layer(tiny, 64, int(W * 0.8), emph), 0.2 if len(lines) == 2 else 0.3))
-        ys = [0.31, 0.56] if len(lines) == 2 else [0.48]
-        for t, y in zip(lines, ys):
-            items.append((text_layer(t, 170 if len(lines) == 2 else 230, int(W * 0.95), emph), y))
-    for layer, y in items:
-        canvas.alpha_composite(layer, ((W - layer.width) // 2, int(H * y - layer.height / 2)))
-    canvas.alpha_composite(re_, (int(W * 0.01), H - re_.height - int(H * 0.015)))
-    canvas.alpha_composite(ma, (W - ma.width - int(W * 0.01), H - ma.height - int(H * 0.015)))
+            specs.append(("小さい文字", tiny, 62, 0.085, "中"))
+        if top_t:
+            specs.append(("上の文字", top_t, 150, 0.25 if tiny else 0.2, "中"))
+        if main_t:
+            specs.append(("文字", main_t, 175, 0.8, "中"))
+    for k, t, size, y, align in specs:
+        hh = int(size * 1.15)
+        cy = int(H * y)
+        a, b = free_span(cy - hh // 2, cy + hh // 2, boxes)
+        if b - a < W * 0.78 and y > 0.5:
+            # 顔の間に入れると字が小さくなるので、顔の上へ上げて横いっぱいに使う
+            ftop = min((by0 for _, by0, _, by1 in boxes if by1 > cy - hh // 2), default=cy + hh // 2)
+            cy = ftop - hh // 2 + int(size * 0.08)
+            a, b = free_span(cy - hh // 2, ftop - 1, boxes)
+        if align == "右" and layout == "斜め":
+            a = max(a, int(W * 0.12))
+        layer = text_layer(t, size, b - a, emph, ecol, font)
+        if k in bands.split("/"):
+            layer = band(layer, band_col)
+            if layer.width > b - a:
+                layer = layer.resize((b - a, int(layer.height * (b - a) / layer.width)), Image.LANCZOS)
+        if align == "左":
+            x = a - int(W * 0.01)
+        elif align == "右":
+            x = b - layer.width + int(W * 0.01)
+        else:
+            x = (a + b - layer.width) // 2
+        canvas.alpha_composite(layer, (max(0, x), int(cy - layer.height / 2)))
+    for im, x, y in faces:              # 顔は文字より前
+        canvas.alpha_composite(im, (x, y))
     return canvas.convert("RGB")
 
 
