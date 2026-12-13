@@ -18,7 +18,7 @@
     強調色: 赤                   ← 赤 / 青 / 黄 / 緑
     帯: 小さい文字               ← その行を色の帯にのせる(帯の色: 赤 / 黒 / 青 / 黄)
     キャラ: 下の両すみ           ← 下の両すみ / 右下 / 左下 / 右上 / 左上(2人並べる。「右下 魔理沙が先」で並びを入れかえ)
-    (2人はいつも向き合う。霊夢が左なら元のまま、魔理沙が左なら2人とも左右反転。両すみでも内向き)
+    (向きは自動: 両すみなら2人とも内向き、並べたら2人とも画面の真ん中のほうを向く)
     反転: 霊夢                   ← わざと向きを変えたいときだけ: 霊夢 / 魔理沙 / 両方
     顔の大きさ: 0.3              ← 画面の高さに対する割合
     フォント: ZenOldMincho       ← 書かなければ源ノ明朝の極太(Noto Serif JP 900)
@@ -245,12 +245,19 @@ def render(plan: dict, base_dir: Path) -> Image.Image:
     bands = plan.get("帯", "")            # 「上の文字」「文字」「小さい文字」のどれを帯にのせるか
     band_col = plan.get("帯の色", "赤")
     fh = int(H * float(plan.get("顔の大きさ", 0.32)))
-    # 2人は向き合わせる(ユーザー「向き合わせる」「左右にいるなら二人とも内向き」)。
-    # 元の顔は霊夢が右向き、魔理沙が左向きなので、魔理沙が左に来るときだけ2人とも反転する
-    swap = "魔理沙が先" in plan.get("キャラ", "")
+    # 向き(ユーザー「左右にいるなら二人とも内向き」「並んだら同じ方向」。参考のサムネと同じ):
+    # 両すみなら2人とも内向き、並べたら2人とも画面の真ん中のほうを向く。
+    # 元の顔は霊夢が右向き、魔理沙が左向き
+    where = plan.get("キャラ", "")
+    swap = "魔理沙が先" in where
+    if where.split(" ")[0] in ("", "下の両すみ", "両すみ"):
+        re_dir = "左" if swap else "右"
+        ma_dir = "右" if swap else "左"
+    else:
+        re_dir = ma_dir = "右" if "左" in where else "左"
     flip = plan.get("反転", "")       # わざと向きを変えたいときだけ: 霊夢 / 魔理沙 / 両方
-    re_ = face("reimu", plan.get("霊夢", "ふつう"), fh, swap != (flip in ("霊夢", "両方")))
-    ma = face("marisa", plan.get("魔理沙", "ふつう"), fh, swap != (flip in ("魔理沙", "両方")))
+    re_ = face("reimu", plan.get("霊夢", "ふつう"), fh, (re_dir == "左") != (flip in ("霊夢", "両方")))
+    ma = face("marisa", plan.get("魔理沙", "ふつう"), fh, (ma_dir == "右") != (flip in ("魔理沙", "両方")))
     faces = place_faces(plan.get("キャラ", ""), re_, ma)
     boxes = [(x, y, x + im.width, y + im.height) for im, x, y in faces]
     # 文字の後ろを薄く暗くする(明るい絵を残すため弱め)
