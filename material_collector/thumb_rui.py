@@ -27,6 +27,10 @@
     魔理沙: ふつう
 
     python -m material_collector.thumb_rui 表.txt 出力フォルダ
+    python -m material_collector.thumb_rui 表.txt 出力フォルダ --ymm4   ← YMM4で編集できるZIP(案ごと)
+      ZIPを C:\\rui_thumb に「すべて展開」→ 中の thumb.ymmp をYMM4で開く。
+      背景・暗くする幕・文字の行・霊夢・魔理沙が別々のレイヤーの画像になっている。
+      文字を打ちかえたいときは、非表示のテキスト(フォントはZIPの NotoSerifJP-Black.ttf を入れる)を表示する。
 """
 from __future__ import annotations
 
@@ -233,11 +237,14 @@ def free_span(y0: int, y1: int, boxes: list[tuple[int, int, int, int]]) -> tuple
     return max(spans, key=lambda s: s[1] - s[0])
 
 
-def render(plan: dict, base_dir: Path) -> Image.Image:
+def render(plan: dict, base_dir: Path, parts: list | None = None) -> Image.Image:
+    """parts に list を渡すと、重ねた物を1つずつ (名前, 画像, x, y, 文字) で入れる(YMM4用)"""
+    parts = [] if parts is None else parts
     bg_p = Path(plan["背景"])
     bg = background(bg_p if bg_p.is_absolute() else base_dir / bg_p,
                     float(plan.get("色の濃さ", 1.3)), float(plan.get("明るさ", 1.08)))
     canvas = bg.convert("RGBA")
+    parts.append(("背景", canvas.copy(), 0, 0, ""))
     layout = plan.get("配置", "上下")
     top_t, main_t, tiny = plan.get("上の文字", ""), plan.get("文字", ""), plan.get("小さい文字", "")
     emph, ecol = plan.get("強調", ""), plan.get("強調色", "赤")
@@ -271,6 +278,9 @@ def render(plan: dict, base_dir: Path) -> Image.Image:
             t = min(1, abs(y - H / 2) / (H / 2))
             d.line([(0, y), (W, y)], fill=int(95 * t ** 2.4))
     canvas.paste((0, 0, 0, 255), (0, 0), dark)
+    shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    shade.putalpha(dark)
+    parts.append(("文字の後ろを暗く", shade, 0, 0, ""))
 
     # (キー, 文字, 大きさ, 縦の中心, 寄せ)
     specs = []
@@ -319,9 +329,97 @@ def render(plan: dict, base_dir: Path) -> Image.Image:
         else:
             x = (a + b - layer.width) // 2
         canvas.alpha_composite(layer, (max(0, x), int(cy - layer.height / 2)))
+        parts.append((k, layer, max(0, x), int(cy - layer.height / 2), t))
     for im, x, y in faces:              # 顔は文字より前
         canvas.alpha_composite(im, (x, y))
+        parts.append(("霊夢" if im is re_ else "魔理沙", im, x, y, ""))
     return canvas.convert("RGB")
+
+
+# ---------- YMM4 で編集できる形で渡す ----------
+# ユーザーの希望(2026年12月13日「これymm4で編集できるように渡せない？」)。
+# 重ねた物(背景・暗くする幕・文字の行・霊夢・魔理沙)を1つずつ透明なPNGにして、
+# 1920×1080 の YMM4 プロジェクトに、サムネと同じ位置で別々のレイヤーに置く。
+# 文字を打ちかえたいとき用に、同じ文字の YMM4 のテキスト(Noto Serif JP Black・白・黒ふち)も非表示で入れる。
+IMAGE_TYPE = "YukkuriMovieMaker.Project.Items.ImageItem, YukkuriMovieMaker"
+TEXT_TYPE = "YukkuriMovieMaker.Project.Items.TextItem, YukkuriMovieMaker"
+YMM_W, YMM_H, FPS, LENGTH = 1920, 1080, 60, 600
+ROOT = "C:\\rui_thumb"     # ZIP をここに展開してもらう(画像の場所を決めておくため)
+
+
+def _val(v: float) -> dict:
+    return {"Values": [{"Value": float(v)}], "Span": 0.0, "AnimationType": "なし"}
+
+
+def _common(layer: int, x: float, y: float, zoom: float, hidden: bool = False) -> dict:
+    return {
+        "X": _val(x), "Y": _val(y), "Z": _val(0), "Opacity": _val(100), "Zoom": _val(zoom), "Rotation": _val(0),
+        "FadeIn": 0.0, "FadeOut": 0.0, "Blend": "Normal", "IsInverted": False, "IsAlwaysOnTop": False,
+        "IsClippingWithObjectAbove": False, "IsZOrderEnabled": False, "VideoEffects": [], "Group": 0,
+        "Frame": 0, "Layer": layer, "KeyFrames": {"Frames": [], "Count": 0}, "Length": LENGTH,
+        "PlaybackRate": 100.0, "ContentOffset": "00:00:00", "Remark": "", "IsLocked": False, "IsHidden": hidden,
+    }
+
+
+def export_ymm4(plan: dict, base_dir: Path, out_dir: Path, folder: str) -> Path:
+    """out_dir/folder/ に PNG と thumb.ymmp を作り、out_dir/folder.zip にまとめて返す"""
+    import json
+    import uuid
+    import zipfile
+    parts: list = []
+    full = render(plan, base_dir, parts)
+    d = out_dir / folder
+    d.mkdir(parents=True, exist_ok=True)
+    full.save(d / "kansei.jpg", quality=93)      # 見本(できあがり)
+    k = YMM_W / W
+    names = {"背景": "haikei", "文字の後ろを暗く": "kage", "小さい文字": "moji_chiisai",
+             "上の文字": "moji_ue", "文字": "moji", "霊夢": "reimu", "魔理沙": "marisa"}
+    items, texts = [], []
+    for i, (name, im, x, y, txt) in enumerate(parts):
+        bb = im.getchannel("A").getbbox() if im.mode == "RGBA" else None
+        if name != "背景" and bb:
+            im, x, y = im.crop(bb), x + bb[0], y + bb[1]
+        fn = f"{i:02d}_{names.get(name, 'layer')}.png"
+        im.save(d / fn)
+        cx = (x + im.width / 2 - W / 2) * k
+        cy = (y + im.height / 2 - H / 2) * k
+        item = {"$type": IMAGE_TYPE, "FilePath": f"{ROOT}\\{folder}\\{fn}"}
+        item.update(_common(i, round(cx, 1), round(cy, 1), round(k * 100, 2)))
+        item["Remark"] = name
+        items.append(item)
+        if txt:   # 打ちかえ用のテキスト(ふだんは非表示)
+            t = {"$type": TEXT_TYPE, "Text": txt.replace("?", "？"), "Decorations": [], "Font": "Noto Serif JP Black",
+                 "FontSize": _val(round(im.height * k * 0.62)), "LineHeight2": _val(100), "LetterSpacing2": _val(0),
+                 "WordWrap": "NoWrap", "MaxWidth": _val(YMM_W), "BasePoint": "CenterCenter",
+                 "FontColor": "#FFFFFFFF", "Style": "Border", "StyleColor": "#FF000000", "Bold": True, "Italic": False,
+                 "IsTrimEndSpace": True, "IsDevidedPerCharacter": False, "DisplayInterval": 0.0,
+                 "DisplayDirection": "FromFirst", "HideInterval": 0.0, "HideDirection": "FromFirst"}
+            texts.append((t, round(cx, 1), round(cy, 1), name))
+    base = len(items)
+    for j, (t, cx, cy, name) in enumerate(texts):
+        t.update(_common(base + j, cx, cy, 100, hidden=True))
+        t["Remark"] = f"{name}(打ちかえ用。表示するときは上の画像を消す)"
+        items.append(t)
+    proj = {
+        "FilePath": f"{ROOT}\\{folder}\\thumb.ymmp",
+        "IsTimelineWrapEnabled": False,
+        "Timelines": [{
+            "ID": str(uuid.uuid4()), "Name": "サムネ",
+            "VideoInfo": {"FPS": FPS, "Hz": 48000, "Width": YMM_W, "Height": YMM_H},
+            "Items": items, "LayerSettings": {"Items": []},
+            "CurrentFrame": 0, "Length": LENGTH, "MaxLayer": len(items),
+        }],
+        "SelectedTimelineIndex": 0,
+        "Characters": [],
+    }
+    (d / "thumb.ymmp").write_text(json.dumps(proj, ensure_ascii=False, indent=2), encoding="utf-8-sig")
+    fp = font_path()
+    zp = out_dir / f"{folder}.zip"
+    with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(d.iterdir()):
+            z.write(f, f"{folder}/{f.name}")
+        z.write(fp, f"{folder}/NotoSerifJP-Black.ttf")
+    return zp
 
 
 def parse(text: str) -> list[dict]:
@@ -342,9 +440,15 @@ def main(argv: list[str] | None = None) -> int:
     if len(argv) < 2:
         print(__doc__)
         return 1
+    ymm4 = "--ymm4" in argv
+    argv = [a for a in argv if a != "--ymm4"]
     table, out = Path(argv[0]), Path(argv[1])
     out.mkdir(parents=True, exist_ok=True)
-    for p in parse(table.read_text(encoding="utf-8")):
+    for n, p in enumerate(parse(table.read_text(encoding="utf-8")), 1):
+        if ymm4:
+            folder = "an" + (re.match(r"[A-Za-z0-9]+", p["名前"]) or [str(n)])[0]
+            print("YMM4用を作りました:", export_ymm4(p, table.parent, out, folder))
+            continue
         im = render(p, table.parent)
         dst = out / f"{p['名前']}.jpg"
         im.save(dst, quality=93)
