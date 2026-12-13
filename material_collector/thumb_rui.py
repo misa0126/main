@@ -89,13 +89,13 @@ def text_layer(text: str, size: int, max_w: int, emph: str = "") -> Image.Image:
             if not on:
                 continue
             ImageDraw.Draw(m).text((pad + x0, base), ch, font=f, fill=255, anchor="ls", stroke_width=sw, stroke_fill=255)
-    # 銀: 上は白、下に行くほど灰色に。真ん中に少し暗い帯(金属のつや)
+    # 銀: 上は白、下に行くほど少し灰色に(明るめ。ユーザー「文字の色はもっと明るく」)
     top, bot = pad + int(size * 0.05), base
     grad = Image.new("RGB", (1, ch_))
     gred = Image.new("RGB", (1, ch_))
     for y in range(ch_):
         t = min(1, max(0, (y - top) / max(1, bot - top)))
-        v = 255 - 95 * t ** 1.3 - (18 if 0.48 < t < 0.56 else 0)
+        v = 255 - 48 * t ** 1.5 - (8 if 0.5 < t < 0.56 else 0)
         grad.putpixel((0, y), (int(v), int(v), int(v + 6 * t)))
         gred.putpixel((0, y), (255, int(70 - 40 * t), int(60 - 40 * t)))
     grad = grad.resize((cw, ch_))
@@ -116,7 +116,7 @@ def text_layer(text: str, size: int, max_w: int, emph: str = "") -> Image.Image:
 def face(name: str, mood: str, height: int) -> Image.Image:
     im = Image.open(ASSETS / f"{name}_{mood}.png").convert("RGBA")
     im = im.resize((int(im.width * height / im.height), height), Image.LANCZOS)
-    r = max(6, height // 22)
+    r = max(3, height // 48)
     pad = r * 2
     c = Image.new("RGBA", (im.width + pad * 2, im.height + pad * 2), (0, 0, 0, 0))
     a = Image.new("L", c.size, 0)
