@@ -103,6 +103,7 @@ body.editing .seg { border-color: var(--accent); }
 .zkwrap .zkhead button.on { background: #0e7490; color: #fff; border-color: #0e7490; }
 .zk { position: relative; width: 100%; aspect-ratio: 1190 / 745; background: #555; overflow: hidden; border-radius: 4px; container-type: inline-size; }
 .zk > .zkbase { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.zk > .zkbackdrop { position: absolute; inset: 0; background: repeating-linear-gradient(45deg, #6a7f96 0 18px, #74899f 18px 36px); color: #dde6ee; font-size: 1.6cqw; padding: .6cqw 1cqw; }
 .zk > .zkempty { position: absolute; inset: 0; display: grid; place-items: center; color: #ddd; font-size: 12px; }
 .zk > .zkel { position: absolute; transform: translate(-50%, -50%); max-width: none; }
 .zk { overflow: hidden; }
@@ -1465,6 +1466,17 @@ function ovVisible(list, line) {
   }
   return shown;
 }
+// 図解・テロップの回の下地の枠(画面の%)。上の端から字幕の帯の上まで、横は真ん中の78%
+// (ユーザーの希望。2026年12月14日「一番後ろに動く背景置くから(これは私がやる)画像は添付した感じのサイズ感で」。添付の画面は横212〜1708px・縦0〜775px)
+const ZK_PANEL = { w: 78, h: 71.8 };
+async function zkPanelCrop(blob, w, h) {
+  const bmp = await createImageBitmap(blob), c = zkCanvas(w, h), ctx = c.getContext("2d");
+  const s = Math.max(w / bmp.width, h / bmp.height);
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(bmp, (w - bmp.width * s) / 2, (h - bmp.height * s) / 2, bmp.width * s, bmp.height * s);
+  bmp.close && bmp.close();
+  return c;
+}
 function zkCover(img) { return !!img && /^(下地|図解の背景)/.test((img.ja || "").trim()); }
 async function drawPreview(wrap) {
   await zkFontReady;
@@ -1480,7 +1492,16 @@ async function drawPreview(wrap) {
   const box = el("div", { class: "zk", style: `aspect-ratio:${ZK_PREVIEW.w} / ${ZK_PREVIEW.h}` });
   const base = seg.images.find(x => !x.ov);
   const blob = base && pasted.get(base.no);
-  if (blob && zkHasCard(seg)) box.append(el("img", { class: "zkbase" + (zkAutoCard(seg) ? " mv mv" + ZK_MOVES.indexOf(zkMove(base.no)) : ""), src: (await zkMuted(blob, 640, Math.round(640 * ZK_PREVIEW.h / ZK_PREVIEW.w))).toDataURL(), alt: "", title: zkAutoCard(seg) ? "後ろの写真の動き: " + zkMove(base.no) : "" }));
+  if (blob && WIDE && zkHasCard(seg) && !zkAutoCard(seg)) {
+    box.append(el("div", { class: "zkbackdrop" }, "(動く背景)"));
+    box.append(el("img", { class: "zkbase", src: (await zkMuted(blob, 640, Math.round(640 * ZK_PANEL.h / ZK_PANEL.w * 1080 / 1920))).toDataURL(), alt: "", style: `inset:auto;object-fit:cover;left:${(100 - ZK_PANEL.w) / 2}%;top:0;width:${ZK_PANEL.w}%;height:${ZK_PANEL.h}%` }));
+  }
+  else if (blob && zkHasCard(seg)) box.append(el("img", { class: "zkbase" + (zkAutoCard(seg) ? " mv mv" + ZK_MOVES.indexOf(zkMove(base.no)) : ""), src: (await zkMuted(blob, 640, Math.round(640 * ZK_PREVIEW.h / ZK_PREVIEW.w))).toDataURL(), alt: "", title: zkAutoCard(seg) ? "後ろの写真の動き: " + zkMove(base.no) : "" }));
+  else if (blob && WIDE && zkCover(base)) {
+    // 下地は枠(上から字幕の帯の上まで・横78%)に出す。まわりの灰色の所には、ユーザーが動く背景を置く
+    box.append(el("div", { class: "zkbackdrop" }, "(動く背景)"));
+    box.append(el("img", { class: "zkbase", src: blobUrl(blob), alt: "", style: `inset:auto;object-fit:cover;left:${(100 - ZK_PANEL.w) / 2}%;top:0;width:${ZK_PANEL.w}%;height:${ZK_PANEL.h}%` }));
+  }
   else if (blob) box.append(el("img", { class: "zkbase", src: blobUrl(blob), alt: "", style: zkCover(base) ? "object-fit:cover" : "" }));
   else box.append(el("div", { class: "zkempty" }, `(${base ? disp(base.no) + "番の画像を貼ると、ここに出ます" : "下に敷く画像がありません"})`));
   const { w: BW, h: BH } = ZK_PREVIEW, H = 1080 * BW / (1920 * FIT_W_DEFAULT / 100);
@@ -1791,8 +1812,12 @@ async function placeIntoYmm4(pickedFile) {
     // 「~行: 写真」の区切りは、写真をぼかして薄めた背景を敷く(写真そのものは図解のカードとして重ねる)
     // 動かす下地は、少し大きく作って、動いてもふちが画面の中に入らないようにする
     const mv = p.auto ? 1.16 : 1;
-    if (blob && p.card) blob = await new Promise(async res => (await zkMuted(blob, Math.round(W * readLayout().fitW / 100 * mv), Math.round(H * readLayout().fitH / 100 * mv))).toBlob(res, "image/png"));
+    if (blob && p.card && !(WIDE && !p.auto)) blob = await new Promise(async res => (await zkMuted(blob, Math.round(W * readLayout().fitW / 100 * mv), Math.round(H * readLayout().fitH / 100 * mv))).toBlob(res, "image/png"));
     if (!blob) { missing.push(p.img); continue; }
+    // 図解・テロップの下地は、画面の上から字幕の帯の上まで・横78%の枠に切り取る(いちばん後ろの動く背景はユーザーが置く)
+    // 「写真 左・右」の区切りの、ぼかした写真も同じ枠にする
+    const panel = WIDE && (zkCover(p.img) || (p.card && !p.auto)) && (p.cols || 1) === 1;
+    if (panel) blob = await new Promise(async res => (await (p.card ? zkMuted : zkPanelCrop)(blob, Math.round(W * ZK_PANEL.w / 100), Math.round(H * ZK_PANEL.h / 100))).toBlob(res, "image/jpeg", 0.92));
     const num = String(disp(p.img.no)).padStart(3, "0"), ext = EXT[blob.type] || "png";
     const name = dir ? `${num}_${safeName(p.img.ja || p.img.en || "画像")}.${ext}` : `${num}.${ext}`;
     if (sub) await writeFile(sub, name, blob);
@@ -1813,7 +1838,8 @@ async function placeIntoYmm4(pickedFile) {
     const pick = (zkCover(p.img) || p.card) && cols === 1 ? Math.max : Math.min;
     try { const bmp = await createImageBitmap(blob); bmpW = bmp.width; bmpH = bmp.height; zoom = Math.round(pick(fitW / bmp.width, boxH / bmp.height) * 1000) / 10; bmp.close(); } catch (e) {}
     // 写真1枚だけの区切りの後ろ: 左右・上下に流す(12%大きくして±5%)か、寄る・引く(102%⇔116%)。黒いふちは出ない
-    let X = animated(L.x + dx, shape), Y = animated(L.y + dy, shape), Z = animated(zoom, shape);
+    if (panel) zoom = 100;
+    let X = animated(L.x + dx, shape), Y = animated(L.y + (panel ? Math.round(-H / 2 + H * ZK_PANEL.h / 200) : dy), shape), Z = animated(zoom, shape);
     if (p.auto) {
       const m = zkMove(p.img.no), zb = Math.round(zoom * 1.12 * 10) / 10, ax = Math.round(W * 0.05), ay = Math.round(H * 0.05);
       if (m === "左へ") { X = moving(L.x + ax, L.x - ax, shape); Z = animated(zb, shape); }
