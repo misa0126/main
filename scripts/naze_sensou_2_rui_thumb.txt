@@ -38,8 +38,8 @@
 強調色: 黄
 キャラ: 左下 魔理沙が先
 
-## 案5_行進する軍隊_両すみ
-背景: /tmp/claude-0/s/953842195203/scratchpad/rui/bg/h_march_0.png
+## 案5_赤と青の兵士_両すみ
+背景: /tmp/claude-0/s/953842195203/scratchpad/rui/bg/h_two_2.png
 配置: 上下
 上の文字: 戦争は
 文字: 本能か？仕組みか？
