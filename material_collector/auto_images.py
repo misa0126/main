@@ -54,6 +54,9 @@ def numbered_keywords(table_text: str) -> list[dict]:
     return rows
 
 
+UNDERLAY_MIN_W = 1280  # 図解の下地にする写真の、横の大きさの目安
+
+
 def search_yahoo(session: requests.Session, query: str) -> list[dict]:
     url = "https://search.yahoo.co.jp/image/search?" + urllib.parse.urlencode({"p": query})
     text = session.get(url, timeout=20).text
@@ -116,8 +119,16 @@ def cmd_candidates(table: Path, work: Path) -> int:
             continue
         query = row["ja"].strip()[len(UNDERLAY_PREFIX):].strip() if is_underlay(row["ja"]) else row["ja"]
         cands = search_yahoo(session, query)
-        if len(cands) < 4 and row["en"]:
+        if (len(cands) < 4 or is_underlay(row["ja"])) and row["en"]:
             cands += search_yahoo(session, row["en"])
+        if is_underlay(row["ja"]):
+            # 図解の下に敷く写真は画面いっぱい(1920×1080)に広げるので、画質のいいもの(横1280px以上)を前に、大きい順に並べる
+            # (ユーザーの希望。2026年12月14日「テロップ、図解の場合後ろの画像は画質のいいものを選んで」)
+            seen, uniq = set(), []
+            for c in cands:
+                if c["orig"] not in seen:
+                    seen.add(c["orig"]); uniq.append(c)
+            cands = sorted(uniq, key=lambda c: (c["w"] < UNDERLAY_MIN_W, -c["w"] * c["h"]))
         data[key] = {**row, "cands": cands[:PER_KEYWORD]}
         print(f"{row['no']:03d} {row['ja']}: 候補{len(data[key]['cands'])}件", flush=True)
         time.sleep(0.8)
@@ -285,6 +296,8 @@ def cmd_fetch(work: Path) -> int:
             img = trim_border(img)
         img.thumbnail((MAX_SIDE, MAX_SIDE))
         if is_underlay(item["ja"]):
+            if img.width < UNDERLAY_MIN_W:
+                print(f"{int(key):03d} ★下地の画質が低い({img.width}x{img.height})。横{UNDERLAY_MIN_W}px以上の候補を選び直す")
             img = mute_photo(img)  # 図解の下に敷く写真は、灰色っぽく薄めてざらつきを足す
         if img.mode != "RGBA" and ("いらすとや" in item["ja"] or item.get("overlay")):
             img = white_to_alpha(img)  # いらすとやは背景を透明にする(ユーザーの希望)

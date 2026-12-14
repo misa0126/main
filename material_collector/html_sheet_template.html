@@ -982,7 +982,7 @@ const zkLight = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (
 function segOverlays(seg) {
   const base = seg.images.find(x => !x.ov);
   // 図解の回で、下地ではない写真(人物・作品・絵)1枚の区切りは、ぼかした背景の上に写真のカードを真ん中に置く
-  const auto = zkAutoCard(seg) ? [{ kind: "写真", pos: [50, 35.5], size: "中", auto: true, at: seg.start, ord: -1, src: "写真", trigger: "-" }] : [];
+  const auto = zkAutoCard(seg) ? [{ kind: "写真", pos: [50, 35.8], size: "中", auto: true, at: seg.start, ord: -1, src: "写真", trigger: "-" }] : [];
   return seg.images.filter(x => x.ov).map(img => Object.assign({}, img.ov, { img }))
     .concat((seg.shapes || []).concat(auto).map(o => o.kind === "写真" ? Object.assign({}, o, { img: base }) : o))
     .sort((a, b) => (a.at - b.at) || ((a.ord || 0) - (b.ord || 0)));
@@ -1040,27 +1040,34 @@ function zkTextBlock(text, px, color, emph, align) {
   const lines = text.split("\n").map(l => {
     const runs = zkRuns(l, px, color, emph);
     for (const r of runs) { ctx.font = `900 ${r.px}px ${zkFamily()}`; r.w = ctx.measureText(r.t).width + (r.plate ? r.px * 0.7 : 0); }
+    // 大きさのちがう切れはしの間は、大きいほうの字の1割あける(【事故】の「事」が前の「の」に重なった。2026年12月14日)
+    for (let i = 1; i < runs.length; i++) if (runs[i].px !== runs[i - 1].px || runs[i].plate || runs[i - 1].plate) runs[i].gap = Math.max(runs[i].px, runs[i - 1].px) * 0.1;
+    for (const r of runs) r.w += r.gap || 0;
     const h = Math.max(...runs.map(r => r.plate ? r.px * 1.45 : r.px));
     return { runs, w: runs.reduce((a, r) => a + r.w, 0), h };
   });
   const gap = px * 0.22, w = Math.max(...lines.map(l => l.w)), h = lines.reduce((a, l) => a + l.h, 0) + gap * (lines.length - 1);
-  const draw = (c, x0, y0, shadow) => {
+  // ふち・影を全部描いてから字を描く(後の字のふちが、となりの字にかぶらないように)
+  const draw = (c, x0, y0, shadow) => { pass(c, x0, y0, shadow, 1); pass(c, x0, y0, shadow, 2); };
+  const pass = (c, x0, y0, shadow, step) => {
     let y = y0;
     for (const l of lines) {
       let x = x0 + (align === "left" ? 0 : align === "right" ? w - l.w : (w - l.w) / 2);
       const base = y + l.h * 0.88;
       for (const r of l.runs) {
+        x += r.gap || 0;
         c.font = `900 ${r.px}px ${zkFamily()}`; c.fillStyle = r.color; c.textBaseline = "alphabetic";
         let tx = x;
         if (r.plate) {
+          if (step === 1) { x += r.w - (r.gap || 0); continue; }
           // 暗い半透明の板(角は丸めない)に、小さい白い文字
           const ph = r.px * 1.38, py = base - l.h * 0.88 + (l.h - ph) / 2;
           c.fillStyle = "rgba(48,48,50,0.74)"; c.fillRect(x, py, r.w, ph);
           c.fillStyle = r.color; tx = x + r.px * 0.35;
           c.fillText(r.t, tx, py + ph * 0.5 + r.px * 0.36);
-          x += r.w; continue;
+          x += r.w - (r.gap || 0); continue;
         }
-        if (shadow) {
+        if (shadow && step === 1) {
           // 参考の動画のような、太くやわらかい暗いふち(明るい文字)・白いふち(暗い文字)
           // 参考の動画: 淡い色の文字に、細い暗いふちと、やわらかい暗い影
           const dark = zkLight(r.color) < 0.45;
@@ -1069,8 +1076,8 @@ function zkTextBlock(text, px, color, emph, align) {
           c.lineWidth = r.px * 0.1; c.strokeStyle = dark ? "#FFFFFF" : "#2A2A2E";
           c.strokeText(r.t, tx, base); c.strokeText(r.t, tx, base); c.restore();
         }
-        c.fillText(r.t, tx, base);
-        x += r.w;
+        if (step === 2) c.fillText(r.t, tx, base);
+        x += r.w - (r.gap || 0);
       }
       y += l.h + gap;
     }
@@ -1307,11 +1314,11 @@ async function ovRender0(o, BW, BH, H) {
     if (!blob) return null;
     const bmp = await createImageBitmap(blob);
     const f = ({ "特大": 1.25, "大": 1.12, "中": 1, "小": 0.8 }[o.size] || 1);
-    // 写真1枚だけの区切りは大きく(画面の横52%・縦58%。ユーザーの参考の画面。2026年12月13日「画像だけの時はもっと大きく」)
-    // 字幕の帯(縦71.5%より下)にかからないよう、その上の真ん中に置く(同じ日「下のテロップ枠に被らないように真ん中設置」)
-    const s = WIDE && o.auto ? Math.min(BW * 0.52 / bmp.width, BH * 0.58 / bmp.height)
+    // 写真1枚だけの区切りは、画面の上ギリギリから字幕の帯の上まで大きく(縦68%・横は霊夢と魔理沙の間の58%まで)
+    // (ユーザーの希望。2026年12月14日「画像のみの時は上ギリからテロップ枠上まで大きくする」。参考の画面は縦0.5%〜71.5%)
+    const s = WIDE && o.auto ? Math.min(BW * 0.58 / bmp.width, BH * 0.683 / bmp.height)
       : WIDE ? Math.min(BW * 0.4 * f / bmp.width, BH * 0.5 * f / bmp.height) : Math.min(BW * 0.44 * f / bmp.width, BH * 0.78 * f / bmp.height), w = bmp.width * s, h = bmp.height * s;
-    const bd = Math.max(4, h * 0.012), pad = h * 0.06;
+    const bd = Math.max(4, h * 0.012), pad = h * (o.auto ? 0.03 : 0.06);
     const c = zkCanvas(w + (bd + pad) * 2, h + (bd + pad) * 2), ctx = c.getContext("2d");
     ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.7)"; ctx.shadowBlur = pad * 0.8; ctx.shadowOffsetY = pad * 0.2;
     ctx.fillStyle = "#F4F4F0"; ctx.fillRect(pad, pad, w + bd * 2, h + bd * 2); ctx.restore();
@@ -1384,6 +1391,7 @@ function zkShrink(o, r, BW, BH) {
 function zkPlace(o, r, BW, BH) {
   const w = r.c.width, h = r.c.height;
   if (r.band) return [50, h / 2 / BH * 100];
+  if (o.auto) return [o.pos[0], o.pos[1]];  // 写真1枚のカードは画面の上ギリギリまで使う(影は画面の外に出てよい)
   let x = o.pos[0] + (0.5 - r.ax) * w / BW * 100, y = o.pos[1] + (0.5 - r.ay) * h / BH * 100;
   const fit = (p, size, full) => { const half = size / 2 / full * 100, lo = half + 1.5, hi = 100 - half - 1.5; return lo > hi ? 50 : Math.min(Math.max(p, lo), hi); };
   x = fit(x, w, BW); y = fit(y, h, BH);
@@ -1480,7 +1488,19 @@ async function drawPreview(wrap) {
     const r0 = await ovRender(o, BW, BH, H), r = r0 && zkShrink(o, r0, BW, BH);
     if (!r) { box.append(el("div", { class: "zkmiss", style: `left:${o.pos[0]}%;top:${o.pos[1]}%` }, `絵${disp(o.img.no)}(未)`)); continue; }
     const [x, y] = zkPlace(o, r, BW, BH);
-    box.append(el("img", { class: "zkel", src: r.c.toDataURL(), alt: "", style: `left:${x}%;top:${y}%;width:${r.c.width / BW * 100}%` + (o.dim ? `;opacity:${ZK_DIM}` : "") }));
+    const im = el("img", { class: "zkel", src: r.c.toDataURL(), alt: "", style: `left:${x}%;top:${y}%;width:${r.c.width / BW * 100}%` + (o.dim ? `;opacity:${ZK_DIM}` : "") });
+    box.append(im);
+    // そのセリフで出てくる物は、YMM4と同じように動いて出る(伸びる・ぽんと出る・浮かぶ)
+    const mot = o.at === line && !o.dim && zkMotion(o);
+    if (mot && im.animate) {
+      const T = "translate(-50%, -50%)";
+      if (mot.wipe) {
+        const [ux, uy] = mot.wipe, hz = Math.abs(ux) >= Math.abs(uy);
+        const from = hz ? (ux > 0 ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)") : (uy > 0 ? "inset(0 0 100% 0)" : "inset(100% 0 0 0)");
+        im.animate([{ clipPath: from }, { clipPath: "inset(0 0 0 0)" }], { duration: 400, easing: "linear" });
+      } else im.animate([{ transform: `${T} scale(${mot.pop / 100})`, opacity: 0 }, { transform: `${T} scale(1)`, opacity: 1 }], { duration: 400, easing: "ease-out" });
+      if (mot.float) im.animate([{ transform: `${T} translateY(0)` }, { transform: `${T} translateY(-1.2%)` }], { duration: 3000, delay: 400, iterations: Infinity, direction: "alternate" });
+    }
     if (o.kind === "写真" && base && captionOf(base) && r.inner) {
       const top = y - r.c.height / 2 / BH * 100, left = x - r.c.width / 2 / BW * 100;
       const fx = left + (r.inner.x + r.inner.w / 2) / BW * 100, fy = top + (r.inner.y + r.inner.h) / BH * 100;
@@ -1585,6 +1605,30 @@ function charMap(script, voice, windowSize = 400, key = 6) {
   }
   return { pos, matched };
 }
+// 図解の動き: 矢印・棒・線は伸びる(wipe=伸びる向き)、文字・吹き出し・絵・丸などは小さい所から出る(pop=始めの大きさ%)
+function zkMotion(o) {
+  if (o.auto || o.kind === "写真" || o.kind === "注") return null;
+  if (o.kind === "矢印") {
+    if (o.dir === "↷" || o.dir === "↶" || o.dir === "↔") return { pop: 60 };
+    const a = ((ZK_DIR[o.dir] || 0) + (o.rot || 0)) * Math.PI / 180;
+    return { wipe: [Math.cos(a), Math.sin(a)] };
+  }
+  if (o.kind === "棒") return { wipe: [1, 0] };
+  if (o.kind === "線") return { wipe: o.vertical ? [0, 1] : [1, 0] };
+  if (o.kind === "絵") return o.faint ? { pop: 85 } : { pop: 40, float: true };
+  if (o.kind === "文字" && o.size === "特大") return { pop: 60 };
+  return { pop: 75 };
+}
+// 図解の画像の、向き(ux,uy)の根元から f(0〜1)の所までだけを残す(伸びる矢印の途中のコマ)
+function zkWipe(src, ux, uy, f) {
+  const c = zkCanvas(src.width, src.height), ctx = c.getContext("2d");
+  const ps = [[0, 0], [src.width, 0], [0, src.height], [src.width, src.height]].map(([x, y]) => x * ux + y * uy);
+  const lo = Math.min(...ps), hi = Math.max(...ps), t = lo + (hi - lo) * f, big = (src.width + src.height) * 2;
+  ctx.save(); ctx.rotate(Math.atan2(uy, ux)); ctx.fillStyle = "#000"; ctx.fillRect(lo - big, -big, t - lo + big, big * 2); ctx.restore();
+  ctx.globalCompositeOperation = "source-in"; ctx.drawImage(src, 0, 0);
+  return c;
+}
+const zkVal = (v, shape) => Array.isArray(v) ? moving(v[0], v[1], shape) : animated(v, shape);
 function animated(value, shape) {
   if (!shape) return { From: value, To: 0, AnimationType: "なし", Span: 0 };
   const v = JSON.parse(JSON.stringify(shape));
@@ -1860,7 +1904,7 @@ async function placeIntoYmm4(pickedFile) {
   const zkImage = (path, x, y, zoom, p, lay, opacity = 100, fadeIn = true, fadeOut = true) => {
     const item = {
       $type: IMAGE_TYPE, FilePath: path,
-      X: animated(Math.round(x), shape), Y: animated(Math.round(y), shape), Opacity: animated(opacity, shape), Zoom: animated(zoom, shape), Rotation: animated(0, shape),
+      X: animated(Math.round(x), shape), Y: zkVal(y, shape), Opacity: animated(opacity, shape), Zoom: zkVal(zoom, shape), Rotation: animated(0, shape),
       FadeIn: 0, FadeOut: 0, Blend: "Normal", IsInverted: false, IsAlwaysOnTop: false, VideoEffects: zkFade(fadeIn, fadeOut), Group: 0,
       Frame: p.start, Layer: lay, Length: p.length, PlaybackRate: 100, ContentOffset: "00:00:00", IsLocked: false, IsHidden: false,
     };
@@ -1874,6 +1918,7 @@ async function placeIntoYmm4(pickedFile) {
   };
   let zkCount = 0;
   await zkFontReady;
+  const fps = video.FPS || 60;
   for (const p of zkPlan) {
     const o = p.o;
     // どの図解も画像(PNG)にして置く(字体・影・光・強調の大きさを、見本と同じ見た目にするため)
@@ -1883,12 +1928,37 @@ async function placeIntoYmm4(pickedFile) {
     const x = L.x - BW / 2 + BW * px / 100, y = L.y - BH / 2 + BH * py / 100;
     const blob = await new Promise(res => r.c.toBlob(res, "image/png"));
     zkCount++;
-    const path = await zkSave(`zukai_${String(zkCount).padStart(3, "0")}.png`, blob);
-    if (p.dimFrom) {
-      const lay = takeLayer(p.start, p.end);
-      zkItems.push(zkImage(path, x, y, 100, p, lay, 100, true, false));
-      zkItems.push(zkImage(path, x, y, 100, { start: p.dimFrom, length: p.end - p.dimFrom }, lay, Math.round(ZK_DIM * 100), false, true));
-    } else zkItems.push(zkImage(path, x, y, 100, p, takeLayer(p.start, p.start + p.length)));
+    const stem = `zukai_${String(zkCount).padStart(3, "0")}`;
+    const path = await zkSave(`${stem}.png`, blob);
+    const endAll = p.dimFrom ? p.end : p.start + p.length, lay = takeLayer(p.start, endAll);
+    const parts = p.dimFrom
+      ? [{ start: p.start, length: p.length, op: 100, fi: true, fo: false }, { start: p.dimFrom, length: p.end - p.dimFrom, op: Math.round(ZK_DIM * 100), fi: false, fo: true }]
+      : [{ start: p.start, length: p.length, op: 100, fi: true, fo: true }];
+    // 出てくるときの動き(ユーザーの希望。2026年12月14日「動くイラストだったり伸びる→だったり」)
+    // 矢印・棒・線は根元から伸びる(少しずつ長くした画像を数コマ続けて置く)。文字・吹き出し・絵は、ぽんと大きくなって出る。
+    // 絵は出たあと、ゆっくり浮かぶ。どれもYMM4の「直線移動」と静止画だけで作るので、YMM4で開けばそのまま動く
+    const mot = zkMotion(o), first = parts[0], introF = Math.min(Math.round(0.4 * fps), Math.floor(first.length / 2));
+    if (mot && introF >= 4) {
+      if (mot.wipe) {
+        const N = 5;
+        for (let j = 0; j < N; j++) {
+          const a = first.start + Math.round(introF * j / N), b = first.start + Math.round(introF * (j + 1) / N);
+          if (b <= a) continue;
+          const wb = await new Promise(res => zkWipe(r.c, mot.wipe[0], mot.wipe[1], (j + 1) / (N + 1)).toBlob(res, "image/png"));
+          const wp = await zkSave(`${stem}_${j + 1}.png`, wb);
+          zkItems.push(zkImage(wp, x, y, 100, { start: a, length: b - a }, lay, 100, false, false));
+        }
+      } else {
+        zkItems.push(zkImage(path, x, y, [mot.pop, 100], { start: first.start, length: introF }, lay, 100, true, false));
+      }
+      first.start += introF; first.length -= introF; first.fi = false;
+    }
+    // 絵: 出たあと、終わりまでに画面の高さの1.2%だけ上へ浮かぶ
+    const yAt = f => mot && mot.float ? y - H * 0.012 * (f - p.start) / Math.max(1, endAll - p.start) : y;
+    for (const q of parts) if (q.length > 0) {
+      const yy = mot && mot.float ? [Math.round(yAt(q.start)), Math.round(yAt(q.start + q.length))] : y;
+      zkItems.push(zkImage(path, x, yy, 100, q, lay, q.op, q.fi, q.fo));
+    }
   }
   if (zkMissing.length) missing.push(...zkMissing);
   // 図解の回: 名前のテロップは図解(写真のカード)より上のレイヤーに置く(名前が写真の前に出るように)
