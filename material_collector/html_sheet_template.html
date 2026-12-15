@@ -954,7 +954,7 @@ const ZK_PIE = ["#D9502F", "#C8E62A", "#4294F5", "#FAD23C", "#D116B1", "#6EF56E"
 const ZK_POS_NAMES = { "22,18": "左上", "50,14": "上", "78,18": "右上", "26,42": "左", "50,42": "中央", "74,42": "右", "26,64": "左下", "50,64": "下", "74,64": "右下", "50,0": "上の帯", "82,67": "右下のすみ" };
 const ZK_SCALE = { "特大": 1.55, "大": 1.25, "中": 1, "小": 0.72 };
 const ZK_PIC = { "特大": [0.6, 0.42], "大": [0.44, 0.32], "中": [0.32, 0.24], "小": [0.2, 0.15] };   // 絵: 画面の高さ・横幅に対する最大
-const ZK_BADGE_STYLE = DATA.badgeStyle || "";  // 章の印の形(A ラベル・B 帯・C 番号の丸。空なら前の札。ユーザーが選んだら既定にする)
+const ZK_BADGE_STYLE = DATA.badgeStyle || "A";  // 章の印の形(A ラベル・B 帯・C 番号の丸。ユーザーが A を選んだ。2026年12月15日)
 const ZK_TEXT_PX = { "文字": 84, "見出し": 58, "吹き出し": 64, "注": 40, "印": 56 };                         // 1080pの画面での「中」の大きさ(参考の動画の文字の大きさ)
 const ZK_DIR = { "→": 0, "↘": 45, "↓": 90, "↙": 135, "←": 180, "↖": 225, "↑": 270, "↗": 315, "↔": 0 };
 const ZK_REMARK = "図解自動配置";
@@ -1190,13 +1190,13 @@ async function ovRender0(o, BW, BH, H) {
   }
   // 章の印(右上の札)。ほかのテロップの「札」と見分けがつくように、章らしい形で描く(ユーザーの希望。2026年12月15日「章の後ろの色は章立てらしい感じに」)
   if (o.kind === "印" && ZK_BADGE_STYLE) {
-    const px = pxOf("印"), pad = px * 0.6;
+    const px = pxOf("印"), pad = px * 0.16;
     const m = o.text.match(/^\s*(第\s*[0-9０-９一二三四五六七八九十]+\s*章|まとめ|序章|終章)\s*([\s\S]*)$/);
     const head = m ? m[1].replace(/\s+/g, "") : "", title = (m ? m[2] : o.text).trim();
     const num = (head.match(/[0-9０-９一二三四五六七八九十]+/) || [""])[0];
     const GOLD = "#F2C14E", GOLD2 = "#C8902A", INK = "#1B1E26";
     const tb = title ? zkTextBlock(title, px, "#FFFFFF", zkColor(o.emph, "黄"), "left") : { w: 0, h: px, draw() {} };
-    const shadowed = (ctx, f) => { ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = px * 0.35; ctx.shadowOffsetY = px * 0.08; f(); ctx.restore(); };
+    const shadowed = (ctx, f) => { ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = px * 0.14; ctx.shadowOffsetY = px * 0.04; f(); ctx.restore(); };
     let c, ctx;
     if (ZK_BADGE_STYLE === "B") {
       // B 帯: 濃い紺の帯に金の上下の線、左に金の小さい「第3章」、金の縦線で区切って白いタイトル
@@ -1230,7 +1230,7 @@ async function ovRender0(o, BW, BH, H) {
     } else {
       // A ラベル: 左に金の板の「第3章」(黒い字)、斜めに切って、右に黒い板の白いタイトル、下に金の線
       const hd = head ? zkTextBlock(head, px * 0.92, INK, INK, "left") : null;
-      const by = px * 0.36, bh = Math.max(tb.h, hd ? hd.h : 0) + by * 2, sl = bh * 0.32;
+      const by = px * 0.18, bh = Math.max(tb.h, hd ? hd.h : 0) + by * 2, sl = bh * 0.32;
       const hw = hd ? hd.w + px * 0.7 + (title ? sl : 0) : 0, tw = title ? tb.w + px * 0.8 + sl : 0;
       const bw = hw + tw - (hd && title ? sl : 0);
       c = zkCanvas(bw + pad * 2, bh + pad * 2); ctx = c.getContext("2d");
