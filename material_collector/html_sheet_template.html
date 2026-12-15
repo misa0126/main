@@ -1821,7 +1821,8 @@ function zkMotion(o) {
   }
   if (o.kind === "棒") return { wipe: [1, 0] };
   if (o.kind === "線") return { wipe: o.vertical ? [0, 1] : [1, 0] };
-  if (o.kind === "絵") return o.faint ? { pop: 85 } : { pop: 40, float: true };
+  // 絵は出たあと動かさない(ユーザーの希望。2026年12月15日「イラストも動いてる 止めて」。前はゆっくり上へ浮かんでいた)
+  if (o.kind === "絵") return o.faint ? { pop: 85 } : { pop: 40 };
   if (o.kind === "文字" && o.size === "特大") return { pop: 60 };
   return { pop: 75 };
 }
