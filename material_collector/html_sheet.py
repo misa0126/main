@@ -172,6 +172,8 @@ def parse_scene_table(text: str) -> list[dict]:
         for spec in [o for o in seg["overlay"] if o] + seg["shapes"]:
             if end is not None and spec["at"] > end:
                 raise ValueError(f"「~{spec['at']}:」は、{seg['start']}行目からの区切り({end}行目まで)の外です。")
+            if end is not None and spec.get("reveal") and spec["reveal"] > end:
+                raise ValueError(f"「~{spec['at']}:」の「開く={spec['reveal']}」は、{seg['start']}行目からの区切り({end}行目まで)の外です。")
         if all(seg["overlay"]) and seg["keywords"]:
             raise ValueError(f"{seg['start']}行目からの区切りに、下に敷く画像(写真や「図解の背景 古紙」)がありません。")
     return segments

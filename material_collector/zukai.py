@@ -31,6 +31,10 @@
 参考の動画(2026年12月12日、ユーザーが送ったスクショ)に合わせた書き方:
   文字の中の《〜》… 小さい白い文字を暗い板にのせる(2段の文字の上の段。「《栄養バランス》\n重要性［低］」)
   文字の中の［〜］… 大きさはそのままで強調の色(【〜】は大きく強調の色)
+  開く=行 … 文字・吹き出しの【】［］の中を「？？？」で伏せて出し、その行で開く(「豚は【飼うと損】 開く=125」)
+  衝撃 … 文字をまん中に特大で1つだけ出し、後ろに暗い幕を敷く(次の「~行」で元の画面に戻る)。揺れ … 出たときに揺れる
+  印「ナゾ ①/3」… 進み具合の印(左上に小さく。次の「印」か「消す 印」まで、区切りをまたいで出続ける)
+  写真のカード(写真1枚の区切り・「写真 左」)は、ゆっくり3%寄っていく
   題 … その画面の見出し(文字「〜」 題。上の真ん中・1行)。「消す」「薄く」では消えず、次の「題」で入れかわる
   幅=・高さ= … 箱=札・箱=白札 の文字の箱の大きさ(画面の%。横に並べる箱をそろえる)。同じ縦の位置に並べた同じ大きさ・同じ箱の
           文字(吹き出し)は、何も書かなくても箱の大きさがいちばん大きいものにそろう
@@ -80,9 +84,17 @@ BOXES = ("札", "白札")
 # 「題」: 画面の見出し(上の真ん中に1行)。「消す」「薄く」では消えず、次の「題」が出るまで残る(授業ノートの見出しのように)
 # (ユーザーの希望。2026年12月15日「よくまとめられた授業ノートのような出来にして」)
 TITLE_POS = (50, 11)
+# YouTube で見続けてもらうための書き方(ユーザーの希望。2026年12月15日「もっとyoutube動画として刺さる編集方法ないかな？」で
+# 案を出し、「1.2.3.5」= 伏せて開く・衝撃カット・動き・進み具合の印 を選んだ)
+#   開く=行 … 文字・吹き出しの【】［］の中を「？？？」で伏せて出し、その行のセリフで中身を開く(答えを考えさせる)
+#   衝撃    … 文字を画面のまん中に特大で1つだけ出す。後ろに暗い幕を敷いてほかの図解を隠し、次の「~行」で元に戻る。揺れも付く
+#   揺れ    … 出たときに左右に小さく揺れる(驚きの言葉に)
+#   印「ナゾ ①/3」… 進み具合の印。下地の枠の左上に小さく出て、次の「印」か「消す 印」まで区切りをまたいで出続ける
+SHOCK_POS = (50, 36)
+BADGE_POS = (12.6, 3.6)
 ARROWS = "→←↑↓↔↗↘↙↖↷↶"
 # 文字を書く種類(「」の中が文字)。絵・矢印・枠・丸・線・消す は「」なし(矢印は「」でラベルを付けられる)
-TEXT_KINDS = ("見出し", "吹き出し", "文字", "注", "引き出し")
+TEXT_KINDS = ("見出し", "吹き出し", "文字", "注", "引き出し", "印")
 KINDS = TEXT_KINDS + ("絵", "写真", "矢印", "枠", "丸", "線", "棒", "円グラフ", "消す", "薄く")
 BACKGROUND_PREFIX = "図解の背景"
 UNDERLAY_PREFIX = "下地"
@@ -124,6 +136,12 @@ def _option(token: str, spec: dict) -> bool:
         spec["fat"] = True
     elif token == "題":
         spec["title"] = True
+    elif token == "衝撃":
+        spec["shock"] = True
+    elif token == "揺れ":
+        spec["shake"] = True
+    elif m := re.fullmatch(r"開く[=＝](\d+)", token):
+        spec["reveal"] = int(m.group(1))
     elif m := re.fullmatch(r"位置[=＝](\d+(?:\.\d+)?)[,，、](\d+(?:\.\d+)?)", token):
         spec["pos"] = [float(m.group(1)), float(m.group(2))]
         spec["posSet"] = True
@@ -174,6 +192,8 @@ def parse_overlay(at: int, body: str) -> dict:
             spec["pos"] = [50, 0]
         elif kind == "吹き出し":
             spec["tail"] = "上"
+        elif kind == "印":
+            spec.update(pos=list(BADGE_POS), size="小", box="札", align="left")
     elif kind == "写真":
         # 区切りの写真を、カードにして左(か右)に置く。後ろは同じ写真をぼかして薄めたものになる
         spec["pos"] = list(POSITIONS["左"])
@@ -222,6 +242,17 @@ def parse_overlay(at: int, body: str) -> dict:
     spec["src"] = src.strip().replace("\n", "\\n")
     if spec.get("title") and not spec.get("posSet"):
         spec["pos"] = list(TITLE_POS)
+    if spec.get("shock"):
+        if not spec.get("posSet"):
+            spec["pos"] = list(SHOCK_POS)
+        if spec["size"] == "中":
+            spec["size"] = "特大"
+        spec["shake"] = True
+    if spec.get("reveal") is not None:
+        if kind not in ("文字", "吹き出し"):
+            raise ValueError(f"「開く=」は 文字・吹き出し に書いてください: {raw!r}")
+        if spec["reveal"] <= at:
+            raise ValueError(f"「開く={spec['reveal']}」は、出す行({at}行目)より後ろの行にしてください: {raw!r}")
     spec.pop("posSet", None)
     if kind == "写真" and spec["pos"] in ([26, 42], [74, 42]):
         # 写真のカードは、下のすみの霊夢・魔理沙にかからないよう、少し内側・上に置く
