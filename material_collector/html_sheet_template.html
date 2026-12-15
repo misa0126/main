@@ -952,8 +952,8 @@ const ZK_COLORS = { "白": "FFFFFF", "黄": "FAF65A", "赤": "E8303A", "青": "4
   "薄ピンク": "FFE3F1", "クリーム": "FFF8C4", "朱": "D9502F" };
 const ZK_PIE = ["#D9502F", "#C8E62A", "#4294F5", "#FAD23C", "#D116B1", "#6EF56E"];  // 参考の動画の円グラフの朱と黄緑
 const ZK_POS_NAMES = { "22,18": "左上", "50,14": "上", "78,18": "右上", "26,42": "左", "50,42": "中央", "74,42": "右", "26,64": "左下", "50,64": "下", "74,64": "右下", "50,0": "上の帯", "82,67": "右下のすみ" };
-const ZK_SCALE = { "特大": 1.55, "大": 1.25, "中": 1, "小": 0.72 };
-const ZK_PIC = { "特大": [0.6, 0.42], "大": [0.44, 0.32], "中": [0.32, 0.24], "小": [0.2, 0.15] };   // 絵: 画面の高さ・横幅に対する最大
+const ZK_SCALE = { "特大": 1.55, "大": 1.25, "中": 1, "小": 0.72, "極小": 0.56 };
+const ZK_PIC = { "特大": [0.6, 0.42], "大": [0.44, 0.32], "中": [0.32, 0.24], "小": [0.2, 0.15], "極小": [0.14, 0.085] };   // 絵: 画面の高さ・横幅に対する最大
 const ZK_BADGE_STYLE = DATA.badgeStyle || "A";  // 章の印の形(A ラベル・B 帯・C 番号の丸。ユーザーが A を選んだ。2026年12月15日)
 const ZK_TEXT_PX = { "文字": 84, "見出し": 58, "吹き出し": 64, "注": 40, "印": 56 };                         // 1080pの画面での「中」の大きさ(参考の動画の文字の大きさ)
 const ZK_DIR = { "→": 0, "↘": 45, "↓": 90, "↙": 135, "←": 180, "↖": 225, "↑": 270, "↗": 315, "↔": 0 };
@@ -1399,7 +1399,7 @@ async function ovRender0(o, BW, BH, H) {
   }
   // 円グラフ: 割合=30,70(上から時計回り)、色分け=オレンジ,黄緑(書かなければ オレンジ・黄緑・青…)
   if (o.kind === "円グラフ") {
-    const d = BH * ({ "特大": 0.5, "大": 0.36, "中": 0.26, "小": 0.15 }[o.size] || 0.26), pad = d * 0.12;
+    const d = BH * ({ "特大": 0.5, "大": 0.36, "中": 0.26, "小": 0.15, "極小": 0.1 }[o.size] || 0.26), pad = d * 0.12;
     const c = zkCanvas(d + pad * 2, d + pad * 2), ctx = c.getContext("2d"), cx = c.width / 2, cy = c.height / 2, r = d / 2;
     const vals = o.values || [], sum = vals.reduce((a, b) => a + b, 0) || 1;
     ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = pad * 0.8; ctx.shadowOffsetY = pad * 0.15;
@@ -1419,7 +1419,7 @@ async function ovRender0(o, BW, BH, H) {
   }
   if (o.kind === "枠" || o.kind === "丸") {
     const round = o.kind === "丸";
-    const d = BH * ({ "特大": 0.5, "大": 0.36, "中": 0.26, "小": 0.17 }[o.size] || 0.26);
+    const d = BH * ({ "特大": 0.5, "大": 0.36, "中": 0.26, "小": 0.17, "極小": 0.11 }[o.size] || 0.26);
     const w = o.w ? BW * o.w / 100 : (round ? d : BW * 0.3), h = o.h ? BH * o.h / 100 : (round ? d : BH * 0.4);
     const col = zkColor(o.color, round ? "赤" : "水色"), lw = Math.max(5 * k, BH * 0.011), pad = lw * 4;
     const c = zkCanvas(w + pad * 2, h + pad * 2), ctx = c.getContext("2d");
@@ -1451,7 +1451,7 @@ async function ovRender0(o, BW, BH, H) {
     const blob = o.img && pasted.get(o.img.no);
     if (!blob) return null;
     const bmp = await createImageBitmap(blob);
-    const f = ({ "特大": 1.25, "大": 1.12, "中": 1, "小": 0.8 }[o.size] || 1);
+    const f = ({ "特大": 1.25, "大": 1.12, "中": 1, "小": 0.8, "極小": 0.65 }[o.size] || 1);
     // 写真1枚だけの区切りは、画面の上ギリギリから字幕の帯の上まで大きく(縦68%・横は霊夢と魔理沙の間の58%まで)
     // (ユーザーの希望。2026年12月14日「画像のみの時は上ギリからテロップ枠上まで大きくする」。参考の画面は縦0.5%〜71.5%)
     const s = WIDE && o.auto ? Math.min(BW * 0.58 / bmp.width, BH * 0.683 / bmp.height)
