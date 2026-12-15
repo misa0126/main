@@ -1473,7 +1473,7 @@ function zkPlace(o, r, BW, BH) {
   const w = r.c.width, h = r.c.height;
   if (r.band) return [50, h / 2 / BH * 100];
   if (o.auto) return [o.pos[0], o.pos[1]];
-  // 進み具合の印は、枠の左上の決まった所に置く(見出しにかからないよう、余白を数えずに置く)
+  // 進み具合の印は、画面の右上の決まった所に置く(下地の枠からはみ出してよい)(見出しにかからないよう、余白を数えずに置く)
   if (o.kind === "印") return [o.pos[0] + (0.5 - r.ax) * w / BW * 100, o.pos[1] + (0.5 - r.ay) * h / BH * 100];  // 写真1枚のカードは画面の上ギリギリまで使う(影は画面の外に出てよい)
   let x = o.pos[0] + (0.5 - r.ax) * w / BW * 100, y = o.pos[1] + (0.5 - r.ay) * h / BH * 100;
   const Bd = zkBounds();
@@ -1686,7 +1686,7 @@ async function zkAudit() {
         }
         if (WIDE) {
           // 字幕の帯と霊夢・魔理沙の場所は、ユーザーのYMM4の画面で測った(2026年12月13日。帯は縦71.8%から、霊夢は横15%・縦48%から、魔理沙は横81%・縦45%から)
-          { const Bd = zkBounds(); if (!boxes[a].o.auto && boxes[a].o.kind !== "写真" && (A[0] < Bd.x0 - 1 || A[2] > Bd.x1 + 1 || A[1] < Bd.y0 - 1)) out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)} が下地の枠からはみ出す(${A.map(v => v.toFixed(0)).join(",")})`); }
+          { const Bd = zkBounds(); if (!boxes[a].o.auto && boxes[a].o.kind !== "写真" && boxes[a].o.kind !== "印" && (A[0] < Bd.x0 - 1 || A[2] > Bd.x1 + 1 || A[1] < Bd.y0 - 1)) out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)} が下地の枠からはみ出す(${A.map(v => v.toFixed(0)).join(",")})`); }
           if (A[3] > 71) out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)} が字幕の帯(縦71%より下)にかかる(下の端 ${A[3].toFixed(1)}%)`);
           if ((A[3] > ZK_SAFE.leftY + 0.3 && A[0] < ZK_SAFE.leftX - 0.3) || (A[3] > ZK_SAFE.rightY + 0.3 && A[2] > ZK_SAFE.rightX + 0.3)) out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)} が霊夢・魔理沙の場所にかかる`);
         }

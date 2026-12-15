@@ -43,7 +43,7 @@ class OverlayTest(unittest.TestCase):
         self.assertTrue(o["shock"] and o["shake"])
         self.assertEqual((o["pos"], o["size"]), ([50, 36], "特大"))
         o = parse_overlay(3, "印「ナゾ①/3」 @-")
-        self.assertEqual((o["kind"], o["box"], o["align"]), ("印", "札", "left"))
+        self.assertEqual((o["kind"], o["box"], o["align"]), ("印", "札", "right"))
 
     def test_new_kinds(self):
         o = parse_overlay(1, "見出し「『地球が丸い証拠』を載せた教科書」 @教科書")
