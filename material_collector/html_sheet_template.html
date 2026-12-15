@@ -960,7 +960,7 @@ const ZK_DIR = { "→": 0, "↘": 45, "↓": 90, "↙": 135, "←": 180, "↖": 
 const ZK_REMARK = "図解自動配置";
 // 揺れ(画面の横の%ずつ、1コマ約3フレーム)と、写真のカードが寄っていく大きさ(%)
 const ZK_SHAKE = [0.7, -0.7, 0.45, -0.45, 0.2];
-const ZK_CARD_ZOOM = 103;
+const ZK_CARD_ZOOM = 100;  // 写真のカードは動かさない(ユーザーの希望。2026年12月15日「画像は動かないでほしい」。前は3%ゆっくり寄っていた)
 // 人物の生涯解説ではない回(図解のある画像リスト)は、画像の枠を横79%(1520×745)に広げる(ユーザーの希望。2026-12-09
 // 「人物解説の方はそのままでそれ以外はこのサイズで」)。人物の生涯解説は横62%のまま
 const WIDE = !!DATA.wide;
@@ -1456,7 +1456,8 @@ async function ovRender0(o, BW, BH, H) {
     const f = ({ "特大": 1.25, "大": 1.12, "中": 1, "小": 0.8, "極小": 0.65 }[o.size] || 1);
     // 写真1枚だけの区切りは、画面の上ギリギリから字幕の帯の上まで大きく(縦68%・横は霊夢と魔理沙の間の58%まで)
     // (ユーザーの希望。2026年12月14日「画像のみの時は上ギリからテロップ枠上まで大きくする」。参考の画面は縦0.5%〜71.5%)
-    const s = WIDE && o.auto ? Math.min(BW * 0.58 / bmp.width, BH * 0.683 / bmp.height)
+    // 横長の写真も上下の枠いっぱいにする(横は下地の枠の78%まで。ユーザーの希望。2026年12月15日「画像は上下の枠いっぱいで」)
+    const s = WIDE && o.auto ? Math.min(BW * (ZK_PANEL.w - 2) / 100 / bmp.width, BH * 0.683 / bmp.height)
       : WIDE ? Math.min(BW * 0.4 * f / bmp.width, BH * 0.5 * f / bmp.height) : Math.min(BW * 0.44 * f / bmp.width, BH * 0.78 * f / bmp.height), w = bmp.width * s, h = bmp.height * s;
     const bd = Math.max(4, h * 0.012), pad = h * (o.auto ? 0.03 : 0.06);
     const c = zkCanvas(w + (bd + pad) * 2, h + (bd + pad) * 2), ctx = c.getContext("2d");
@@ -1685,7 +1686,7 @@ async function drawPreview(wrap) {
       im.animate([{ transform: T }, ...d, { transform: T }], { duration: ZK_SHAKE.length * 50 + 50, delay: 400 });
     }
     // 写真のカードは、ゆっくり寄っていく
-    if (o.kind === "写真" && im.animate) im.animate([{ transform: "translate(-50%, -50%) scale(1)" }, { transform: `translate(-50%, -50%) scale(${ZK_CARD_ZOOM / 100})` }], { duration: 6000, fill: "forwards", easing: "linear" });
+    if (o.kind === "写真" && ZK_CARD_ZOOM !== 100 && im.animate) im.animate([{ transform: "translate(-50%, -50%) scale(1)" }, { transform: `translate(-50%, -50%) scale(${ZK_CARD_ZOOM / 100})` }], { duration: 6000, fill: "forwards", easing: "linear" });
     if (o.kind === "写真" && base && captionOf(base) && r.inner) {
       const top = y - r.c.height / 2 / BH * 100, left = x - r.c.width / 2 / BW * 100;
       const fx = left + (r.inner.x + r.inner.w / 2) / BW * 100, fy = top + (r.inner.y + r.inner.h) / BH * 100;
@@ -1748,7 +1749,8 @@ async function zkAudit() {
           // 字幕の帯と霊夢・魔理沙の場所は、ユーザーのYMM4の画面で測った(2026年12月13日。帯は縦71.8%から、霊夢は横15%・縦48%から、魔理沙は横81%・縦45%から)
           { const Bd = zkBounds(); if (!boxes[a].o.auto && boxes[a].o.kind !== "写真" && boxes[a].o.kind !== "印" && (A[0] < Bd.x0 - 1 || A[2] > Bd.x1 + 1 || A[1] < Bd.y0 - 1)) out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)} が下地の枠からはみ出す(${A.map(v => v.toFixed(0)).join(",")})`); }
           if (A[3] > 71) out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)} が字幕の帯(縦71%より下)にかかる(下の端 ${A[3].toFixed(1)}%)`);
-          if ((A[3] > ZK_SAFE.leftY + 0.3 && A[0] < ZK_SAFE.leftX - 0.3) || (A[3] > ZK_SAFE.rightY + 0.3 && A[2] > ZK_SAFE.rightX + 0.3)) out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)} が霊夢・魔理沙の場所にかかる`);
+          // 写真1枚だけのカードは上下の枠いっぱいにするので、横長の写真は霊夢・魔理沙の後ろにかかってよい(ユーザーの希望)
+          if (!boxes[a].o.auto && ((A[3] > ZK_SAFE.leftY + 0.3 && A[0] < ZK_SAFE.leftX - 0.3) || (A[3] > ZK_SAFE.rightY + 0.3 && A[2] > ZK_SAFE.rightX + 0.3))) out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)} が霊夢・魔理沙の場所にかかる`);
         }
         for (let b = a + 1; b < boxes.length; b++) {
           const B = boxes[b].r;
