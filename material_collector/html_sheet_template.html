@@ -954,6 +954,7 @@ const ZK_PIE = ["#D9502F", "#C8E62A", "#4294F5", "#FAD23C", "#D116B1", "#6EF56E"
 const ZK_POS_NAMES = { "22,18": "左上", "50,14": "上", "78,18": "右上", "26,42": "左", "50,42": "中央", "74,42": "右", "26,64": "左下", "50,64": "下", "74,64": "右下", "50,0": "上の帯", "82,67": "右下のすみ" };
 const ZK_SCALE = { "特大": 1.55, "大": 1.25, "中": 1, "小": 0.72 };
 const ZK_PIC = { "特大": [0.6, 0.42], "大": [0.44, 0.32], "中": [0.32, 0.24], "小": [0.2, 0.15] };   // 絵: 画面の高さ・横幅に対する最大
+const ZK_BADGE_STYLE = DATA.badgeStyle || "";  // 章の印の形(A ラベル・B 帯・C 番号の丸。空なら前の札。ユーザーが選んだら既定にする)
 const ZK_TEXT_PX = { "文字": 84, "見出し": 58, "吹き出し": 64, "注": 40, "印": 56 };                         // 1080pの画面での「中」の大きさ(参考の動画の文字の大きさ)
 const ZK_DIR = { "→": 0, "↘": 45, "↓": 90, "↙": 135, "←": 180, "↖": 225, "↑": 270, "↗": 315, "↔": 0 };
 const ZK_REMARK = "図解自動配置";
@@ -1186,6 +1187,63 @@ async function ovRender0(o, BW, BH, H) {
     g.addColorStop(0, "rgba(14,14,18,0.86)"); g.addColorStop(1, "rgba(4,4,6,0.95)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, c.width, c.height);
     return { c, ax: 0.5, ay: 0, band: true };
+  }
+  // 章の印(右上の札)。ほかのテロップの「札」と見分けがつくように、章らしい形で描く(ユーザーの希望。2026年12月15日「章の後ろの色は章立てらしい感じに」)
+  if (o.kind === "印" && ZK_BADGE_STYLE) {
+    const px = pxOf("印"), pad = px * 0.6;
+    const m = o.text.match(/^\s*(第\s*[0-9０-９一二三四五六七八九十]+\s*章|まとめ|序章|終章)\s*([\s\S]*)$/);
+    const head = m ? m[1].replace(/\s+/g, "") : "", title = (m ? m[2] : o.text).trim();
+    const num = (head.match(/[0-9０-９一二三四五六七八九十]+/) || [""])[0];
+    const GOLD = "#F2C14E", GOLD2 = "#C8902A", INK = "#1B1E26";
+    const tb = title ? zkTextBlock(title, px, "#FFFFFF", zkColor(o.emph, "黄"), "left") : { w: 0, h: px, draw() {} };
+    const shadowed = (ctx, f) => { ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = px * 0.35; ctx.shadowOffsetY = px * 0.08; f(); ctx.restore(); };
+    let c, ctx;
+    if (ZK_BADGE_STYLE === "B") {
+      // B 帯: 濃い紺の帯に金の上下の線、左に金の小さい「第3章」、金の縦線で区切って白いタイトル
+      const hd = head ? zkTextBlock(head, px * 0.8, GOLD, GOLD, "left") : null;
+      const bx = px * 0.6, by = px * 0.42, sep = head ? px * 0.55 : 0;
+      const bw = bx * 2 + (hd ? hd.w + (title ? sep * 2 : 0) : 0) + tb.w, bh = Math.max(tb.h, hd ? hd.h : 0) + by * 2;
+      c = zkCanvas(bw + pad * 2, bh + pad * 2); ctx = c.getContext("2d");
+      shadowed(ctx, () => { const g = ctx.createLinearGradient(0, pad, 0, pad + bh); g.addColorStop(0, "rgba(22,30,52,0.95)"); g.addColorStop(1, "rgba(10,14,28,0.95)"); ctx.fillStyle = g; ctx.fillRect(pad, pad, bw, bh); });
+      ctx.fillStyle = GOLD; const t = Math.max(2, px * 0.07);
+      ctx.fillRect(pad, pad, bw, t); ctx.fillRect(pad, pad + bh - t, bw, t);
+      ctx.fillRect(pad, pad + t * 2, bw, t * 0.45); ctx.fillRect(pad, pad + bh - t * 2.45, bw, t * 0.45);
+      let x = pad + bx;
+      if (hd) { hd.draw(ctx, x, pad + (bh - hd.h) / 2, true); x += hd.w + sep; if (title) { ctx.fillStyle = GOLD; ctx.fillRect(x - t / 2, pad + by * 0.75, t, bh - by * 1.5); } x += sep; }
+      tb.draw(ctx, x, pad + (bh - tb.h) / 2, true);
+    } else if (ZK_BADGE_STYLE === "C") {
+      // C 番号の丸: 金のふちの丸に大きい章の番号、右に黒い帯のタイトル(帯の左は丸の下にもぐる)
+      const bh = Math.max(tb.h + px * 0.7, px * 1.5), R = bh * 0.6;
+      const nb = zkTextBlock(num || (head === "まとめ" ? "終" : head.slice(0, 1) || "★"), R * 0.95, INK, INK, "center");
+      const sb = null;
+      const bx = px * 0.55, bw = title ? R * 0.55 + bx * 2 + tb.w : 0;
+      const W = title ? R * 1.5 + bw : R * 2, H = R * 2;
+      c = zkCanvas(W + pad * 2, H + pad * 2); ctx = c.getContext("2d");
+      const cy = pad + H / 2, cx = pad + R;
+      if (title) { shadowed(ctx, () => { ctx.fillStyle = "rgba(14,16,22,0.92)"; ctx.fillRect(cx, cy - bh / 2, W - R, bh); });
+      ctx.fillStyle = GOLD; ctx.fillRect(cx, cy + bh / 2 - Math.max(2, px * 0.08), W - R, Math.max(2, px * 0.08)); }
+      shadowed(ctx, () => { const g = ctx.createLinearGradient(0, cy - R, 0, cy + R); g.addColorStop(0, "#FFE08A"); g.addColorStop(1, GOLD2); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill(); });
+      ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2, R * 0.06); ctx.beginPath(); ctx.arc(cx, cy, R * 0.86, 0, Math.PI * 2); ctx.stroke();
+      const ny = sb ? cy - R * 0.62 : cy - nb.h / 2;
+      nb.draw(ctx, cx - nb.w / 2 - nb.w * 0.02, ny + R * 0.04, false); if (sb) sb.draw(ctx, cx - sb.w / 2, cy + R * 0.3, false);
+      tb.draw(ctx, cx + R + bx * 0.6, cy - tb.h / 2, true);
+    } else {
+      // A ラベル: 左に金の板の「第3章」(黒い字)、斜めに切って、右に黒い板の白いタイトル、下に金の線
+      const hd = head ? zkTextBlock(head, px * 0.92, INK, INK, "left") : null;
+      const by = px * 0.36, bh = Math.max(tb.h, hd ? hd.h : 0) + by * 2, sl = bh * 0.32;
+      const hw = hd ? hd.w + px * 0.7 + (title ? sl : 0) : 0, tw = title ? tb.w + px * 0.8 + sl : 0;
+      const bw = hw + tw - (hd && title ? sl : 0);
+      c = zkCanvas(bw + pad * 2, bh + pad * 2); ctx = c.getContext("2d");
+      const x0 = pad, y0 = pad;
+      if (title) shadowed(ctx, () => { ctx.fillStyle = "rgba(14,16,22,0.9)"; ctx.beginPath(); ctx.moveTo(x0 + hw - sl, y0); ctx.lineTo(x0 + bw, y0); ctx.lineTo(x0 + bw, y0 + bh); ctx.lineTo(x0 + hw - sl * 2, y0 + bh); ctx.closePath(); ctx.fill(); });
+      if (title) ctx.fillStyle = GOLD, ctx.fillRect(x0 + hw - sl * 2, y0 + bh - Math.max(2, px * 0.08), bw - hw + sl * 2, Math.max(2, px * 0.08));
+      if (hd) {
+        shadowed(ctx, () => { const g = ctx.createLinearGradient(0, y0, 0, y0 + bh); g.addColorStop(0, "#FFD86B"); g.addColorStop(1, GOLD2); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + hw, y0); ctx.lineTo(x0 + hw - (title ? sl : 0), y0 + bh); ctx.lineTo(x0, y0 + bh); ctx.closePath(); ctx.fill(); });
+        hd.draw(ctx, x0 + px * 0.35, y0 + (bh - hd.h) / 2, false);
+      }
+      tb.draw(ctx, x0 + bw - px * 0.4 - tb.w, y0 + (bh - tb.h) / 2, true);
+    }
+    return { c, ax: 1 - pad / c.width, ay: 0.5 };
   }
   if (o.kind === "文字" || o.kind === "注" || o.kind === "印") {
     const px = pxOf(o.kind), pad = px * 0.5;
