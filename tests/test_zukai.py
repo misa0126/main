@@ -32,6 +32,19 @@ class OverlayTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_overlay(1, "文字「あ」 どこか")
 
+    def test_engagement_options(self):
+        o = parse_overlay(5, "文字「牛は［生きた工場］」 開く=6 揺れ @工場")
+        self.assertEqual((o["reveal"], o["shake"]), (6, True))
+        with self.assertRaises(ValueError):
+            parse_overlay(5, "文字「あ」 開く=5")
+        with self.assertRaises(ValueError):
+            parse_overlay(5, "絵 牛 シルエット=cow 開く=6")
+        o = parse_overlay(3, "文字「【20億人】」 衝撃")
+        self.assertTrue(o["shock"] and o["shake"])
+        self.assertEqual((o["pos"], o["size"]), ([50, 36], "特大"))
+        o = parse_overlay(3, "印「ナゾ①/3」 @-")
+        self.assertEqual((o["kind"], o["box"], o["align"]), ("印", "札", "left"))
+
     def test_new_kinds(self):
         o = parse_overlay(1, "見出し「『地球が丸い証拠』を載せた教科書」 @教科書")
         self.assertEqual((o["kind"], o["text"], o["pos"]), ("見出し", "『地球が丸い証拠』を載せた教科書", [50, 0]))
