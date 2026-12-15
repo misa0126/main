@@ -1754,6 +1754,8 @@ async function zkAudit() {
           const ka = boxes[a].o.kind, kb = boxes[b].o.kind;
           // 棒の上に重ねた数字(参考の動画の形)は重なりに数えない
           if ((ka === "棒" && kb === "文字") || (ka === "文字" && kb === "棒")) { const T = ka === "棒" ? B : A, R = ka === "棒" ? A : B, cy = (T[1] + T[3]) / 2; if (cy > R[1] && cy < R[3]) continue; }
+          // 章の印は、くっついて見えないように、ほかの物と縦に1%以上あける(ユーザーの指摘。2026年12月15日「章とテキスト被ってない？」)
+          if ((ka === "印" || kb === "印") && w > 0 && h > -1 && !(w > 1 && h > 1)) { out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)} と ${name(boxes[b].o)} がくっついている(すき間 ${(-h).toFixed(1)}%)`); continue; }
           if (w > 1 && h > 1) out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)}(${A.map(v => v.toFixed(0)).join(",")}) と ${name(boxes[b].o)}(${B.map(v => v.toFixed(0)).join(",")}) が重なる(${w.toFixed(1)}×${h.toFixed(1)}%)`);
         }
       }
