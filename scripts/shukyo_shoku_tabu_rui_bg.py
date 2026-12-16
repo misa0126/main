@@ -13,6 +13,13 @@ P = {
  "r_pig": "a lonely pig standing in an ancient desert village at dusk, robed shepherds with sheep watching it from a distance",
  "r_scroll": "an old parchment scroll of ancient law unrolled on a wooden table beside a roast pig, an octopus and a bowl of fish, candle light",
 }
+# 宗教の人たちがごはんを食べている絵(2026年12月16日、ユーザーの希望「サムネの背景宗教のごはん食べてる人たちで」)
+P.update({
+ "m_jewish": "a jewish family in traditional clothes eating a sabbath dinner together at a long wooden table, braided bread, wine, lit candles",
+ "m_mixed": "people of different religions sitting together at one long dinner table eating, a jewish rabbi, a muslim man in a white cap, a hindu woman in a sari, a buddhist monk in orange robe",
+ "m_hindu": "an indian hindu family sitting on the floor eating vegetarian food from banana leaves, a temple in the background",
+ "m_monks": "buddhist monks in orange robes eating a simple meal together in a wooden temple hall",
+})
 for k in sys.argv[2:]:
     for s in range(3):
         g = torch.Generator().manual_seed(s * 11 + 5)
