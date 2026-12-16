@@ -1,0 +1,207 @@
+# 上岡龍太郎の解説台本(kamioka_ryutaro.txt)の区切りと画像(2026年12月16日)
+# 書き方は scripts/tanaka_kunie_scenes.txt と同じ
+# 決め方:
+#   ・1つの話のまとまりに画像1枚。横に並べるのは、同じセリフで2〜3の番組・人を並べて言う所だけ
+#     (ノックは無用!+ラブアタック!、たけし+さんま、談志+米朝+テント、鶴瓶+さんま+紳助)
+#   ・透かしのない、本人に関係ある写真(本人・番組・話に出てくる人物・ゆかりの場所の当時の写真)
+#   ・本人の写真は多いので、番号ごとに年代・場面を変えて同じ写真をくり返さない(同じ写真は3回まで)
+#   ・1セリフしか出てこない人(横山やすし、中村勘三郎、黒柳徹子、本多正識)は画像を足さない
+#   ・八卦見の話は、易者の写真が見つからなかったので、前の上岡の写真のままにした
+#   ・いらすとやは、お母さんが亡くなる所の1枚だけ
+#   ・人物の生涯解説なので図解・自作の図は使わない
+# 人の写真には「|名前」を付けている。主人公の上岡龍太郎には付けない
+
+## つかみ：1円玉を拾わない芸人
+1: 1円玉 硬貨 写真=Japanese one yen coin photo @1円玉
+
+## 主人公の紹介
+22: 上岡龍太郎 タレント 写真=Ryutaro Kamioka TV personality photo @上岡龍太郎
+
+## 京都市左京区に生まれる
+23: 京都 左京区 戦前 古写真=Kyoto Sakyo ward prewar old photo @京都市左京区
+
+## 弁護士の父
+29: 京都帝国大学 戦前 古写真=Kyoto Imperial University prewar old photo @京都帝国大学
+
+## 父が生き方の芯に
+37: 上岡龍太郎 毒舌 司会 写真=Ryutaro Kamioka host photo @上岡
+
+## 母の死
+47: いらすとや 母親 亡くなる 悲しむ子供=irasutoya sad child mother died @悲しみ/亡くなって
+
+## 京都西高校の第一期生
+56: 京都外大西高校 校舎=Kyoto Gaidai Nishi high school building @京都西高校
+
+## 立命館大学に落ちる
+60: 立命館大学 昭和30年代 古写真=Ritsumeikan University 1950s old photo @立命館大学
+
+## 浜村淳に弟子入りを頼む
+66: 浜村淳 司会者 若い頃 写真=Jun Hamamura young photo|浜村淳 @浜村淳
+
+## 守屋浩ショーで初舞台
+76: 守屋浩 歌手 1960 写真=Hiroshi Moriya singer 1960 photo|守屋浩 @守屋浩
+
+## 横山ノックの誘い
+80: 横山ノック 漫才師 若い頃 写真=Knock Yokoyama young comedian photo|横山ノック @横山ノック
+
+## 漫画トリオ結成
+82: 漫画トリオ 横山ノック 横山フック 横山パンチ 写真=Manga Trio Knock Fook Punch photo @漫画トリオ
+
+## ノックの蹴り
+96: 横山ノック 漫画トリオ時代 白黒写真=Knock Yokoyama Manga Trio era black and white photo|横山ノック 位置=49,49 @ノック
+
+## デパートと喫茶店で世の中を見る
+110: 大阪 百貨店 昭和30年代 白黒写真=Osaka department store 1960s black and white photo @デパート
+
+## 8年間の人気者
+123: 漫画トリオ 舞台 白黒写真=Manga Trio stage black and white photo @漫画トリオ
+
+## ノックが参議院選挙へ
+126: 横山ノック 参議院選挙 1968 当選=Knock Yokoyama 1968 House of Councillors election|横山ノック @参議院議員選挙
+
+## 残された上岡
+132: 上岡龍太郎 若い頃 写真=young Ryutaro Kamioka photo @苦しく
+
+## 香川登枝緒が名前をつける
+135: 香川登枝緒 放送作家 写真=Toshio Kagawa writer photo|香川登枝緒 @香川登枝緒
+
+## 上岡龍太郎を名乗る、仕事がない
+138: 上岡龍太郎 30代 白黒写真=Ryutaro Kamioka 1970s black and white photo @上岡
+
+## 日本一のハガキ読み
+155: 上岡龍太郎 ラジオ 写真=Ryutaro Kamioka radio DJ photo @ハガキ
+
+## ノックは無用!・ラブアタック!
+171: ノックは無用 上岡龍太郎 横山ノック=Knock wa Muyo Kamioka Yokoyama @ノックは無用 + ラブアタック 上岡龍太郎 司会=Love Attack Kamioka host @ラブアタック
+
+## 関西で一目置かれる
+174: 上岡龍太郎 1980年代 写真=Ryutaro Kamioka 1980s photo @関西
+
+## オール巨人の代わりにつなぐ
+188: オール巨人 写真=Kyojin Oru comedian photo|オール巨人 @オール巨人
+
+## 島田紳助に漫才を教える
+195: 島田紳助 若い頃 紳助竜介 写真=young Shinsuke Shimada Shinsuke Ryusuke photo|島田紳助 @後輩
+
+## 東京では忘れられていた、笑っていいとも!(いいともの写真がなく、その頃の上岡の写真)
+201: 上岡龍太郎 1980年代 白黒写真 テレビ=Ryutaro Kamioka 1980s TV black and white @忘れられて
+
+## 鶴瓶上岡パペポTV
+210: 鶴瓶上岡パペポTV 笑福亭鶴瓶 上岡龍太郎=Tsurube Kamioka Papepo TV|笑福亭鶴瓶 位置=35,31 @パペポ
+
+## 松本修が新番組を考える
+221: 松本修 朝日放送 プロデューサー 写真=Osamu Matsumoto ABC producer photo|松本修 @松本修
+
+## 探偵!ナイトスクープ始まる
+239: 探偵ナイトスクープ 上岡龍太郎 局長=Tantei Knight Scoop Kamioka director @ナイトスクープ
+
+## 全国アホ・バカ分布図
+253: 全国アホ・バカ分布考 松本修 書影=Zenkoku Aho Baka Bunpuko book cover @アホ・バカ
+
+## 前室での上岡と岡部まり
+257: 岡部まり 上岡龍太郎 ナイトスクープ 秘書=Mari Okabe Kamioka Knight Scoop|岡部まり @空気
+
+## 本気で怒る相手
+270: 上岡龍太郎 スーツ 写真=Ryutaro Kamioka suit photo @上岡
+
+## ポストたけし・さんま
+273: ビートたけし 1980年代 写真=Beat Takeshi 1980s photo|ビートたけし @たけし + 明石家さんま 1980年代 写真=Sanma Akashiya 1980s photo|明石家さんま @さんま
+
+## 東京で冠番組
+277: 上岡龍太郎にはダマされないぞ フジテレビ=Kamioka Ryutaro ni wa Damasarenaizo @乗り気
+
+## 古代史・ゴルフ・マラソン
+285: 上岡龍太郎 ゴルフ 写真=Ryutaro Kamioka golf photo @ゴルフ
+
+## EXテレビ
+287: EXテレビ 上岡龍太郎 島田紳助=EX TV Kamioka Shimada Shinsuke|島田紳助 位置=63,56 @EXテレビ
+
+## トミーズを全国に紹介
+289: トミーズ 漫才 若い頃 写真=Tommys manzai young photo|トミーズ 位置=61,41 @トミーズ
+
+## 占いを告発する
+299: 上岡龍太郎 1990年代 写真=Ryutaro Kamioka 1990s photo @怒り
+
+## クリスマスイブに視聴率30%
+314: 探偵ナイトスクープ 上岡龍太郎 1990年代=Knight Scoop Kamioka 1990s @ナイトスクープ
+
+## 恐怖の幽霊下宿
+321: 桂小枝 探偵 ナイトスクープ=Katsura Koeda detective Knight Scoop|桂小枝 @幽霊下宿
+
+## 収録の途中で帰る
+324: 上岡龍太郎 険しい表情 写真=Ryutaro Kamioka serious face photo @上岡
+
+## 板東英二の生前葬
+339: 板東英二 写真=Eiji Bando photo|板東英二 @板東英二
+
+## 引退を表明
+345: 上岡龍太郎 笑福亭鶴瓶 パペポ 2人=Kamioka Tsurube Papepo two|笑福亭鶴瓶 位置=44,45 @王座
+
+## 前言をひっくり返す、ゴルフ
+353: 上岡龍太郎 ゴルフ スイング=Ryutaro Kamioka golf swing @前言
+
+## 人気絶頂で辞める理由
+363: 上岡龍太郎 引退 理由 写真=Ryutaro Kamioka retirement photo @理由
+
+## 最高視聴率32.2%
+375: 探偵ナイトスクープ 局長 上岡龍太郎 秘書 岡部まり=Knight Scoop director Kamioka Okabe|岡部まり 位置=19,55 @ナイトスクープ
+
+## 紳助の手紙
+381: 島田紳助 1990年代 写真=Shinsuke Shimada 1990s photo|島田紳助 @島田紳助
+
+## 引退会見
+384: 上岡龍太郎 引退会見 2000=Ryutaro Kamioka retirement press conference 2000 @引退会見
+
+## 最後のテレビは徹子の部屋
+385: 徹子の部屋 上岡龍太郎=Tetsuko no Heya Kamioka|黒柳徹子 @徹子の部屋
+
+## 松竹座の引退公演
+388: 大阪松竹座 写真=Osaka Shochikuza theater photo @松竹座
+
+## 千秋楽
+395: 上岡龍太郎 引退公演 千秋楽 2000=Kamioka farewell performance 2000 @千秋楽
+
+## 2代目局長 西田敏行
+400: 西田敏行 局長 ナイトスクープ=Toshiyuki Nishida Knight Scoop director|西田敏行 @局長
+
+## 引退後の忙しい日々
+407: 上岡龍太郎 引退後 写真=Ryutaro Kamioka after retirement photo @引退後
+
+## 桂米朝を尊敬
+413: 桂米朝 落語家 写真=Beicho Katsura rakugo photo|桂米朝 @桂米朝
+
+## サンディエゴでゴルフ留学
+415: サンディエゴ ゴルフ場 写真=San Diego golf course photo @サンディエゴ
+
+## 大阪市長選の計画
+417: 大阪市役所 庁舎 写真=Osaka City Hall building photo @大阪市長選
+
+## 復帰は絶対にない
+424: 桂ざこば 落語家 写真=Zakoba Katsura rakugo photo|桂ざこば @桂ざこば
+
+## 整理券を断る
+432: 桂南光 落語家 写真=Nanko Katsura rakugo photo|桂南光 @桂南光
+
+## 横山ノックの葬儀、弔辞
+439: 横山ノック 晩年 写真=Knock Yokoyama later years photo|横山ノック @葬儀
+
+## 見送った人たち
+448: 立川談志 落語家 写真=Danshi Tatekawa rakugo photo|立川談志 @立川談志 + 桂米朝 晩年 写真=Beicho Katsura later years photo|桂米朝 @桂米朝 + テント 芸人 写真=Tento comedian photo|テント @テント
+
+## 弟子のぜんじろう
+450: ぜんじろう 芸人 写真=Zenjiro comedian photo|ぜんじろう @弟子
+
+## 泣かない美学
+455: 上岡龍太郎 晩年 写真=Ryutaro Kamioka later years photo @上岡
+
+## 2023年に亡くなる
+460: 上岡龍太郎 訃報 2023=Ryutaro Kamioka death 2023 @亡くなった
+
+## 訃報が伝わる
+465: 笑福亭鶴瓶 写真=Shofukutei Tsurube photo|笑福亭鶴瓶 @鶴瓶 + 明石家さんま 写真=Sanma Akashiya photo|明石家さんま @さんま + 島田紳助 写真=Shinsuke Shimada photo|島田紳助 @紳助
+
+## 息子の小林聖太郎
+468: 小林聖太郎 映画監督 写真=Shotaro Kobayashi film director photo|小林聖太郎 @小林聖太郎
+
+## まとめ
+472: 上岡龍太郎 笑顔 写真=Ryutaro Kamioka smile photo @上岡龍太郎
