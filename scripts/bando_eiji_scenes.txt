@@ -1,0 +1,229 @@
+# 板東英二の解説台本(bando_eiji.txt)の区切りと画像(2026年12月16日)
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
+#   ・開始行は、台本の空行を除いた行番号(「」の中で改行した続きの行も1行と数える)
+#   ・「#」で始まる行はメモとして無視される
+# 決め方:
+#   ・1つの話のまとまりに画像1枚。横に並べるのは、同じセリフで2人を並べて言う所だけ
+#     (中日入団+王貞治、上岡龍太郎+横山ノック)
+#   ・透かしのない、本人に関係ある写真(本人・ポスター・番組・話に出てくる人物・ゆかりの場所)
+#   ・同じ写真は3回まで。本人の写真は番号ごとに年代を変える
+#   ・1セリフしか出てこない人(玉置秀雄、西沢道夫、広瀬叔功、山本正之、明石家さんまなど)は画像を足さない
+#   ・作品の話はポスター、役・受賞の話は本人の写真
+#   ・いらすとやは3枚(つかみのゆで卵、ひじの手術、商売の失敗)
+# 人の写真には「|名前」を付けている。主人公の板東英二には付けない
+
+## つかみ：ゆで卵
+1: いらすとや ゆで卵=irasutoya boiled egg @剥いてる
+
+## 主人公の紹介(ゆで卵のおじさん)
+5: 板東英二 タレント 写真=Eiji Bando TV personality photo @ゆで卵といえば/おじさん
+
+## 満州の虎林に生まれる
+23: 満洲国 街並み 写真=Manchukuo city street 1940 photo @満州国の虎林/生まれた
+
+## 大陸へ渡った日本人の家族・図們の高級料理店
+29: 満洲 開拓団 写真=Japanese settlers in Manchuria photo @日本人の家族/大陸
+
+## 敗戦と引き揚げ
+35: 引き揚げ 博多港 白黒写真=repatriation Hakata port 1946 photo @戦争に負け/博多
+
+## 捕虜収容所の跡地に住む
+41: 板東俘虜収容所 写真=Bando prisoner of war camp Naruto photo @捕虜収容所
+
+## 食べる物がない
+47: 戦後 食糧難 白黒写真=postwar Japan food shortage 1946 photo @足りていない/トウモロコシ
+
+## 引揚者としての寂しさ
+56: 引揚者 住宅 昭和20年代 白黒写真=Japanese repatriates housing 1940s photo @引き揚げてきた
+
+## 野球との出会い
+60: 板東英二 若い頃 写真=young Eiji Bando photo @体が強く/速かった
+
+## 徳島商業へ進学
+66: 徳島商業高校 旧校舎 古写真=Tokushima Commercial High School old photo @徳島商業
+
+## 高校でも孤独・人が足りないチーム
+72: 板東英二 徳島商業 写真=Eiji Bando Tokushima Commercial High School photo @孤独
+
+## 県大会を1人で投げ抜く
+87: 板東英二 高校時代 投球 写真=Eiji Bando high school pitcher 1958 photo @1958年/県大会
+
+## 四国大会・延長25回
+93: 高松商業 板東英二 延長25回 四国大会=Takamatsu Commercial 1958 Shikoku 25 innings @四国大会
+
+## 甲子園への切符
+110: 甲子園球場 昭和33年 写真=Koshien Stadium 1958 photo @甲子園
+
+## 秋田商業戦の17奪三振
+116: 板東英二 甲子園 1958 写真=Eiji Bando Koshien 1958 photo @秋田商業
+
+## カーブが投げられない
+123: 板東英二 投球フォーム 写真=Eiji Bando pitching form photo @カーブ
+
+## 魚津高校戦・村椿輝雄
+128: 村椿輝雄 板東英二 魚津=Teruo Muratsubaki Eiji Bando Uozu 1958|村椿輝雄 位置=70,80 @魚津
+
+## 0が並ぶスコアボード
+132: 魚津 徳島商 延長18回 スコアボード=Uozu Tokushima 18 innings scoreboard 1958 @スコアボード/1点も許さない
+
+## 村椿の振り返り
+143: 村椿輝雄 写真=Teruo Muratsubaki Uozu pitcher photo|村椿輝雄 位置=25,82 @村椿
+
+## 延長18回引き分け・25奪三振
+145: 板東英二 延長18回 引き分け 甲子園 1958=Eiji Bando 18 innings draw Koshien 1958 @延長18回
+
+## 翌日の再試合
+154: 魚津 再試合 1958 甲子園=Uozu replay game 1958 Koshien @再試合
+
+## 準決勝・作新学院
+160: 作新学院 1958 甲子園 準決勝=Sakushin Gakuin 1958 Koshien semifinal @作新学院
+
+## 決勝・柳井高校に敗れる
+165: 柳井高校 1958 甲子園 優勝=Yanai High School 1958 Koshien champion @柳井
+
+## 大会83奪三振
+167: 板東英二 83奪三振 準優勝 1958=Eiji Bando 83 strikeouts 1958 Koshien @83個
+
+## レジェンド始球式
+175: 板東英二 レジェンド始球式 2018 甲子園=Eiji Bando legend ceremonial first pitch Koshien 2018 @甲子園/ユニフォーム
+
+## 慶応大学と国語の先生の夢
+182: 慶應義塾大学 三田 昭和30年代 古写真=Keio University Mita 1950s old photo @慶応大学
+
+## 中日ドラゴンズに入団
+190: 板東英二 中日ドラゴンズ 入団 写真=Eiji Bando Chunichi Dragons 1959 photo @中日ドラゴンズ + 王貞治 巨人 入団 若い頃=young Sadaharu Oh Giants 1959 photo|王貞治 位置=32,60 @王貞治
+
+## 岡山駅のホームで待つ
+198: 岡山駅 昭和30年代 古写真=Okayama Station 1950s old photo @岡山駅
+
+## 引き揚げの恐怖
+205: 満州 引き揚げ 列車 写真=Manchuria repatriation train 1946 photo @引き揚げ
+
+## 誰も相手にしない列車の中
+209: 板東英二 中日 新人 1959 写真=Eiji Bando Chunichi rookie 1959 photo @監督や先輩/新人
+
+## 江藤慎一
+212: 江藤慎一 中日 写真=Shinichi Eto Chunichi Dragons photo|江藤慎一 @熊本から乗ってきた男/江藤慎一
+
+## プロ初登板
+217: 中日球場 昭和30年代 写真=Chunichi Stadium Nagoya 1950s photo @プロ初登板/中日
+
+## 杉浦忠に投げ負ける
+220: 杉浦忠 南海 写真=Tadashi Sugiura Nankai Hawks photo|杉浦忠 位置=45,60 @杉浦忠
+
+## 10勝・開幕投手・結婚
+226: 板東英二 中日 投手 1960年代 写真=Eiji Bando Chunichi pitcher 1960s photo @力をつけて/1年目
+
+## 2勝9敗に急降下
+234: 板東英二 プロ野球 選手時代 写真=Eiji Bando baseball player era photo @1962年/急降下
+
+## 王貞治を抑え込む
+240: 王貞治 一本足打法 写真=Sadaharu Oh flamingo batting stance photo|王貞治 @王貞治
+
+## リリーフへの転向
+247: 板東英二 中日 リリーフ 写真=Eiji Bando Chunichi relief pitcher photo @リリーフ
+
+## 抑えの2倍のイニング
+266: 板東英二 マウンド 中日 写真=Eiji Bando on the mound Chunichi photo @イニング
+
+## 一球勝利
+279: 後楽園球場 巨人戦 昭和40年代 写真=Korakuen Stadium Giants 1960s photo @巨人戦
+
+## ひじの手術
+289: いらすとや 肘 痛い=irasutoya elbow pain @手術/右ひじ
+
+## 水原茂監督とコーチの話
+295: 水原茂 中日 監督 写真=Shigeru Mizuhara Chunichi manager photo|水原茂 @水原茂
+
+## 任意引退で現役を退く
+300: 板東英二 引退 1969 写真=Eiji Bando retirement 1969 photo @任意引退
+
+## CBCで野球解説者に
+312: CBC 中部日本放送 旧社屋 写真=CBC Chubu Nippon Broadcasting old building photo @CBC/解説者
+
+## しゃべりの才能・十姉妹
+316: 板東英二 野球解説者 1970年代 写真=Eiji Bando baseball commentator 1970s photo @才能/しゃべる
+
+## 燃えよドラゴンズ!
+322: 燃えよドラゴンズ 板東英二 レコード ジャケット=Moeyo Dragons Eiji Bando record cover @歌手デビュー/燃えよドラゴンズ
+
+## 1974年の中日優勝
+328: 中日ドラゴンズ 1974 優勝 写真=Chunichi Dragons 1974 Central League champion photo @リーグ優勝
+
+## 長嶋監督のサインを予想してクビ
+337: 長嶋茂雄 監督 巨人 写真=Shigeo Nagashima Giants manager photo|長嶋茂雄 @巨人
+
+## 『THE ビッグ!』の司会
+350: THE ビッグ 朝日放送 板東英二=The Big Asahi Broadcasting bingo show Eiji Bando @THE ビッグ/司会
+
+## 関西へ・上岡龍太郎と横山ノック
+356: 上岡龍太郎 写真=Ryutaro Kamioka photo|上岡龍太郎 @関西/上岡龍太郎
++357: 横山ノック 写真=Knock Yokoyama photo|横山ノック @横山ノック
+
+## 日本放送演芸大賞
+370: 板東英二 1980年代 写真=Eiji Bando 1980s photo @1983年/ホープ賞
+
+## 『金曜日の妻たちへⅡ』で俳優デビュー
+376: 金曜日の妻たちへⅡ 1984 DVD=Kinyobi no Tsumatachi e II 1984 drama DVD @俳優/金曜日の妻たち
+
+## 映画『あ・うん』
+382: あ・うん 1989 映画 ポスター=A Un 1989 film poster Ken Takakura @あ・うん
+
+## 日本アカデミー賞の最優秀助演男優賞
+383: 板東英二 あ・うん 日本アカデミー賞 助演男優賞=Eiji Bando Japan Academy Prize supporting actor 1990 @アカデミー賞
+
+## 高倉健の隣でも
+391: 高倉健 写真=Ken Takakura actor photo|高倉健 @高倉健
+
+## 『マジカル頭脳パワー!!』
+393: マジカル頭脳パワー 板東英二 司会=Magical Zunou Power Eiji Bando host @番組/マジカル頭脳パワー
+
+## 五味一男がトークを削る
+403: 五味一男 プロデューサー 写真=Kazuo Gomi TV producer photo|五味一男 @五味一男
+
+## 『世界・ふしぎ発見!』と黒柳徹子
+410: 世界ふしぎ発見 板東英二 黒柳徹子=Sekai Fushigi Hakken Eiji Bando Tetsuko Kuroyanagi|黒柳徹子 位置=77,70 @ふしぎ発見
+
+## ゆで卵がトレードマークに
+414: 板東英二 ゆで卵 CM=Eiji Bando boiled egg commercial @ゆで卵
+
+## 本当の好物は赤飯
+421: 赤飯 写真=sekihan red bean rice photo @赤飯
+
+## 商売の失敗
+424: いらすとや 事業 失敗=irasutoya business failure @失敗続き
+
+## 元木大介に声をかける
+439: 元木大介 写真=Daisuke Motoki photo|元木大介 @元木大介
+
+## 名古屋国税局の調査
+446: 名古屋国税局 庁舎 写真=Nagoya Regional Taxation Bureau building @2012年/国税局
+
+## 番組を降板
+458: 板東英二 2012年 写真=Eiji Bando 2012 photo @芸能活動/降板
+
+## 植毛の謝罪会見
+464: 板東英二 謝罪会見 2013=Eiji Bando press conference apology 2013 @謝罪会見
+
+## テレビ復帰
+475: 板東英二 復帰 2014 さんまのまんま=Eiji Bando comeback 2014 @2014年
+
+## ビートたけしにいじられる
+479: ビートたけし 写真=Beat Takeshi photo|ビートたけし @ビートたけし
+
+## 吉本との契約解除・表舞台から消える
+486: 板東英二 晩年 写真=Eiji Bando later years photo @2018年/吉本
+
+## ふしぎ発見の謝恩パーティー
+493: 世界・ふしぎ発見 黒柳徹子 草野仁 写真=Sekai Fushigi Hakken Kuroyanagi Kusano photo|黒柳徹子 位置=50,62 @ふしぎ発見
+
+## 86歳で死去
+497: 板東英二 死去 写真=Eiji Bando dies photo @2026年/この世を去った
+
+## 草野仁の言葉
+502: 草野仁 写真=Hitoshi Kusano photo|草野仁 @草野仁
+
+## まとめ：あの夏の83個
+506: 板東英二 甲子園 徳島商業 エース 写真=Eiji Bando Tokushima Commercial ace Koshien photo @甲子園
