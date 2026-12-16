@@ -12,6 +12,8 @@ P = {
  "u_judge": "a stern old judge staring closely at the face of a nervous man in a dark courtroom, candle light",
  "u_child": "a small child secretly peeking at a toy behind a chair in an old victorian room, looking guilty",
  "u_bird": "a black drongo bird perched on a dry branch above a group of meerkats in the kalahari desert at sunset",
+ "u_hands": "two smiling noblemen shaking hands in a candlelit hall, each secretly crossing his fingers behind his back, sly eyes, other guests watching",
+ "u_cards": "a group of sly smiling men and women around a candlelit card table, each hiding a card behind their back and glancing at each other with false smiles",
  "u_crowd": "a large crowd of people in an old city square, one man in the center hiding a sly smile behind a white mask",
 }
 for k in sys.argv[2:]:
