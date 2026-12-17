@@ -13,6 +13,11 @@ P = {
  "k_pope": "a renaissance pope in red and white robes pointing at a large old globe in a dark vatican hall, sailing ship model on the table",
  "k_stone": "an old carved stone border marker on a misty mountain pass, two valleys on each side, ancient road",
 }
+# 地図の背景(2026年12月17日、ユーザーの希望「背景は地図で」)
+P.update({
+ "m_world": "a large antique world map with colorful country borders and coastlines spread across a dark wooden desk, compass and brass instruments at the edges, close-up",
+ "m_africa": "an antique map of the african continent with sharp straight colonial borders drawn in red ink, aged parchment, close-up, filling the frame",
+})
 for k in sys.argv[2:]:
     for s in range(3):
         g = torch.Generator().manual_seed(s * 11 + 5)
