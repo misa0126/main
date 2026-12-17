@@ -1,0 +1,250 @@
+# 村下孝蔵の解説台本(murashita_kozo.txt)の区切りと画像(2026年12月17日)
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
+#   ・開始行は、台本の空行を除いた行番号(「」の中で改行した続きの行も1行と数える)
+#   ・「#」で始まる行はメモとして無視される
+# 決め方:
+#   ・1つの話のまとまりに画像1枚。横に並べるのは、同じセリフで2つの作品・人を並べて言う所だけ
+#     (山下達郎+南佳孝、陽だまり+めぞん一刻、ソネット+アキナ、りんごでもいっしょに+あなた踊りませんか)
+#   ・透かしのない、本人に関係ある写真(本人・レコードのジャケット・話に出てくる人物・ゆかりの場所)
+#   ・1セリフしか出てこない人(尾崎豊、船田玉樹、大瀧詠一、柳葉敏郎の本人)は画像を足さない
+#   ・いらすとやは5枚(父の反対、手作りギター、平泳ぎ、ハワイアン、肝炎で入院)
+# 人の写真には「|名前」を付けている。主人公の村下孝蔵には付けない
+
+## つかみ：ピアノを1か月で30件
+1: ヤマハ アップライトピアノ 昭和=Yamaha upright piano 1970s @ピアノ
+
+## 主人公の紹介
+19: 村下孝蔵 歌手 写真=Kozo Murashita singer photo @村下孝蔵
+
+## 水俣に生まれる
+20: 水俣 昭和 古写真=Minamata Kumamoto Showa old photo @生まれた/水俣
+
+## 映画館の家
+22: 水俣 映画館 昭和 古写真=Minamata movie theater Showa old photo @映画館
+
+## 出水市へ引っ越し
+37: 出水 昭和 古写真=Izumi Kagoshima Showa old photo @出水
+
+## エレキの若大将
+45: エレキの若大将 映画 ポスター=Elekitorikku no Wakadaisho 1965 film poster @エレキの若大将
+
+## エレキブームとベンチャーズ
+49: ザ・ベンチャーズ 1965 来日 写真=The Ventures 1965 Japan photo|ザ・ベンチャーズ @ベンチャーズ
+
+## 父の反対
+54: いらすとや 反対する お父さん=irasutoya father saying no @ノー
+
+## 手作りのギター
+58: いらすとや 木工 日曜大工=irasutoya woodworking DIY @ラワン材
+
+## 水泳の選手
+67: いらすとや 平泳ぎ=irasutoya breaststroke swimming @水泳
+
+## 鎮西高校
+70: 鎮西高校 熊本 旧校舎=Chinzei High School Kumamoto photo @鎮西高校
+
+## モズライトのギター
+74: モズライト ギター ベンチャーズモデル=Mosrite Ventures model guitar @モズライト
+
+## 加山雄三のモズライト
+76: 加山雄三 モズライト 若い頃=young Yuzo Kayama Mosrite guitar|加山雄三 @加山雄三
+
+## 八幡製鐵所の実業団
+84: 八幡製鐵所 昭和 古写真=Yawata Steel Works Showa old photo @八幡製鐵所
+
+## ハワイアンのクラブ
+91: いらすとや ウクレレ ハワイアン=irasutoya ukulele hawaiian @ハワイアン
+
+## 広島へ
+99: 広島 昭和40年代 古写真=Hiroshima city 1970s old photo @広島
+
+## 日本デザイナー学院
+102: 日本デザイナー学院 広島校=Nihon Designer Gakuin Hiroshima @日本デザイナー学院
+
+## 自主制作のシングル
+110: 村下孝蔵 ひとりぽっちの雨の中 自主制作 レコード=Kozo Murashita Hitoribocchi no Ame no Naka record @ひとりぽっちの雨の中
+
+## ヤマハ広島店
+116: ヤマハ 広島店 旧店舗=Yamaha Hiroshima store old photo @ヤマハ
+
+## 調律師と弾き語り
+126: 村下孝蔵 若い頃 ギター=young Kozo Murashita guitar @弾き語り
+
+## 広島フォーク村
+129: 広島フォーク村 レコード ジャケット=Hiroshima Folk Mura record @広島フォーク村
+
+## 中国放送のラジオ
+132: 中国放送 RCC 旧社屋=RCC Chugoku Broadcasting old building photo @中国放送
+
+## ギターの腕と声
+136: 村下孝蔵 ギター 弾き語り 写真=Kozo Murashita acoustic guitar playing @ギター
+
+## 中野サンプラザ
+144: 中野サンプラザ 昭和 写真=Nakano Sun Plaza 1970s photo @コンテスト/中野サンプラザ
+
+## 平野悠と居酒屋
+157: 平野悠 ロフト=Yu Hirano Loft founder|平野悠 @平野悠
+
+## 新宿ロフト
+162: 新宿ロフト 旧店舗 昭和=Shinjuku Loft old live house photo @新宿ロフト
+
+## 浜田省吾
+163: 浜田省吾 若い頃 写真=young Shogo Hamada photo|浜田省吾 @浜田省吾
+
+## 自主制作アルバム『それぞれの風』
+173: 村下孝蔵 それぞれの風 アルバム=Kozo Murashita Sorezore no Kaze album @それぞれの風
+
+## CBS・ソニーのオーディション
+177: CBSソニー ロゴ=CBS Sony records logo @ソニー
+
+## 意見が割れる(山下達郎・南佳孝)
+184: 山下達郎 若い頃=young Tatsuro Yamashita|山下達郎 @山下達郎 + 南佳孝 若い頃=young Yoshitaka Minami|南佳孝 @南佳孝
+
+## 村下に賭ける声と反対の声
+186: 村下孝蔵 デビュー当時 写真=Kozo Murashita debut 1980 photo @村下
+
+## 須藤晃
+190: 須藤晃 プロデューサー 写真=Akira Sudo producer photo|須藤晃 @須藤晃
+
+## ヤマハ退社と結婚
+197: 村下孝蔵 若い頃 白黒写真=young Kozo Murashita black and white photo @退社
+
+## デビュー曲『月あかり』
+199: 村下孝蔵 月あかり シングル ジャケット=Kozo Murashita Tsukiakari single cover @月あかり
+
+## 『春雨』
+205: 村下孝蔵 春雨 シングル ジャケット=Kozo Murashita Harusame single cover @春雨
+
+## 中森明菜のデビュー曲
+206: 中森明菜 デビュー 1982=Akina Nakamori debut 1982|中森明菜 @中森明菜
+
+## 北海道で火がついた『ゆうこ』
+214: 村下孝蔵 ゆうこ シングル ジャケット=Kozo Murashita Yuko single cover @北海道/ゆうこ
+
+## 夜のヒットスタジオ
+223: 村下孝蔵 夜のヒットスタジオ=Kozo Murashita Yoru no Hit Studio @夜のヒットスタジオ
+
+## 『初恋』が生まれる
+233: 村下孝蔵 初恋 シングル ジャケット=Kozo Murashita Hatsukoi single cover @代表曲/初恋
+
+## 島崎藤村の詩『初恋』
+236: 島崎藤村 肖像=Toson Shimazaki portrait|島崎藤村 @島崎藤村
+
+## メロディーは『それぞれの風』から
+241: 村下孝蔵 それぞれの風 LP=Kozo Murashita Sorezore no Kaze LP @それぞれの風
+
+## 三田寛子のイメージ
+246: 三田寛子 アイドル 1982=Hiroko Mita idol 1982|三田寛子 @三田寛子
+
+## 年末年始の作り直し
+252: 須藤晃 写真=Akira Sudo photo|須藤晃 @作業/須藤
+
+## 水谷公生の編曲
+264: 水谷公生 編曲家=Kimio Mizutani arranger|水谷公生 @水谷公生
+
+## 須藤が押し通す
+270: 須藤晃 プロデューサー 尾崎豊=Akira Sudo producer interview|須藤晃 @社内/須藤
+
+## 『初恋』の大ヒット
+277: 村下孝蔵 初恋 レコード 1983=Kozo Murashita Hatsukoi 1983 record @初恋
+
+## 三田寛子のカバー
+286: 三田寛子 初恋 シングル ジャケット=Hiroko Mita Hatsukoi single cover @三田寛子
+
+## ザ・ベストテン
+290: ザ・ベストテン TBS セット=The Best Ten TBS studio set @ザ・ベストテン
+
+## 肝炎で入院
+298: いらすとや 入院 男性=irasutoya man in hospital bed @肝炎
+
+## 曲で勝負する
+306: 村下孝蔵 1983 写真=Kozo Murashita 1983 photo @曲そのもの
+
+## 『踊り子』
+308: 村下孝蔵 踊り子 シングル ジャケット=Kozo Murashita Odoriko single cover @踊り子
+
+## アルバム『初恋〜浅き夢みし〜』
+319: 村下孝蔵 初恋 浅き夢みし アルバム=Kozo Murashita Hatsukoi Asaki Yume Mishi album @浅き夢みし
+
+## 広島の喫茶店
+324: 広島 並木通り 昭和 古写真=Hiroshima Namiki-dori Showa old photo @並木通り
+
+## 東京へ移る
+329: 村下孝蔵 1980年代 写真=Kozo Murashita 1980s photo @東京
+
+## ステージに立ち続ける
+339: 村下孝蔵 コンサート ライブ 写真=Kozo Murashita concert live photo @ステージ
+
+## 『陽だまり』と『めぞん一刻』
+342: 村下孝蔵 陽だまり シングル ジャケット=Kozo Murashita Hidamari single cover @陽だまり + めぞん一刻 アニメ=Maison Ikkoku anime @めぞん一刻
+
+## ベンチャーズと同じステージに
+346: ザ・ベンチャーズ 1980年代 ライブ=The Ventures 1980s live|ザ・ベンチャーズ @夢/ベンチャーズ
+
+## ひとりベンチャーズ
+353: 村下孝蔵 アコースティックギター ステージ=Kozo Murashita acoustic guitar stage @アコースティックギター
+
+## ボブ・ボーグル
+355: ボブ・ボーグル ベンチャーズ ベース=Bob Bogle The Ventures bass|ボブ・ボーグル @ボブ・ボーグル
+
+## 売れ行きが落ちる
+360: 村下孝蔵 野菊よ僕は アルバム=Kozo Murashita Nogiku yo Boku wa album @野菊よ
+
+## 『ソネット』『アキナ』
+368: 村下孝蔵 ソネット シングル=Kozo Murashita Sonnet single @ソネット + 村下孝蔵 アキナ シングル=Kozo Murashita Akina single @アキナ
+
+## 勝負の『ロマンスカー』
+372: 村下孝蔵 ロマンスカー シングル ジャケット=Kozo Murashita Romance Car single cover @ロマンスカー
+
+## ほかの歌手への曲
+380: 裕木奈江 りんごでもいっしょに ジャケット=Nae Yuuki Ringo demo Issho ni single @りんごでもいっしょに + 柳葉敏郎 あなた踊りませんか ジャケット=Toshiro Yanagiba Anata Odorimasenka single @あなた踊りませんか
+
+## 『一粒の砂』
+382: 村下孝蔵 一粒の砂 シングル=Kozo Murashita Hitotsubu no Suna single @一粒の砂
+
+## 鉄工所のおっちゃんで芸術家
+386: 村下孝蔵 笑顔 写真=Kozo Murashita smiling photo @-
+
+## 時代は巡ってくる
+404: 村下孝蔵 晩年 写真=Kozo Murashita late 1990s photo @-
+
+## 『同窓会』
+410: 村下孝蔵 同窓会 シングル 1998=Kozo Murashita Dosokai single 1998 @同窓会
+
+## 最後のアルバム『同窓會』
+416: 村下孝蔵 同窓會 アルバム=Kozo Murashita Dosokai album @同窓會
+
+## 『駄目な僕』で泣いた広島のコンサート
+423: 村下孝蔵 広島 コンサート=Kozo Murashita Hiroshima concert @-
+
+## 七夕コンサートのリハーサル
+431: 村下孝蔵 1999 写真=Kozo Murashita 1999 photo @-
+
+## 虎ノ門病院
+446: 虎ノ門病院 外観=Toranomon Hospital Tokyo building @虎ノ門病院
+
+## 葬儀で流れた『ロマンスカー』
+453: 村下孝蔵 ロマンスカー CD=Kozo Murashita Romance Car CD @ロマンスカー
+
+## エド山口
+456: エド山口 ギター=Ed Yamaguchi guitar|エド山口 @エド山口
+
+## 渋谷公会堂のお別れの会
+463: 渋谷公会堂 旧=Shibuya Kokaido old hall photo @渋谷公会堂
+
+## 広島の円隆寺
+470: 円隆寺 広島=Enryuji temple Hiroshima @円隆寺
+
+## 五月雨忌
+473: 村下孝蔵 写真 ギター 弾き語り=Kozo Murashita singing photo @-
+
+## 水俣の初恋通り
+476: 村下孝蔵 初恋 歌碑 水俣=Kozo Murashita Hatsukoi monument Minamata @歌碑
+
+## デビュー45周年
+478: 村下孝蔵 45周年 作品集=Kozo Murashita 45th anniversary @45周年
+
+## しめくくり
+481: 村下孝蔵 ポートレート=Kozo Murashita portrait @-
