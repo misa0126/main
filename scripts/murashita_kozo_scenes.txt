@@ -21,9 +21,6 @@
 ## 水俣に生まれる
 20: 水俣 昭和 古写真=Minamata Kumamoto Showa old photo @生まれた/水俣
 
-## 映画館の家
-22: 水俣 映画館 昭和 古写真=Minamata movie theater Showa old photo @映画館
-
 ## 出水市へ引っ越し
 37: 出水 昭和 古写真=Izumi Kagoshima Showa old photo @出水
 
