@@ -1,0 +1,178 @@
+# 横山ノックの解説台本(yokoyama_knock.txt)の区切りと画像
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語 |名前 @きっかけ
+#   ・1つの区切りに画像1枚。その区切りのあいだ表示し続ける想定
+#   ・開始行は、台本の空行を除いた行番号(1行目から数える)
+# 人物の生涯解説なので写真だけ(図解なし)。
+# 本人の写真は時期ごとに「漫才師」「参議院議員」「大阪府知事」「晩年」で探し、同じ写真は3回まで。
+# 主人公の横山ノックには「|名前」を付けない。
+
+## オープニング:自転車
+1: いらすとや 自転車 坂道=irasutoya bicycle uphill @自転車
+5: 横山ノック 自転車 選挙運動=Knock Yokoyama bicycle campaign 1995 @自転車で大阪じゅう
+
+## 本編へ
+20: 横山ノック 漫才師 若い頃=young Knock Yokoyama comedian @横山ノック
+
+## 旭川に生まれる
+21: 旭川 昭和初期 古写真=Asahikawa 1930s old photo @本名/旭川
+
+## 港町・神戸で育つ
+24: 神戸港 昭和初期 古写真=Kobe port 1930s old photo @神戸
+
+## 米軍の施設で働く
+31: 神戸 進駐軍 占領期 写真=US Army Kobe occupation 1946 @米軍
+
+## 芸人を目指す
+39: 横山ノック 若い頃 写真=Knock Yokoyama young photo @人を楽しませる
+
+## 横山エンタツに入門
+53: 横山エンタツ 花菱アチャコ=Entatsu Yokoyama Achako Hanabishi|横山エンタツ @横山エンタツ
+
+## 横山ノック・アウト
+63: 横山ノック 漫才 白黒写真=Knock Yokoyama manzai black and white @ノック・アウト
+
+## 漫画トリオ結成
+78: 漫画トリオ=Manga Trio Yokoyama Knock Fook Punch @漫画トリオ
+
+## 横山パンチ=上岡龍太郎
+82: 上岡龍太郎 若い頃=young Ryutaro Kamioka|上岡龍太郎 @横山パンチ
+
+## うめだ花月で寄席デビュー
+93: うめだ花月 昭和=Umeda Kagetsu theater old photo @うめだ花月
+
+## 楽屋裏の厳しさ
+95: 漫画トリオ 横山ノック 上岡龍太郎=Manga Trio Knock Yokoyama Ryutaro Kamioka|上岡龍太郎 位置=70,47 @楽屋裏
+
+## デパートや喫茶店に行きなさい
+111: 大阪 デパート 昭和30年代 白黒写真=Osaka department store 1960s old photo @デパート
+
+## ニュース漫才
+120: 漫画トリオ 漫才 舞台=Manga Trio manzai stage @ニュース漫才
+
+## 「ハイライト」
+139: ハイライト タバコ 昭和 パッケージ=Hi-lite cigarettes Japan 1960s package @タバコ
+
+## タコ踊り
+141: 横山ノック タコ踊り=Knock Yokoyama tako odori @タコ踊り
+
+## 2代目フックと映画出演
+144: 漫画トリオ 2代目 横山フック=Manga Trio second Hook @フック
+145: てなもんや東海道 映画 ポスター=Tenamonya Tokaido 1966 film poster @てなもんや東海道 + てなもんや幽霊道中 映画 ポスター=Tenamonya Yurei Dochu 1967 film poster @幽霊道中
+147: 漫画トリオ テレビ 出演=Manga Trio television @お茶の間/漫画トリオ
+
+## 参議院選挙へ立候補
+150: 横山ノック 参議院選挙 立候補 1968=Knock Yokoyama House of Councillors election 1968 @参議院選挙
+
+## 上岡は司会者へ
+155: 上岡龍太郎 司会=Ryutaro Kamioka TV host|上岡龍太郎 @上岡
+
+## タレント議員元年
+157: 国会議事堂 昭和40年代 白黒写真=National Diet Building 1960s photo @1968年の参議院選挙
+160: 石原慎太郎 若い頃=young Shintaro Ishihara|石原慎太郎 位置=44,45 @石原慎太郎 + 青島幸男 若い頃=young Yukio Aoshima|青島幸男 @青島幸男
+
+## 全国区のしくみ
+169: 参議院選挙 全国区 昭和 投票所 白黒写真=Japan election polling station 1960s photo @選挙区
+
+## テレビの時代
+176: 昭和40年代 テレビ 家族 白黒写真=Japanese family watching TV 1960s photo @テレビ
+
+## 初当選
+184: 横山ノック 参議院議員 当選=Knock Yokoyama councillor elected @勝負
+
+## 落選
+189: 横山ノック 参議院議員 写真=Knock Yokoyama House of Councillors @政治の世界
+
+## 返り咲きと大阪選挙区
+196: 横山ノック 国会議員 写真=Knock Yokoyama Diet member photo @あきらめなかった
+
+## 大阪府知事選へ
+212: 横山ノック 大阪府知事選挙 1995=Knock Yokoyama Osaka gubernatorial election 1995 @1995年
+
+## 前の知事への不満と相乗り
+220: 大阪府庁 本館=Osaka Prefectural Government main building @当時の大阪
+
+## 無党派・自転車選挙
+232: 横山ノック 自転車 選挙 1995=Knock Yokoyama bicycle election @政党からの応援
+
+## 初当選
+248: 横山ノック 当選 1995=Knock Yokoyama elected governor 1995 @投票日
+
+## 同じ日に青島幸男
+253: 青島幸男 東京都知事=Yukio Aoshima Tokyo governor|青島幸男 @青島幸男
+
+## 知事に就任
+268: 横山ノック 大阪府知事=Knock Yokoyama Governor of Osaka @ノック自身
+
+## 木津信用組合
+277: 木津信用組合 1995=Kizu Credit Cooperative 1995 @木津信用組合
+
+## APEC大阪会議
+285: APEC 大阪 1995 首脳=APEC Osaka 1995 leaders @APEC
+
+## 裏金の大掃除
+289: 横山ノック 知事 記者会見=Knock Yokoyama governor press conference @大掃除
+
+## 財政危機宣言
+300: 横山ノック 知事 財政危機=Knock Yokoyama governor fiscal crisis @財布
+
+## 追い詰められた知事
+316: 横山ノック 府知事 1998=Knock Yokoyama governor 1998 @追い詰め
+
+## 再選へ
+329: 横山ノック 再選 立候補 1999=Knock Yokoyama reelection 1999 @1999年
+
+## 上岡は相手側へ
+334: 上岡龍太郎=Ryutaro Kamioka|上岡龍太郎 @上岡龍太郎
+
+## 選挙中の事件
+339: 河内長野市 駅前=Kawachinagano station @事件
+
+## 史上最多の235万票
+350: 横山ノック 1999 当選=Knock Yokoyama reelected 1999 @235万票
+
+## 疑いを否定
+353: 横山ノック 記者会見 1999=Knock Yokoyama press conference 1999 @否定
+
+## 民事裁判
+371: 大阪地方裁判所=Osaka District Court @民事裁判
+
+## 1100万円の判決
+384: 横山ノック 判決 1999=Knock Yokoyama ruling 1999 @1999年12月13日
+
+## 辞職
+397: 横山ノック 辞職 会見=Knock Yokoyama resignation @辞めず
+
+## 後任・太田房江
+405: 太田房江 大阪府知事=Fusae Ota Osaka governor|太田房江 @太田房江
+
+## 刑事裁判で認める
+407: 横山ノック 初公判 2000=Knock Yokoyama trial 2000 @初公判
+
+## 有罪判決
+418: 大阪地方裁判所 判決 2000=Osaka District Court 2000 @判決
+
+## すべてを失う
+424: 横山ノック 晩年=Knock Yokoyama later years @ノックが失った
+
+## 復帰公演
+429: 横山ノック 復帰 なにをいまさら=Knock Yokoyama comeback 2004 @立ち上がろう
+
+## 彦八まつり
+437: 彦八まつり 生國魂神社=Hikohachi Matsuri Ikukunitama @彦八まつり
+
+## がんと死
+441: 横山ノック 晩年 写真=Knock Yokoyama 2006 @2007年
+
+## 天国へ送る会
+445: リーガロイヤルホテル大阪=Rihga Royal Hotel Osaka @リーガロイヤルホテル
+
+## 上岡龍太郎の献杯
+447: 上岡龍太郎 晩年=Ryutaro Kamioka later years|上岡龍太郎 @上岡龍太郎
+
+## 孫の横山タコ
+462: 横山ノック タコ踊り 写真=Knock Yokoyama octopus dance @横山タコ
+
+## まとめ
+465: 横山ノック 府知事 ポートレート=Knock Yokoyama governor portrait @笑いの力
