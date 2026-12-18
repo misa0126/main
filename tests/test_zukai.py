@@ -71,6 +71,9 @@ class OverlayTest(unittest.TestCase):
         o = parse_overlay(1, "円グラフ 割合=1*24 色分け=黄*12,紺*12")
         self.assertEqual((len(o["values"]), o["colors"][11], o["colors"][12]), (24, "黄", "紺"))
         self.assertEqual(parse_overlay(1, "玉 色=赤 小")["kind"], "玉")
+        o = parse_overlay(1, "棒人間 走る 位置=62,32 動く=74,32 小 向き=左 顔=笑う マーク=？ 秒=0.8")
+        self.assertEqual((o["kind"], o["pose"], o["move"], o["facing"], o["face"], o["mark"], o["moveSec"]),
+                         ("棒人間", "走る", [74, 32], "左", "笑う", "？", 0.8))
         self.assertEqual(parse_overlay(1, "写真 右")["pos"], [70, 38])
         self.assertTrue(parse_overlay(1, "線 縦 長さ=60")["vertical"])
         o = parse_overlay(1, "棒 位置=6,71 幅=82 高さ=11 赤")

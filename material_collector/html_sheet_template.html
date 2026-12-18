@@ -1523,6 +1523,8 @@ async function ovRender0(o, BW, BH, H) {
   }
   // 時計: 自分で描く時計の文字盤(目盛り=12・10・24 で数字の数、時刻=8:00 で針)。
   // ユーザーの希望(2026年12月18日「るーいだと図を作ったり動かしたりしてて見やすいけどこれ基本フォントばっかじゃない？」)
+  // 棒人間: るーいの白い棒人間(白くぬって黒いふち)。ポーズ・表情・向きを変えられる。自分で描くので検索は要らない
+  if (o.kind === "棒人間") return zkStick(o, BH, o.phase || 0);
   if (o.kind === "時計") {
     const d = BH * ({ "特大": 0.5, "大": 0.38, "中": 0.28, "小": 0.19, "極小": 0.13 }[o.size] || 0.28), pad = d * 0.1;
     const c = zkCanvas(d + pad * 2, d + pad * 2), ctx = c.getContext("2d"), cx = c.width / 2, cy = c.height / 2, R = d / 2;
@@ -1689,6 +1691,70 @@ function zkShrink(o, r, BW, BH) {
   const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(r.c, 0, 0, c.width, c.height);
   return Object.assign({}, r, { c });
 }
+// 棒人間のポーズ(高さ1の中で、首・腰・手足の点。x は右向きのとき前が+)
+const ZK_POSES = {
+  "立つ": { head: [0, 0.12], neck: [0, 0.24], hip: [0, 0.6], arms: [[[-0.1, 0.42], [-0.15, 0.58]], [[0.1, 0.42], [0.15, 0.58]]], legs: [[[-0.07, 0.78], [-0.12, 0.98]], [[0.07, 0.78], [0.12, 0.98]]], face: "ふつう" },
+  "歩く": { head: [0.02, 0.12], neck: [0.01, 0.24], hip: [0, 0.6], arms: [[[-0.1, 0.42], [-0.16, 0.56]], [[0.1, 0.41], [0.18, 0.54]]], legs: [[[-0.08, 0.78], [-0.17, 0.98]], [[0.08, 0.78], [0.14, 0.98]]], legsB: [[[0.02, 0.79], [-0.02, 0.98]], [[-0.01, 0.79], [0.04, 0.98]]], armsB: [[[-0.02, 0.43], [0.0, 0.58]], [[0.02, 0.43], [0.04, 0.58]]], face: "ふつう" },
+  "走る": { head: [0.1, 0.13], neck: [0.07, 0.25], hip: [0, 0.58], arms: [[[0.17, 0.38], [0.26, 0.28]], [[-0.1, 0.42], [-0.22, 0.36]]], legs: [[[0.16, 0.72], [0.1, 0.96]], [[-0.1, 0.76], [-0.3, 0.84]]], legsB: [[[0.04, 0.76], [-0.06, 0.96]], [[0.12, 0.7], [0.04, 0.9]]], armsB: [[[0.05, 0.42], [0.12, 0.52]], [[0.0, 0.42], [0.06, 0.54]]], face: "ふつう" },
+  "座る": { head: [0, 0.22], neck: [0, 0.34], hip: [0, 0.68], arms: [[[0.08, 0.5], [0.2, 0.62]], [[0.04, 0.5], [0.16, 0.64]]], legs: [[[0.24, 0.7], [0.24, 0.98]], [[0.2, 0.71], [0.18, 0.98]]], seat: true, face: "ふつう" },
+  "寝る": { head: [0, 0.12], neck: [0, 0.24], hip: [0, 0.6], arms: [[[-0.08, 0.42], [-0.1, 0.58]], [[0.08, 0.42], [0.1, 0.58]]], legs: [[[-0.05, 0.78], [-0.06, 0.98]], [[0.05, 0.78], [0.06, 0.98]]], lie: true, face: "寝る" },
+  "喜ぶ": { head: [0, 0.16], neck: [0, 0.28], hip: [0, 0.62], arms: [[[-0.15, 0.2], [-0.22, 0.04]], [[0.15, 0.2], [0.22, 0.04]]], legs: [[[-0.09, 0.8], [-0.15, 0.98]], [[0.09, 0.8], [0.15, 0.98]]], face: "笑う" },
+  "驚く": { head: [0, 0.14], neck: [0, 0.26], hip: [0, 0.6], arms: [[[-0.18, 0.3], [-0.26, 0.18]], [[0.18, 0.3], [0.26, 0.18]]], legs: [[[-0.09, 0.78], [-0.15, 0.98]], [[0.09, 0.78], [0.15, 0.98]]], face: "驚く", mark: "！" },
+  "困る": { head: [0, 0.13], neck: [0, 0.25], hip: [0, 0.6], arms: [[[0.16, 0.3], [0.1, 0.1]], [[-0.1, 0.42], [-0.14, 0.58]]], legs: [[[-0.07, 0.78], [-0.12, 0.98]], [[0.07, 0.78], [0.12, 0.98]]], face: "困る", mark: "汗" },
+  "怒る": { head: [0, 0.13], neck: [0, 0.25], hip: [0, 0.6], arms: [[[-0.18, 0.4], [-0.06, 0.55]], [[0.18, 0.4], [0.06, 0.55]]], legs: [[[-0.09, 0.78], [-0.15, 0.98]], [[0.09, 0.78], [0.15, 0.98]]], face: "怒る", mark: "怒" },
+  "考える": { head: [0, 0.13], neck: [0, 0.25], hip: [0, 0.6], arms: [[[0.14, 0.42], [0.06, 0.24]], [[-0.04, 0.44], [0.1, 0.46]]], legs: [[[-0.07, 0.78], [-0.12, 0.98]], [[0.07, 0.78], [0.12, 0.98]]], face: "ふつう", mark: "？" },
+  "指す": { head: [0, 0.12], neck: [0, 0.24], hip: [0, 0.6], arms: [[[0.18, 0.3], [0.34, 0.28]], [[-0.1, 0.42], [-0.14, 0.58]]], legs: [[[-0.07, 0.78], [-0.12, 0.98]], [[0.07, 0.78], [0.12, 0.98]]], face: "ふつう" },
+  "疲れる": { head: [0.12, 0.26], neck: [0.06, 0.34], hip: [0, 0.64], arms: [[[0.1, 0.5], [0.12, 0.68]], [[0.02, 0.5], [0.04, 0.68]]], legs: [[[-0.03, 0.8], [-0.1, 0.98]], [[0.06, 0.8], [0.1, 0.98]]], face: "困る", mark: "汗" },
+  "倒れる": { head: [0, 0.12], neck: [0, 0.24], hip: [0, 0.6], arms: [[[-0.14, 0.36], [-0.24, 0.3]], [[0.14, 0.36], [0.24, 0.3]]], legs: [[[-0.07, 0.78], [-0.12, 0.98]], [[0.07, 0.78], [0.12, 0.98]]], lie: true, face: "困る" },
+};
+const ZK_POSE_NAMES = Object.keys(ZK_POSES);
+// 棒人間を描く。phase=1 は歩く・走るの2コマ目(足と手を入れかえる)
+function zkStick(o, BH, phase) {
+  const P = ZK_POSES[o.pose] || ZK_POSES["立つ"];
+  const Hh = BH * ({ "特大": 0.4, "大": 0.28, "中": 0.2, "小": 0.15, "極小": 0.11 }[o.size] || 0.2);
+  const lw = Hh * 0.075, ol = Math.max(2, Hh * 0.022), hr = Hh * 0.1;
+  const span = Hh * 1.3, W = (P.lie ? Math.max(span, Hh * 1.1) : span) + lw * 4, c = zkCanvas(W, P.lie ? W : Hh + lw * 4), ctx = c.getContext("2d");
+  const fill = zkColor(o.tint || o.color, "白"), INK = "#14161C";
+  ctx.translate(c.width / 2, c.height / 2);
+  if (P.lie) ctx.rotate(Math.PI / 2);  // 寝る・倒れる: 横に倒す(頭が右)
+  ctx.translate(0, -Hh * 0.5);
+  if (o.facing === "左") ctx.scale(-1, 1);
+  const pt = ([x, y]) => [x * Hh, y * Hh];
+  const arms = phase && P.armsB ? P.armsB : P.arms, legs = phase && P.legsB ? P.legsB : P.legs;
+  const sh = [P.neck[0] * 0.7 + P.hip[0] * 0.3, P.neck[1] + (P.hip[1] - P.neck[1]) * 0.15];
+  const paths = [[P.neck, P.hip], ...arms.map(a => [sh, ...a]), ...legs.map(l => [P.hip, ...l])];
+  if (P.seat) paths.push([[-0.06, 0.74], [0.34, 0.74]], [[0.3, 0.74], [0.3, 0.98]]);
+  const stroke = (w, col) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    for (const p of paths) { ctx.beginPath(); p.forEach((q, i) => { const [x, y] = pt(q); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); } };
+  const [hx, hy] = pt(P.head);
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = lw; ctx.shadowOffsetY = lw * 0.3;
+  stroke(lw + ol * 2, INK); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(hx, hy, hr + ol, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  stroke(lw, fill); ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(hx, hy, hr, 0, Math.PI * 2); ctx.fill();
+  // 顔(右向きなら目は少し前に寄る)
+  const face = o.face || P.face, ex = hr * 0.38, ey = hy - hr * 0.08, dx = hr * 0.22;
+  ctx.fillStyle = INK; ctx.strokeStyle = INK; ctx.lineWidth = Math.max(1.5, hr * 0.12); ctx.lineCap = "round";
+  if (face === "寝る" || face === "笑う") {
+    for (const s of [-1, 1]) { ctx.beginPath(); face === "笑う" ? ctx.arc(hx + dx + s * ex * 0.75, ey + hr * 0.06, hr * 0.14, Math.PI * 1.1, Math.PI * 1.9) : (ctx.moveTo(hx + dx + s * ex * 0.75 - hr * 0.13, ey), ctx.lineTo(hx + dx + s * ex * 0.75 + hr * 0.13, ey)); ctx.stroke(); }
+  } else for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(hx + dx + s * ex * 0.75, ey, hr * (face === "驚く" ? 0.13 : 0.1), 0, Math.PI * 2); ctx.fill(); }
+  if (face === "怒る") for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(hx + dx + s * ex * 1.15, ey - hr * 0.38); ctx.lineTo(hx + dx + s * ex * 0.35, ey - hr * 0.22); ctx.stroke(); }
+  const my = hy + hr * 0.42; ctx.beginPath();
+  if (face === "笑う") { ctx.arc(hx + dx, my - hr * 0.12, hr * 0.26, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke(); }
+  else if (face === "驚く") { ctx.arc(hx + dx, my, hr * 0.14, 0, Math.PI * 2); ctx.stroke(); }
+  else if (face === "困る" || face === "怒る") { ctx.arc(hx + dx, my + hr * 0.18, hr * 0.22, Math.PI * 1.2, Math.PI * 1.8); ctx.stroke(); }
+  else if (face !== "寝る") { ctx.moveTo(hx + dx - hr * 0.16, my); ctx.lineTo(hx + dx + hr * 0.16, my); ctx.stroke(); }
+  // 汗・怒りの印・！・？(頭の横に)
+  const mark = o.mark || P.mark;
+  if (mark && !P.lie) {
+    const mx = hx + hr * 1.6, myy = hy - hr * 0.8, hr0 = hr; { const hr = hr0 * 1.5;
+    if (mark === "汗") { ctx.fillStyle = "#80D8FF"; ctx.strokeStyle = INK; ctx.lineWidth = ol; ctx.beginPath(); ctx.moveTo(mx, myy - hr * 0.35); ctx.quadraticCurveTo(mx + hr * 0.3, myy + hr * 0.1, mx, myy + hr * 0.25); ctx.quadraticCurveTo(mx - hr * 0.3, myy + hr * 0.1, mx, myy - hr * 0.35); ctx.fill(); ctx.stroke(); }
+    else if (mark === "怒") { ctx.strokeStyle = "#FF8082"; ctx.lineWidth = hr * 0.16; for (const [a, b] of [[[-1, -0.3], [-0.3, -0.3]], [[0.3, -0.3], [1, -0.3]], [[-1, 0.3], [-0.3, 0.3]], [[0.3, 0.3], [1, 0.3]]]) { ctx.beginPath(); ctx.moveTo(mx + a[0] * hr * 0.35, myy + a[1] * hr * 1.1 + (a[0] < 0 ? 0 : 0)); ctx.quadraticCurveTo(mx, myy, mx + b[0] * hr * 0.35, myy + b[1] * hr * 1.1); ctx.stroke(); } }
+    else { ctx.save(); if (o.facing === "左") ctx.scale(-1, 1); const fx = o.facing === "左" ? -mx : mx; ctx.font = `900 ${hr * 2}px ${zkFamily()}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = ol * 2; ctx.strokeStyle = INK; ctx.strokeText(mark, fx, myy); ctx.fillStyle = mark === "！" ? "#FFFF80" : "#80FFFF"; ctx.fillText(mark, fx, myy); ctx.restore(); }
+  } }
+  return { c, ax: 0.5, ay: 0.5 };
+}
+// 動く=: 何秒で動くか(ふつう)と、歩く・走るの足を入れかえる間かく
+const ZK_MOVE_SEC = 1.2, ZK_STEP_SEC = 0.15;
+const zkWalks = o => o.kind === "棒人間" && ["歩く", "走る"].includes(o.pose);
 function zkPlace(o, r, BW, BH) {
   const w = r.c.width, h = r.c.height;
   if (r.band) return [50, h / 2 / BH * 100];
@@ -1825,9 +1891,20 @@ async function drawPreview(wrap) {
   for (const o of ovVisible(list, line)) {
     const r0 = await ovRender(o, BW, BH, H), r = r0 && zkShrink(o, r0, BW, BH);
     if (!r) { box.append(el("div", { class: "zkmiss", style: `left:${o.pos[0]}%;top:${o.pos[1]}%` }, `絵${disp(o.img.no)}(未)`)); continue; }
-    const [x, y] = zkPlace(o, r, BW, BH);
+    let [x, y] = zkPlace(o, r, BW, BH);
+    // 動く=: そのセリフで出たときは動いていき、あとのセリフでは動いた先にいる
+    const mv = o.move && zkPlace(Object.assign({}, o, { pos: o.move }), r, BW, BH), moveNow = mv && o.at === line && !o.dim;
+    if (mv && !moveNow) [x, y] = mv;
     const im = el("img", { class: "zkel", src: r.c.toDataURL(), alt: "", style: `left:${x}%;top:${y}%;width:${r.c.width / BW * 100}%` + (o.dim ? `;opacity:${ZK_DIM}` : "") });
     box.append(im);
+    if (moveNow && im.animate) {
+      const ms = (o.moveSec || ZK_MOVE_SEC) * 1000, d0 = 300;
+      im.animate([{ left: x + "%", top: y + "%" }, { left: mv[0] + "%", top: mv[1] + "%" }], { duration: ms, delay: d0, fill: "forwards", easing: "linear" });
+      if (zkWalks(o)) {
+        const fa = r.c.toDataURL(), fb = zkStick(o, BH, 1).c.toDataURL(); let k = 0;
+        setTimeout(() => { const t = setInterval(() => { k++; im.src = k % 2 ? fb : fa; if (k * ZK_STEP_SEC * 1000 >= ms) { clearInterval(t); im.src = fa; } }, ZK_STEP_SEC * 1000); }, d0);
+      }
+    }
     // そのセリフで出てくる物は、YMM4と同じように動いて出る(伸びる・ぽんと出る・浮かぶ)
     const mot = o.at === line && !o.dim && zkMotion(o);
     if (mot && im.animate) {
@@ -1887,7 +1964,8 @@ async function zkAudit() {
         if (!b) {
           const r0 = await ovRender(o, BW, BH, H), r = r0 && zkShrink(o, r0, BW, BH);
           if (!r) continue;
-          const [x, y] = zkPlace(o, r, BW, BH), t = tight(r.c);
+          // 動く= の物は、動いた先(長くいる所)で調べる
+          const P0 = o.move ? o.move : o.pos, [x, y] = zkPlace(o.move ? Object.assign({}, o, { pos: o.move }) : o, r, BW, BH), t = tight(r.c);
           if (!t) continue;
           const L = x - r.c.width / 2 / BW * 100, T = y - r.c.height / 2 / BH * 100;
           b = { o, r: [L + t[0] / BW * 100, T + t[1] / BH * 100, L + t[2] / BW * 100, T + t[3] / BH * 100] };
@@ -1896,7 +1974,7 @@ async function zkAudit() {
           if (r !== r0) b.shrunk = r.c.width / r0.c.width;
           // 自動で寄せられて、書いた位置からずれた物(上の絵と下の札の真ん中がずれる。ユーザーの指摘。2026年12月16日「イラストがずれてる所ある」)
           if (o.pos && !o.auto && !o.title && !["印", "写真", "幕"].includes(o.kind)) {
-            const rx = o.pos[0] + (0.5 - r.ax) * r.c.width / BW * 100, ry = o.pos[1] + (0.5 - r.ay) * r.c.height / BH * 100;
+            const rx = P0[0] + (0.5 - r.ax) * r.c.width / BW * 100, ry = P0[1] + (0.5 - r.ay) * r.c.height / BH * 100;
             if (Math.abs(x - rx) > 1 || Math.abs(y - ry) > 1) b.moved = [x - rx, y - ry];
           }
           cache.set(o, b);
@@ -2339,7 +2417,7 @@ async function placeIntoYmm4(pickedFile) {
   const zkImage = (path, x, y, zoom, p, lay, opacity = 100, fadeIn = true, fadeOut = true) => {
     const item = {
       $type: IMAGE_TYPE, FilePath: path,
-      X: animated(Math.round(x), shape), Y: zkVal(y, shape), Opacity: animated(opacity, shape), Zoom: zkVal(zoom, shape), Rotation: animated(0, shape),
+      X: zkVal(Array.isArray(x) ? x.map(Math.round) : Math.round(x), shape), Y: zkVal(Array.isArray(y) ? y.map(Math.round) : y, shape), Opacity: animated(opacity, shape), Zoom: zkVal(zoom, shape), Rotation: animated(0, shape),
       FadeIn: 0, FadeOut: 0, Blend: "Normal", IsInverted: false, IsAlwaysOnTop: false, VideoEffects: zkFade(fadeIn, fadeOut), Group: 0,
       Frame: p.start, Layer: lay, Length: p.length, PlaybackRate: 100, ContentOffset: "00:00:00", IsLocked: false, IsHidden: false,
     };
@@ -2366,7 +2444,7 @@ async function placeIntoYmm4(pickedFile) {
     const r0 = await ovRender(o, BW, BH, H), r = r0 && zkShrink(o, r0, BW, BH);
     if (!r) { if (o.img) zkMissing.push(o.img); continue; }
     const [px, py] = zkPlace(o, r, BW, BH);
-    const x = L.x - BW / 2 + BW * px / 100, y = L.y - BH / 2 + BH * py / 100;
+    let x = L.x - BW / 2 + BW * px / 100, y = L.y - BH / 2 + BH * py / 100;
     const blob = await new Promise(res => r.c.toBlob(res, "image/png"));
     zkCount++;
     const stem = `zukai_${String(zkCount).padStart(3, "0")}`;
@@ -2409,6 +2487,22 @@ async function placeIntoYmm4(pickedFile) {
         zkItems.push(zkImage(path, x, y, [mot.pop, 100], { start: first.start, length: introF }, lay, 100, true, false));
       }
       first.start += introF; first.length -= introF; first.fi = false;
+    }
+    // 動く=: 出たあと、動いた先まで「直線移動」で動く(歩く・走るの棒人間は、足を入れかえた2つの画像を交互に置く)
+    if (o.move && !p.dimFrom && first.length > 12) {
+      const [tx, ty] = zkPlace(Object.assign({}, o, { pos: o.move }), r, BW, BH);
+      const x2 = L.x - BW / 2 + BW * tx / 100, y2 = L.y - BH / 2 + BH * ty / 100;
+      const mF = Math.min(Math.round((o.moveSec || ZK_MOVE_SEC) * fps), first.length - 6);
+      const step = zkWalks(o) ? Math.max(2, Math.round(ZK_STEP_SEC * fps)) : mF;
+      let pathB = null;
+      if (zkWalks(o)) { const bb = await new Promise(res => zkStick(o, BH, 1).c.toBlob(res, "image/png")); pathB = await zkSave(`${stem}_b.png`, bb); }
+      for (let a = 0, k = 0; a < mF; a += step, k++) {
+        const b = Math.min(mF, a + step), f0 = a / mF, f1 = b / mF;
+        const xs = [x + (x2 - x) * f0, x + (x2 - x) * f1], ys = [Math.round(y + (y2 - y) * f0), Math.round(y + (y2 - y) * f1)];
+        zkItems.push(zkImage(k % 2 && pathB ? pathB : path, xs, ys, 100, { start: first.start + a, length: b - a }, lay, 100, a === 0 && first.fi, false));
+      }
+      first.start += mF; first.length -= mF; first.fi = false;
+      x = x2; y = y2;
     }
     // 揺れ: 出たあと、左右に小さく揺れる(1コマ3フレームずつ、少しずらした同じ画像を置く)
     if (o.shake && first.length > ZK_SHAKE.length * 3 + 6) {
