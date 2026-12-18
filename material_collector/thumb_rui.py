@@ -23,6 +23,7 @@
     顔の大きさ: 0.3              ← 画面の高さに対する割合
     フォント: ZenOldMincho       ← 書かなければ源ノ明朝の極太(Noto Serif JP 900)
     色の濃さ: 1.3 / 明るさ: 1.08 ← 背景の絵を色濃く・明るくする
+    数字の大きさ: 1.15           ← 半角の数字の大きさ(漢字に対する割合。書かなければ0.8。ユーザー「1と24も大きくして」2026年12月18日)
     霊夢: 驚き
     魔理沙: ふつう
 
@@ -89,7 +90,7 @@ def load_font(name: str = "") -> str:
 
 
 def text_layer(text: str, size: int, max_w: int, emph: str = "", emph_color: str = "赤",
-               font: str = "") -> Image.Image:
+               font: str = "", digit: float = 0.8) -> Image.Image:
     """明るい銀(ほぼ白)に太い黒ふち・黒い影の文字を、透明な画像で返す"""
     fp = load_font(font)
     # 半角の?!は形がくずれて見える(ユーザー「フォントの？がきもい」)ので全角にする
@@ -103,7 +104,7 @@ def text_layer(text: str, size: int, max_w: int, emph: str = "", emph_color: str
         x = 0
         for i, ch in enumerate(text):
             half = unicodedata.east_asian_width(ch) in ("Na", "H")
-            s = int(size * (0.72 if small_char(ch) else 0.8 if half else 1.0))
+            s = int(size * (0.72 if small_char(ch) else digit if ch.isdigit() else 0.8 if half else 1.0))
             f = ImageFont.truetype(fp, s)
             w = f.getlength(ch)
             if ch in "？！":
@@ -317,7 +318,7 @@ def render(plan: dict, base_dir: Path, parts: list | None = None) -> Image.Image
             a, b = free_span(cy - hh // 2, ftop - 1, boxes)
         if align == "右" and layout == "斜め":
             a = max(a, int(W * 0.12))
-        layer = text_layer(t, size, b - a, emph, ecol, font)
+        layer = text_layer(t, size, b - a, emph, ecol, font, float(plan.get("数字の大きさ", "0.8")))
         if k in bands.split("/"):
             layer = band(layer, band_col)
             if layer.width > b - a:
