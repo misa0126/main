@@ -352,7 +352,7 @@ def build_sheet(
             readings[str(u)] = reading
         data["readings"] = readings
     if any(seg.get("shapes") or any("ov" in img for img in seg["images"]) for seg in segments):
-        # 図解の文字の字体(M PLUS Rounded 1c Black)。使う文字だけを抜き出して入れる
+        # 図解の文字の字体(Noto Sans JP Black)。使う文字だけを抜き出して入れる
         data["zkFont"] = font_subset(overlay_text(table_text))
         # 人物の生涯解説ではない回なので、画像の枠を横79%に広げる(2026-12-09)
         data["wide"] = True
@@ -361,7 +361,7 @@ def build_sheet(
     return template.replace("__TITLE__", title).replace("/*__DATA__*/null", payload)
 
 
-ZUKAI_FONT = Path(__file__).with_name("zukai_assets") / "MPLUSRounded1c-Black.ttf"
+ZUKAI_FONT = Path(__file__).with_name("zukai_assets") / "NotoSansJP-Black.ttf"
 # 図解の文字に使う字体に、いつも入れておく文字(かな・英数字・記号)
 _BASE_CHARS = "".join(chr(c) for c in list(range(0x20, 0x7F)) + list(range(0x3041, 0x3097)) + list(range(0x30A1, 0x30FD)))
 _BASE_CHARS += "、。・ー〜！？（）「」『』【】％※→←↑↓…０１２３４５６７８９＋－×÷＝"
