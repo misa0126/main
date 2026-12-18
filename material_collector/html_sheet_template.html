@@ -1521,6 +1521,56 @@ async function ovRender0(o, BW, BH, H) {
     }
     return { c, ax: 0.5, ay: 0.5 };
   }
+  // 時計: 自分で描く時計の文字盤(目盛り=12・10・24 で数字の数、時刻=8:00 で針)。
+  // ユーザーの希望(2026年12月18日「るーいだと図を作ったり動かしたりしてて見やすいけどこれ基本フォントばっかじゃない？」)
+  if (o.kind === "時計") {
+    const d = BH * ({ "特大": 0.5, "大": 0.38, "中": 0.28, "小": 0.19, "極小": 0.13 }[o.size] || 0.28), pad = d * 0.1;
+    const c = zkCanvas(d + pad * 2, d + pad * 2), ctx = c.getContext("2d"), cx = c.width / 2, cy = c.height / 2, R = d / 2;
+    // 目盛り=10 はフランス革命の10進法の時計: 1日で針が1周し、てっぺんが5(正午)、いちばん下が10(真夜中)
+    const N = o.ticks || 12, INK = "#1E2230", TAU = Math.PI * 2, OFF = N === 10 ? Math.PI : 0;
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.6)"; ctx.shadowBlur = pad * 0.9; ctx.shadowOffsetY = pad * 0.15;
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill(); ctx.restore();
+    ctx.fillStyle = zkColor(o.tint || o.color, "白"); ctx.beginPath(); ctx.arc(cx, cy, R * 0.97, 0, TAU); ctx.fill();
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(cx, cy, R * 0.9, 0, TAU); ctx.fill();
+    ctx.fillStyle = "#FFFBF0"; ctx.beginPath(); ctx.arc(cx, cy, R * 0.87, 0, TAU); ctx.fill();
+    const small = N <= 12 ? N * 5 : N;
+    for (let i = 0; i < small; i++) {
+      const a = i / small * TAU - Math.PI / 2, big = (i * N) % small === 0;
+      const r1 = R * 0.84, r0 = big ? R * 0.74 : R * 0.79;
+      ctx.strokeStyle = INK; ctx.lineWidth = big ? R * 0.035 : R * 0.014; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(cx + r0 * Math.cos(a), cy + r0 * Math.sin(a)); ctx.lineTo(cx + r1 * Math.cos(a), cy + r1 * Math.sin(a)); ctx.stroke();
+    }
+    const fs = R * (N > 12 ? 0.13 : 0.2);
+    ctx.fillStyle = INK; ctx.font = `900 ${fs}px ${zkFamily()}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (let i = 1; i <= N; i++) {
+      const a = i / N * TAU - Math.PI / 2 + OFF, rr = R * (N > 12 ? 0.63 : 0.6);
+      ctx.fillText(String(i), cx + rr * Math.cos(a), cy + rr * Math.sin(a) + fs * 0.04);
+    }
+    if (o.time) {
+      const per = N === 10 ? 100 : 60, [h, m] = o.time;
+      const hand = (f, len, w, off) => { const a = f * TAU - Math.PI / 2 + off; ctx.strokeStyle = INK; ctx.lineWidth = w; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(cx - len * 0.15 * Math.cos(a), cy - len * 0.15 * Math.sin(a)); ctx.lineTo(cx + len * Math.cos(a), cy + len * Math.sin(a)); ctx.stroke(); };
+      hand(((h % N) + m / per) / N, R * 0.48, R * 0.08, OFF);
+      hand(m / per, R * 0.72, R * 0.05, 0);
+    }
+    ctx.fillStyle = "#E8303A"; ctx.beginPath(); ctx.arc(cx, cy, R * 0.06, 0, TAU); ctx.fill();
+    return { c, ax: 0.5, ay: 0.5 };
+  }
+  // 玉: 光る玉(太陽・月・星・惑星。るーいの「白色矮星」「中性子星」のような光る丸い天体)
+  if (o.kind === "玉") {
+    const d = BH * ({ "特大": 0.3, "大": 0.2, "中": 0.14, "小": 0.1, "極小": 0.07 }[o.size] || 0.14), R = d / 2, pad = R * 0.9;
+    const c = zkCanvas(d + pad * 2, d + pad * 2), ctx = c.getContext("2d"), cx = c.width / 2, cy = c.height / 2;
+    const col = zkColor(o.tint || o.color, "クリーム"), n = parseInt(col.slice(1), 16), rgb = [n >> 16 & 255, n >> 8 & 255, n & 255];
+    const mix = (f, t) => "rgb(" + rgb.map(v => Math.round(v + (t - v) * f)).join(",") + ")";
+    const g0 = ctx.createRadialGradient(cx, cy, R * 0.8, cx, cy, R + pad);
+    g0.addColorStop(0, `rgba(${rgb.join(",")},0.75)`); g0.addColorStop(0.45, `rgba(${rgb.join(",")},0.22)`); g0.addColorStop(1, `rgba(${rgb.join(",")},0)`);
+    ctx.fillStyle = g0; ctx.beginPath(); ctx.arc(cx, cy, R + pad, 0, Math.PI * 2); ctx.fill();
+    const g = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.05, cx, cy, R);
+    g.addColorStop(0, mix(0.75, 255)); g.addColorStop(0.45, col); g.addColorStop(1, mix(0.35, 40));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.7)"; ctx.beginPath(); ctx.ellipse(cx - R * 0.38, cy - R * 0.42, R * 0.2, R * 0.12, -0.6, 0, Math.PI * 2); ctx.fill();
+    return { c, ax: 0.5, ay: 0.5 };
+  }
   if (o.kind === "枠" || o.kind === "丸") {
     const round = o.kind === "丸";
     const d = BH * ({ "特大": 0.5, "大": 0.36, "中": 0.26, "小": 0.17, "極小": 0.11 }[o.size] || 0.26);
@@ -1782,7 +1832,11 @@ async function drawPreview(wrap) {
     const mot = o.at === line && !o.dim && zkMotion(o);
     if (mot && im.animate) {
       const T = "translate(-50%, -50%)";
-      if (mot.wipe) {
+      if (mot.sweep) {
+        // 円グラフ: 上から時計回りに広がる(数コマの画像を順に差しかえる)
+        const N = mot.frames || 10, frames = []; for (let j = 1; j <= N; j++) frames.push(zkSweep(r.c, j / N).toDataURL());
+        im.src = frames[0]; let j = 0; const t = setInterval(() => { j++; if (j >= N) { clearInterval(t); im.src = r.c.toDataURL(); } else im.src = frames[j]; }, (mot.sec || 0.8) * 1000 / N);
+      } else if (mot.wipe) {
         const [ux, uy] = mot.wipe, hz = Math.abs(ux) >= Math.abs(uy);
         const from = hz ? (ux > 0 ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)") : (uy > 0 ? "inset(0 0 100% 0)" : "inset(100% 0 0 0)");
         im.animate([{ clipPath: from }, { clipPath: "inset(0 0 0 0)" }], { duration: (mot.sec || 0.4) * 1000, easing: "linear" });
@@ -1932,21 +1986,26 @@ function charMap(script, voice, windowSize = 400, key = 6) {
 }
 // 図解の動き: 矢印・棒・線は伸びる(wipe=伸びる向き)、文字・吹き出し・絵・丸などは小さい所から出る(pop=始めの大きさ%)
 function zkMotion(o) {
-  // るーい風: どれもその場で0.3秒のフェードで出る(大きくなる・伸びる動きはない)。グラフの線だけ、左から右へ描いていく(2026年12月18日)
+  // るーい風: ふつうはその場で0.3秒のフェード。グラフの線は左から右へ描いていく(2026年12月18日)。
+  // まっすぐの矢印・線・棒は根元から伸び、円グラフは上から時計回りに広がる
+  // (ユーザーの希望。2026年12月18日「るーいだと図を作ったり動かしたりしてて見やすい」「そういういい所も真似したい」)
   if (o.kind === "グラフ") return { wipe: [1, 0], sec: 1.2, frames: 12 };
-  return null;
-  if (o.auto || o.kind === "写真" || o.kind === "注" || o.kind === "幕" || o.inherit) return null;
-  if (o.kind === "矢印") {
-    if (o.dir === "↷" || o.dir === "↶" || o.dir === "↔") return { pop: 60 };
+  if (o.auto || o.inherit || o.shock) return null;
+  if (o.kind === "矢印" && !["↷", "↶", "↔"].includes(o.dir)) {
     const a = ((ZK_DIR[o.dir] || 0) + (o.rot || 0)) * Math.PI / 180;
-    return { wipe: [Math.cos(a), Math.sin(a)] };
+    return { wipe: [Math.cos(a), Math.sin(a)], sec: 0.4, frames: 6 };
   }
-  if (o.kind === "棒") return { wipe: [1, 0] };
-  if (o.kind === "線") return { wipe: o.vertical ? [0, 1] : [1, 0] };
-  // 絵は出たあと動かさない(ユーザーの希望。2026年12月15日「イラストも動いてる 止めて」。前はゆっくり上へ浮かんでいた)
-  if (o.kind === "絵") return o.faint ? { pop: 85 } : { pop: 40 };
-  if (o.kind === "文字" && o.size === "特大") return { pop: 60 };
-  return { pop: 75 };
+  if (o.kind === "線") return { wipe: o.vertical ? [0, 1] : [1, 0], sec: 0.5, frames: 6 };
+  if (o.kind === "棒") return { wipe: [1, 0], sec: 0.5, frames: 6 };
+  if (o.kind === "円グラフ") return { sweep: true, sec: 0.8, frames: 10 };
+  return null;
+}
+// 円グラフの画像の、上(12時)から時計回りに f(0〜1)の所までだけを残す(広がっていく円グラフの途中のコマ)
+function zkSweep(src, f) {
+  const c = zkCanvas(src.width, src.height), ctx = c.getContext("2d"), cx = c.width / 2, cy = c.height / 2;
+  ctx.fillStyle = "#000"; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, Math.hypot(cx, cy) + 2, -Math.PI / 2, -Math.PI / 2 + f * Math.PI * 2); ctx.closePath(); ctx.fill();
+  ctx.globalCompositeOperation = "source-in"; ctx.drawImage(src, 0, 0);
+  return c;
 }
 // 図解の画像の、向き(ux,uy)の根元から f(0〜1)の所までだけを残す(伸びる矢印の途中のコマ)
 function zkWipe(src, ux, uy, f) {
@@ -2337,12 +2396,12 @@ async function placeIntoYmm4(pickedFile) {
     // 絵は出たあと、ゆっくり浮かぶ。どれもYMM4の「直線移動」と静止画だけで作るので、YMM4で開けばそのまま動く
     const mot = zkMotion(o), first = parts[0], introF = Math.min(Math.round((mot && mot.sec || 0.4) * fps), Math.floor(first.length / 2));
     if (mot && introF >= 4) {
-      if (mot.wipe) {
+      if (mot.sweep || mot.wipe) {
         const N = mot.frames || 5;
         for (let j = 0; j < N; j++) {
           const a = first.start + Math.round(introF * j / N), b = first.start + Math.round(introF * (j + 1) / N);
           if (b <= a) continue;
-          const wb = await new Promise(res => zkWipe(r.c, mot.wipe[0], mot.wipe[1], (j + 1) / (N + 1)).toBlob(res, "image/png"));
+          const wb = await new Promise(res => (mot.sweep ? zkSweep(r.c, (j + 1) / (N + 1)) : zkWipe(r.c, mot.wipe[0], mot.wipe[1], (j + 1) / (N + 1))).toBlob(res, "image/png"));
           const wp = await zkSave(`${stem}_${j + 1}.png`, wb);
           zkItems.push(zkImage(wp, x, y, 100, { start: a, length: b - a }, lay, 100, false, false));
         }
