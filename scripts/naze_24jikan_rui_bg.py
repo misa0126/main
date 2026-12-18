@@ -17,6 +17,11 @@ P = {
  "t_planets": "seven bright planets the sun and the moon lined up in the evening sky above an ancient roman city with temples and columns, astrologers on a rooftop",
  # 案5: フランス革命の群衆と10時間の時計
  "t_revolution": "french revolution crowd with tricolor flags in a paris square in 1793 gathered under a big clock tower, smoke and evening sky",
+ # 2026年12月18日「なぜ1日は24時間なのか？」: 主役を1点だけ光らせた版(重厚な油絵はそのまま)
+ # 光る時計: 24時間の文字盤の時計が1つだけ金色に光る
+ "g_clock": "single glowing golden 24-hour clock face as the focal point, bright radiant golden light from the clock, floating over ancient egyptian pyramids in a dark night desert, dark heavy oil painting background",
+ # 光る日時計: 古代エジプトの日時計が1つだけ光る
+ "g_sundial": "single glowing golden ancient egyptian sundial as the focal point, bright radiant light, half sun half moon sky behind it, dark heavy oil painting background, deep shadows",
 }
 for k in sys.argv[2:]:
     for s in range(3):
