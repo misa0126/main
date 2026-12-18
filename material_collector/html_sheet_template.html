@@ -107,7 +107,7 @@ body.editing .seg { border-color: var(--accent); }
 .zk > .zkempty { position: absolute; inset: 0; display: grid; place-items: center; color: #ddd; font-size: 12px; }
 .zk > .zkel { position: absolute; transform: translate(-50%, -50%); max-width: none; }
 .zk { overflow: hidden; }
-.zk > .zkcap { position: absolute; transform: translate(-50%, -100%); color: #fff; font-weight: 900; font-size: 2.7cqw; white-space: nowrap; -webkit-text-stroke: .35cqw #000; paint-order: stroke fill; }
+.zk > .zkcap { position: absolute; transform: translate(-50%, -100%); color: #fff; font-family: "ZKFont", "M PLUS Rounded 1c", "Yu Gothic UI", sans-serif; font-weight: 900; font-size: 2.6cqw; white-space: nowrap; -webkit-text-stroke: .42cqw #1A1A1E; paint-order: stroke fill; text-shadow: 0 .1cqw .55cqw rgba(0,0,0,.75); }
 .zk > .zkbase.mv { animation: 6s linear infinite alternate; }
 .zk > .zkbase.mv0 { animation-name: zkL; } .zk > .zkbase.mv1 { animation-name: zkR; } .zk > .zkbase.mv2 { animation-name: zkU; }
 .zk > .zkbase.mv3 { animation-name: zkD; } .zk > .zkbase.mv4 { animation-name: zkIn; } .zk > .zkbase.mv5 { animation-name: zkOut; }
@@ -2109,7 +2109,7 @@ async function placeIntoYmm4(pickedFile) {
   const W = video.Width || 1920, H = video.Height || 1080;
   const shape = (voices.find(v => v.X && v.X.Values) || {}).X || ((project.Timelines || voices.some(v => v.X && v.X.Values)) ? { Span: 0, AnimationType: "なし" } : null);
   const labels = timeline.LayerSettings && Array.isArray(timeline.LayerSettings.Items) ? timeline.LayerSettings.Items : [];
-  const kept = items.filter(i => !((i.$type === IMAGE_TYPE && i.Remark === REMARK) || (i.$type === TEXT_TYPE && i.Remark === CAPTION_REMARK) || ((i.$type === IMAGE_TYPE || i.$type === TEXT_TYPE) && i.Remark === ZK_REMARK)));
+  const kept = items.filter(i => !((i.$type === IMAGE_TYPE && i.Remark === REMARK) || ((i.$type === TEXT_TYPE || i.$type === IMAGE_TYPE) && i.Remark === CAPTION_REMARK) || ((i.$type === IMAGE_TYPE || i.$type === TEXT_TYPE) && i.Remark === ZK_REMARK)));
   const layer = Math.max(timeline.MaxLayer || 0, ...kept.map(i => i.Layer || 0), ...labels.filter(l => l.Label !== "画像" && l.Label !== "名前" && l.Label !== "図解").map(l => l.Layer || 0)) + 1;
   const L = readLayout();
   const added = [], captions = [], missing = [];
@@ -2203,6 +2203,27 @@ async function placeIntoYmm4(pickedFile) {
         Frame: p.start, Layer: layer + 1, Length: p.length, PlaybackRate: 100, ContentOffset: "00:00:00", IsLocked: false, IsHidden: false,
       };
       if (shape) Object.assign(text, { Z: animated(0, shape), IsClippingWithObjectAbove: false, IsZOrderEnabled: false, KeyFrames: { Frames: [], Count: 0 }, Remark: CAPTION_REMARK });
+      // 図解の回(るーい風)は、名前も図解の文字と同じ丸ゴシックの白い文字・細い黒いふち・うすい影の画像にする
+      // (ユーザーの希望。2026年12月18日「名前のフォントもるーいに合わせて」。字体がユーザーのPCに無くても同じ見た目になる)
+      if (WIDE && shape) {
+        await zkFontReady;
+        const tb = zkTextBlock(caption, size, "#FFFFFF", "#FFFFFF", "center"), pad = Math.ceil(size * 0.4);
+        const cv = zkCanvas(tb.w + pad * 2, tb.h + pad * 2);
+        tb.draw(cv.getContext("2d"), pad, pad, true);
+        const blob = await new Promise(res => cv.toBlob(res, "image/png"));
+        const nm = `name_${String(captions.length + 1).padStart(3, "0")}.png`;
+        if (sub) await writeFile(sub, nm, blob);
+        else zipFiles.push({ name: `${subName}/${nm}`, data: new Uint8Array(await blob.arrayBuffer()) });
+        const img = {
+          $type: IMAGE_TYPE, FilePath: `${folderPath}\\${subName}\\${nm}`,
+          X: animated(capX, shape), Y: animated(Math.round(capY - tb.h / 2), shape), Opacity: animated(100, shape), Zoom: animated(100, shape), Rotation: animated(0, shape),
+          FadeIn: 0, FadeOut: 0, Blend: "Normal", IsInverted: false, IsAlwaysOnTop: false, VideoEffects: fade(), Group: 0,
+          Frame: p.start, Layer: layer + 1, Length: p.length, PlaybackRate: 100, ContentOffset: "00:00:00", IsLocked: false, IsHidden: false,
+          Z: animated(0, shape), IsClippingWithObjectAbove: false, IsZOrderEnabled: false, KeyFrames: { Frames: [], Count: 0 }, Remark: CAPTION_REMARK,
+        };
+        captions.push(img);
+        continue;
+      }
       captions.push(text);
     }
   }
