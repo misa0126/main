@@ -33,8 +33,10 @@
   文字の中の［〜］… 大きさはそのままで強調の色(【〜】は大きく強調の色)
   開く=行 … (使わない。2026年12月16日「？？？の演出いらない」) 伏せずに、その行から出す
   衝撃 … 文字をまん中に特大で1つだけ出し、後ろに暗い幕を敷く(次の「~行」で元の画面に戻る)。揺れ … 出たときに揺れる
-  印「ナゾ ①/3」… 進み具合の印(左上に小さく。次の「印」か「消す 印」まで、区切りをまたいで出続ける)
-  写真のカード(写真1枚の区切り・「写真 左」)は、ゆっくり3%寄っていく
+  印「第1章 〜」… 章の始まり。そのセリフのあいだだけ、古い紙のカードの真ん中に章のタイトルを出す(るーい風。2026年12月18日)
+  暗く … 画面全体を暗くし、その上に次の図解を出す(るーいの寄り道)。戻す … 暗くした幕と、そのあとの図解を消して元に戻る
+  グラフ … 値=0,70,0,70 の線を、左から右へ描いていく。幅=・高さ= は画面の%、軸 で左と下に白い軸
+  写真のカード(写真1枚の区切り・「写真 左」)は動かさない
   題 … その画面の見出し(文字「〜」 題。上の真ん中・1行)。「消す」「薄く」では消えず、次の「題」で入れかわる
   幅=・高さ= … 箱=札・箱=白札 の文字の箱の大きさ(画面の%。横に並べる箱をそろえる)。同じ縦の位置に並べた同じ大きさ・同じ箱の
           文字(吹き出し)は、何も書かなくても箱の大きさがいちばん大きいものにそろう
@@ -44,7 +46,9 @@
   矢印 太 … 短く太い矢印(書かなければ黒)。 絵 半透明 … 文字の後ろにうすく置く大きなシルエット
   泡=色 … 文字・絵を丸い吹き出しに入れる(「?」をピンクの丸に)
   写真1枚だけの区切りは、何も書かなくても、ぼかした同じ写真の上にカードで真ん中に出る(画面の上ギリギリから字幕の帯の上まで(縦68%・横58%まで)。名前はカードの下の端に重ねる。字幕の帯と霊夢・魔理沙の場所にかかる図解は、自動で内側・上へ寄せる。後ろのぼかした写真は左右・上下・寄る・引くのどれかで動く)
-  図解は動いて出る: 矢印・棒・線は根元から伸び、文字・吹き出し・丸などはぽんと出て、絵は出たあとゆっくり浮かぶ(YMM4に並べるとき自動で付く)
+  見た目はるーい風(2026年12月18日。docs/rui_style_study.md): 白い文字に細い黒いふち(板・色の丸は敷かない。箱= 丸= は描かない)、
+  大事な1語だけ［］【】で色(大きさは同じ)、絵は小さく(黒いシルエットは白にして細い黒いふち)、矢印は白い細い線。
+  どの図解も0.3秒のフェードで出て消える。グラフの線だけ1.2秒かけて左から描く(YMM4に並べるとき自動で付く)
 位置(どれか1つ。書かなければ中央): 左上 上 右上 左 中央 右 左下 下 右下、または 位置=横%,縦%(画面全体 1920×1080 の左上が0,0。
   下の25%は字幕、左右の下のすみ(横16%まで・縦55%より下)は霊夢・魔理沙なので、縦は55%くらいまでに置く)
 大きさ: 特大 大 中 小(書かなければ中)
@@ -95,7 +99,10 @@ BADGE_POS = (98.6, 3.0)  # 画面の右上(下地の枠からはみ出してよ�
 ARROWS = "→←↑↓↔↗↘↙↖↷↶"
 # 文字を書く種類(「」の中が文字)。絵・矢印・枠・丸・線・消す は「」なし(矢印は「」でラベルを付けられる)
 TEXT_KINDS = ("見出し", "吹き出し", "文字", "注", "引き出し", "印")
-KINDS = TEXT_KINDS + ("絵", "写真", "矢印", "枠", "丸", "線", "棒", "円グラフ", "消す", "薄く")
+# 暗く … 画面全体を暗くし(黒い幕)、その上に次の図解を出す(るーいの「寄り道」の話。表の中の1つをくわしく話すとき)
+# 戻す … 「暗く」の幕と、そのあとに出した図解を消して、元の画面に戻す
+# グラフ … 値=10,30,80,40 の線を、左から右へ描いていく(るーいのグラフ。幅=・高さ= は画面の%、軸 で左と下に白い軸)
+KINDS = TEXT_KINDS + ("絵", "写真", "矢印", "枠", "丸", "線", "棒", "円グラフ", "グラフ", "消す", "薄く", "暗く", "戻す")
 BACKGROUND_PREFIX = "図解の背景"
 UNDERLAY_PREFIX = "下地"
 
@@ -134,6 +141,8 @@ def _option(token: str, spec: dict) -> bool:
         spec["faint"] = True
     elif token == "太":
         spec["fat"] = True
+    elif token == "軸":
+        spec["axis"] = True
     elif token == "題":
         spec["title"] = True
     elif token == "衝撃":
@@ -151,8 +160,8 @@ def _option(token: str, spec: dict) -> bool:
         spec[{"箱": "box", "光": "glow", "色": "tint", "強調": "emph", "丸": "disc", "泡": "bubble"}[m.group(1)]] = _color(m.group(2))
     elif m := re.fullmatch(r"先[=＝](\d+(?:\.\d+)?)[,，、](\d+(?:\.\d+)?)", token):
         spec["to"] = [float(m.group(1)), float(m.group(2))]
-    elif m := re.fullmatch(r"割合[=＝]([\d.,，、]+)", token):
-        spec["values"] = [float(v) for v in re.split(r"[,，、]", m.group(1)) if v]
+    elif m := re.fullmatch(r"(割合|値)[=＝](-?[\d.,，、-]+)", token):
+        spec["values"] = [float(v) for v in re.split(r"[,，、]", m.group(2)) if v]
     elif m := re.fullmatch(r"色分け[=＝](\S+)", token):
         spec["colors"] = [_color(c) for c in re.split(r"[,，、]", m.group(1)) if c]
     elif m := re.fullmatch(r"しっぽ[=＝](上|下|左|右|なし)", token):
@@ -229,6 +238,8 @@ def parse_overlay(at: int, body: str) -> dict:
         raise ValueError(f"「~{at}: {kind}」の「{' '.join(tokens)}」が分かりません(位置・大きさ・色などを書く): {raw!r}")
     if kind == "引き出し" and "to" not in spec:
         raise ValueError(f"「~{at}: 引き出し」は 先=横%,縦% (線の先の点の位置)を書いてください: {raw!r}")
+    if kind == "グラフ" and len(spec.get("values") or []) < 2:
+        raise ValueError(f"「~{at}: グラフ」は 値=0,30,80,20 のように2つ以上書いてください: {raw!r}")
     if kind == "円グラフ" and not spec.get("values"):
         raise ValueError(f"「~{at}: 円グラフ」は 割合=30,70 のように書いてください: {raw!r}")
     if kind in TEXT_KINDS:
@@ -237,6 +248,8 @@ def parse_overlay(at: int, body: str) -> dict:
         src = f"矢印 {spec['mark']}{spec['dir']} " + (f"「{spec['label']}」 " if spec.get("label") else "") + spec["opts"]
     elif kind in ("消す", "薄く"):
         src = " ".join([kind] + spec["targets"] + [f"「{t}」" for t in spec.get("match", [])])
+    elif kind in ("暗く", "戻す"):
+        src = kind
     else:
         src = f"{kind} {spec['opts']}"
     spec["src"] = src.strip().replace("\n", "\\n")
@@ -247,7 +260,6 @@ def parse_overlay(at: int, body: str) -> dict:
             spec["pos"] = list(SHOCK_POS)
         if spec["size"] == "中":
             spec["size"] = "特大"
-        spec["shake"] = True
     if spec.get("reveal") is not None:
         if kind not in ("文字", "吹き出し"):
             raise ValueError(f"「開く=」は 文字・吹き出し に書いてください: {raw!r}")
@@ -286,7 +298,7 @@ def make_background(kind: str):
     vignette = 1 - 0.55 * (((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2) ** 1.4
     vignette = np.clip(vignette, 0, 1)[..., None]
     if kind in ("古紙", "羊皮紙", "紙"):
-        base = np.array([196, 178, 140], dtype="float32")
+        base = np.array([122, 106, 78], dtype="float32")  # るーいの章の始まりの、くすんだ茶色の紙(2026年12月18日)
         n = 0.55 * noise(40, 6) + 0.3 * noise(8, 1.5) + 0.15 * rng.random((h, w)).astype("float32")
         img = base * (0.82 + 0.3 * n[..., None])
         img = img * (0.62 + 0.38 * vignette)
@@ -318,30 +330,29 @@ def make_background(kind: str):
 
 
 def mute_photo(img):
-    """図解の下に敷く写真(「下地 〇〇」)を、図解の文字が読みやすいように薄める。
-    ユーザーの希望(2026年12月12日、参考の動画のスクショを見せて「真似して」。そのあと「参考のほうが彩豊かに見える」「あなたがつくった方は彩が全部一緒に見える」):
-    灰色にしない。写真の色(青い空・茶色の土・木の緑)はほぼそのまま残し、コントラストを下げて少しぼかし、明るさだけそろえる。
-    参考の動画の下地は、画面ごとに青っぽい・茶色っぽい・暗い灰色、と色がちがう(灰色の霞をかけると、どの画面も同じ灰色になった)。
-    画像の枠(横:縦 = 1920:1080)いっぱいになるように、まん中で切り取る。"""
+    """図解の下に敷く写真(「下地 〇〇」)を、るーいのゆっくり科学のように暗くして少しぼかす。
+    ユーザーの希望(2026年12月18日、るーいの5本を見て「背景は画面の作りを適用する(大きさは今の枠のまま)」「全部るーい風にして」)。
+    るーいの背景は、章の話に合う写真の色を残したまま、明るさを255のうち40〜70くらいまで落とし、少しぼかしたもの(白い文字が
+    どこに置いても読める)。ざらつき・コントラストを下げる加工はしない。画像は 1920×1080 にまん中で切り取る
+    (画像リストが下地の枠 1498×775 に切り取って置く)。"""
     import numpy as np
     from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
     w, h = BG_SIZE
     img = ImageOps.fit(img.convert("RGB"), (w, h), Image.LANCZOS)
-    img = ImageEnhance.Color(img).enhance(0.85)
     sat = np.asarray(img.convert("HSV"), dtype="float32")[..., 1].mean() / 255
-    if sat > 0.3:  # 青い海などの色の強すぎる写真は、参考の動画の下地くらい(彩度0.3まで)に落とす
-        img = ImageEnhance.Color(img).enhance(0.3 / sat)
-    img = img.filter(ImageFilter.GaussianBlur(1.6))
+    if sat > 0.55:  # 色の強すぎる写真だけ少し落とす(るーいの背景は色が残っている)
+        img = ImageEnhance.Color(img).enhance(0.55 / sat)
+    img = img.filter(ImageFilter.GaussianBlur(4))
     arr = np.asarray(img, dtype="float32")
-    mean = arr.mean()
-    arr = mean + (arr - mean) * 0.7          # コントラストを下げる(色はそのまま)
-    arr = arr * float(np.clip(120.0 / max(arr.mean(), 1), 0.7, 1.25))  # 明るさをそろえる(明るすぎ・暗すぎだけ直す)
-    rng = np.random.default_rng(3)
-    arr += rng.normal(0, 3, (h, w, 1)).astype("float32")
+    lum = arr @ np.array([0.299, 0.587, 0.114], dtype="float32")
+    arr = arr * float(np.clip(55.0 / max(float(lum.mean()), 1), 0.25, 1.0))  # 平均の明るさを55くらいに(暗い写真はそのまま)
+    hi = float(np.percentile(lum, 98)) * float(np.clip(55.0 / max(float(lum.mean()), 1), 0.25, 1.0))
+    if hi > 150:  # 明るい空・光の所だけ残っていると白い文字が読めないので、明るい所を抑える
+        arr = np.where(arr > 110, 110 + (arr - 110) * 0.35, arr)
     yy, xx = np.mgrid[0:h, 0:w]
-    vignette = np.clip(1 - 0.3 * (((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2), 0, 1)[..., None]
-    arr = arr * (0.85 + 0.15 * vignette)
+    vignette = np.clip(1 - 0.35 * (((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2), 0, 1)[..., None]
+    arr = arr * (0.75 + 0.25 * vignette)
     return Image.fromarray(np.clip(arr, 0, 255).astype("uint8"), "RGB")
 
 
@@ -367,7 +378,7 @@ def cmd_backgrounds(table: Path, work: Path) -> int:
 
 # ---------- 絵(アイコン)を背景の上で見えるようにする ----------
 
-PIC_SIZE = {"特大": (0.6, 0.42), "大": (0.44, 0.32), "中": (0.32, 0.24), "小": (0.2, 0.15), "極小": (0.14, 0.085)}  # 画像リストの ZK_PIC と同じ(高さ・横幅)
+PIC_SIZE = {"特大": (0.34, 0.26), "大": (0.22, 0.17), "中": (0.15, 0.12), "小": (0.11, 0.09), "極小": (0.08, 0.065)}  # 画像リストの ZK_PIC と同じ(高さ・横幅)
 
 
 def _luma(rgb):

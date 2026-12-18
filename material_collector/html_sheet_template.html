@@ -947,15 +947,19 @@ function alignVoices(items, voices, fps) {
 // デルタのゆっくり科学に寄せて作り直し): 灰色に薄めた写真の上に、見出しの帯・丸ゴシックの太い文字(影付き、大事な言葉は大きく黄色)・
 // 吹き出し・注・ラベル付きの矢印・光るアイコンを、セリフに合わせて1つずつ出す。
 // どれも画像(PNG)にして、YMM4には別々のアイテムとして置く(あとでYMM4で動かせる)
-const ZK_COLORS = { "白": "FFFFFF", "黄": "FAF65A", "赤": "E8303A", "青": "4294F5", "水色": "5CF2F0", "ピンク": "F7C3EE",
-  "緑": "6EF56E", "オレンジ": "FFB347", "紫": "D116B1", "黒": "1A1A1A", "紺": "1F2E5C", "灰": "9A9A9A", "黄緑": "C8E62A", "薄赤": "FF6B6B",
-  "薄ピンク": "FFE3F1", "クリーム": "FFF8C4", "朱": "D9502F" };
-const ZK_PIE = ["#D9502F", "#C8E62A", "#4294F5", "#FAD23C", "#D116B1", "#6EF56E"];  // 参考の動画の円グラフの朱と黄緑
+// 色は、るーいのゆっくり科学の5本から測ったパステル(白を半分まぜた色。2026年12月18日「全部るーい風にして」)。
+// 赤=痛み・悪い・減る・ダメ、水色=快感・良い・増える、黄=まとめ・名前・グラフの線、と意味をそろえて使う
+const ZK_COLORS = { "白": "FFFFFF", "黄": "FFFF80", "赤": "FF7072", "青": "80AAFF", "水色": "80FFFF", "ピンク": "FF9EE0",
+  "緑": "80FF80", "オレンジ": "FFC080", "紫": "C99BFF", "黒": "1A1A1A", "紺": "1F2E5C", "灰": "9A9A9A", "黄緑": "C8FF80", "薄赤": "FF8082",
+  "薄ピンク": "FFE3F1", "クリーム": "FFF8C4", "朱": "FF9070" };
+const ZK_PIE = ["#FF8082", "#80FFFF", "#FFFF80", "#80FF80", "#C99BFF", "#FFC080"];
 const ZK_POS_NAMES = { "22,18": "左上", "50,14": "上", "78,18": "右上", "26,42": "左", "50,42": "中央", "74,42": "右", "26,64": "左下", "50,64": "下", "74,64": "右下", "50,0": "上の帯", "82,67": "右下のすみ" };
 const ZK_SCALE = { "特大": 1.55, "大": 1.25, "中": 1, "小": 0.72, "極小": 0.56 };
-const ZK_PIC = { "特大": [0.6, 0.42], "大": [0.44, 0.32], "中": [0.32, 0.24], "小": [0.2, 0.15], "極小": [0.14, 0.085] };   // 絵: 画面の高さ・横幅に対する最大
+// 絵: 画面の高さ・横幅に対する最大。るーいの絵は1つで画面の高さの10〜15%(言葉とセットで小さく置く。2026年12月18日)
+const ZK_PIC = { "特大": [0.34, 0.26], "大": [0.22, 0.17], "中": [0.15, 0.12], "小": [0.11, 0.09], "極小": [0.08, 0.065] };
 const ZK_BADGE_STYLE = DATA.badgeStyle || "A";  // 章の印の形(A ラベル・B 帯・C 番号の丸。ユーザーが A を選んだ。2026年12月15日)
-const ZK_TEXT_PX = { "文字": 84, "見出し": 58, "吹き出し": 64, "注": 40, "印": 56 };                         // 1080pの画面での「中」の大きさ(参考の動画の文字の大きさ)
+// 1080pの画面での「中」の大きさ。るーいの文字は画面の高さの約5%(2026年12月18日。前は84=約8%)。印は章の始まりのカードの文字
+const ZK_TEXT_PX = { "文字": 56, "見出し": 62, "吹き出し": 50, "注": 34, "印": 84 };
 const ZK_DIR = { "→": 0, "↘": 45, "↓": 90, "↙": 135, "←": 180, "↖": 225, "↑": 270, "↗": 315, "↔": 0 };
 const ZK_REMARK = "図解自動配置";
 // 揺れ(画面の横の%ずつ、1コマ約3フレーム)と、写真のカードが寄っていく大きさ(%)
@@ -999,6 +1003,8 @@ function segOverlays(seg) {
 // 伏せて開く・衝撃カット・動き・進み具合の印 を選んだ)
 const zkMask = t => { const m = t.replace(/【[^】]*】/g, "【？？？】").replace(/［[^］]*］/g, "［？？？］"); return m === t ? "？？？" : m; };
 function zkBadgeBefore(seg) {
+  // るーい風: 章は右上の印で出し続けず、章の始まりに古い紙のカードを1セリフだけ出す(2026年12月18日「全部るーい風にして」)
+  return null;
   // 前の区切りから続いている進み具合の印(「印」は次の「印」か「消す 印」まで、区切りをまたいで出続ける)
   let cur = null;
   for (const s of layout) {
@@ -1029,9 +1035,37 @@ function zkExpand(seg, list) {
       out.push(Object.assign({}, o, { ord: 901, until }));
       continue;
     }
+    if (o.kind === "印") {
+      // 章の始まり: 古い紙のカード(下地の枠いっぱい)の真ん中に、白い文字で章のタイトルを1行。そのセリフのあいだだけ出す
+      // (るーいの「食の時間」「ブラックホールが時間と空間を入れ替える理由」。2026年12月18日)
+      const until = o.at + 1;
+      const m = o.text.match(/^\s*(第\s*[0-9０-９一二三四五六七八九十]+\s*章)\s*([\s\S]*)$/);
+      const text = m && m[2].trim() ? `［${m[1].replace(/\s+/g, "")}］\n${m[2].trim()}` : o.text;
+      out.push({ kind: "幕", at: o.at, ord: 950, until, pos: [50, ZK_PANEL.h / 2], size: "中", src: "幕", trigger: "-", curtain: true, paper: true });
+      out.push(Object.assign({}, o, { kind: "文字", text, ord: 951, until, chapter: true, pos: [50, ZK_PANEL.h / 2], size: "特大", align: "center", box: null }));
+      continue;
+    }
     out.push(o);
   }
-  return out.sort((a, b) => (a.at - b.at) || ((a.ord || 0) - (b.ord || 0)));
+  // 暗く: 画面全体に黒い幕をかけ、その上に次の図解を出す。戻す: 幕とそのあとの図解を消して、元の画面に戻る(るーいの寄り道の話)
+  const res = [];
+  const sorted = out.sort((a, b) => (a.at - b.at) || ((a.ord || 0) - (b.ord || 0)));
+  for (let i = 0; i < sorted.length; i++) {
+    const o = sorted[i];
+    if (o.kind === "戻す") continue;
+    if (o.kind !== "暗く") { res.push(o); continue; }
+    const back = sorted.find(x => x.kind === "戻す" && (x.at > o.at || (x.at === o.at && (x.ord || 0) > (o.ord || 0))));
+    const until = back ? back.at : null;
+    res.push({ kind: "幕", at: o.at, ord: o.ord, until, pos: [50, ZK_PANEL.h / 2], size: "中", src: "幕", trigger: "-", curtain: true, dimmer: true });
+    for (let j = i + 1; j < sorted.length; j++) {
+      const x = sorted[j];
+      if (back && (x === back || x.at > back.at)) break;
+      if (["戻す", "暗く", "消す", "薄く"].includes(x.kind)) continue;
+      x.overDim = true;
+      if (until != null) x.until = x.until ? Math.min(x.until, until) : until;
+    }
+  }
+  return res;
 }
 // 横に並べた同じ種類の箱(同じ区切り・同じ大きさ・同じ箱・同じ縦の位置の「箱=札」の文字や吹き出し)は、箱の大きさをそろえる
 // (ユーザーの希望。2026年12月15日「文字のサイズ合わせた方がいい所で合ってない所ある」「よくまとめられた授業ノートのような出来にして」)
@@ -1068,7 +1102,7 @@ async function zkMuted(blob, W, H) {
   const pd = pr.getImageData(0, 0, 32, 32).data; let sat = 0;
   for (let q = 0; q < pd.length; q += 4) { const mx = Math.max(pd[q], pd[q + 1], pd[q + 2]), mn = Math.min(pd[q], pd[q + 1], pd[q + 2]); sat += mx ? (mx - mn) / mx : 0; }
   const sepia = sat / 1024 < 0.12 ? "sepia(0.75) " : "";
-  ctx.filter = `${sepia}saturate(0.9) blur(${Math.round(W / 120)}px) contrast(0.7) brightness(0.72)`;  // 色は残す(参考の動画のように画面ごとに色がちがって見える)
+  ctx.filter = `${sepia}saturate(0.9) blur(${Math.round(W / 240)}px) brightness(0.42)`;  // るーい風: 色を残して暗くする(2026年12月18日)
   ctx.drawImage(bmp, (W - bmp.width * s) / 2, (H - bmp.height * s) / 2, bmp.width * s, bmp.height * s);
   ctx.filter = "none";
   bmp.close && bmp.close();
@@ -1077,6 +1111,8 @@ async function zkMuted(blob, W, H) {
 const ovPlace = o => (ZK_POS_NAMES[o.pos.join(",")] || `位置${o.pos.join(",")}`) + (o.size && o.size !== "中" ? "・" + o.size : "");
 function ovLabel(o) {
   if (o.kind === "消す") return "◆ 図解を消す";
+  if (o.kind === "暗く") return "◆ 画面を暗くする";
+  if (o.kind === "戻す") return "◆ 元の画面に戻す";
   if (o.kind === "薄く") return "◆ 薄くする" + (o.match && o.match.length ? "「" + o.match.join("」「") + "」" : "");
   if (o.kind === "絵") return `◆ 絵${disp(o.img.no)}`;
   if (o.text != null) return `◆ ${o.kind === "文字" ? "" : o.kind}「${o.text.replace(/\n/g, " ").replace(/[【】]/g, "")}」`;
@@ -1091,9 +1127,10 @@ function zkRuns(line, px, color, emph) {
   const runs = [], re = /【(.*?)】|［(.*?)］|《(.*?)》|([（(].*?[）)])|([^【［《（(]+)/g;
   let m;
   while ((m = re.exec(line))) {
-    if (m[1] != null) runs.push({ t: m[1], px: px * 1.42, color: emph });
+    // るーい風: 【】も［］も同じ大きさで色だけ変える(大事な1語だけ色。2026年12月18日)。《》は小さい白い文字(板は敷かない)
+    if (m[1] != null) runs.push({ t: m[1], px, color: emph });
     else if (m[2] != null) runs.push({ t: m[2], px, color: emph });
-    else if (m[3] != null) runs.push({ t: m[3], px: px * 0.62, color: "#FFFFFF", plate: true });
+    else if (m[3] != null) runs.push({ t: m[3], px: px * 0.78, color: "#FFFFFF" });
     else if (m[4] != null) runs.push({ t: m[4], px: px * 0.6, color });
     else runs.push({ t: m[5], px, color });
   }
@@ -1149,8 +1186,9 @@ function zkTextBlock(text, px, color, emph, align) {
           // 参考の動画: 淡い色の文字に、細い暗いふちと、やわらかい暗い影
           const dark = zkLight(r.color) < 0.45;
           c.save(); c.lineJoin = "round"; c.miterLimit = 2;
-          c.shadowColor = dark ? "rgba(255,255,255,0.85)" : "rgba(0,0,0,0.7)"; c.shadowBlur = r.px * 0.3; c.shadowOffsetY = r.px * 0.03;
-          c.lineWidth = r.px * 0.1; c.strokeStyle = dark ? "#FFFFFF" : "#2A2A2E";
+          // るーい風: 細い黒いふちと、うすい影(2026年12月18日)
+          c.shadowColor = dark ? "rgba(255,255,255,0.85)" : "rgba(0,0,0,0.75)"; c.shadowBlur = r.px * 0.22; c.shadowOffsetY = r.px * 0.04;
+          c.lineWidth = r.px * 0.16; c.strokeStyle = dark ? "#FFFFFF" : "#1A1A1E";
           c.strokeText(r.t, tx, base); c.strokeText(r.t, tx, base); c.restore();
         }
         if (step === 2) c.fillText(r.t, tx, base);
@@ -1183,6 +1221,45 @@ function zkBubble(r, color, tail, k) {
   ctx.drawImage(src, cx - src.width * sc / 2, cy - src.height * sc / 2, src.width * sc, src.height * sc);
   return { c, ax: cx / c.width, ay: cy / c.height };
 }
+// 古い紙の質感(るーいの章の始まりのカードの背景。くすんだ茶色に、まだらとふちの暗がり)
+function zkPaper(w, h) {
+  const c = zkCanvas(w, h), ctx = c.getContext("2d");
+  ctx.fillStyle = "#6E5F45"; ctx.fillRect(0, 0, w, h);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 260; i++) {
+    const x = rnd() * w, y = rnd() * h, r = (0.04 + rnd() * 0.16) * w, g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    const light = rnd() < 0.5, a = 0.05 + rnd() * 0.07;
+    g.addColorStop(0, light ? `rgba(170,150,110,${a})` : `rgba(40,30,18,${a})`); g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  const img = ctx.getImageData(0, 0, w, h), d = img.data;
+  for (let q = 0; q < d.length; q += 4) { const n = (rnd() - 0.5) * 18; d[q] += n; d[q + 1] += n; d[q + 2] += n; }
+  ctx.putImageData(img, 0, 0);
+  const v = ctx.createRadialGradient(w / 2, h / 2, h * 0.3, w / 2, h / 2, w * 0.62);
+  v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(15,10,4,0.6)");
+  ctx.fillStyle = v; ctx.fillRect(0, 0, w, h);
+  return c;
+}
+// グラフの線: 値を左から右へなめらかにつなぐ(幅=・高さ= は画面の%。軸 で左と下に白い軸)
+function zkGraph(o, BW, BH, k) {
+  const w = BW * (o.w || 40) / 100, h = BH * (o.h || 24) / 100, lw = Math.max(3, 6 * k), pad = lw * 4;
+  const c = zkCanvas(w + pad * 2, h + pad * 2), ctx = c.getContext("2d");
+  const v = o.values || [0, 1], lo = Math.min(...v), hi = Math.max(...v), span = hi - lo || 1;
+  const P = v.map((y, i) => [pad + w * i / (v.length - 1), pad + h - (y - lo) / span * h]);
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  if (o.axis) {
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.7)"; ctx.shadowBlur = lw; ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = lw * 0.8;
+    ctx.beginPath(); ctx.moveTo(pad, pad - lw * 2); ctx.lineTo(pad, pad + h); ctx.lineTo(pad + w + lw * 2, pad + h); ctx.stroke(); ctx.restore();
+  }
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.7)"; ctx.shadowBlur = lw * 1.5; ctx.strokeStyle = zkColor(o.color, "黄"); ctx.lineWidth = lw;
+  ctx.beginPath(); ctx.moveTo(P[0][0], P[0][1]);
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
+    ctx.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]);
+  }
+  ctx.stroke(); ctx.restore();
+  return { c, ax: 0.5, ay: 0.5 };
+}
 // 図解1つを画像(canvas)にする。BW・BH は画像の枠の大きさ(画素)、H は画面の高さ。戻り値の anchor は、
 // 位置(o.pos)に合わせる点(画像の中の割合。文字の左揃えなら左の端)
 async function ovRender(o, BW, BH, H) {
@@ -1193,6 +1270,12 @@ async function ovRender0(o, BW, BH, H) {
   const k = H / 1080, sc = ZK_SCALE[o.size] || 1;
   const pxOf = kind => ZK_TEXT_PX[kind] * sc * k;
   // 衝撃の後ろの暗い幕(下地の枠いっぱい。ほかの図解を隠す)
+  if (o.kind === "幕" && o.paper) return { c: zkPaper(BW * ZK_PANEL.w / 100, BH * ZK_PANEL.h / 100), ax: 0.5, ay: 0, band: true };
+  if (o.kind === "幕" && o.dimmer) {
+    const c = zkCanvas(BW * ZK_PANEL.w / 100, BH * ZK_PANEL.h / 100), ctx = c.getContext("2d");
+    ctx.fillStyle = "rgba(0,0,0,0.74)"; ctx.fillRect(0, 0, c.width, c.height);
+    return { c, ax: 0.5, ay: 0, band: true };
+  }
   if (o.kind === "幕") {
     const c = zkCanvas(BW * ZK_PANEL.w / 100, BH * ZK_PANEL.h / 100), ctx = c.getContext("2d");
     const g = ctx.createRadialGradient(c.width / 2, c.height / 2, c.height * 0.1, c.width / 2, c.height / 2, c.width * 0.6);
@@ -1257,24 +1340,17 @@ async function ovRender0(o, BW, BH, H) {
     }
     return { c, ax: 1 - pad / c.width, ay: 0.5 };
   }
-  if (o.kind === "文字" && o.title && !o.box) {
-    // 見出し(題): テレビのテロップのような帯にする(ユーザーの希望。2026年12月16日「一番上の見出し、いい感じにならない？」)
-    // 両はしが消えていく暗い帯 + 上下に強調の色の細い線(はしは消える) + 下の真ん中に太い線
-    const px = pxOf("文字") * 0.82, emph = zkColor(o.emph, "黄");
-    const tb = zkTextBlock(o.text, px, zkColor(o.color, "白"), emph, "center");
-    const bx = px * 1.3, by = px * 0.14, line = Math.max(2, px * 0.06);
-    const bw = tb.w + bx * 2, bh = tb.h + by * 2 + line * 2, pad = px * 0.2;
-    const c = zkCanvas(bw + pad * 2, bh + pad * 2), ctx = c.getContext("2d");
-    const x0 = pad, y0 = pad;
-    const fade = (a) => { const g = ctx.createLinearGradient(x0, 0, x0 + bw, 0); g.addColorStop(0, `rgba(10,12,18,0)`); g.addColorStop(0.14, `rgba(10,12,18,${a})`); g.addColorStop(0.86, `rgba(10,12,18,${a})`); g.addColorStop(1, `rgba(10,12,18,0)`); return g; };
-    ctx.fillStyle = fade(0.82); ctx.fillRect(x0, y0, bw, bh);
-    const rule = (y, h, alpha) => { const g = ctx.createLinearGradient(x0, 0, x0 + bw, 0); g.addColorStop(0, emph + "00"); g.addColorStop(0.2, emph + alpha); g.addColorStop(0.8, emph + alpha); g.addColorStop(1, emph + "00"); ctx.fillStyle = g; ctx.fillRect(x0, y, bw, h); };
-    rule(y0, line, "CC"); rule(y0 + bh - line, line, "CC");
-    ctx.fillStyle = emph; ctx.fillRect(x0 + bw / 2 - tb.w * 0.18, y0 + bh - line * 2.4, tb.w * 0.36, line * 2.4);
-    tb.draw(ctx, x0 + bx, y0 + by + line * 0.6, true);
+  if (o.kind === "文字" && o.title) {
+    // 見出し(題): るーい風に、飾りのない1行(帯・線は付けない。2026年12月18日「全部るーい風にして」)
+    const px = pxOf("見出し"), pad = px * 0.5;
+    const tb = zkTextBlock(o.text, px, zkColor(o.color, "白"), zkColor(o.emph, "黄"), "center");
+    const c = zkCanvas(tb.w + pad * 2, tb.h + pad * 2), ctx = c.getContext("2d");
+    tb.draw(ctx, pad, pad, true);
     return { c, ax: 0.5, ay: 0.5 };
   }
   if (o.kind === "文字" || o.kind === "注" || o.kind === "印") {
+    // るーい風: 文字の後ろに板・丸は敷かない(背景の上にじかに置く。2026年12月18日)。古い区切り表の 箱= 丸= は使わない
+    o = Object.assign({}, o, { box: null, disc: null });
     const px = pxOf(o.kind), pad = px * 0.5;
     const whitePlate = o.box === "白札", plate = o.box === "札" || whitePlate;
     const tb = zkTextBlock(o.text, px, zkColor(o.color, whitePlate ? "黒" : "白"), zkColor(o.emph, whitePlate ? "赤" : "黄"), o.align);
@@ -1300,24 +1376,21 @@ async function ovRender0(o, BW, BH, H) {
     return { c, ax: o.align === "left" ? ox / c.width : o.align === "right" ? 1 - ox / c.width : 0.5, ay: 0.5 };
   }
   if (o.kind === "見出し") {
-    const px = pxOf("見出し"), bandH = px * 1.75;
+    const px = pxOf("見出し"), pad = px * 0.5;
     const tb = zkTextBlock(o.text.replace(/\n/g, " "), px, zkColor(o.color, "白"), zkColor(o.emph, "黄"), "center");
-    const c = zkCanvas(BW, bandH), ctx = c.getContext("2d");
-    const g = ctx.createLinearGradient(0, 0, 0, bandH); g.addColorStop(0, "rgba(25,28,30,0.72)"); g.addColorStop(1, "rgba(25,28,30,0.55)");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, BW, bandH);
-    tb.draw(ctx, (BW - tb.w) / 2, (bandH - tb.h) / 2, true);
-    return { c, ax: 0.5, ay: 0, band: true };
+    const c = zkCanvas(tb.w + pad * 2, tb.h + pad * 2), ctx = c.getContext("2d");
+    tb.draw(ctx, pad, pad, true);
+    return { c, ax: 0.5, ay: 0.5 };
   }
   if (o.kind === "吹き出し") {
     const px = pxOf("吹き出し"), padIn = px * 0.42, glow = px * 0.5, tailL = px * 0.85, tailW = px * 0.55;
     // 参考の動画に合わせて、ふつうは暗い灰色の板に白い文字(「蛋白質 不足」「消化酵素を調整」)。
     // 箱=水色(「餌を調整」)・箱=白(クリーム色。「本質的」)は明るい板に黒い文字
-    const light = o.box && !["黒", "紺", "灰", "札"].includes(o.box) && zkLight(zkColor(o.box)) > 0.55;
-    const cream = o.box === "白" || o.box === "クリーム";
-    const fill = !o.box || o.box === "札" ? "rgba(58,58,60,0.94)" : cream ? "#FFF8C4" : zkColor(o.box);
+    // るーい風: 白い吹き出しに細い黒いふち、黒い文字(大事な1語は赤)。2026年12月18日
+    const light = false, cream = true, fill = "#F4F4F2";
     // 参考の動画: 水色の板の上の文字は白にふち(「餌を調整」)、クリーム色の板は黒い文字(「本質的」)
-    const tb = zkTextBlock(o.text, px, zkColor(o.color, cream ? "黒" : "白"), zkColor(o.emph, cream ? "赤" : "黄"), o.align || "center");
-    const pm = zkPeerMax(o, px, zkColor(o.color, cream ? "黒" : "白"), zkColor(o.emph, cream ? "赤" : "黄"));
+    const tb = zkTextBlock(o.text, px, "#1E1E22", "#E03A3A", o.align || "center");
+    const pm = zkPeerMax(o, px, "#1E1E22", "#E03A3A");
     const iw = Math.max(tb.w, pm ? pm.w : 0), ih = Math.max(tb.h, pm ? pm.h : 0);
     const bw = iw + padIn * 2, bh = ih + padIn * 2;
     const tail = o.tail || "上";
@@ -1338,8 +1411,8 @@ async function ovRender0(o, BW, BH, H) {
       ctx.closePath();
     };
     // 角は丸めず、まわりにうすい白い光(参考の「蛋白質 不足」「消化酵素を調整」)
-    ctx.save(); ctx.shadowColor = "rgba(255,255,255,0.6)"; ctx.shadowBlur = glow * 0.7; path(); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
-    path(); ctx.fillStyle = fill; ctx.fill();
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.6)"; ctx.shadowBlur = glow * 0.5; ctx.shadowOffsetY = glow * 0.08; path(); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+    path(); ctx.fillStyle = fill; ctx.fill(); ctx.lineJoin = "round"; ctx.lineWidth = Math.max(2, px * 0.07); ctx.strokeStyle = "#1A1A1E"; ctx.stroke();
     tb.draw(ctx, ox + padIn + (iw - tb.w) / 2, oy + padIn + (ih - tb.h) / 2, !cream && light);
     // しっぽの先(画像の中の割合)。zkAudit で、先に何かあるか確かめる
     const tip = { "上": [ox + bw * 0.5 + tailW * 0.1, oy - tailL], "下": [ox + bw * 0.5 + tailW * 0.1, oy + bh + tailL], "左": [ox - tailL, oy + bh / 2], "右": [ox + bw + tailL, oy + bh / 2] }[tail];
@@ -1347,10 +1420,11 @@ async function ovRender0(o, BW, BH, H) {
     return { c, ax: (ox + bw / 2) / c.width, ay: (oy + bh / 2) / c.height, tip: tip ? [tip[0] / c.width, tip[1] / c.height] : null };
   }
   if (o.kind === "矢印") {
-    const col = zkColor(o.color, o.fat ? "黒" : "白"), dark = o.color === "黒" || (o.fat && !o.color);
+    // るーい風: 矢印は白い細い線に小さな頭(太 でも白。2026年12月18日)
+    const col = zkColor(o.color, "白"), dark = o.color === "黒";
     const shadowed = (ctx, fn) => { ctx.save(); ctx.shadowColor = dark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.8)"; ctx.shadowBlur = 14 * k; ctx.shadowOffsetY = 3 * k; fn(); ctx.restore(); fn(); };
     if (o.dir === "↷" || o.dir === "↶") {
-      const r = BH * 0.16 * sc, th = Math.max(6, r * 0.11), pad = r * 0.4;
+      const r = BH * 0.12 * sc, th = Math.max(5, 9 * k * sc), pad = r * 0.4;
       const c = zkCanvas(r + pad * 2 + th * 2, r * 2 + pad * 2), ctx = c.getContext("2d");
       const flip = o.dir === "↶";
       if (flip) { ctx.translate(c.width, 0); ctx.scale(-1, 1); }
@@ -1368,7 +1442,7 @@ async function ovRender0(o, BW, BH, H) {
     }
     // 太: 参考の動画の黒い太い矢印(➡)。短く太く、頭が大きい
     const len = o.fat ? BW * 0.11 * sc * (o.len ? o.len / 11 : 1) : BW * 0.2 * sc * (o.len ? o.len / 20 : 1);
-    const th = o.fat ? len * 0.42 : Math.max(8 * k, len * 0.1), head = o.fat ? len * 0.5 : th * 2.1, hw = o.fat ? th * 2.1 : th * 2.6;
+    const th = (o.fat ? 15 : 8) * k * Math.sqrt(sc), head = th * 3.2, hw = th * 3.6;
     const ang = ((ZK_DIR[o.dir] || 0) + (o.rot || 0)) * Math.PI / 180;
     const lbl = o.label ? zkTextBlock(o.label, ZK_TEXT_PX["文字"] * 0.7 * k * sc, zkColor(o.color === "黒" ? "白" : o.color, "白"), zkColor(o.emph, "黄"), "center") : null;
     const horiz = Math.abs(Math.cos(ang)) >= 0.7;
@@ -1450,22 +1524,22 @@ async function ovRender0(o, BW, BH, H) {
     const round = o.kind === "丸";
     const d = BH * ({ "特大": 0.5, "大": 0.36, "中": 0.26, "小": 0.17, "極小": 0.11 }[o.size] || 0.26);
     const w = o.w ? BW * o.w / 100 : (round ? d : BW * 0.3), h = o.h ? BH * o.h / 100 : (round ? d : BH * 0.4);
-    const col = zkColor(o.color, round ? "赤" : "水色"), lw = Math.max(5 * k, BH * 0.011), pad = lw * 4;
+    // るーい風: 枠は黄色い細い四角(光らせない)、丸は今言っている言葉を囲む、水色にぼんやり光る楕円(2026年12月18日)
+    const col = zkColor(o.color, round ? "水色" : "黄"), lw = Math.max(3, (round ? 5 : 4) * k), pad = lw * 4;
     const c = zkCanvas(w + pad * 2, h + pad * 2), ctx = c.getContext("2d");
-    ctx.shadowColor = col; ctx.shadowBlur = lw * 2.2; ctx.lineWidth = lw; ctx.strokeStyle = col;
-    for (let i = 0; i < 2; i++) { ctx.beginPath(); if (round) ctx.ellipse(c.width / 2, c.height / 2, w / 2, h / 2, 0, 0, Math.PI * 2); else ctx.rect(pad, pad, w, h); ctx.stroke(); }
+    ctx.shadowColor = round ? col : "rgba(0,0,0,0.6)"; ctx.shadowBlur = round ? lw * 3 : lw; ctx.lineWidth = lw; ctx.strokeStyle = col;
+    for (let i = 0; i < (round ? 2 : 1); i++) { ctx.beginPath(); if (round) ctx.ellipse(c.width / 2, c.height / 2, w / 2, h / 2, 0, 0, Math.PI * 2); else ctx.rect(pad, pad, w, h); ctx.stroke(); }
     return { c, ax: 0.5, ay: 0.5 };
   }
   // 棒グラフの棒: 位置= は棒の左の端(長さの違う棒の左がそろう)
+  if (o.kind === "グラフ") return zkGraph(o, BW, BH, k);
   if (o.kind === "棒") {
     const w = BW * (o.w || 40) / 100, h = BH * (o.h || 9) / 100, pad = Math.max(10 * k, h * 0.35);
-    const col = zkColor(o.color, "黄");
+    // るーい風: つやのない平らな棒(ふつうは白。大事な棒だけ色を付ける。2026年12月18日)
+    const col = zkColor(o.color, "白");
     const c = zkCanvas(w + pad * 2, h + pad * 2), ctx = c.getContext("2d");
-    const g = ctx.createLinearGradient(0, pad, 0, pad + h);
-    g.addColorStop(0, col); g.addColorStop(1, zkShade(col, 0.72));
-    ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.75)"; ctx.shadowBlur = pad * 0.8; ctx.shadowOffsetY = pad * 0.15;
-    ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(pad, pad, w, h, Math.min(h * 0.18, 12 * k)); ctx.fill(); ctx.restore();
-    ctx.fillStyle = "rgba(255,255,255,0.28)"; ctx.beginPath(); ctx.roundRect(pad, pad, w, h * 0.42, Math.min(h * 0.18, 12 * k)); ctx.fill();
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.7)"; ctx.shadowBlur = pad * 0.5;
+    ctx.fillStyle = col; ctx.fillRect(pad, pad, w, h); ctx.restore();
     return { c, ax: pad / c.width, ay: 0.5 };
   }
   if (o.kind === "線") {
@@ -1504,9 +1578,17 @@ async function ovRender0(o, BW, BH, H) {
     const c = zkCanvas(w + pad * 2, h + pad * 2), ctx = c.getContext("2d");
     // 色=: 絵の形はそのままで、色だけ塗りかえる(黒いシルエットを紫に、など)
     let src = bmp;
-    if (o.tint) {
+    // るーい風: 黒いシルエットは白にして、細い黒いふちを付ける(白い棒人間・白いアイコン。2026年12月18日)
+    let tint = o.tint;
+    if (!tint) {
+      const pr = zkCanvas(48, 48).getContext("2d"); pr.drawImage(bmp, 0, 0, 48, 48);
+      const d = pr.getImageData(0, 0, 48, 48).data; let lum = 0, n = 0, sat = 0;
+      for (let q = 0; q < d.length; q += 4) if (d[q + 3] > 128) { const mx = Math.max(d[q], d[q + 1], d[q + 2]), mn = Math.min(d[q], d[q + 1], d[q + 2]); lum += mx; sat += mx - mn; n++; }
+      if (n && lum / n < 90 && sat / n < 40) tint = "白";
+    }
+    if (tint) {
       const t = zkCanvas(w, h), tc = t.getContext("2d");
-      tc.drawImage(bmp, 0, 0, w, h); tc.globalCompositeOperation = "source-in"; tc.fillStyle = zkColor(o.tint); tc.fillRect(0, 0, w, h);
+      tc.drawImage(bmp, 0, 0, w, h); tc.globalCompositeOperation = "source-in"; tc.fillStyle = zkColor(tint); tc.fillRect(0, 0, w, h);
       tc.globalCompositeOperation = "destination-over"; src = t;
     }
     if (o.faint) {
@@ -1519,13 +1601,12 @@ async function ovRender0(o, BW, BH, H) {
       for (let i = 0; i < 3; i++) ctx.drawImage(src, pad, pad, w, h);
       ctx.restore();
     } else {
-      // 参考の動画: 絵(黒いシルエットも、色の付いた絵も)のまわりに、くっきりした白いふち。その外にやわらかい白い光
-      const r = Math.max(4 * k, Math.max(w, h) * 0.022);
+      // るーい風: 絵のまわりに細い黒いふちと、うすい影(白いふち・白い光は付けない。2026年12月18日)
+      const r = Math.max(2, Math.max(w, h) * 0.018);
       const sil = zkCanvas(c.width, c.height), sc = sil.getContext("2d");
-      for (let i = 0; i < 24; i++) { const a2 = i / 24 * Math.PI * 2; sc.drawImage(src, pad + Math.cos(a2) * r, pad + Math.sin(a2) * r, w, h); }
-      sc.globalCompositeOperation = "source-in"; sc.fillStyle = "#FFFFFF"; sc.fillRect(0, 0, sil.width, sil.height);
-      ctx.save(); ctx.shadowColor = "rgba(255,255,255,0.55)"; ctx.shadowBlur = r * 3; ctx.drawImage(sil, 0, 0); ctx.restore();
-      ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.45)"; ctx.shadowBlur = r * 2; ctx.shadowOffsetY = r * 0.5; ctx.drawImage(sil, 0, 0); ctx.restore();
+      for (let i = 0; i < 20; i++) { const a2 = i / 20 * Math.PI * 2; sc.drawImage(src, pad + Math.cos(a2) * r, pad + Math.sin(a2) * r, w, h); }
+      sc.globalCompositeOperation = "source-in"; sc.fillStyle = "#16161A"; sc.fillRect(0, 0, sil.width, sil.height);
+      ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.6)"; ctx.shadowBlur = r * 2.5; ctx.shadowOffsetY = r * 0.5; ctx.drawImage(sil, 0, 0); ctx.restore();
     }
     ctx.drawImage(src, pad, pad, w, h);
     if (o.sparkle) {
@@ -1669,7 +1750,7 @@ async function drawPreview(wrap) {
   const ticket = (wrap._ticket = (wrap._ticket || 0) + 1);
   const list = segOverlays(seg).map(o => Object.assign({}, o, { at: Math.max(o.at, seg.start) }));
   const steps = [...new Set(list.map(o => o.at))];
-  const lastShow = [...list].reverse().find(o => o.kind !== "消す" && o.kind !== "薄く");
+  const lastShow = [...list].reverse().find(o => !["消す", "薄く", "幕"].includes(o.kind));
   const line = zkStep[i] != null && steps.includes(zkStep[i]) ? zkStep[i] : (lastShow ? lastShow.at : steps[steps.length - 1]);
   const head = el("div", { class: "zkhead" }, "図解の見本(行を押すと、そのセリフのときの画面):");
   for (const n of steps) head.append(el("button", { type: "button", class: n === line ? "on" : "", onclick: () => { zkStep[i] = n; drawPreview(wrap); } }, `${n}行`));
@@ -1703,10 +1784,9 @@ async function drawPreview(wrap) {
       if (mot.wipe) {
         const [ux, uy] = mot.wipe, hz = Math.abs(ux) >= Math.abs(uy);
         const from = hz ? (ux > 0 ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)") : (uy > 0 ? "inset(0 0 100% 0)" : "inset(100% 0 0 0)");
-        im.animate([{ clipPath: from }, { clipPath: "inset(0 0 0 0)" }], { duration: 400, easing: "linear" });
+        im.animate([{ clipPath: from }, { clipPath: "inset(0 0 0 0)" }], { duration: (mot.sec || 0.4) * 1000, easing: "linear" });
       } else im.animate([{ transform: `${T} scale(${mot.pop / 100})`, opacity: 0 }, { transform: `${T} scale(1)`, opacity: 1 }], { duration: 400, easing: "ease-out" });
-      if (mot.float) im.animate([{ transform: `${T} translateY(0)` }, { transform: `${T} translateY(-1.2%)` }], { duration: 3000, delay: 400, iterations: Infinity, direction: "alternate" });
-    }
+    } else if (o.at === line && !o.dim && im.animate) im.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "linear" });
     // 揺れ: 出たあと左右に小さく揺れる(衝撃の言葉にも付く)
     if (o.at === line && o.shake && im.animate) {
       const T = "translate(-50%, -50%)", d = ZK_SHAKE.map(v => ({ transform: `${T} translateX(${v * 100 / (r.c.width / BW * 100)}%)` }));
@@ -1743,9 +1823,11 @@ async function zkAudit() {
     for (const line of steps) {
       const boxes = [];
       // 衝撃の画面は、幕の上の言葉だけを見る(ほかは幕で隠れている)
-      const vis = ovVisible(list, line), sh = vis.some(o => o.shock);
+      const vis0 = ovVisible(list, line), sh = vis0.some(o => o.shock || o.chapter);
+      // 「暗く」の幕の下に隠れた図解は数えない
+      const dimIx = vis0.map(o => !!o.dimmer).lastIndexOf(true), vis = dimIx >= 0 ? vis0.slice(dimIx) : vis0;
       for (const o of vis) {
-        if (o.faint || o.curtain || (sh && !o.shock)) continue;
+        if (o.faint || o.curtain || (sh && !o.shock && !o.chapter)) continue;
         let b = cache.get(o);
         if (!b) {
           const r0 = await ovRender(o, BW, BH, H), r = r0 && zkShrink(o, r0, BW, BH);
@@ -1794,6 +1876,9 @@ async function zkAudit() {
           // 章の印は、くっついて見えないように、ほかの物と縦に1%以上あける(ユーザーの指摘。2026年12月15日「章とテキスト被ってない？」)
           // 章の印は写真のカードの上に出す(ユーザーの希望)ので、写真との重なりは数えない
           if ((ka === "印" && kb === "写真") || (ka === "写真" && kb === "印")) continue;
+          // 枠・丸で物を囲むのは、るーいの見せ方(大事な所を黄色い枠・水色の丸で囲む)なので、中に収まっていれば重なりに数えない
+          const inside = (O, I) => I[0] >= O[0] - 0.5 && I[1] >= O[1] - 0.5 && I[2] <= O[2] + 0.5 && I[3] <= O[3] + 0.5;
+          if ((["枠", "丸"].includes(ka) && inside(A, B)) || (["枠", "丸"].includes(kb) && inside(B, A))) continue;
           if ((ka === "印" || kb === "印") && w > 0 && h > -1 && !(w > 1 && h > 1)) { out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)} と ${name(boxes[b].o)} がくっついている(すき間 ${(-h).toFixed(1)}%)`); continue; }
           if (w > 1 && h > 1) out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)}(${A.map(v => v.toFixed(0)).join(",")}) と ${name(boxes[b].o)}(${B.map(v => v.toFixed(0)).join(",")}) が重なる(${w.toFixed(1)}×${h.toFixed(1)}%)`);
         }
@@ -1846,6 +1931,9 @@ function charMap(script, voice, windowSize = 400, key = 6) {
 }
 // 図解の動き: 矢印・棒・線は伸びる(wipe=伸びる向き)、文字・吹き出し・絵・丸などは小さい所から出る(pop=始めの大きさ%)
 function zkMotion(o) {
+  // るーい風: どれもその場で0.3秒のフェードで出る(大きくなる・伸びる動きはない)。グラフの線だけ、左から右へ描いていく(2026年12月18日)
+  if (o.kind === "グラフ") return { wipe: [1, 0], sec: 1.2, frames: 12 };
+  return null;
   if (o.auto || o.kind === "写真" || o.kind === "注" || o.kind === "幕" || o.inherit) return null;
   if (o.kind === "矢印") {
     if (o.dir === "↷" || o.dir === "↶" || o.dir === "↔") return { pop: 60 };
@@ -2158,14 +2246,14 @@ async function placeIntoYmm4(pickedFile) {
   }
   // 同じ時間に重なる図解は、別々のレイヤーに置く(後から出たものほど上)
   const zkLayer0 = layer + 2, zkEnds = [];
-  const takeLayer = (start, end) => {
-    let k = zkEnds.findIndex(e => e <= start);
+  const takeLayer = (start, end, from = 0) => {
+    let k = zkEnds.findIndex((e, i) => i >= from && e <= start);
     if (k < 0) { k = zkEnds.length; zkEnds.push(0); }
     zkEnds[k] = end; return zkLayer0 + k;
   };
   const zkFade = (inE = true, outE = true) => shape && L.fadeOn && (inE || outE) ? [{
     $type: "YukkuriMovieMaker.Project.Effects.InOutFadeEffect, YukkuriMovieMaker",
-    Value: 0.0, IsInEffect: inE, IsOutEffect: outE, EffectTimeSeconds: Math.min(L.fadeSec, 0.2), EasingType: "Linear", EasingMode: "Out", IsEnabled: true, Remark: "",
+    Value: 0.0, IsInEffect: inE, IsOutEffect: outE, EffectTimeSeconds: 0.3, EasingType: "Linear", EasingMode: "Out", IsEnabled: true, Remark: "",
   }] : [];
   const zkImage = (path, x, y, zoom, p, lay, opacity = 100, fadeIn = true, fadeOut = true) => {
     const item = {
@@ -2187,9 +2275,10 @@ async function placeIntoYmm4(pickedFile) {
   const fps = video.FPS || 60;
   // 衝撃の幕と言葉は、ほかの図解より上のレイヤーに置く(ほかを隠すため)
   // 章の印はさらにその上(最後にレイヤーを取るので、いちばん上になる)
-  const zkRank = o => o.kind === "印" ? 2 : (o.shock || o.curtain) ? 1 : 0;
+  // 「暗く」の幕は、その前に出ていた図解より上、そのあとに出す図解(overDim)より下
+  const zkRank = o => o.kind === "印" ? 4 : o.dimmer ? 2 : o.overDim ? 3 : (o.shock || o.curtain || o.chapter) ? 1 : 0;
   zkPlan.sort((a, b) => zkRank(a.o) - zkRank(b.o));
-  let zkTop = null, zkBadgeLay = null;
+  let zkTop = null, zkBadgeLay = null, zkDimLay = null;
   for (const p of zkPlan) {
     const o = p.o;
     // どの図解も画像(PNG)にして置く(字体・影・光・強調の大きさを、見本と同じ見た目にするため)
@@ -2203,9 +2292,14 @@ async function placeIntoYmm4(pickedFile) {
     const path = await zkSave(`${stem}.png`, blob);
     const endAll = p.dimFrom ? p.end : p.start + p.length;
     let lay;
-    if (o.shock || o.curtain) {
+    if (o.dimmer) {
+      if (zkDimLay == null) { zkDimLay = zkEnds.length; zkEnds.push(Infinity); }
+      lay = zkLayer0 + zkDimLay;
+    } else if (o.overDim) {
+      lay = takeLayer(p.start, endAll, zkDimLay == null ? 0 : zkDimLay + 1);
+    } else if (o.shock || o.curtain || o.chapter) {
       if (zkTop == null) { zkTop = zkEnds.length; zkEnds.push(Infinity, Infinity); }
-      lay = zkLayer0 + zkTop + (o.shock ? 1 : 0);
+      lay = zkLayer0 + zkTop + (o.shock || o.chapter ? 1 : 0);
     } else if (o.kind === "印") {
       // 章の印は、写真・図解より上の、印だけのレイヤーに置く
       if (zkBadgeLay == null) { zkBadgeLay = zkEnds.length; zkEnds.push(Infinity); }
@@ -2219,10 +2313,10 @@ async function placeIntoYmm4(pickedFile) {
     // 出てくるときの動き(ユーザーの希望。2026年12月14日「動くイラストだったり伸びる→だったり」)
     // 矢印・棒・線は根元から伸びる(少しずつ長くした画像を数コマ続けて置く)。文字・吹き出し・絵は、ぽんと大きくなって出る。
     // 絵は出たあと、ゆっくり浮かぶ。どれもYMM4の「直線移動」と静止画だけで作るので、YMM4で開けばそのまま動く
-    const mot = zkMotion(o), first = parts[0], introF = Math.min(Math.round(0.4 * fps), Math.floor(first.length / 2));
+    const mot = zkMotion(o), first = parts[0], introF = Math.min(Math.round((mot && mot.sec || 0.4) * fps), Math.floor(first.length / 2));
     if (mot && introF >= 4) {
       if (mot.wipe) {
-        const N = 5;
+        const N = mot.frames || 5;
         for (let j = 0; j < N; j++) {
           const a = first.start + Math.round(introF * j / N), b = first.start + Math.round(introF * (j + 1) / N);
           if (b <= a) continue;

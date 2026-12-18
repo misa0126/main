@@ -40,10 +40,19 @@ class OverlayTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_overlay(5, "絵 牛 シルエット=cow 開く=6")
         o = parse_overlay(3, "文字「【20億人】」 衝撃")
-        self.assertTrue(o["shock"] and o["shake"])
+        # るーい風: 衝撃でも揺らさない(揺れ を書いたときだけ揺れる。2026年12月18日)
+        self.assertTrue(o["shock"] and not o.get("shake"))
         self.assertEqual((o["pos"], o["size"]), ([50, 36], "特大"))
         o = parse_overlay(3, "印「ナゾ①/3」 @-")
         self.assertEqual((o["kind"], o["box"], o["align"]), ("印", "札", "right"))
+
+    def test_rui_kinds(self):
+        o = parse_overlay(10, "グラフ 値=0,40,10,60 位置=50,40 幅=40 高さ=25 軸 黄 @快感")
+        self.assertEqual((o["kind"], o["values"], o["w"], o["h"], o["axis"]), ("グラフ", [0, 40, 10, 60], 40, 25, True))
+        with self.assertRaises(ValueError):
+            parse_overlay(10, "グラフ 値=5")
+        self.assertEqual(parse_overlay(11, "暗く @-")["kind"], "暗く")
+        self.assertEqual(parse_overlay(12, "戻す")["src"], "戻す")
 
     def test_new_kinds(self):
         o = parse_overlay(1, "見出し「『地球が丸い証拠』を載せた教科書」 @教科書")
