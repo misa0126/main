@@ -22,9 +22,18 @@ P = {
  "g_clock": "single glowing golden 24-hour clock face as the focal point, bright radiant golden light from the clock, floating over ancient egyptian pyramids in a dark night desert, dark heavy oil painting background",
  # 光る日時計: 古代エジプトの日時計が1つだけ光る
  "g_sundial": "single glowing golden ancient egyptian sundial as the focal point, bright radiant light, half sun half moon sky behind it, dark heavy oil painting background, deep shadows",
+
+ # 2026年12月19日「なぜ1日は24時間なのか？」の3枚(使用量を減らすため、1ワード1枚。`--1枚` を付けて実行)
+ # 重厚: 昼と夜で半分ずつに分かれた空の下のエジプトの神殿(24＝昼12＋夜12)
+ "n_daynight": "ancient egyptian temple and pyramids under a sky split in half, left half bright golden sunset day, right half dark night full of stars, epic wide landscape",
+ # 重厚: 古代の天文台で星を見上げて時を数える神官たち
+ "n_priests": "ancient egyptian priests on a stone rooftop at night looking up at a sky full of bright stars, holding torches, giant moon, temple columns",
+ # 光る: 闇の中に1つだけ光る金色の24時間の文字盤(数字の24)
+ "n_glow24": "single glowing golden clock dial with 24 hour marks as the focal point, bright radiant golden light, ancient stone ruins in a dark night, dark heavy oil painting background, deep shadows",
 }
-for k in sys.argv[2:]:
-    for s in range(3):
+ONE = "--1枚" in sys.argv
+for k in [a for a in sys.argv[2:] if a != "--1枚"]:
+    for s in range(1 if ONE else 3):
         g = torch.Generator().manual_seed(s * 11 + 5)
         im = t2i(P[k] + STY, num_inference_steps=4, guidance_scale=0.0, width=768, height=432, generator=g).images[0]
         big = im.resize((1280, 720), resample=3)
