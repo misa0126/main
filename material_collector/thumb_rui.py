@@ -24,6 +24,7 @@
     フォント: ZenOldMincho       ← 書かなければ源ノ明朝の極太(Noto Serif JP 900)
     色の濃さ: 1.3 / 明るさ: 1.08 ← 背景の絵を色濃く・明るくする
     強調の大きさ: 1.35           ← 強調の言葉だけ大きくする(ほかの字に対する割合。英字も漢字と同じ大きさにそろえる。書かなければ1.0)
+    大きく: 作                   ← 色は変えずに、強調と同じ大きさにする言葉(「/」で複数。ユーザー「作もおおきくだよ」2026年12月19日)
     数字の大きさ: 1.15           ← 半角の数字の大きさ(漢字に対する割合。書かなければ0.8。ユーザー「1と24も大きくして」2026年12月18日)
     霊夢: 驚き
     魔理沙: ふつう
@@ -91,7 +92,8 @@ def load_font(name: str = "") -> str:
 
 
 def text_layer(text: str, size: int, max_w: int, emph: str = "", emph_color: str = "赤",
-               font: str = "", digit: float = 0.8, emph_scale: float = 1.0) -> Image.Image:
+               font: str = "", digit: float = 0.8, emph_scale: float = 1.0,
+               big_words: str = "") -> Image.Image:
     """明るい銀(ほぼ白)に太い黒ふち・黒い影の文字を、透明な画像で返す"""
     fp = load_font(font)
     # 半角の?!は形がくずれて見える(ユーザー「フォントの？がきもい」)ので全角にする
@@ -100,13 +102,17 @@ def text_layer(text: str, size: int, max_w: int, emph: str = "", emph_color: str
     for w_ in [e for e in emph.split("/") if e]:
         for m in re.finditer(re.escape(w_), text):
             emph_idx.update(range(m.start(), m.end()))
+    big_idx = set(emph_idx)   # 大きくする字: 強調の言葉と「大きく:」の言葉(こちらは色を変えない)
+    for w_ in [e for e in big_words.split("/") if e]:
+        for m in re.finditer(re.escape(w_), text):
+            big_idx.update(range(m.start(), m.end()))
     while True:
         chars = []
         x = 0
         for i, ch in enumerate(text):
             half = unicodedata.east_asian_width(ch) in ("Na", "H")
             s = int(size * (0.72 if small_char(ch) else digit if ch.isdigit() else 0.8 if half else 1.0))
-            if i in emph_idx and emph_scale != 1.0:
+            if i in big_idx and emph_scale != 1.0:
                 # 強調の言葉だけ大きく(ユーザー「３でビタミンC文字大きく」2026年12月19日。英字も漢字と同じ大きさから)
                 s = int(size * emph_scale * (1.0 if half and not ch.isdigit() else s / size))
             f = ImageFont.truetype(fp, s)
@@ -324,7 +330,7 @@ def render(plan: dict, base_dir: Path, parts: list | None = None) -> Image.Image
         if align == "右" and layout == "斜め":
             a = max(a, int(W * 0.12))
         layer = text_layer(t, size, b - a, emph, ecol, font, float(plan.get("数字の大きさ", "0.8")),
-                           float(plan.get("強調の大きさ", "1.0")))
+                           float(plan.get("強調の大きさ", "1.0")), plan.get("大きく", ""))
         if k in bands.split("/"):
             layer = band(layer, band_col)
             if layer.width > b - a:
