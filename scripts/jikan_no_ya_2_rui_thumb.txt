@@ -1,12 +1,12 @@
 # 時間はなぜ戻らないのか？(jikan_no_ya_2.txt 大掃除版)のるーい風サムネ 3枚(2026年12月19日)
-# ユーザー「時間はなぜ戻らないのか？ってサムネ文字でサムネ３枚作って」
-# 文字は指定のまま3案とも同じ。背景は1案に1枚だけ作った(scripts/jikan_no_ya_rui_bg.py の r_hourglass・r_plate・r_glowglass を --1枚 で)
+# ユーザー「時間はなぜ戻らないのか？ってサムネ文字でサムネ３枚作って」→「時間がもどらない背景がいい」で背景を作り直した
+# 背景は「壊れた・過ぎたものは戻らない」が絵で分かるもの(scripts/jikan_no_ya_rui_bg.py の r2_brokenwatch・r2_oldhands・r2_glowclock を --1枚 で)
 # 決まりどおり「重厚」2つと「光る」1つ。テストと比較に重厚と光るを入れて比べる
-# いちばんのおすすめ: 案1(宇宙と砂時計で「時間」の話だと1秒で分かり、黄色の「戻らない」がいちばん目に入る)
+# いちばんのおすすめ: 案1(壊れた懐中時計と枯れた花びらで「時間」と「戻らない」が1秒で伝わる)
 # 画像はスクラッチパッドにあり、コミットしない
 
-## 案1_重厚_宇宙の砂時計_左下
-背景: /tmp/claude-0/s/502654461777/scratchpad/rui_modoranai/bg/r_hourglass_0.png
+## 案1_重厚_壊れた懐中時計と枯れた花_左下
+背景: /tmp/claude-0/s/502654461777/scratchpad/rui_modoranai/bg/r2_brokenwatch_0.png
 配置: 上下
 上の文字: 時間はなぜ
 文字: 戻らないのか？
@@ -16,8 +16,8 @@
 色の濃さ: 1.0
 明るさ: 1.0
 
-## 案2_重厚_割れた皿と時計_右下
-背景: /tmp/claude-0/s/502654461777/scratchpad/rui_modoranai/bg/r_plate_0.png
+## 案2_重厚_若い頃の写真を持つ老人の手_右下
+背景: /tmp/claude-0/s/502654461777/scratchpad/rui_modoranai/bg/r2_oldhands_0.png
 配置: 上下
 上の文字: 時間はなぜ
 文字: 戻らないのか？
@@ -25,8 +25,8 @@
 色の濃さ: 1.0
 明るさ: 1.0
 
-## 案3_光る_闇に光る砂時計_両すみ
-背景: /tmp/claude-0/s/502654461777/scratchpad/rui_modoranai/bg/r_glowglass_0.png
+## 案3_光る_砕けて飛び散る金色の時計_両すみ
+背景: /tmp/claude-0/s/502654461777/scratchpad/rui_modoranai/bg/r2_glowclock_0.png
 配置: 上下
 上の文字: 時間はなぜ
 文字: 戻らないのか？

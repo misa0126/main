@@ -19,6 +19,13 @@ P = {
  "r_plate": "a shattered white porcelain plate scattered on an old wooden floor in a dark room, an old pendulum clock on the wall behind, a single candle light",
  # 光る: 闇の中に1つだけ光る金色の砂時計
  "r_glowglass": "single glowing golden hourglass as the focal point, bright radiant golden light from the falling sand, dark ancient stone room, dark heavy oil painting background, deep shadows",
+ # 2026年12月19日 ユーザー「時間がもどらない背景がいい」で作り直した3枚(--1枚)
+ # 重厚: 割れて止まった懐中時計と、散った枯れたバラの花びら(壊れたもの・散ったものは戻らない)
+ "r2_brokenwatch": "a shattered antique pocket watch lying on an old wooden table, broken glass and scattered gears, a withered dead rose with fallen dry petals beside it, single candle light",
+ # 重厚: 落ちきった砂時計の横で、若い頃の写真と老人の手(過ぎた時間は戻らない)
+ "r2_oldhands": "wrinkled old hands holding a faded old photograph of a young couple, an hourglass with all the sand fallen to the bottom on the table, dim warm window light",
+ # 光る: 闇の中で1つだけ光る、針が前にしか進まない金色の時計(後ろに砕けた破片)
+ "r2_glowclock": "single glowing golden clock face as the focal point, bright radiant golden light, shattered fragments of the clock flying away behind it into darkness, dark heavy oil painting background, deep shadows",
  "t_demon": "a small horned demon sitting on a glowing box opening a tiny door between two chambers full of glowing particles, old laboratory, candle light",
 }
 ONE = "--1枚" in sys.argv
