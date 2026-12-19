@@ -12,10 +12,18 @@ P = {
  "t_cup": "a white coffee cup falling and shattering in midair above a wooden table, coffee splashing frozen in time, old clock on the wall behind, warm lamp light",
  "t_milk": "milk pouring into a cup of black coffee, swirling white clouds spreading in the dark coffee, close-up, an old clock on a wooden table behind, warm lamp light",
  "t_bigbang": "the birth of the universe, a brilliant big bang explosion of light spreading galaxies across the dark cosmos, golden and blue glow",
+ # 2026年12月19日「時間はなぜ戻らないのか？」の3枚(1ワード1枚。`--1枚` を付けて実行)
+ # 重厚: 宇宙の中で砂が落ちきる巨大な砂時計(戻らない時間)
+ "r_hourglass": "a giant ancient hourglass standing on a dark rocky cliff in front of a vast cosmos, golden sand pouring down, nebula and galaxies in the sky, epic wide landscape",
+ # 重厚: 割れて床に散らばった皿と、壁の古い時計(壊れたものは戻らない)
+ "r_plate": "a shattered white porcelain plate scattered on an old wooden floor in a dark room, an old pendulum clock on the wall behind, a single candle light",
+ # 光る: 闇の中に1つだけ光る金色の砂時計
+ "r_glowglass": "single glowing golden hourglass as the focal point, bright radiant golden light from the falling sand, dark ancient stone room, dark heavy oil painting background, deep shadows",
  "t_demon": "a small horned demon sitting on a glowing box opening a tiny door between two chambers full of glowing particles, old laboratory, candle light",
 }
-for k in sys.argv[2:]:
-    for s in range(3):
+ONE = "--1枚" in sys.argv
+for k in [a for a in sys.argv[2:] if a != "--1枚"]:
+    for s in range(1 if ONE else 3):
         g = torch.Generator().manual_seed(s * 11 + 5)
         im = t2i(P[k] + STY, num_inference_steps=4, guidance_scale=0.0, width=768, height=432, generator=g).images[0]
         big = im.resize((1280, 720), resample=3)
