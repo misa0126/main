@@ -27,8 +27,9 @@
 色の濃さ: 1.0
 明るさ: 1.0
 
+# 案3の背景はユーザー「背景真ん中にたくさんのれもんにして」(2026年12月19日)で v_lemons_1 に(白い点々を消した v_lemons_1c)
 ## 案3_光る_闇に光るレモン_左下
-背景: /tmp/claude-0/s/731514222248/scratchpad/vcthumb/bg/v_glow_0.png
+背景: /tmp/claude-0/s/731514222248/scratchpad/vcthumb/bg/v_lemons_1c.png
 配置: 中央
 上の文字: なぜ人間は
 文字: ビタミンCを作れない？

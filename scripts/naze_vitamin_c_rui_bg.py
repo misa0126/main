@@ -11,6 +11,8 @@ P = {
  "v_ship": "an old wooden sailing ship of the age of exploration in a stormy dark ocean, huge waves, lanterns glowing on deck, sailors, dramatic cloudy sky",
  # 重厚: 古い実験室とレモン・オレンジ(ビタミンCの正体を探した研究)
  "v_lab": "an old 19th century laboratory with glass flasks, a wooden table piled with lemons and oranges, candle light, a scientist in the shadows",
+ # 光る: 真ん中に山盛りの光るレモン(ユーザー「背景真ん中にたくさんのれもんにして」2026年12月19日)
+ "v_lemons": "a large pile of many glowing bright yellow lemons in the center, radiant golden light from the lemons, heaped on an old wooden table in a dark room, dark heavy oil painting background, deep shadows",
  # 光る: 闇の中で1つだけ金色に光るレモン(主役を1点だけ光らせる)
  "v_glow": "single glowing bright yellow lemon as the focal point, radiant golden light from the lemon, on an old wooden table in a dark room, dark heavy oil painting background, deep shadows",
 }
