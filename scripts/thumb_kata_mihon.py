@@ -3,7 +3,7 @@
 言葉と数字は scripts/naze_shirome.txt から。
 
     PYTHONPATH=. python scripts/thumb_kata_mihon.py <出力フォルダ> [--zip]
-実写の写真は使わない。顔・目は線まで描きこんだ版画風の絵(scripts/thumb_e.py)、背景は( material_collector/thumb_haikei.py)。
+実写の写真は使わない。主役はつるっとした簡単な目の絵、背景は描いたもの( material_collector/thumb_haikei.py)。
 """
 from __future__ import annotations
 
@@ -14,15 +14,16 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, str(Path(__file__).parent))
-import shirome_2_thumb as s2  # noqa: E402
+import shirome_thumb as st  # noqa: E402
 from material_collector import thumb_kata as k  # noqa: E402
 from material_collector.thumb_haikei import haikei, noise  # noqa: E402
 
 T = dict(top="なぜ人間だけ", main="白目が目立つ？", red="白目")
 
 
-def eye(name, w):
-    return s2.eye("人間" if name == "人間" else "サル", w)
+def eye(name, w, **kw):
+    im = st.eye(w, **(st.HUMAN if name == "人間" else st.APE[name]), **kw)
+    return k.outlined(im, 4) if name != "人間" else im     # 暗い目は、背景にまぎれないように白いふち
 
 
 # 前に作った scripts/naze_shikai_thumb.py が使う部品。新しいサムネの主役の絵には使わない(docs/thumb_kata.md の「主役の絵」)
@@ -50,16 +51,20 @@ def oval(cx, cy, rx, ry):
 def plans():
     apes = ["ゴリラ", "チンパンジー", "オランウータン"]
     return [
-        ("型1_比べ", k.versus(haikei("もや", "青緑"), (eye("チンパンジー", 390), "チンパンジー"), (eye("人間", 390), "人間"), **T)),
-        ("型2_主役1つ", k.one_hero(haikei("波線", "赤", 4), eye("人間", 590), **T, font=k.MINCHO)),
-        ("型3_並べる", k.lineup(haikei("風景", "昼", 2), [(eye(a, 250), a) for a in apes] + [(eye("人間", 250), "人間")], 3, **T)),
-        ("型4_絵と矢印", s2.plans()[0][1]),
-        ("型5_目盛りと境目", s2.plans()[2][1]),
-        ("型6_○×", s2.plans()[1][1]),
+        ("型1_比べ", k.corners(k.versus(haikei("もや", "青緑"), (eye("チンパンジー", 460), "チンパンジー"), (eye("人間", 460), "人間"), **T))),
+        ("型2_主役1つ", k.one_hero(haikei("波線", "赤", 4), eye("人間", 740), **T, font=k.MINCHO)),
+        ("型3_並べる", k.corners(k.lineup(haikei("風景", "昼", 2), [(eye(a, 262), a) for a in apes] + [(eye("人間", 262), "人間")], 3, **T))),
+        ("型4_絵と矢印", k.corners(k.photo_arrow(haikei("放射", "緑", 5), "ここが茶色", (965, 215), (800, 285), (1080, 185),
+                                          art=(eye("チンパンジー", 620), 560, 315), **T))),
+        ("型5_目盛りと境目", k.scale_line(haikei("水中"), [(212, "白い"), (385, "茶色")], 296,
+                                 [(eye("人間", 250), "人間", 640, 206, True)] +
+                                 [(eye(a, 215), a, 400 + i * 290, 372, False) for i, a in enumerate(apes)], **T)),
+        ("型6_○×", k.corners(k.maru_batsu(haikei("斑点紙", "生成り", 3), (eye("チンパンジー", 330, look=0.2), "視線が読みにくい"),
+                                        (eye("人間", 330, look=0.2), "視線が分かる"), xs=(330, 950), **T), "下")),
         ("型7_昔→今", k.before_after(haikei("もや", "茶", 2), haikei("もや", "紺", 6), "茶色い白目", "真っ白", **T,
-                                  lart=eye("サル", 400), rart=eye("人間", 400))),
+                                  lart=eye("チンパンジー", 400), rart=eye("人間", 400))),
         ("型8_地図でここだけ", k.only_here((108, 19, 60), {"Japan"}, (138, 36), "見つけたのは日本の研究者", (890, 478),
-                                  art=(eye("人間", 330), 1030, 290), **T)),
+                                  art=(eye("人間", 380), 1010, 300), **T)),
     ]
 
 

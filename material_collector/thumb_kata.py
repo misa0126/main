@@ -223,6 +223,25 @@ def chars(parts, where="", h=0, mood="驚き", avoid=()):
     return best[2], best[3], best[4], best[0]
 
 
+def corners(ps, where="下", h=0, mood="驚き"):
+    """霊夢を左、魔理沙を右に分けて置く(2人とも内向き)。ユーザーの希望(2026年12月21日、るーいの「麻薬」のサムネを
+    見せて「片方だけじゃなくてこんな風に左右もいいよ」)。下に置くときは、大きい文字を2人の間に入る幅に縮める"""
+    h = h or (185 if where == "下" else 160)
+    re_, ma = tr.face("reimu", mood, h), tr.face("marisa", mood, h)
+    y = (lambda im: H - im.height - 8) if where == "下" else (lambda im: 10)
+    if where == "下":
+        room = W - re_.width - ma.width - 30
+        for i, (n, im, x, yy, t) in enumerate(ps):
+            l, tp, r, b = im.getchannel("A").point(lambda v: 255 if v > 235 else 0).getbbox() or (0, 0, 1, 1)
+            if n == "文字" and r - l > room:
+                q = room / (r - l)
+                small = im.resize((int(im.width * q), int(im.height * q)), Image.LANCZOS)
+                cx = 10 + re_.width + 5 + room / 2
+                ps[i] = (n, small, int(cx - (l + r) / 2 * q), int(yy + (tp + b) / 2 - (tp + b) / 2 * q), t)
+    ps += [("霊夢", re_, 10, y(re_), ""), ("魔理沙", ma, W - ma.width - 10, y(ma), "")]
+    return ps
+
+
 # ---------- どの型にも共通(同じチャンネルに見せるため) ----------
 # ユーザーの希望(2026年12月21日「全部に霊夢と魔理沙は入れること」「フォントも内容によってゴシック、明朝体つかって
 # いいけど完全に別チャンネルのようなニュアンスにはしない」「霊夢と魔理沙はあいてる所に入れていい」):
@@ -314,11 +333,11 @@ def scale_line(bg, ticks, line_y, arts=(), top="", main="", red="", font=MINCHO,
     return ps
 
 
-def maru_batsu(bg, left, right, answer="右", top="", main="", red="", font=SANS, art_y=262, mark_size=270, front=False):
+def maru_batsu(bg, left, right, answer="右", top="", main="", red="", font=SANS, art_y=262, mark_size=270, front=False, xs=(300, 870)):
     """型6 ○×: left/right=(絵, 名前)。同じ大きさの絵の後ろに大きな○と×。answer の側が○。
     front=True なら、絵の左上のかどの手前に小さめの○×(絵が大きくて後ろの○×が隠れるとき)"""
     ps = bg_layers(bg)
-    for cx, (im, lb), side in ((300, left, "左"), (870, right, "右")):
+    for cx, (im, lb), side in ((xs[0], left, "左"), (xs[1], right, "右")):
         ok = side == answer
         if not front:
             put(ps, "○" if ok else "×", mark("○" if ok else "×", mark_size), cx, art_y)
