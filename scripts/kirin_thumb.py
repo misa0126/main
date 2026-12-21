@@ -99,11 +99,11 @@ def column(n, length, width, gap, nums=True, tilt=0):
 def plan1(parts, font):   # B型 比べ
     parts.append(("背景", st.bg((36, 40, 52), (5, 6, 9)), 0, 0, ""))
     st.center(parts, "上の文字", tr.text_layer(TOP, 96, 900, font=font), 66, TOP)
-    hh = 290
+    hh = 270
     for cx, name in ((330, "giraffe"), (950, "human")):
         im = icon(name, h=hh)
         im, pad = outline(im, 5)
-        x, y = cx - im.width // 2, 255 - im.height // 2
+        x, y = cx - im.width // 2, 245 - im.height // 2
         g, gp = st.glow(im, radius=34, strength=0.7)
         parts.append(("光", g, x - gp, y - gp, ""))
         parts.append((f"絵_{name}", im, x, y, ""))
@@ -113,10 +113,10 @@ def plan1(parts, font):   # B型 比べ
         parts.append(("ラベル_7個", lb, x, y, "7個"))
     for cx, nm in ((330, "キリン"), (950, "人間")):
         lb = label(nm, 52)
-        parts.append((f"名前_{nm}", lb, cx - lb.width // 2, 408, nm))
+        parts.append((f"名前_{nm}", lb, cx - lb.width // 2, 388, nm))
     vs = label("＝", 130)
-    parts.append(("比べの記号", vs, W // 2 - vs.width // 2, 255 - vs.height // 2, ""))
-    st.center(parts, "文字", big(178, 1180, font), 632, MAIN)
+    parts.append(("比べの記号", vs, W // 2 - vs.width // 2, 245 - vs.height // 2, ""))
+    st.center(parts, "文字", big(160, 1120, font), 590, MAIN)
 
 
 def plan2(parts, font):   # A型 主役1つ(キリンの首の骨)
@@ -137,8 +137,8 @@ def plan2(parts, font):   # A型 主役1つ(キリンの首の骨)
     tx = 900
     t1 = tr.text_layer(TOP, 92, 560, font=font)
     t2 = tr.text_layer("人間と同じ", 104, 600, font=font, kana_px=88)
-    t3 = tr.text_layer("7個", 300, 600, emph="7個", font=font)
-    for nm, t, cy, txt in (("上の文字", t1, 120, TOP), ("文字", t2, 270, "人間と同じ"), ("文字_7個", t3, 470, "7個")):
+    t3 = tr.text_layer("7個", 250, 600, emph="7個", font=font)
+    for nm, t, cy, txt in (("上の文字", t1, 105, TOP), ("文字", t2, 235, "人間と同じ"), ("文字_7個", t3, 480, "7個")):
         t = t.crop(t.getchannel("A").getbbox())
         parts.append((nm, t, tx - t.width // 2, cy - t.height // 2, txt))
     st.chars(parts, "下", 112)
@@ -148,9 +148,9 @@ def plan2(parts, font):   # A型 主役1つ(キリンの首の骨)
 
 def plan3(parts, font):   # C型 並べる
     parts.append(("背景", st.bg((20, 32, 48), (4, 6, 12)), 0, 0, ""))
-    st.center(parts, "上の文字", tr.text_layer(TOP, 86, 900, font=font), 58, TOP)
+    st.center(parts, "上の文字", tr.text_layer(TOP, 78, 900, font=font), 46, TOP)
     row = [("mouse", "ネズミ"), ("elephant", "ゾウ"), ("whale", "クジラ"), ("giraffe", "キリン"), ("human", "人間")]
-    base_y = 350   # 絵の下の線
+    base_y = 365   # 絵の下の線
     for i, (fn, nm) in enumerate(row):
         cx = 150 + i * 245
         hmax = 250 if fn in ("giraffe", "human") else 150
@@ -158,14 +158,14 @@ def plan3(parts, font):   # C型 並べる
         im, pad = outline(im, 4)
         x, y = cx - im.width // 2, base_y - im.height
         if fn == "giraffe":
-            fr = Image.new("RGBA", (236, 380), (0, 0, 0, 0))
-            ImageDraw.Draw(fr).rounded_rectangle((4, 4, 231, 375), radius=18, outline=(255, 225, 40, 255), width=8)
-            parts.append(("枠", fr, cx - 118, base_y - 262, ""))
+            fr = Image.new("RGBA", (236, 400), (0, 0, 0, 0))
+            ImageDraw.Draw(fr).rounded_rectangle((4, 4, 231, 395), radius=18, outline=(255, 225, 40, 255), width=8)
+            parts.append(("枠", fr, cx - 118, base_y - 270, ""))
         parts.append((f"絵_{nm}", im, x, y, ""))
         n = label(nm, 44 if fn != "giraffe" else 50, "黄" if fn == "giraffe" else "白")
-        parts.append((f"名前_{nm}", n, cx - n.width // 2, base_y + 6, nm))
+        parts.append((f"名前_{nm}", n, cx - n.width // 2, base_y + 2, nm))
         k = label("7個", 46, "黄")
-        parts.append((f"ラベル_{nm}", k, cx - k.width // 2, base_y + 58, "7個"))
+        parts.append((f"ラベル_{nm}", k, cx - k.width // 2, base_y + 46, "7個"))
     st.center(parts, "文字", big(170, 960, font), 610, MAIN)
     st.chars(parts, "下", 118)
 
