@@ -998,7 +998,28 @@ function segOverlays(seg) {
     .sort((a, b) => (a.at - b.at) || ((a.ord || 0) - (b.ord || 0)));
   // 章の印は、いちばん上(写真のカードの前)に描く
   const all = zkPeers(zkExpand(seg, list));
+  zkSideMark(all);
   return all.filter(o => o.kind !== "印").concat(all.filter(o => o.kind === "印"));
+}
+// 「写真 左・右」のカード: 枠(下地)の上下の75%の大きさで、霊夢・魔理沙にかからない所に置く。
+// 出ているあいだの図解(文字・絵など)は、カードの反対側の空いた所に寄せて、カードに重ならないようにする
+// (ユーザーの希望。2026年12月21日「左に配置する画像がちいさすぎるから大きさは枠の上下85パーセントのサイズにする。テキストは被らないようにする」)
+// 同じ日に85%と75%を見比べて「75パーセントにする」
+const ZK_SIDE = { h: 0.75, left: [17, 49], right: [51, 79], gap: 2 };
+function zkSideMark(all) {
+  all.forEach(o => { delete o.avoid; });
+  if (!WIDE) return;
+  const cards = all.filter(o => o.kind === "写真" && !o.auto);
+  if (!cards.length) return;
+  for (const c of cards) { c.side = c.pos[0] < 50 ? "左" : "右"; c.pos = [c.side === "左" ? ZK_SIDE.left[0] : ZK_SIDE.right[1], ZK_PANEL.h / 2]; }
+  all.forEach((o, i) => { o._zid = i + 1; });
+  const ats = [...new Set(all.map(o => o.at))].sort((a, b) => a - b);
+  const skip = o => o.kind === "写真" || o.kind === "印" || o.kind === "幕" || o.curtain || o.shock || o.chapter || ["消す", "薄く", "暗く", "戻す"].includes(o.kind);
+  for (const t of ats) {
+    const vis = ovVisible(all, t), card = vis.find(o => o.kind === "写真" && o.side);
+    if (!card) continue;
+    for (const v of vis) if (!skip(v)) { const o = all.find(x => x._zid === v._zid); if (o) o.avoid = card.side; }
+  }
 }
 // YouTube で見続けてもらうための出し方(ユーザーの希望。2026年12月15日「もっとyoutube動画として刺さる編集方法」で
 // 伏せて開く・衝撃カット・動き・進み具合の印 を選んだ)
@@ -1611,6 +1632,22 @@ async function ovRender0(o, BW, BH, H) {
     // 写真1枚だけの区切りは、画面の上ギリギリから字幕の帯の上まで大きく(縦68%・横は霊夢と魔理沙の間の58%まで)
     // (ユーザーの希望。2026年12月14日「画像のみの時は上ギリからテロップ枠上まで大きくする」。参考の画面は縦0.5%〜71.5%)
     // 横長の写真も上下の枠いっぱいにする(横は下地の枠の78%まで。ユーザーの希望。2026年12月15日「画像は上下の枠いっぱいで」)
+    if (WIDE && o.side) {
+      // 「写真 左・右」: 白いふちまで入れて、枠(下地)の上下の75%の高さ。横は霊夢(魔理沙)の上から真ん中の手前まで。
+      // 横に長すぎる写真は、高さをそろえたまま両はしを少し切る(ユーザーの希望。2026年12月21日「枠の上下85パーセントのサイズ」)
+      const H0 = BH * ZK_PANEL.h / 100 * ZK_SIDE.h, slot = o.side === "左" ? ZK_SIDE.left : ZK_SIDE.right, W0 = BW * (slot[1] - slot[0]) / 100;
+      const bd = Math.max(4, H0 * 0.012), pad = H0 * 0.03, h = H0 - bd * 2, s = h / bmp.height;
+      let sw = bmp.width, sx = 0;
+      if (bmp.width * s + bd * 2 > W0) { sw = (W0 - bd * 2) / s; sx = (bmp.width - sw) / 2; }
+      const w = sw * s;
+      const c = zkCanvas(w + (bd + pad) * 2, h + (bd + pad) * 2), ctx = c.getContext("2d");
+      ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.7)"; ctx.shadowBlur = pad * 0.8; ctx.shadowOffsetY = pad * 0.2;
+      ctx.fillStyle = "#F4F4F0"; ctx.fillRect(pad, pad, w + bd * 2, h + bd * 2); ctx.restore();
+      ctx.drawImage(bmp, sx, 0, sw, bmp.height, pad + bd, pad + bd, w, h);
+      bmp.close && bmp.close();
+      // 左のカードは左の端、右のカードは右の端を、決めた位置にそろえる
+      return { c, ax: o.side === "左" ? pad / c.width : 1 - pad / c.width, ay: 0.5, inner: { x: pad + bd, y: pad + bd, w, h } };
+    }
     const s = WIDE && o.auto ? Math.min(BW * (ZK_PANEL.w - 2) / 100 / bmp.width, BH * 0.683 / bmp.height)
       : WIDE ? Math.min(BW * 0.4 * f / bmp.width, BH * 0.5 * f / bmp.height) : Math.min(BW * 0.44 * f / bmp.width, BH * 0.78 * f / bmp.height), w = bmp.width * s, h = bmp.height * s;
     const bd = Math.max(4, h * 0.012), pad = h * (o.auto ? 0.03 : 0.06);
@@ -1682,8 +1719,10 @@ function zkShrink(o, r, BW, BH) {
     if (a * size > 0 && p - a * size < lo) s = Math.min(s, (p - lo) / (a * size));
     if ((1 - a) * size > 0 && p + (1 - a) * size > hi) s = Math.min(s, (hi - p) / ((1 - a) * size));
   };
-  const B = zkBounds();
-  lim(o.pos[0], r.ax, w, B.x0, B.x1); lim(o.pos[1], r.ay, h, B.y0, B.y1);
+  const B = zkBounds(o);
+  if (o.avoid) s = Math.min(s, (B.x1 - B.x0) / Math.max(w, 0.01));
+  else lim(o.pos[0], r.ax, w, B.x0, B.x1);
+  lim(o.pos[1], r.ay, h, B.y0, B.y1);
   s = Math.max(s, 0.55);
   if (s >= 0.999) return r;
   const c = document.createElement("canvas");
@@ -1712,8 +1751,10 @@ const ZK_POSE_NAMES = Object.keys(ZK_POSES);
 function zkStick(o, BH, phase) {
   const P = ZK_POSES[o.pose] || ZK_POSES["立つ"];
   const Hh = BH * ({ "特大": 0.4, "大": 0.28, "中": 0.2, "小": 0.15, "極小": 0.11 }[o.size] || 0.2);
-  const lw = Hh * 0.075, ol = Math.max(2, Hh * 0.022), hr = Hh * 0.1;
-  const span = Hh * 1.3, W = (P.lie ? Math.max(span, Hh * 1.1) : span) + lw * 4, c = zkCanvas(W, P.lie ? W : Hh + lw * 4), ctx = c.getContext("2d");
+  // 顔は大きく(頭の半径は高さの16%。前の10%では表情が見えなかった。ユーザーの希望。2026年12月21日「棒人間は顔が小さくて表情が見えないから顔を大きくする」)。
+  // 汗・怒り・！・？の印も大きくして、上と横に余白をとる(体の真ん中は今までと同じ所)
+  const lw = Hh * 0.075, ol = Math.max(2, Hh * 0.022), hr = Hh * ZK_STICK_HEAD, padX = Hh * 0.15, padY = Hh * 0.32;
+  const span = Hh * 1.3 + padX * 2, W = (P.lie ? Math.max(span, Hh * 1.1 + padY * 2) : span) + lw * 4, c = zkCanvas(W, P.lie ? W : Hh + padY * 2 + lw * 4), ctx = c.getContext("2d");
   const fill = zkColor(o.tint || o.color, "白"), INK = "#14161C";
   ctx.translate(c.width / 2, c.height / 2);
   if (P.lie) ctx.rotate(Math.PI / 2);  // 寝る・倒れる: 横に倒す(頭が右)
@@ -1726,32 +1767,52 @@ function zkStick(o, BH, phase) {
   if (P.seat) paths.push([[-0.06, 0.74], [0.34, 0.74]], [[0.3, 0.74], [0.3, 0.98]]);
   const stroke = (w, col) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = "round"; ctx.lineJoin = "round";
     for (const p of paths) { ctx.beginPath(); p.forEach((q, i) => { const [x, y] = pt(q); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); } };
-  const [hx, hy] = pt(P.head);
+  // 大きくした頭は、あごが首の少し下に来る所に置く(肩・腕の付け根は隠さない)
+  const [hx] = pt(P.head), hy = pt(P.neck)[1] - hr + Hh * 0.02;
   ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = lw; ctx.shadowOffsetY = lw * 0.3;
   stroke(lw + ol * 2, INK); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(hx, hy, hr + ol, 0, Math.PI * 2); ctx.fill(); ctx.restore();
   stroke(lw, fill); ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(hx, hy, hr, 0, Math.PI * 2); ctx.fill();
-  // 顔(右向きなら目は少し前に寄る)
-  const face = o.face || P.face, ex = hr * 0.38, ey = hy - hr * 0.08, dx = hr * 0.22;
-  ctx.fillStyle = INK; ctx.strokeStyle = INK; ctx.lineWidth = Math.max(1.5, hr * 0.12); ctx.lineCap = "round";
+  // 顔(右向きなら目は少し前に寄る)。目・口・眉は太く大きく(遠くからでも表情が分かるように。2026年12月21日)
+  const face = o.face || P.face, ex = hr * 0.5, ey = hy - hr * 0.1, dx = hr * 0.16;
+  ctx.fillStyle = INK; ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2, hr * 0.13); ctx.lineCap = "round";
   if (face === "寝る" || face === "笑う") {
-    for (const s of [-1, 1]) { ctx.beginPath(); face === "笑う" ? ctx.arc(hx + dx + s * ex * 0.75, ey + hr * 0.06, hr * 0.14, Math.PI * 1.1, Math.PI * 1.9) : (ctx.moveTo(hx + dx + s * ex * 0.75 - hr * 0.13, ey), ctx.lineTo(hx + dx + s * ex * 0.75 + hr * 0.13, ey)); ctx.stroke(); }
-  } else for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(hx + dx + s * ex * 0.75, ey, hr * (face === "驚く" ? 0.13 : 0.1), 0, Math.PI * 2); ctx.fill(); }
-  if (face === "怒る") for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(hx + dx + s * ex * 1.15, ey - hr * 0.38); ctx.lineTo(hx + dx + s * ex * 0.35, ey - hr * 0.22); ctx.stroke(); }
+    for (const s of [-1, 1]) { ctx.beginPath(); face === "笑う" ? ctx.arc(hx + dx + s * ex * 0.75, ey + hr * 0.08, hr * 0.17, Math.PI * 1.1, Math.PI * 1.9) : (ctx.moveTo(hx + dx + s * ex * 0.75 - hr * 0.16, ey), ctx.lineTo(hx + dx + s * ex * 0.75 + hr * 0.16, ey)); ctx.stroke(); }
+  } else for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(hx + dx + s * ex * 0.75, ey, hr * (face === "驚く" ? 0.17 : 0.13), 0, Math.PI * 2); ctx.fill(); }
+  if (face === "怒る") for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(hx + dx + s * ex * 1.2, ey - hr * 0.42); ctx.lineTo(hx + dx + s * ex * 0.3, ey - hr * 0.22); ctx.stroke(); }
+  if (face === "困る") for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(hx + dx + s * ex * 1.15, ey - hr * 0.24); ctx.lineTo(hx + dx + s * ex * 0.35, ey - hr * 0.4); ctx.stroke(); }
   const my = hy + hr * 0.42; ctx.beginPath();
-  if (face === "笑う") { ctx.arc(hx + dx, my - hr * 0.12, hr * 0.26, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke(); }
-  else if (face === "驚く") { ctx.arc(hx + dx, my, hr * 0.14, 0, Math.PI * 2); ctx.stroke(); }
-  else if (face === "困る" || face === "怒る") { ctx.arc(hx + dx, my + hr * 0.18, hr * 0.22, Math.PI * 1.2, Math.PI * 1.8); ctx.stroke(); }
-  else if (face !== "寝る") { ctx.moveTo(hx + dx - hr * 0.16, my); ctx.lineTo(hx + dx + hr * 0.16, my); ctx.stroke(); }
+  if (face === "笑う") { ctx.arc(hx + dx, my - hr * 0.16, hr * 0.32, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke(); }
+  else if (face === "驚く") { ctx.ellipse(hx + dx, my, hr * 0.15, hr * 0.19, 0, 0, Math.PI * 2); ctx.stroke(); }
+  else if (face === "困る" || face === "怒る") { ctx.arc(hx + dx, my + hr * 0.22, hr * 0.28, Math.PI * 1.2, Math.PI * 1.8); ctx.stroke(); }
+  else if (face !== "寝る") { ctx.moveTo(hx + dx - hr * 0.2, my); ctx.lineTo(hx + dx + hr * 0.2, my); ctx.stroke(); }
   // 汗・怒りの印・！・？(頭の横に)
   const mark = o.mark || P.mark;
   if (mark && !P.lie) {
-    const mx = hx + hr * 1.6, myy = hy - hr * 0.8, hr0 = hr; { const hr = hr0 * 1.5;
-    if (mark === "汗") { ctx.fillStyle = "#80D8FF"; ctx.strokeStyle = INK; ctx.lineWidth = ol; ctx.beginPath(); ctx.moveTo(mx, myy - hr * 0.35); ctx.quadraticCurveTo(mx + hr * 0.3, myy + hr * 0.1, mx, myy + hr * 0.25); ctx.quadraticCurveTo(mx - hr * 0.3, myy + hr * 0.1, mx, myy - hr * 0.35); ctx.fill(); ctx.stroke(); }
-    else if (mark === "怒") { ctx.strokeStyle = "#FF8082"; ctx.lineWidth = hr * 0.16; for (const [a, b] of [[[-1, -0.3], [-0.3, -0.3]], [[0.3, -0.3], [1, -0.3]], [[-1, 0.3], [-0.3, 0.3]], [[0.3, 0.3], [1, 0.3]]]) { ctx.beginPath(); ctx.moveTo(mx + a[0] * hr * 0.35, myy + a[1] * hr * 1.1 + (a[0] < 0 ? 0 : 0)); ctx.quadraticCurveTo(mx, myy, mx + b[0] * hr * 0.35, myy + b[1] * hr * 1.1); ctx.stroke(); } }
+    const mx = hx + hr * 1.55, myy = hy - hr * 0.85, hr0 = hr; { const hr = hr0 * ZK_STICK_MARK;
+    if (mark === "汗") { const k = 1.6; ctx.fillStyle = "#80D8FF"; ctx.strokeStyle = INK; ctx.lineWidth = ol * 1.3; ctx.beginPath(); ctx.moveTo(mx, myy - hr * 0.35 * k); ctx.quadraticCurveTo(mx + hr * 0.3 * k, myy + hr * 0.1 * k, mx, myy + hr * 0.25 * k); ctx.quadraticCurveTo(mx - hr * 0.3 * k, myy + hr * 0.1 * k, mx, myy - hr * 0.35 * k); ctx.fill(); ctx.stroke(); }
+    else if (mark === "怒") { ctx.lineCap = "round"; for (const [col, lw2] of [[INK, hr * 0.2 + ol * 2], ["#FF8082", hr * 0.2]]) { ctx.strokeStyle = col; ctx.lineWidth = lw2; for (const [a, b] of [[[-1, -0.3], [-0.3, -0.3]], [[0.3, -0.3], [1, -0.3]], [[-1, 0.3], [-0.3, 0.3]], [[0.3, 0.3], [1, 0.3]]]) { ctx.beginPath(); ctx.moveTo(mx + a[0] * hr * 0.35, myy + a[1] * hr * 1.1); ctx.quadraticCurveTo(mx, myy, mx + b[0] * hr * 0.35, myy + b[1] * hr * 1.1); ctx.stroke(); } } }
     else { ctx.save(); if (o.facing === "左") ctx.scale(-1, 1); const fx = o.facing === "左" ? -mx : mx; ctx.font = `900 ${hr * 2}px ${zkFamily()}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = ol * 2; ctx.strokeStyle = INK; ctx.strokeText(mark, fx, myy); ctx.fillStyle = mark === "！" ? "#FFFF80" : "#80FFFF"; ctx.fillText(mark, fx, myy); ctx.restore(); }
   } }
   return { c, ax: 0.5, ay: 0.5 };
 }
+// 動くイラストのくり返し(画像リストの見本)。im が画面から外れたら止まる
+function zkLoop(im, o, r, BH, from, to, delay) {
+  const walk = zkWalks(o), ms = (o.moveSec || ZK_MOVE_SEC) * 1000;
+  const fa = r.c.toDataURL(), fb = walk ? zkStick(o, BH, 1).c.toDataURL() : fa;
+  let ra = fa, rb = fb;
+  if (walk && to) { const back = Object.assign({}, o, { facing: o.facing === "左" ? "右" : "左" }); ra = zkStick(back, BH, 0).c.toDataURL(); rb = zkStick(back, BH, 1).c.toDataURL(); }
+  const t0 = performance.now() + delay;
+  const tm = setInterval(() => {
+    if (!im.isConnected) { clearInterval(tm); return; }
+    const e = performance.now() - t0;
+    if (e < 0) return;
+    let back = false;
+    if (to) { const ph = (e / ms) % 2; back = ph >= 1; const f = back ? 2 - ph : ph; im.style.left = (from[0] + (to[0] - from[0]) * f) + "%"; im.style.top = (from[1] + (to[1] - from[1]) * f) + "%"; }
+    if (walk) { const k = Math.floor(e / (ZK_STEP_SEC * 1000)) % 2, src = back ? (k ? rb : ra) : (k ? fb : fa); if (im.getAttribute("src") !== src) im.src = src; }
+  }, 40);
+}
+// 棒人間の頭の大きさ(高さに対する半径)と、印の大きさ(頭に対する倍率)
+const ZK_STICK_HEAD = 0.16, ZK_STICK_MARK = 1.5;
 // 動く=: 何秒で動くか(ふつう)と、歩く・走るの足を入れかえる間かく
 const ZK_MOVE_SEC = 1.2, ZK_STEP_SEC = 0.15;
 const zkWalks = o => o.kind === "棒人間" && ["歩く", "走る"].includes(o.pose);
@@ -1762,7 +1823,7 @@ function zkPlace(o, r, BW, BH) {
   // 進み具合の印は、画面の右上の決まった所に置く(下地の枠からはみ出してよい)(見出しにかからないよう、余白を数えずに置く)
   if (o.kind === "印") return [o.pos[0] + (0.5 - r.ax) * w / BW * 100, o.pos[1] + (0.5 - r.ay) * h / BH * 100];  // 写真1枚のカードは画面の上ギリギリまで使う(影は画面の外に出てよい)
   let x = o.pos[0] + (0.5 - r.ax) * w / BW * 100, y = o.pos[1] + (0.5 - r.ay) * h / BH * 100;
-  const Bd = zkBounds();
+  const Bd = zkBounds(o);
   const fit = (p, size, full, a, b) => { const half = size / 2 / full * 100, lo = a + half, hi = b - half; return lo > hi ? (a + b) / 2 : Math.min(Math.max(p, lo), hi); };
   x = fit(x, w, BW, Bd.x0, Bd.x1); y = fit(y, h, BH, Bd.y0, Bd.y1);
   // 図解の回: 字幕の帯と霊夢・魔理沙にかかる分は、自動で内側・上へ寄せる(色の付いた所で測る。影は除く)
@@ -1787,10 +1848,13 @@ function zkPlace(o, r, BW, BH) {
 const ZK_SAFE = { bottom: 70.5, leftX: 16.5, leftY: 46, rightX: 79.5, rightY: 43 };
 // 図解を置いてよい所(画面の%)。図解の回は、下地の枠(横の真ん中78%・上から字幕の帯の上まで)からはみ出さない
 // (ユーザーの希望。2026年12月14日「図解の時画像からはみ出さないでほしい」)
-function zkBounds() {
+function zkBounds(o) {
   if (!WIDE) return { x0: 1.5, x1: 98.5, y0: 1.5, y1: 98.5 };
-  const m = (100 - ZK_PANEL.w) / 2;
-  return { x0: m + 1, x1: 100 - m - 1, y0: 1, y1: ZK_PANEL.h - 1.3 };
+  const m = (100 - ZK_PANEL.w) / 2, B = { x0: m + 1, x1: 100 - m - 1, y0: 1, y1: ZK_PANEL.h - 1.3 };
+  // 「写真 左・右」のカードが出ているあいだは、カードの反対側だけを使う
+  if (o && o.avoid === "左") B.x0 = ZK_SIDE.left[1] + ZK_SIDE.gap;
+  if (o && o.avoid === "右") B.x1 = ZK_SIDE.right[0] - ZK_SIDE.gap;
+  return B;
 }
 function zkTight(c) {
   const g = c.getContext("2d"), d = g.getImageData(0, 0, c.width, c.height).data;
@@ -1892,19 +1956,14 @@ async function drawPreview(wrap) {
     const r0 = await ovRender(o, BW, BH, H), r = r0 && zkShrink(o, r0, BW, BH);
     if (!r) { box.append(el("div", { class: "zkmiss", style: `left:${o.pos[0]}%;top:${o.pos[1]}%` }, `絵${disp(o.img.no)}(未)`)); continue; }
     let [x, y] = zkPlace(o, r, BW, BH);
-    // 動く=: そのセリフで出たときは動いていき、あとのセリフでは動いた先にいる
-    const mv = o.move && zkPlace(Object.assign({}, o, { pos: o.move }), r, BW, BH), moveNow = mv && o.at === line && !o.dim;
-    if (mv && !moveNow) [x, y] = mv;
+    // 動く=: 出ているあいだずっと、書いた位置と動く先のあいだを行ったり来たりする(薄くした物は動いた先で止まる)
+    const mv = o.move && zkPlace(Object.assign({}, o, { pos: o.move }), r, BW, BH);
+    if (mv && o.dim) [x, y] = mv;
     const im = el("img", { class: "zkel", src: r.c.toDataURL(), alt: "", style: `left:${x}%;top:${y}%;width:${r.c.width / BW * 100}%` + (o.dim ? `;opacity:${ZK_DIM}` : "") });
     box.append(im);
-    if (moveNow && im.animate) {
-      const ms = (o.moveSec || ZK_MOVE_SEC) * 1000, d0 = 300;
-      im.animate([{ left: x + "%", top: y + "%" }, { left: mv[0] + "%", top: mv[1] + "%" }], { duration: ms, delay: d0, fill: "forwards", easing: "linear" });
-      if (zkWalks(o)) {
-        const fa = r.c.toDataURL(), fb = zkStick(o, BH, 1).c.toDataURL(); let k = 0;
-        setTimeout(() => { const t = setInterval(() => { k++; im.src = k % 2 ? fb : fa; if (k * ZK_STEP_SEC * 1000 >= ms) { clearInterval(t); im.src = fa; } }, ZK_STEP_SEC * 1000); }, d0);
-      }
-    }
+    // 動くイラストは、切り替わるまでくり返し動き続ける(ユーザーの希望。2026年12月21日「動くイラストはループしてうごかしてください」)。
+    // 歩く・走るの棒人間は足を動かし続け、動く=があれば行ったり来たりする(戻るときは向きを変える)。グラフ・矢印の伸びる動きは1回だけ
+    if (!o.dim && (mv || zkWalks(o))) zkLoop(im, o, r, BH, [x, y], mv, o.at === line ? 300 : 0);
     // そのセリフで出てくる物は、YMM4と同じように動いて出る(伸びる・ぽんと出る・浮かぶ)
     const mot = o.at === line && !o.dim && zkMotion(o);
     if (mot && im.animate) {
@@ -1964,11 +2023,15 @@ async function zkAudit() {
         if (!b) {
           const r0 = await ovRender(o, BW, BH, H), r = r0 && zkShrink(o, r0, BW, BH);
           if (!r) continue;
-          // 動く= の物は、動いた先(長くいる所)で調べる
-          const P0 = o.move ? o.move : o.pos, [x, y] = zkPlace(o.move ? Object.assign({}, o, { pos: o.move }) : o, r, BW, BH), t = tight(r.c);
+          // 動く= の物は行ったり来たりするので、書いた位置から動く先までの通り道全体で調べる
+          const P0 = o.pos, [x, y] = zkPlace(o, r, BW, BH), t = tight(r.c);
           if (!t) continue;
           const L = x - r.c.width / 2 / BW * 100, T = y - r.c.height / 2 / BH * 100;
           b = { o, r: [L + t[0] / BW * 100, T + t[1] / BH * 100, L + t[2] / BW * 100, T + t[3] / BH * 100] };
+          if (o.move) {
+            const [x2, y2] = zkPlace(Object.assign({}, o, { pos: o.move }), r, BW, BH), dx = x2 - x, dy = y2 - y;
+            b.r = [Math.min(b.r[0], b.r[0] + dx), Math.min(b.r[1], b.r[1] + dy), Math.max(b.r[2], b.r[2] + dx), Math.max(b.r[3], b.r[3] + dy)];
+          }
           if (r.tip) b.tip = [L + r.tip[0] * r.c.width / BW * 100, T + r.tip[1] * r.c.height / BH * 100];
           // 枠に入らず小さくなった文字(となりと大きさがそろわなくなる)
           if (r !== r0) b.shrunk = r.c.width / r0.c.width;
@@ -2488,21 +2551,30 @@ async function placeIntoYmm4(pickedFile) {
       }
       first.start += introF; first.length -= introF; first.fi = false;
     }
-    // 動く=: 出たあと、動いた先まで「直線移動」で動く(歩く・走るの棒人間は、足を入れかえた2つの画像を交互に置く)
-    if (o.move && !p.dimFrom && first.length > 12) {
-      const [tx, ty] = zkPlace(Object.assign({}, o, { pos: o.move }), r, BW, BH);
-      const x2 = L.x - BW / 2 + BW * tx / 100, y2 = L.y - BH / 2 + BH * ty / 100;
-      const mF = Math.min(Math.round((o.moveSec || ZK_MOVE_SEC) * fps), first.length - 6);
-      const step = zkWalks(o) ? Math.max(2, Math.round(ZK_STEP_SEC * fps)) : mF;
-      let pathB = null;
-      if (zkWalks(o)) { const bb = await new Promise(res => zkStick(o, BH, 1).c.toBlob(res, "image/png")); pathB = await zkSave(`${stem}_b.png`, bb); }
-      for (let a = 0, k = 0; a < mF; a += step, k++) {
-        const b = Math.min(mF, a + step), f0 = a / mF, f1 = b / mF;
-        const xs = [x + (x2 - x) * f0, x + (x2 - x) * f1], ys = [Math.round(y + (y2 - y) * f0), Math.round(y + (y2 - y) * f1)];
-        zkItems.push(zkImage(k % 2 && pathB ? pathB : path, xs, ys, 100, { start: first.start + a, length: b - a }, lay, 100, a === 0 && first.fi, false));
+    // 動く=: 出ているあいだずっと、書いた位置と動く先のあいだを「直線移動」で行ったり来たりする。歩く・走るの棒人間は、
+    // 足を入れかえた2つの画像を交互に置いて足を動かし続ける(戻るときは向きを変えた画像)。グラフ・矢印の伸びる動きは1回だけ
+    // (ユーザーの希望。2026年12月21日「動くイラストはループしてうごかしてください」。前は1回動いたら切り替わるまで止まっていた)
+    const walk = zkWalks(o);
+    if ((o.move || walk) && !p.dimFrom && first.length > 12) {
+      let x2 = x, y2 = y;
+      if (o.move) { const [tx, ty] = zkPlace(Object.assign({}, o, { pos: o.move }), r, BW, BH); x2 = L.x - BW / 2 + BW * tx / 100; y2 = L.y - BH / 2 + BH * ty / 100; }
+      const total = first.length, mF = o.move ? Math.max(6, Math.round((o.moveSec || ZK_MOVE_SEC) * fps)) : total;
+      const step = walk ? Math.max(2, Math.round(ZK_STEP_SEC * fps)) : mF;
+      const png = async (oo, ph, name) => zkSave(`${stem}_${name}.png`, await new Promise(res => zkStick(oo, BH, ph).c.toBlob(res, "image/png")));
+      let pB = path, pFA = path, pFB = path;
+      if (walk) {
+        pB = await png(o, 1, "b");
+        if (o.move) { const bk = Object.assign({}, o, { facing: o.facing === "左" ? "右" : "左" }); pFA = await png(bk, 0, "r"); pFB = await png(bk, 1, "rb"); }
       }
-      first.start += mF; first.length -= mF; first.fi = false;
-      x = x2; y = y2;
+      for (let a = 0, k = 0; a < total; k++) {
+        const leg = Math.floor(a / mF), back = !!o.move && leg % 2 === 1, b = Math.min(total, (leg + 1) * mF, a + step);
+        const f = q => { const u = Math.min(1, (q - leg * mF) / mF); return back ? 1 - u : u; };
+        const img = walk ? (back ? (k % 2 ? pFB : pFA) : (k % 2 ? pB : path)) : path;
+        const xs = o.move ? [x + (x2 - x) * f(a), x + (x2 - x) * f(b)] : x, ys = o.move ? [Math.round(y + (y2 - y) * f(a)), Math.round(y + (y2 - y) * f(b))] : y;
+        zkItems.push(zkImage(img, xs, ys, 100, { start: first.start + a, length: b - a }, lay, 100, a === 0 && first.fi, b >= total && first.fo));
+        a = b;
+      }
+      first.start += total; first.length = 0; first.fi = false;
     }
     // 揺れ: 出たあと、左右に小さく揺れる(1コマ3フレームずつ、少しずらした同じ画像を置く)
     if (o.shake && first.length > ZK_SHAKE.length * 3 + 6) {
