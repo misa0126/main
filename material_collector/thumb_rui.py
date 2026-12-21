@@ -128,6 +128,9 @@ def text_layer(text: str, size: int, max_w: int, emph: str = "", emph_color: str
             if i in big_idx and emph_scale != 1.0:
                 # 強調の言葉だけ大きく(ユーザー「３でビタミンC文字大きく」2026年12月19日。英字も漢字と同じ大きさから)
                 s = int(size * emph_scale * (1.0 if half and not ch.isdigit() else s / size))
+            if i in big_idx and i not in emph_idx and emph_scale == 1.0 and not big_px:
+                # 「大きく:」のひらがなを漢字と同じ大きさに(「目立つ」の「つ」が小さいと「目立っ」に見えた。2026年12月21日)
+                s = max(s, size)
             if i in big_idx and big_px:
                 # 強調・「大きく:」の字を1行目の漢字と同じ大きさに(ユーザー「ビタミンCと作は人間と同じサイズだよ」2026年12月19日)
                 s = int(big_px * fix)
