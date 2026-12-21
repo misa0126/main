@@ -1,8 +1,11 @@
-"""テーマ回のサムネの型4〜10と、背景の種類(型1〜3は scripts/shirome_thumb.py などの1本ごとのスクリプトで描く)。
+"""テーマ回のサムネの型10個と、背景の種類。
 
 ユーザーの希望(2026年12月21日「サムネの型3つだけだと同じサムネならんでしまうから10個くらい型ほしい」
 「毎回黒背景に文字、イラストだと…なにかいい案ありませんか」)。型の説明と選び方は docs/thumb_kata.md。
 
+  型1 versus       比べ
+  型2 one_hero     主役1つ
+  型3 lineup       並べる
   型4 photo_arrow  写真1枚+矢印+数字1つ
   型5 scale_line   目盛り+境目の線
   型6 maru_batsu   ○×の比べ
@@ -165,8 +168,8 @@ def band(t, height, color=RED, red="", size=0) -> Image.Image:
     return im
 
 
-def chars(parts, where="下", h=120, mood="驚き"):
-    """霊夢と魔理沙を小さく。where: 下(両すみ) / 右上 / 左下 / 右下"""
+def chars(parts, where="下", h=118, mood="驚き"):
+    """霊夢と魔理沙を小さく。ふだんは下の両すみ(どの型でも同じ場所)。build() が自動で入れる"""
     re_, ma = tr.face("reimu", mood, h), tr.face("marisa", mood, h)
     if where == "下":
         pos = ((8, H - re_.height - 6), (W - ma.width - 8, H - ma.height - 6))
@@ -177,71 +180,125 @@ def chars(parts, where="下", h=120, mood="驚き"):
     parts += [("霊夢", re_, *pos[0], ""), ("魔理沙", ma, *pos[1], "")]
 
 
-# ---------- 型 ----------
-def photo_arrow(photo, main, red="", note="", p0=(0, 0), p1=(0, 0), note_at=(0, 0), both=False, top="",
-                font=SANS, color="黄", crop=(0.5, 0.5, 1.0), bright=1.0, size=165, note_size=70):
-    """型4: 写真1枚を主役にし、矢印と数字を1つだけ入れる。写真は明るいまま使う"""
-    ps = [("背景", tone(cover(photo, cx=crop[0], cy=crop[1], zoom=crop[2]), bright), 0, 0, ""),
-          ("文字の後ろを暗く", shade(110 if top else 0, 150), 0, 0, "")]
-    ps.append(("矢印", *arrow(p0, p1, both=both), ""))
-    put(ps, "ラベル", text(note, note_size), *note_at, note)
+# ---------- どの型にも共通(同じチャンネルに見せるため) ----------
+# ユーザーの希望(2026年12月21日「全部に霊夢と魔理沙は入れること」「フォントも内容によってゴシック、明朝体つかって
+# いいけど完全に別チャンネルのようなニュアンスにはしない」):
+# 2人は下の両すみに同じ大きさ、見出しは2人の間の同じ高さ、白い字+黒い太いふち+芯の1語だけ赤、名前は黄か白。
+CHAR_H = 118
+MAIN_Y, MAIN_W, MAIN_SIZE = 628, 985, 172
+TOP_Y, TOP_SIZE = 66, 92
+
+
+def headline(ps, top, main, red="", font=SANS, color="赤", top_y=TOP_Y, main_y=MAIN_Y, top_size=TOP_SIZE, main_size=MAIN_SIZE):
     if top:
-        put(ps, "上の文字", text(top, 92, font=font), W // 2, 66, top)
-    put(ps, "文字", text(main, size, red=red, color=color, font=font), W // 2, H - 100, main)
+        put(ps, "上の文字", text(top, top_size, font=font), W // 2, top_y, top)
+    put(ps, "文字", text(main, main_size, MAIN_W, red=red, color=color, font=font), W // 2, main_y, main)
+
+
+def named(ps, im, name, cx, cy, size=52, answer=False, gap=34, side=False):
+    """絵と、その下(side なら右横)の名前。answer なら光らせて名前を黄色に"""
+    if answer:
+        glow(ps, im, int(cx - im.width / 2), int(cy - im.height / 2), radius=32, strength=0.9)
+    ps.append((f"絵_{name}", im, int(cx - im.width / 2), int(cy - im.height / 2), ""))
+    if name:
+        lay = text(name, size, 600, red=name if answer else "", color="黄")
+        at = (cx + im.width / 2 + lay.width / 2 + 12, cy) if side else (cx, cy + im.height / 2 + gap)
+        put(ps, f"名前_{name}", lay, *at, name)
+
+
+def bg_layers(bg, top=0, bottom=0, reach=0.35):
+    return [("背景", bg, 0, 0, ""), ("文字の後ろを暗く", shade(top, bottom, reach), 0, 0, "")]
+
+
+# ---------- 型 ----------
+def versus(bg, left, right, sign="⇔", top="", main="", red="", font=SANS, art_y=275):
+    """型1 比べ: left/right=(絵, 名前)。右(答えの側)だけ光らせる"""
+    ps = bg_layers(bg)
+    named(ps, *left, 322, art_y)
+    named(ps, *right, 958, art_y, answer=True)
+    put(ps, "比べの記号", text(sign, 92), W // 2, art_y)
+    headline(ps, top, main, red, font)
     return ps
 
 
-def scale_line(bg, ticks, line_y, upper, lower, red="", font=MINCHO,
-               line_color=RED, upper_y=None, lower_y=None, size=170, text_x=790):
-    """型5: 左に目盛り(ticks=[(y, 文字)])、横に境目の線を1本。線の上と下に言葉を1つずつ"""
-    ps = [("背景", bg, 0, 0, "")]
+def one_hero(bg, hero, top="", main="", red="", font=SANS, art_y=335):
+    """型2 主役1つ: 主役を真ん中に大きく。文字は上と下に分けて重ねない"""
+    ps = bg_layers(bg)
+    named(ps, hero, "", W // 2, art_y, answer=True)
+    headline(ps, top, main, red, font)
+    return ps
+
+
+def lineup(bg, items, answer, top="", main="", red="", font=SANS, art_y=265, name_size=42):
+    """型3 並べる: items=[(絵, 名前)]。answer 番目(0から)だけ黄色い枠"""
+    ps = bg_layers(bg)
+    step = (W - 40) / len(items)
+    for i, (im, name) in enumerate(items):
+        cx = 20 + step * (i + 0.5)
+        if i == answer:
+            fr = Image.new("RGBA", (int(step - 8), im.height + 150), (0, 0, 0, 0))
+            ImageDraw.Draw(fr).rounded_rectangle((4, 4, fr.width - 5, fr.height - 5), radius=18, fill=(0, 0, 0, 70), outline=YELLOW + (255,), width=9)
+            ps.append(("枠", fr, int(cx - fr.width / 2), int(art_y - im.height / 2 - 38), ""))
+        named(ps, im, name, cx, art_y, name_size, answer=i == answer, gap=40)
+    headline(ps, top, main, red, font)
+    return ps
+
+
+def photo_arrow(photo, note, p0, p1, note_at, both=False, top="", main="", red="", font=SANS, crop=(0.5, 0.5, 1.0), bright=1.0, note_size=72):
+    """型4 写真と矢印: 写真1枚を明るいまま主役にし、矢印と短い言葉(か数字)を1つだけ"""
+    ps = bg_layers(tone(cover(photo, cx=crop[0], cy=crop[1], zoom=crop[2]), bright), 110, 160, 0.4)
+    ps.append(("矢印", *arrow(p0, p1, both=both), ""))
+    put(ps, "ラベル", text(note, note_size, red=note, color="黄"), *note_at, note)
+    headline(ps, top, main, red, font)
+    return ps
+
+
+def scale_line(bg, ticks, line_y, arts=(), top="", main="", red="", font=MINCHO, line_color=RED):
+    """型5 目盛りと境目: 左に目盛り(ticks=[(y, 文字)])、横に赤い線。arts=[(絵, 名前, x, y, 答えか)] を線の上と下に"""
+    ps = bg_layers(bg)
     for y, t in ticks:
-        lay = text(t, 54, font=font)
+        lay = text(t, 58, font=font)
         ps.append((f"目盛り_{t}", lay, 26, int(y - lay.height / 2), t))
     ln = Image.new("RGBA", (W, 16), (255, 255, 255, 255))
     ImageDraw.Draw(ln).rectangle((0, 3, W, 12), fill=line_color + (255,))
     ps.append(("境目の線", ln, 0, line_y - 8, ""))
-    for nm, t, y in (("上の文字", upper, upper_y or line_y // 2), ("文字", lower, lower_y or (line_y + H) // 2)):
-        put(ps, nm, text(t, size, 930, red=red, font=font), text_x, y, t)
+    for im, name, x, y, ans in arts:
+        named(ps, im, name, x, y, 56 if ans else 40, answer=ans, gap=28, side=ans)
+    headline(ps, top, main, red, font)
     return ps
 
 
-def maru_batsu(bg, left, right, left_label, right_label, main, red="", top="", answer="左", font=SANS,
-               size=165, art_y=285):
-    """型6: 同じ大きさの絵を2つ並べ、後ろに大きな○と×。answer の側が○"""
-    ps = [("背景", bg, 0, 0, ""), ("文字の後ろを暗く", shade(90, 120, 0.35), 0, 0, "")]
-    for cx, im, lb, side in ((320, left, left_label, "左"), (960, right, right_label, "右")):
+def maru_batsu(bg, left, right, answer="右", top="", main="", red="", font=SANS, art_y=268, mark_size=290):
+    """型6 ○×: left/right=(絵, 名前)。同じ大きさの絵の後ろに大きな○と×。answer の側が○"""
+    ps = bg_layers(bg)
+    for cx, (im, lb), side in ((320, left, "左"), (960, right, "右")):
         ok = side == answer
-        put(ps, "○" if ok else "×", mark("○" if ok else "×", 350), cx, art_y)
-        put(ps, f"絵_{side}", im, cx, art_y)
-        lay = text(lb, 58, 600, red=lb, color="黄" if ok else "青")
-        put(ps, f"名前_{side}", lay, cx, art_y + 188, lb)
-    if top:
-        put(ps, "上の文字", text(top, 84, font=font), W // 2, 56, top)
-    put(ps, "文字", text(main, size, red=red, font=font), W // 2, H - 98, main)
+        put(ps, "○" if ok else "×", mark("○" if ok else "×", mark_size), cx, art_y)
+        named(ps, im, "", cx, art_y)
+        put(ps, f"名前_{side}", text(lb, 60, 600, red=lb if ok else "", color="黄"), cx, art_y + mark_size / 2 + 36, lb)
+    headline(ps, top, main, red, font)
     return ps
 
 
-def before_after(left, right, left_tag, right_tag, main, red="", font=SANS, size=170,
+def before_after(left, right, left_tag, right_tag, top="", main="", red="", font=SANS,
                  lcrop=(0.5, 0.5, 1.0), rcrop=(0.5, 0.5, 1.0)):
-    """型7: 画面を左右に割り、左に昔(元)・右に今。間に黄色い太い矢印、上に黄色い札"""
-    ps = []
+    """型7 昔→今: 画面を左右に割り、間に黄色い太い矢印、上に黄色い札"""
     base = Image.new("RGBA", (W, H))
-    base.paste(tone(cover(left, (W // 2, H), *lcrop), 0.92, 0.8), (0, 0))      # 昔は色をうすく
+    base.paste(tone(cover(left, (W // 2, H), *lcrop), 0.95, 0.95), (0, 0))
     base.paste(tone(cover(right, (W // 2, H), *rcrop), 1.05, 1.2), (W // 2, 0))
     ImageDraw.Draw(base).rectangle((W // 2 - 4, 0, W // 2 + 4, H), fill=(255, 255, 255, 255))
-    ps += [("背景", base, 0, 0, ""), ("文字の後ろを暗く", shade(0, 190), 0, 0, "")]
+    ps = bg_layers(base, 0, 210, 0.45)
     from PIL import ImageFont
-    f = ImageFont.truetype(SANS, 56)
+    f = ImageFont.truetype(SANS, 60)
     for cx, t in ((W // 4, left_tag), (W * 3 // 4, right_tag)):
-        w = int(f.getlength(t)) + 56
-        tag = Image.new("RGBA", (w, 84), YELLOW + (255,))
+        w = int(f.getlength(t)) + 60
+        tag = Image.new("RGBA", (w, 88), YELLOW + (255,))
         d = ImageDraw.Draw(tag)
-        d.rectangle((0, 0, w - 1, 83), outline=(0, 0, 0, 255), width=5)
-        d.text((w // 2, 40), t, font=f, fill=(0, 0, 0, 255), anchor="mm")
-        put(ps, f"札_{t}", tag, cx, 58, t)
-    ps.append(("矢印", *arrow((W // 2 - 105, 300), (W // 2 + 115, 300), YELLOW, 52), ""))
-    put(ps, "文字", text(main, size, red=red, font=font), W // 2, H - 98, main)
+        d.rectangle((0, 0, w - 1, 87), outline=(0, 0, 0, 255), width=5)
+        d.text((w // 2, 42), t, font=f, fill=(0, 0, 0, 255), anchor="mm")
+        put(ps, f"札_{t}", tag, cx, 62, t)
+    ps.append(("矢印", *arrow((W // 2 - 110, 290), (W // 2 + 115, 290), YELLOW, 52), ""))
+    headline(ps, top, main, red, font, top_y=455)
     return ps
 
 
@@ -268,56 +325,46 @@ def land_map(extent, hot, sea=((20, 80, 135), (8, 38, 80)), land=(116, 134, 140)
     return bg.resize((W, H), Image.LANCZOS), top.resize((W, H), Image.LANCZOS), pt
 
 
-def only_here(extent, hot, band_text, band_red, main, red="", at=None, note="", note_at=(0, 0), font=SANS, size=160,
-              band_color=RED):
-    """型8: 地図の1か所だけ光らせ、上に色の帯で問い、帯から指す三角、下に大きい答えの数字"""
+def only_here(extent, hot, at, note, note_at, top="", main="", red="", art=None, font=SANS, band_color=RED):
+    """型8 地図でここだけ: 上に赤い帯で問い、帯の三角が地図の1か所(at=経度,緯度)を指す。hot の国だけ光る。art=(絵, x, y)"""
     bg, spot, pt = land_map(extent, hot)
     ps = [("背景", bg, 0, 0, "")]
     glow(ps, spot, 0, 0, (255, 200, 60), 26, 2.4)
-    ps.append(("光る国", spot, 0, 0, ""))
-    ps.append(("文字の後ろを暗く", shade(0, 130, 0.35), 0, 0, ""))
-    bh = 150
+    ps += [("光る国", spot, 0, 0, ""), ("文字の後ろを暗く", shade(0, 130, 0.35), 0, 0, "")]
+    if art:
+        named(ps, art[0], "", art[1], art[2], answer=True)
+    bh = 132
     x, y = pt(*at)
-    tri = Image.new("RGBA", (110, max(60, int(y - bh - 40))), (0, 0, 0, 0))
+    tri = Image.new("RGBA", (110, max(60, int(y - bh - 30))), (0, 0, 0, 0))
     ImageDraw.Draw(tri).polygon([(0, 0), (110, 0), (55, tri.height - 1)], fill=band_color + (255,))
-    ps.append(("帯の三角", tri, int(x - 55), bh - 4, ""))
-    ps.append(("帯", band(band_text, bh, band_color, band_red), 0, 0, band_text))
-    if note:
-        put(ps, "ラベル", text(note, 72, red=note, color="黄"), *note_at, note)
-    put(ps, "文字", text(main, size, red=red, font=font), W // 2, H - 96, main)
+    ps += [("帯の三角", tri, int(x - 55), bh - 4, ""), ("帯", band(top, bh, band_color, size=TOP_SIZE), 0, 0, top)]
+    put(ps, "ラベル", text(note, 58, red=note, color="黄"), *note_at, note)
+    headline(ps, "", main, red, font)
     return ps
 
 
-def big_number(bg, hints, number, subject=None, main="", red="", font=MINCHO, size=420, num_color="赤",
-               subject_at=(960, 340), number_at=(400, 350)):
-    """型9: 数字を画面の半分の高さで出す。上に色ラベル(hints=[(文字, 色)])、横に主役の絵"""
-    ps = [("背景", bg, 0, 0, "")]
-    if subject is not None:
-        im = outlined(subject, 7)
-        x, y = int(subject_at[0] - im.width / 2), int(subject_at[1] - im.height / 2)
-        glow(ps, im, x, y, (255, 255, 255), 36, 0.9)
-        ps.append(("主役", im, x, y, ""))
+def big_number(bg, hints, number, red="", art=None, top="", main="", main_red="", font=SANS, size=250, number_y=345):
+    """型9 数字が主役: 上に小さなラベル(hints=[(文字, 色)])、真ん中に画面の3分の1の高さの数字。art=(絵, x, y)"""
+    ps = bg_layers(bg)
     n = len(hints)
     for i, (t, c) in enumerate(hints):
-        put(ps, f"ラベル_{t}", text(t, 66, W // n - 30, red=t if c != "白" else "", color=c),
-            W * (i + 0.5) / n, 58, t)
-    put(ps, "数字", text(number, size, 720, red=number, color=num_color, font=font, kana=0.55, stroke=0.045), *number_at, number)
-    if main:
-        put(ps, "文字", text(main, 130, red=red, font=font), W // 2, H - 80, main)
+        put(ps, f"ラベル_{t}", text(t, 62, W // n - 40, red=t if c != "白" else "", color=c), W * (i + 0.5) / n, 160, t)
+    if art:
+        named(ps, art[0], "", art[1], art[2], answer=True)
+    put(ps, "数字", text(number, size, W - 80, red=red or number, font=font, stroke=0.06), W // 2, number_y, number)
+    headline(ps, top, main, main_red, font, main_size=130, top_size=78, top_y=54)
     return ps
 
 
-def four_hints(photo, hints, main, red="", top="", crop=(0.5, 0.5, 1.0), bright=0.82, font=MINCHO, size=175, main_y=440):
-    """型10: 主役の写真(か絵の背景)を画面いっぱいにし、四隅に気になる短い言葉、真ん中の下に大きい文字"""
+def four_hints(photo, hints, top="", main="", red="", crop=(0.5, 0.5, 1.0), bright=0.9, font=MINCHO, main_y=532):
+    """型10 四隅のヒント: 写真を画面いっぱい、四隅に気になる短い言葉。下の2つは霊夢と魔理沙の内側"""
     im = photo if isinstance(photo, Image.Image) else tone(cover(photo, cx=crop[0], cy=crop[1], zoom=crop[2]), bright)
-    ps = [("背景", im, 0, 0, ""), ("文字の後ろを暗く", shade(130, 150, 0.3), 0, 0, "")]
+    ps = bg_layers(im, 130, 170, 0.45)
     for i, t in enumerate(hints):
-        lay = text(t, 58, W // 2 - 40, font=font)
-        put(ps, f"ヒント_{t}", lay, 24 + lay.width / 2 if i % 2 == 0 else W - 24 - lay.width / 2,
-            48 if i < 2 else H - 48, t)
-    if top:
-        put(ps, "上の文字", text(top, 100, font=font), W // 2, main_y - 145, top)
-    put(ps, "文字", text(main, size, red=red, font=font), W // 2, main_y, main)
+        lay = text(t, 56, W // 2 - (40 if i < 2 else 170), font=font)
+        side = 24 if i < 2 else 165
+        put(ps, f"ヒント_{t}", lay, side + lay.width / 2 if i % 2 == 0 else W - side - lay.width / 2, 46 if i < 2 else H - 46, t)
+    headline(ps, top, main, red, font, top_y=main_y - 135, main_y=main_y)
     return ps
 
 
@@ -333,6 +380,9 @@ def compose(parts) -> Image.Image:
 
 def build(plans, out, prefix, ymm4=True) -> list:
     """plans=[(案の名前, parts)]。JPG・YMM4用のZIP・一覧_見本とZIP.jpg を作る"""
+    for _name, ps in plans:      # 全部に霊夢と魔理沙を入れる(ユーザーの希望。2026年12月21日)
+        if not any(p[0] == "霊夢" for p in ps):
+            chars(ps)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     made, old = [], tr.render
