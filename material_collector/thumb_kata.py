@@ -22,7 +22,7 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 
 from . import thumb_rui as tr
 
@@ -94,8 +94,10 @@ def text(t, size, max_w=W - 50, red="", color="赤", font=SANS, kana=0.85, strok
 
 def put(parts, name, im, cx, cy, txt="") -> tuple:
     """真ん中を cx,cy にして置く。画面からはみ出す分は内側へ寄せる"""
-    x = min(max(6, int(cx - im.width / 2)), max(6, W - im.width - 6))
-    y = min(max(4, int(cy - im.height / 2)), max(4, H - im.height - 4))
+    # 影は画面の外へ出てよいので、はっきり見える所(字と黒いふち)だけで測る
+    l, t, r, b = im.getchannel("A").point(lambda v: 255 if v > 235 else 0).getbbox() or (0, 0, im.width, im.height)
+    x = min(max(6, int(cx - (r - l) / 2)), max(6, W - (r - l) - 6)) - l
+    y = min(max(4, int(cy - (b - t) / 2)), max(4, H - (b - t) - 4)) - t
     parts.append((name, im, x, y, txt))
     return x, y, x + im.width, y + im.height
 
@@ -168,24 +170,65 @@ def band(t, height, color=RED, red="", size=0) -> Image.Image:
     return im
 
 
-def chars(parts, where="下", h=118, mood="驚き"):
-    """霊夢と魔理沙を小さく。ふだんは下の両すみ(どの型でも同じ場所)。build() が自動で入れる"""
-    re_, ma = tr.face("reimu", mood, h), tr.face("marisa", mood, h)
-    if where == "下":
-        pos = ((8, H - re_.height - 6), (W - ma.width - 8, H - ma.height - 6))
+CHAR_MARGIN = 10
+SKIP = ("背景", "文字の後ろを暗く", "光", "霊夢", "魔理沙")     # 空きを調べるときに数えない物
+
+
+def chars_at(where, h, mood="驚き", stack="横"):
+    """霊夢と魔理沙を固めて置く。右に置くなら2人とも左向き、左に置くなら2人とも右向き。
+    where: 右上 / 右 / 右下 / 左上 / 左 / 左下。stack: 横(ならべる) / 縦(重ねる)。[(名前, 画像, x, y, "")]"""
+    right = "右" in where
+    re_ = tr.face("reimu", mood, h, flip=right)          # 元の顔は霊夢が右向き、魔理沙が左向き
+    ma = tr.face("marisa", mood, h, flip=not right)
+    if stack == "横":
+        w, hh = re_.width + ma.width - h // 9, max(re_.height, ma.height)
     else:
-        x = 8 if "左" in where else W - re_.width - ma.width
-        y = 6 if "上" in where else H - max(re_.height, ma.height) - 6
-        pos = ((x, y), (x + re_.width - 8, y))
-    parts += [("霊夢", re_, *pos[0], ""), ("魔理沙", ma, *pos[1], "")]
+        w, hh = max(re_.width, ma.width), re_.height + ma.height - h // 9
+    x = W - w - CHAR_MARGIN if right else CHAR_MARGIN
+    y = CHAR_MARGIN if "上" in where else H - hh - CHAR_MARGIN if "下" in where else (H - hh) // 2
+    if stack == "横":
+        a, b = (x, y + hh - re_.height), (x + re_.width - h // 9, y + hh - ma.height)
+    else:
+        a, b = (x + (w - re_.width) // 2, y), (x + (w - ma.width) // 2, y + re_.height - h // 9)
+    return [("霊夢", re_, *a, ""), ("魔理沙", ma, *b, "")]
+
+
+def chars(parts, where="", h=0, mood="驚き", avoid=()):
+    """空いている所を自動で見つけて2人を置く(ユーザーの希望。2026年12月21日「あいてる所に入れていい。上の左右や
+    右や左に固めておいて一緒の方向向かせる」)。where・h を書くとその場所・大きさにする。avoid: 使わない場所"""
+    used = Image.new("L", (W, H), 0)
+    for n, im, x, y, _t in parts:
+        if n not in SKIP:
+            used.paste(255, (x, y), im.getchannel("A").point(lambda v: 255 if v > 110 else 0))
+    best = None
+    for size in ([h] if h else [170, 158, 146, 134, 122, 110, 98]):
+        for pos in ([where] if where else ["右上", "左上", "左下", "右", "左", "右下"]):
+            if pos in avoid:
+                continue
+            for stack in ("横", "縦"):
+                ps = chars_at(pos, size, mood, stack)
+                hit = area = 0
+                for _n, im, x, y, _t in ps:
+                    a = im.getchannel("A").point(lambda v: 255 if v > 110 else 0)
+                    box = used.crop((x, y, x + im.width, y + im.height))
+                    hit += sum(ImageChops.multiply(a, box).histogram()[128:])
+                    area += sum(a.histogram()[128:])
+                r = hit / area
+                if best is None or r < best[0] - 0.01:
+                    best = (r, ps, pos, size, stack)
+                if r <= 0.004:
+                    parts += ps
+                    return pos, size, stack, r
+    parts += best[1]
+    print(f"★2人の置き場所がせまい: {best[2]} に {best[0]:.0%} 重なる。絵か文字を動かす")
+    return best[2], best[3], best[4], best[0]
 
 
 # ---------- どの型にも共通(同じチャンネルに見せるため) ----------
 # ユーザーの希望(2026年12月21日「全部に霊夢と魔理沙は入れること」「フォントも内容によってゴシック、明朝体つかって
-# いいけど完全に別チャンネルのようなニュアンスにはしない」):
-# 2人は下の両すみに同じ大きさ、見出しは2人の間の同じ高さ、白い字+黒い太いふち+芯の1語だけ赤、名前は黄か白。
-CHAR_H = 118
-MAIN_Y, MAIN_W, MAIN_SIZE = 628, 985, 172
+# いいけど完全に別チャンネルのようなニュアンスにはしない」「霊夢と魔理沙はあいてる所に入れていい」):
+# 2人は空いた所に固めて同じ向き(右下は再生時間の表示に隠れるので最後)、白い字+黒い太いふち+芯の1語だけ赤、名前は黄か白、背景は描いた質感(thumb_haikei)。
+MAIN_Y, MAIN_W, MAIN_SIZE = 622, 1180, 180
 TOP_Y, TOP_SIZE = 66, 92
 
 
@@ -211,7 +254,7 @@ def bg_layers(bg, top=0, bottom=0, reach=0.35):
 
 
 # ---------- 型 ----------
-def versus(bg, left, right, sign="⇔", top="", main="", red="", font=SANS, art_y=275):
+def versus(bg, left, right, sign="⇔", top="", main="", red="", font=SANS, art_y=265):
     """型1 比べ: left/right=(絵, 名前)。右(答えの側)だけ光らせる"""
     ps = bg_layers(bg)
     named(ps, *left, 322, art_y)
@@ -221,7 +264,7 @@ def versus(bg, left, right, sign="⇔", top="", main="", red="", font=SANS, art_
     return ps
 
 
-def one_hero(bg, hero, top="", main="", red="", font=SANS, art_y=335):
+def one_hero(bg, hero, top="", main="", red="", font=SANS, art_y=318):
     """型2 主役1つ: 主役を真ん中に大きく。文字は上と下に分けて重ねない"""
     ps = bg_layers(bg)
     named(ps, hero, "", W // 2, art_y, answer=True)
@@ -244,9 +287,13 @@ def lineup(bg, items, answer, top="", main="", red="", font=SANS, art_y=265, nam
     return ps
 
 
-def photo_arrow(photo, note, p0, p1, note_at, both=False, top="", main="", red="", font=SANS, crop=(0.5, 0.5, 1.0), bright=1.0, note_size=72):
-    """型4 写真と矢印: 写真1枚を明るいまま主役にし、矢印と短い言葉(か数字)を1つだけ"""
-    ps = bg_layers(tone(cover(photo, cx=crop[0], cy=crop[1], zoom=crop[2]), bright), 110, 160, 0.4)
+def photo_arrow(photo, note, p0, p1, note_at, both=False, art=None, top="", main="", red="", font=SANS, crop=(0.5, 0.5, 1.0), bright=1.0, note_size=72):
+    """型4 絵と矢印(実写が要るときだけ写真): 絵1枚を主役にし、矢印と短い言葉(か数字)を1つだけ。
+    photo は写真のファイルか、描いた背景+主役の画像(1280×720)"""
+    im = photo if isinstance(photo, Image.Image) else tone(cover(photo, cx=crop[0], cy=crop[1], zoom=crop[2]), bright)
+    ps = bg_layers(im, 0 if im is photo else 110, 0 if im is photo else 160, 0.4)
+    if art:                     # art=(絵, x, y)
+        named(ps, art[0], "", art[1], art[2], answer=True)
     ps.append(("矢印", *arrow(p0, p1, both=both), ""))
     put(ps, "ラベル", text(note, note_size, red=note, color="黄"), *note_at, note)
     headline(ps, top, main, red, font)
@@ -268,26 +315,30 @@ def scale_line(bg, ticks, line_y, arts=(), top="", main="", red="", font=MINCHO,
     return ps
 
 
-def maru_batsu(bg, left, right, answer="右", top="", main="", red="", font=SANS, art_y=268, mark_size=290):
+def maru_batsu(bg, left, right, answer="右", top="", main="", red="", font=SANS, art_y=262, mark_size=270):
     """型6 ○×: left/right=(絵, 名前)。同じ大きさの絵の後ろに大きな○と×。answer の側が○"""
     ps = bg_layers(bg)
-    for cx, (im, lb), side in ((320, left, "左"), (960, right, "右")):
+    for cx, (im, lb), side in ((300, left, "左"), (870, right, "右")):
         ok = side == answer
         put(ps, "○" if ok else "×", mark("○" if ok else "×", mark_size), cx, art_y)
         named(ps, im, "", cx, art_y)
-        put(ps, f"名前_{side}", text(lb, 60, 600, red=lb if ok else "", color="黄"), cx, art_y + mark_size / 2 + 36, lb)
+        put(ps, f"名前_{side}", text(lb, 60, 600, red=lb if ok else "", color="黄"), cx, art_y + mark_size / 2 + 34, lb)
     headline(ps, top, main, red, font)
     return ps
 
 
 def before_after(left, right, left_tag, right_tag, top="", main="", red="", font=SANS,
+                 lart=None, rart=None, art_y=278,
                  lcrop=(0.5, 0.5, 1.0), rcrop=(0.5, 0.5, 1.0)):
-    """型7 昔→今: 画面を左右に割り、間に黄色い太い矢印、上に黄色い札"""
+    """型7 昔→今: 画面を左右に割り(left/right は描いた背景。lart/rart はその上の絵)、間に黄色い太い矢印、上に黄色い札"""
     base = Image.new("RGBA", (W, H))
-    base.paste(tone(cover(left, (W // 2, H), *lcrop), 0.95, 0.95), (0, 0))
-    base.paste(tone(cover(right, (W // 2, H), *rcrop), 1.05, 1.2), (W // 2, 0))
+    for im, crop, x in ((left, lcrop, 0), (right, rcrop, W // 2)):
+        base.paste(im.crop((W // 4, 0, W * 3 // 4, H)) if isinstance(im, Image.Image) else tone(cover(im, (W // 2, H), *crop)), (x, 0))
     ImageDraw.Draw(base).rectangle((W // 2 - 4, 0, W // 2 + 4, H), fill=(255, 255, 255, 255))
-    ps = bg_layers(base, 0, 210, 0.45)
+    ps = bg_layers(base, 0, 120, 0.4)
+    for art, cx in ((lart, W // 4), (rart, W * 3 // 4)):
+        if art:
+            named(ps, art, "", cx, art_y, answer=art is rart)
     from PIL import ImageFont
     f = ImageFont.truetype(SANS, 60)
     for cx, t in ((W // 4, left_tag), (W * 3 // 4, right_tag)):
@@ -298,7 +349,7 @@ def before_after(left, right, left_tag, right_tag, top="", main="", red="", font
         d.text((w // 2, 42), t, font=f, fill=(0, 0, 0, 255), anchor="mm")
         put(ps, f"札_{t}", tag, cx, 62, t)
     ps.append(("矢印", *arrow((W // 2 - 110, 290), (W // 2 + 115, 290), YELLOW, 52), ""))
-    headline(ps, top, main, red, font, top_y=455)
+    headline(ps, top, main, red, font, top_y=496, top_size=76, main_size=160, main_y=634)
     return ps
 
 
@@ -348,23 +399,25 @@ def big_number(bg, hints, number, red="", art=None, top="", main="", main_red=""
     ps = bg_layers(bg)
     n = len(hints)
     for i, (t, c) in enumerate(hints):
-        put(ps, f"ラベル_{t}", text(t, 62, W // n - 40, red=t if c != "白" else "", color=c), W * (i + 0.5) / n, 160, t)
+        put(ps, f"ラベル_{t}", text(t, 62, W // n - 40, red=t if c != "白" else "", color=c), W * (i + 0.5) / n, 176, t)
     if art:
         named(ps, art[0], "", art[1], art[2], answer=True)
     put(ps, "数字", text(number, size, W - 80, red=red or number, font=font, stroke=0.06), W // 2, number_y, number)
-    headline(ps, top, main, main_red, font, main_size=130, top_size=78, top_y=54)
+    headline(ps, top, main, main_red, font, main_size=150, top_size=80, top_y=56)
     return ps
 
 
-def four_hints(photo, hints, top="", main="", red="", crop=(0.5, 0.5, 1.0), bright=0.9, font=MINCHO, main_y=532):
-    """型10 四隅のヒント: 写真を画面いっぱい、四隅に気になる短い言葉。下の2つは霊夢と魔理沙の内側"""
+def four_hints(photo, hints, top="", main="", red="", art=None, crop=(0.5, 0.5, 1.0), bright=0.9, font=MINCHO, main_y=556):
+    """型10 四隅のヒント: 主役の絵を大きく、四隅に気になる短い言葉。art=(絵, x, y)"""
     im = photo if isinstance(photo, Image.Image) else tone(cover(photo, cx=crop[0], cy=crop[1], zoom=crop[2]), bright)
-    ps = bg_layers(im, 130, 170, 0.45)
+    ps = bg_layers(im)
+    if art:
+        named(ps, art[0], "", art[1], art[2], answer=True)
     for i, t in enumerate(hints):
-        lay = text(t, 56, W // 2 - (40 if i < 2 else 170), font=font)
-        side = 24 if i < 2 else 165
+        lay = text(t, 56, W // 2 - 40, font=font)
+        side = 24
         put(ps, f"ヒント_{t}", lay, side + lay.width / 2 if i % 2 == 0 else W - side - lay.width / 2, 46 if i < 2 else H - 46, t)
-    headline(ps, top, main, red, font, top_y=main_y - 135, main_y=main_y)
+    headline(ps, top, main, red, font, top_y=main_y - 120, main_y=main_y, top_size=74, main_size=155)
     return ps
 
 
@@ -380,9 +433,9 @@ def compose(parts) -> Image.Image:
 
 def build(plans, out, prefix, ymm4=True) -> list:
     """plans=[(案の名前, parts)]。JPG・YMM4用のZIP・一覧_見本とZIP.jpg を作る"""
-    for _name, ps in plans:      # 全部に霊夢と魔理沙を入れる(ユーザーの希望。2026年12月21日)
+    for _name, ps in plans:      # 全部に霊夢と魔理沙を入れる(空いた所を自動で探す)
         if not any(p[0] == "霊夢" for p in ps):
-            chars(ps)
+            print(_name, *chars(ps))
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     made, old = [], tr.render
