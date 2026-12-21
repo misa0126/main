@@ -23,6 +23,7 @@ W, H = tr.W, tr.H
 SANS = str(Path(tr.__file__).parent / "zukai_assets" / "NotoSansJP-Black.ttf")
 TOP = "なぜ人間だけ"
 MAIN = "白目が目立つ？"
+GENRE = "体・健康"   # 背景の色み(thumb_rui.GENRE_BG。企画台帳No.1のジャンル)
 
 
 def radial(size, c_in, c_out, cx=0.5, cy=0.5, power=1.0):
@@ -138,7 +139,7 @@ def big(size, max_w, font):
 
 
 def plan1(parts, font):   # B型 比べ
-    parts.append(("背景", bg((40, 40, 46), (6, 6, 8)), 0, 0, ""))
+    parts.append(("背景", bg(*tr.genre_bg(GENRE)), 0, 0, ""))
     center(parts, "上の文字", tr.text_layer(TOP, 92, 900, font=font), 70, TOP)
     for cx, kw, name, col in ((322, APE["チンパンジー"], "チンパンジー", "白"), (958, HUMAN, "人間", "黄")):
         e = eye(500, **kw, seed=cx)
@@ -156,7 +157,7 @@ def plan1(parts, font):   # B型 比べ
 
 
 def plan2(parts, font):   # A型 主役1つ
-    parts.append(("背景", bg((26, 26, 34), (2, 2, 4)), 0, 0, ""))
+    parts.append(("背景", bg(*tr.genre_bg(GENRE)), 0, 0, ""))
     e = eye(820, **HUMAN, seed=7)
     g, pad = glow(e, radius=60, strength=1.0)
     cy = 345
@@ -168,7 +169,7 @@ def plan2(parts, font):   # A型 主役1つ
 
 
 def plan3(parts, font):   # C型 並べる
-    parts.append(("背景", bg((22, 30, 52), (4, 6, 12)), 0, 0, ""))
+    parts.append(("背景", bg(*tr.genre_bg(GENRE)), 0, 0, ""))
     center(parts, "上の文字", tr.text_layer(TOP, 84, 900, font=font), 62, TOP)
     row = [("ゴリラ", APE["ゴリラ"]), ("チンパンジー", APE["チンパンジー"]),
            ("オランウータン", APE["オランウータン"]), ("人間", HUMAN)]
