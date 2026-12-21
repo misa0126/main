@@ -37,8 +37,8 @@ def radial(size, c_in, c_out, cx=0.5, cy=0.5, power=1.0):
     return g
 
 
-def eye(width, sclera=((252, 252, 250), (200, 192, 190)), iris=((176, 112, 52), (72, 40, 18)), seed=1):
-    """アーモンド形の目を描いて透明な画像で返す(高さは幅の半分)"""
+def eye(width, sclera=((252, 252, 250), (200, 192, 190)), iris=((176, 112, 52), (72, 40, 18)), seed=1, look=0.0):
+    """アーモンド形の目を描いて透明な画像で返す(高さは幅の半分)。look は黒目の向き(-0.25=左 〜 0.25=右)"""
     S = 3
     w, h = width * S, width * S // 2
     cy = h * 0.55
@@ -51,7 +51,7 @@ def eye(width, sclera=((252, 252, 250), (200, 192, 190)), iris=((176, 112, 52), 
     out.paste(radial(small, *sclera, power=1.6).resize((w, h)), (0, 0), mask)
     # 黒目(虹彩)
     r = h * 0.40
-    ix, iy = w * 0.5, cy - h * 0.02
+    ix, iy = w * (0.5 + look), cy - h * 0.02
     irs = radial((int(r * 2) // 4,) * 2, *iris, power=0.9).resize((int(r * 2),) * 2)
     d = ImageDraw.Draw(irs)
     rnd = random.Random(seed)

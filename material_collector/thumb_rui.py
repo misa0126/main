@@ -120,7 +120,7 @@ def load_font(name: str = "") -> str:
 
 def text_layer(text: str, size: int, max_w: int, emph: str = "", emph_color: str = "赤",
                font: str = "", digit: float = 0.8, emph_scale: float = 1.0,
-               big_words: str = "", kana_px: int = 0, big_px: int = 0) -> Image.Image:
+               big_words: str = "", kana_px: int = 0, big_px: int = 0, stroke_ratio: float = 0.09) -> Image.Image:
     """明るい銀(ほぼ白)に太い黒ふち・黒い影の文字を、透明な画像で返す"""
     fp = load_font(font)
     # 半角の?!は形がくずれて見える(ユーザー「フォントの？がきもい」)ので全角にする
@@ -163,7 +163,7 @@ def text_layer(text: str, size: int, max_w: int, emph: str = "", emph_color: str
         size = int(size * r)
         fix *= r
     tw = int(x)
-    stroke = max(5, int(size * 0.09))
+    stroke = max(5, int(size * stroke_ratio))   # 特大の数字(thumb_kata の型9)は細めにする
     pad = stroke * 4
     big = max([size] + [c[2] for c in chars])   # 強調で大きくした字が上で切れないように
     cw, ch_ = tw + pad * 2, int(big * 1.35) + pad * 2
