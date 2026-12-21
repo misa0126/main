@@ -31,6 +31,14 @@
     霊夢: 驚き
     魔理沙: ふつう
 
+    左右の比べ(ユーザーの希望。2026年12月21日、伸びた雑学のサムネで比べの型がいちばん伸びが速かった):
+    右の背景: <絵のファイル>     ← 書くと、画面の左半分に「背景:」、右半分にこの絵を並べ、間に白い線
+    左のラベル: 4足             ← 左の絵の真ん中に、色の付いた大きな字(答えのヒントの数字・言葉)
+    右のラベル: 6足
+    ラベルの色: 黄               ← 赤 / 青 / 黄 / 緑(書かなければ黄)
+    比べの記号: →               ← 真ん中に出す記号(→ / ⇔ / ＞ / VS。書かなければ出さない)
+    (ラベルは上下の文字のすき間に入る大きさになる。比べの案は「上の文字:」を書かず、「小さい文字:」+「文字:」の1行にする)
+
     python -m material_collector.thumb_rui 表.txt 出力フォルダ
     (出力フォルダに案ごとのJPGと、出力フォルダ/YMM4用/ に YMM4で編集できるZIP(案ごと)ができる。JPGだけなら --jpgだけ)
       ZIPを C:\\rui_thumb に「すべて展開」→ 中の thumb.ymmp をYMM4で開く。
@@ -264,9 +272,18 @@ def free_span(y0: int, y1: int, boxes: list[tuple[int, int, int, int]]) -> tuple
 def render(plan: dict, base_dir: Path, parts: list | None = None) -> Image.Image:
     """parts に list を渡すと、重ねた物を1つずつ (名前, 画像, x, y, 文字) で入れる(YMM4用)"""
     parts = [] if parts is None else parts
-    bg_p = Path(plan["背景"])
-    bg = background(bg_p if bg_p.is_absolute() else base_dir / bg_p,
-                    float(plan.get("色の濃さ", 1.3)), float(plan.get("明るさ", 1.08)))
+    def _bg(key: str) -> Image.Image:
+        p_ = Path(plan[key])
+        return background(p_ if p_.is_absolute() else base_dir / p_,
+                          float(plan.get("色の濃さ", 1.3)), float(plan.get("明るさ", 1.08)))
+    bg = _bg("背景")
+    if plan.get("右の背景"):
+        # 左右の比べ: 2つの絵のまん中を半分ずつ切って並べ、間に白い線
+        lim, rim = bg, _bg("右の背景")
+        bg = Image.new("RGB", (W, H))
+        bg.paste(lim.crop((W // 4, 0, W // 4 + W // 2, H)), (0, 0))
+        bg.paste(rim.crop((W // 4, 0, W // 4 + W // 2, H)), (W // 2, 0))
+        ImageDraw.Draw(bg).rectangle((W // 2 - 3, 0, W // 2 + 3, H), fill=(255, 255, 255))
     canvas = bg.convert("RGBA")
     parts.append(("背景", canvas.copy(), 0, 0, ""))
     layout = plan.get("配置", "上下")
@@ -362,6 +379,27 @@ def render(plan: dict, base_dir: Path, parts: list | None = None) -> Image.Image
             x = (a + b - layer.width) // 2
         canvas.alpha_composite(layer, (max(0, x), int(cy - layer.height / 2)))
         parts.append((k, layer, max(0, x), int(cy - layer.height / 2), t))
+    # 左右の比べのラベルと記号: 上下の文字のすき間のまん中に、すき間に入る大きさで置く
+    tops = [(y0, y0 + im.height) for n_, im, _, y0, _ in parts if n_ in ("小さい文字", "上の文字", "文字")]
+    above = max((b for a, b in tops if (a + b) / 2 < H * 0.5), default=0)
+    below = min((a for a, b in tops if (a + b) / 2 >= H * 0.5), default=H)
+    gap = max(below - above, 0)
+    lab_size = int(max(70, min(130, gap * 0.85)))
+    mid = (above + below) / 2 if gap >= 70 else H * 0.5
+    for k, cx in (("左のラベル", W // 4), ("右のラベル", W * 3 // 4)):
+        t = plan.get(k, "")
+        if not t:
+            continue
+        layer = text_layer(t, lab_size, int(W * 0.42), t, plan.get("ラベルの色", "黄"), font, 1.0)
+        x, y = cx - layer.width // 2, int(mid - layer.height / 2)
+        canvas.alpha_composite(layer, (max(0, x), y))
+        parts.append((k, layer, max(0, x), y, t))
+    mark = plan.get("比べの記号", "")
+    if mark:
+        layer = text_layer(mark, lab_size, int(W * 0.16), font=font, digit=1.0)
+        x, y = (W - layer.width) // 2, int(mid - layer.height / 2)
+        canvas.alpha_composite(layer, (x, y))
+        parts.append(("比べの記号", layer, x, y, mark))
     for im, x, y in faces:              # 顔は文字より前
         canvas.alpha_composite(im, (x, y))
         parts.append(("霊夢" if im is re_ else "魔理沙", im, x, y, ""))
@@ -405,7 +443,8 @@ def export_ymm4(plan: dict, base_dir: Path, out_dir: Path, folder: str) -> Path:
     full.save(d / "kansei.jpg", quality=93)      # 見本(できあがり)
     k = YMM_W / W
     names = {"背景": "haikei", "文字の後ろを暗く": "kage", "小さい文字": "moji_chiisai",
-             "上の文字": "moji_ue", "文字": "moji", "霊夢": "reimu", "魔理沙": "marisa"}
+             "上の文字": "moji_ue", "文字": "moji", "霊夢": "reimu", "魔理沙": "marisa",
+             "左のラベル": "label_hidari", "右のラベル": "label_migi", "比べの記号": "kigou"}
     items, texts = [], []
     for i, (name, im, x, y, txt) in enumerate(parts):
         bb = im.getchannel("A").getbbox() if im.mode == "RGBA" else None
