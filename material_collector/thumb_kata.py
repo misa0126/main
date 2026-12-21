@@ -1,4 +1,4 @@
-"""テーマ回のサムネの型10個と、背景の種類。
+"""テーマ回のサムネの型8個と、背景の種類。
 
 ユーザーの希望(2026年12月21日「サムネの型3つだけだと同じサムネならんでしまうから10個くらい型ほしい」
 「毎回黒背景に文字、イラストだと…なにかいい案ありませんか」)。型の説明と選び方は docs/thumb_kata.md。
@@ -11,8 +11,7 @@
   型6 maru_batsu   ○×の比べ
   型7 before_after 昔→今(写真を左右に割る)
   型8 only_here    地図でここだけ光る(上に帯)
-  型9 big_number   数字が主役
-  型10 four_hints  主役の四隅にヒントの言葉
+型9(数字が主役)と型10(四隅のヒント)は、ユーザーが外した(2026年12月21日「案9と10好きじゃないからこれからもなしで」)。
 
 どれも、重ねる物のリスト [(名前, 画像, x, y, 文字)] を返す。build() に渡すと JPG・YMM4用のZIP・一覧ができる。
 使い方の実例: scripts/thumb_kata_mihon.py
@@ -315,13 +314,17 @@ def scale_line(bg, ticks, line_y, arts=(), top="", main="", red="", font=MINCHO,
     return ps
 
 
-def maru_batsu(bg, left, right, answer="右", top="", main="", red="", font=SANS, art_y=262, mark_size=270):
-    """型6 ○×: left/right=(絵, 名前)。同じ大きさの絵の後ろに大きな○と×。answer の側が○"""
+def maru_batsu(bg, left, right, answer="右", top="", main="", red="", font=SANS, art_y=262, mark_size=270, front=False):
+    """型6 ○×: left/right=(絵, 名前)。同じ大きさの絵の後ろに大きな○と×。answer の側が○。
+    front=True なら、絵の左上のかどの手前に小さめの○×(絵が大きくて後ろの○×が隠れるとき)"""
     ps = bg_layers(bg)
     for cx, (im, lb), side in ((300, left, "左"), (870, right, "右")):
         ok = side == answer
-        put(ps, "○" if ok else "×", mark("○" if ok else "×", mark_size), cx, art_y)
+        if not front:
+            put(ps, "○" if ok else "×", mark("○" if ok else "×", mark_size), cx, art_y)
         named(ps, im, "", cx, art_y)
+        if front:
+            put(ps, "○" if ok else "×", mark("○" if ok else "×", 150, 30), cx - im.width / 2 + 40, art_y - im.height / 2 + 72)
         put(ps, f"名前_{side}", text(lb, 60, 600, red=lb if ok else "", color="黄"), cx, art_y + mark_size / 2 + 34, lb)
     headline(ps, top, main, red, font)
     return ps
@@ -391,34 +394,6 @@ def only_here(extent, hot, at, note, note_at, top="", main="", red="", art=None,
     ps += [("帯の三角", tri, int(x - 55), bh - 4, ""), ("帯", band(top, bh, band_color, size=TOP_SIZE), 0, 0, top)]
     put(ps, "ラベル", text(note, 58, red=note, color="黄"), *note_at, note)
     headline(ps, "", main, red, font)
-    return ps
-
-
-def big_number(bg, hints, number, red="", art=None, top="", main="", main_red="", font=SANS, size=250, number_y=345):
-    """型9 数字が主役: 上に小さなラベル(hints=[(文字, 色)])、真ん中に画面の3分の1の高さの数字。art=(絵, x, y)"""
-    ps = bg_layers(bg)
-    n = len(hints)
-    for i, (t, c) in enumerate(hints):
-        put(ps, f"ラベル_{t}", text(t, 62, W // n - 40, red=t if c != "白" else "", color=c), W * (i + 0.5) / n, 176, t)
-    if art:
-        named(ps, art[0], "", art[1], art[2], answer=True)
-    put(ps, "数字", text(number, size, W - 80, red=red or number, font=font, stroke=0.06), W // 2, number_y, number)
-    headline(ps, top, main, main_red, font, main_size=150, top_size=80, top_y=56)
-    return ps
-
-
-def four_hints(photo, hints, top="", main="", red="", art=None, crop=(0.5, 0.5, 1.0), bright=0.9, font=MINCHO, main_y=622, low_y=205):
-    """型10 四隅のヒント: 主役の絵を大きく、そのまわりに気になる短い言葉4つ。art=(絵, x, y)。
-    画面の右下は再生時間の表示に隠れるので、下の2つは low_y の高さ(絵の左右)に置く"""
-    im = photo if isinstance(photo, Image.Image) else tone(cover(photo, cx=crop[0], cy=crop[1], zoom=crop[2]), bright)
-    ps = bg_layers(im)
-    if art:
-        named(ps, art[0], "", art[1], art[2], answer=True)
-    for i, t in enumerate(hints):
-        lay = text(t, 56, W // 2 - 40, font=font)
-        side = 24
-        put(ps, f"ヒント_{t}", lay, side + lay.width / 2 if i % 2 == 0 else W - side - lay.width / 2, 46 if i < 2 else low_y, t)
-    headline(ps, top, main, red, font, top_y=main_y - 138, main_y=main_y, top_size=80, main_size=172)
     return ps
 
 
