@@ -407,8 +407,9 @@ def big_number(bg, hints, number, red="", art=None, top="", main="", main_red=""
     return ps
 
 
-def four_hints(photo, hints, top="", main="", red="", art=None, crop=(0.5, 0.5, 1.0), bright=0.9, font=MINCHO, main_y=556):
-    """型10 四隅のヒント: 主役の絵を大きく、四隅に気になる短い言葉。art=(絵, x, y)"""
+def four_hints(photo, hints, top="", main="", red="", art=None, crop=(0.5, 0.5, 1.0), bright=0.9, font=MINCHO, main_y=622, low_y=205):
+    """型10 四隅のヒント: 主役の絵を大きく、そのまわりに気になる短い言葉4つ。art=(絵, x, y)。
+    画面の右下は再生時間の表示に隠れるので、下の2つは low_y の高さ(絵の左右)に置く"""
     im = photo if isinstance(photo, Image.Image) else tone(cover(photo, cx=crop[0], cy=crop[1], zoom=crop[2]), bright)
     ps = bg_layers(im)
     if art:
@@ -416,8 +417,8 @@ def four_hints(photo, hints, top="", main="", red="", art=None, crop=(0.5, 0.5, 
     for i, t in enumerate(hints):
         lay = text(t, 56, W // 2 - 40, font=font)
         side = 24
-        put(ps, f"ヒント_{t}", lay, side + lay.width / 2 if i % 2 == 0 else W - side - lay.width / 2, 46 if i < 2 else H - 46, t)
-    headline(ps, top, main, red, font, top_y=main_y - 120, main_y=main_y, top_size=74, main_size=155)
+        put(ps, f"ヒント_{t}", lay, side + lay.width / 2 if i % 2 == 0 else W - side - lay.width / 2, 46 if i < 2 else low_y, t)
+    headline(ps, top, main, red, font, top_y=main_y - 138, main_y=main_y, top_size=80, main_size=172)
     return ps
 
 
