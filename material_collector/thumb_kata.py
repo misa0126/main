@@ -253,7 +253,8 @@ TOP_Y, TOP_SIZE = 66, 92
 def headline(ps, top, main, red="", font=SANS, color="赤", top_y=TOP_Y, main_y=MAIN_Y, top_size=TOP_SIZE, main_size=MAIN_SIZE):
     if top:
         put(ps, "上の文字", text(top, top_size, font=font), W // 2, top_y, top)
-    put(ps, "文字", text(main, main_size, MAIN_W, red=red, color=color, font=font), W // 2, main_y, main)
+    if main:
+        put(ps, "文字", text(main, main_size, MAIN_W, red=red, color=color, font=font), W // 2, main_y, main)
 
 
 def named(ps, im, name, cx, cy, size=52, answer=False, gap=34, side=False):
