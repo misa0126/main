@@ -24,6 +24,7 @@ W, H = tr.W, tr.H
 SANS = st.SANS
 TOP = "首の骨は"
 MAIN = "人間と同じ7個"
+GENRE = "生き物・進化"   # 背景の色み(thumb_rui.GENRE_BG)
 ICONS: Path = Path(".")
 
 
@@ -97,7 +98,7 @@ def column(n, length, width, gap, nums=True, tilt=0):
 
 
 def plan1(parts, font):   # B型 比べ
-    parts.append(("背景", st.bg((36, 40, 52), (5, 6, 9)), 0, 0, ""))
+    parts.append(("背景", st.bg(*tr.genre_bg(GENRE)), 0, 0, ""))
     st.center(parts, "上の文字", tr.text_layer(TOP, 96, 900, font=font), 66, TOP)
     hh = 270
     for cx, name in ((330, "giraffe"), (950, "human")):
@@ -120,7 +121,7 @@ def plan1(parts, font):   # B型 比べ
 
 
 def plan2(parts, font):   # A型 主役1つ(キリンの首の骨)
-    parts.append(("背景", st.bg((40, 30, 22), (5, 4, 3)), 0, 0, ""))
+    parts.append(("背景", st.bg(*tr.genre_bg(GENRE)), 0, 0, ""))
     col = column(7, 80, 46, 6, tilt=-18)
     x, y = 150, (H - col.height) // 2
     g, gp = st.glow(col, color=(255, 236, 190), radius=30, strength=0.8)
@@ -147,7 +148,7 @@ def plan2(parts, font):   # A型 主役1つ(キリンの首の骨)
 
 
 def plan3(parts, font):   # C型 並べる
-    parts.append(("背景", st.bg((20, 32, 48), (4, 6, 12)), 0, 0, ""))
+    parts.append(("背景", st.bg(*tr.genre_bg(GENRE)), 0, 0, ""))
     st.center(parts, "上の文字", tr.text_layer(TOP, 78, 900, font=font), 46, TOP)
     row = [("mouse", "ネズミ"), ("elephant", "ゾウ"), ("whale", "クジラ"), ("giraffe", "キリン"), ("human", "人間")]
     base_y = 365   # 絵の下の線
