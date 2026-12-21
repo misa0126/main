@@ -10,18 +10,41 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, str(Path(__file__).parent))
 import shirome_2_thumb as s2  # noqa: E402
 from material_collector import thumb_kata as k  # noqa: E402
-from material_collector.thumb_haikei import haikei  # noqa: E402
+from material_collector.thumb_haikei import haikei, noise  # noqa: E402
 
 T = dict(top="なぜ人間だけ", main="白目が目立つ？", red="白目")
 
 
 def eye(name, w):
     return s2.eye("人間" if name == "人間" else "サル", w)
+
+
+# 前に作った scripts/naze_shikai_thumb.py が使う部品。新しいサムネの主役の絵には使わない(docs/thumb_kata.md の「主役の絵」)
+def paint(size, shapes, seed=1):
+    """形を順にぬって、水彩のむら・ふちの影・こげ茶の線を付ける。shapes=[(関数(d, 色), 色)]"""
+    S = 2
+    w, h = size[0] * S, size[1] * S
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    n = np.asarray(Image.fromarray(noise(seed, 5, 5)).resize((w, h)), np.float32)
+    for fn, col in shapes:
+        m = Image.new("L", (w, h), 0)
+        fn(ImageDraw.Draw(m), S)
+        line = m.filter(ImageFilter.MaxFilter(9))
+        out.paste((44, 24, 16, 255), (0, 0), line)
+        soft = np.asarray(m.filter(ImageFilter.GaussianBlur(16 * S)), np.float32) / 255
+        lit = (0.62 + 0.42 * np.clip(soft * 1.6 - 0.6, 0, 1)) * (0.9 + 0.2 * n)
+        out.paste(Image.fromarray(np.clip(np.array(col, np.float32) * lit[..., None], 0, 255).astype(np.uint8)), (0, 0), m)
+    return out.resize(size, Image.LANCZOS)
+
+
+def oval(cx, cy, rx, ry):
+    return lambda d, S: d.ellipse([v * S for v in (cx - rx, cy - ry, cx + rx, cy + ry)], fill=255)
 
 
 def plans():

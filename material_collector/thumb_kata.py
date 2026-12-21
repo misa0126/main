@@ -397,6 +397,35 @@ def only_here(extent, hot, at, note, note_at, top="", main="", red="", art=None,
     return ps
 
 
+# ---------- 新しいサムネでは使わない型(前に作った scripts/naze_shikai_thumb.py を動かすためだけに残す) ----------
+def big_number(bg, hints, number, red="", art=None, top="", main="", main_red="", font=SANS, size=250, number_y=345):
+    """型9 数字が主役: 上に小さなラベル(hints=[(文字, 色)])、真ん中に画面の3分の1の高さの数字。art=(絵, x, y)"""
+    ps = bg_layers(bg)
+    n = len(hints)
+    for i, (t, c) in enumerate(hints):
+        put(ps, f"ラベル_{t}", text(t, 62, W // n - 40, red=t if c != "白" else "", color=c), W * (i + 0.5) / n, 176, t)
+    if art:
+        named(ps, art[0], "", art[1], art[2], answer=True)
+    put(ps, "数字", text(number, size, W - 80, red=red or number, font=font, stroke=0.06), W // 2, number_y, number)
+    headline(ps, top, main, main_red, font, main_size=150, top_size=80, top_y=56)
+    return ps
+
+
+def four_hints(photo, hints, top="", main="", red="", art=None, crop=(0.5, 0.5, 1.0), bright=0.9, font=MINCHO, main_y=622, low_y=205):
+    """型10 四隅のヒント: 主役の絵を大きく、そのまわりに気になる短い言葉4つ。art=(絵, x, y)。
+    画面の右下は再生時間の表示に隠れるので、下の2つは low_y の高さ(絵の左右)に置く"""
+    im = photo if isinstance(photo, Image.Image) else tone(cover(photo, cx=crop[0], cy=crop[1], zoom=crop[2]), bright)
+    ps = bg_layers(im)
+    if art:
+        named(ps, art[0], "", art[1], art[2], answer=True)
+    for i, t in enumerate(hints):
+        lay = text(t, 56, W // 2 - 40, font=font)
+        side = 24
+        put(ps, f"ヒント_{t}", lay, side + lay.width / 2 if i % 2 == 0 else W - side - lay.width / 2, 46 if i < 2 else low_y, t)
+    headline(ps, top, main, red, font, top_y=main_y - 138, main_y=main_y, top_size=80, main_size=172)
+    return ps
+
+
 # ---------- 書き出し ----------
 def compose(parts) -> Image.Image:
     img = Image.new("RGBA", (W, H))
