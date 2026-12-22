@@ -15,6 +15,7 @@
   - 霊夢のセリフから始まっている(あいづち・ツッコミは前の区切りに含める)
   - きっかけの言葉が、出し始めのセリフに出てこない(切り替えが早すぎる。前置きの「ところが」の行ではなく、話が出てくる行から出す)
   - きっかけ(@)が書いていない
+  - 名前テロップ(|名前)を付けた人の名前を、その写真が出るまでに誰も言っていない(「誰？」となる)
   - 写真の下の文字(説明)を使っている(写真の画面は名前だけにする)
   - 図解の文字に、1行で入るのに改行がある / 図解の画面が文字だけで、絵・図がない
   (区切りの長さは見ない。話が変わる所なら1セリフで変えてよく、同じ話題なら何セリフ続いてもよい。ユーザーの希望)
@@ -28,7 +29,7 @@ from pathlib import Path
 
 import re
 
-from .html_sheet import image_groups, parse_scene_table, script_utterances
+from .html_sheet import image_groups, parse_scene_table, script_utterances, split_caption_position
 from .wrap_script import ending_note
 
 REIMU = "霊夢"
@@ -58,6 +59,40 @@ def _first_hit(words: list[str], lines: list[dict], first: int, last: int) -> in
         if any(w in lines[number - 1]["text"] for w in words):
             return number
     return None
+
+
+KIN = re.compile("父|母|両親|夫|妻|兄|弟|姉|妹|祖父|祖母|息子|娘|家族")  # 「アリの両親」のように、誰なのかが名前テロップで分かるもの
+KATAKANA = "ァ-ヶー"
+
+
+def _name_said(name: str, text: str) -> bool:
+    """名前(名字だけ・名前だけでもよい)が text に出てくるか。「シングル」の中の「シン」のような、別の言葉の一部は数えない。"""
+    if name in text:
+        return True
+    name = re.sub(r"^ザ・|\d世$", "", name)  # 「ザ・ベンチャーズ」は「ベンチャーズ」、「アレクサンデル6世」は「アレクサンデル」でよい
+    if name in text:
+        return True
+    parts = [p for p in re.split(r"[・＝=]", name) if len(p) >= 2]
+    if len(parts) > 1:
+        # 「ジョー・フレージャー」の「ジョー」で「ジョー・マーティン」が出たことにならないように、続きの「・」も見る
+        return any(re.search(rf"(?<![{KATAKANA}・]){re.escape(p)}(?![{KATAKANA}・＝])", text) for p in parts) or bool(
+            re.search(rf"・{re.escape(parts[-1])}(?![{KATAKANA}])", text))
+    if re.fullmatch(r"[一-龥々ぁ-んァ-ヶー]{3,}", name) and re.match(r"[一-龥]", name):
+        return name[:2] in text or name[-2:] in text  # 名字か名前だけ
+    return False
+
+
+def unnamed_people(caption: str, lines: list[dict], first: int) -> list[tuple[str, int | None]]:
+    """写真を出すセリフと次のセリフ(「1人の男と出会う」→「〇〇だ」)までに名前が出てこない人と、名前が初めて出る行。"""
+    result = []
+    limit = lines[first - 1]["utt"] + HEAD - 1
+    for name in re.split(r"[、,＆&\s　]+|(?<=[ァ-ヶー])と(?=[ァ-ヶ])", split_caption_position(caption)[0]):
+        if not name or KIN.search(name):
+            continue
+        hit = next((n for n, line in enumerate(lines, 1) if _name_said(name, line["text"])), None)
+        if hit is None or lines[hit - 1]["utt"] > limit:
+            result.append((name, hit))
+    return result
 
 
 ONE_LINE = 14  # この字数までの図解の文字は1行で入る
@@ -90,6 +125,7 @@ def check(script_text: str, table_text: str, notes: list[str] | None = None) -> 
                 images.append({
                     "no": number, "topic": seg["topic"], "ja": seg["keywords"][k].ja, "triggers": seg["triggers"][k],
                     "first": first, "last": g_last, "seg_start": g == 0 and j == 0, "joined": j > 0,
+                    "caption": seg["captions"][k],
                 })
         # 図解(「~行:」)は、きっかけの言葉がその行のセリフに出てくるか見る
         for k, ov in enumerate(seg["overlay"]):
@@ -122,6 +158,10 @@ def check(script_text: str, table_text: str, notes: list[str] | None = None) -> 
         warnings = []
         if img["seg_start"] and first != 1 and lines[first - 1]["speaker"] == REIMU:
             warnings.append("霊夢のセリフから始まっている → 1つ前の区切りに含める")
+        # ユーザーの希望。2026年12月22日「名前が解説に出てないのに出てきたら誰？ってなる」
+        for name, hit in unnamed_people(img.get("caption") or "", lines, first):
+            warnings.append(
+                f"「{name}」の名前がまだ出ていない → " + (f"名前が出る {hit} 行目から出す" if hit else "台本で名前を言うか、主人公・場所・物の写真にする"))
         words = img["triggers"]
         if words is None:
             warnings.append("きっかけ(@)が書いていない")
