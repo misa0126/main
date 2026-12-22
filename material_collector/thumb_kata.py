@@ -457,11 +457,34 @@ def compose(parts) -> Image.Image:
     return img.convert("RGB")
 
 
+def touching(ps, gap=6):
+    """文字(黒いふちまで)と絵が重なっている組を返す(ユーザーの希望。2026年12月22日「文字とイラスト重ならないように」)。
+    背景・光・影・枠・帯・矢印と、わざと絵の前に置く水などは数えない"""
+    from PIL import ImageFilter
+    skip = ("背景", "光", "文字の後ろ", "枠", "帯", "矢印", "境目", "手前", "○", "×", "霊夢", "魔理沙")
+
+    def solid(im, x, y, cut):
+        m = Image.new("L", (W, H), 0)
+        m.paste(im.getchannel("A").point(lambda v: 255 if v > cut else 0), (x, y))
+        return m
+    words = [(n, solid(im, x, y, 200).filter(ImageFilter.MaxFilter(gap * 2 + 1))) for n, im, x, y, t in ps if t]
+    arts = [(n, solid(im, x, y, 200)) for n, im, x, y, t in ps if not t and not n.startswith(skip)]
+    out = []
+    for wn, wm in words:
+        for an, am in arts:
+            px = ImageChops.multiply(wm, am).histogram()[255]
+            if px > 30:
+                out.append(f"{wn} と {an}({px}画素)")
+    return out
+
+
 def build(plans, out, prefix, ymm4=True) -> list:
     """plans=[(案の名前, parts)]。JPG・YMM4用のZIP・一覧_見本とZIP.jpg を作る"""
     for _name, ps in plans:      # 全部に霊夢と魔理沙を入れる(空いた所を自動で探す)
         if not any(p[0] == "霊夢" for p in ps):
             print(_name, *chars(ps))
+        for t in touching(ps):
+            print("★文字と絵が重なっている:", _name, t)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     made, old = [], tr.render

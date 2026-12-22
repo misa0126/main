@@ -75,7 +75,7 @@ def plans():
     big = sized(giraffe(2.3, 7), 1170)
     a1 = k.photo_arrow(haikei("風景", "昼", 2), "1個が28センチ超も", (700, 325), (400, 325), (990, 325), art=(big, 60 + big.width // 2, 12 + big.height // 2),
                        note_size=62, top=T["top"], main="", red="")
-    k.put(a1, "文字", k.text(T["main"], 170, 850, red=T["red"]), 845, 575, T["main"])      # 骨7個が全部見えるように、右へ寄せる
+    k.put(a1, "文字", k.text(T["main"], 170, 850, red=T["red"]), 848, 528, T["main"])      # 骨7個が全部見えるように、右へ寄せる
     a2 = k.maru_batsu(haikei("もや", "紺", 6), (spine(14, 520, 92), "数を増やす"), (spine(7, 520, 92), "1個を長くする"),
                       xs=(325, 955), mark_size=290, **T)
     a3 = k.before_after(haikei("斑点紙", "生成り", 3), haikei("斑点紙", "青緑", 4), "昔も7個", "今も7個",

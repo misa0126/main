@@ -108,12 +108,12 @@ def rows(n, per, h, cols, gap=10):
 
 
 def plans():
-    whole, ap = colon(500)
-    a1 = k.one_hero(haikei("波線", "赤", 4), k.outlined(whole, 5), **T, art_y=302, font=k.MINCHO)
-    x, y = 640 - whole.width // 2, 302 - whole.height // 2
+    whole, ap = colon(455)
+    a1 = k.one_hero(haikei("波線", "赤", 4), k.outlined(whole, 5), **T, art_y=318, font=k.MINCHO)
+    x, y = 640 - whole.width // 2, 318 - whole.height // 2
     k.glow(a1, ap, x, y, (255, 215, 80), 30, 2.2)
     a1.append(("虫垂", ap, x, y, ""))
-    k.put(a1, "ラベル_虫垂", k.text("虫垂", 78, red="虫垂", color="黄"), 240, 430, "虫垂")
+    k.put(a1, "ラベル_虫垂", k.text("虫垂", 78, red="虫垂", color="黄"), 255, 435, "虫垂")
     a1 = k.corners(a1)      # ユーザー「左右に配置がバランスいい」
     a2 = k.corners(k.versus(haikei("もや", "青緑"), (k.outlined(appendix(262, GRAY, GRAY), 5), "いらない？"),
                             (k.outlined(appendix(262, GOLD, germs=True), 5), "菌の避難所"), **T))

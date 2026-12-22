@@ -129,7 +129,7 @@ def plans():
     a1.insert(i, ("手前の水", water(W, H, 372, (70, 205, 215), (6, 70, 110), alpha=120), 0, 0, ""))
     a1 = k.corners(a1)
     a2 = k.corners(k.maru_batsu(haikei("もや", "紫", 6), (tank(fit(sinker(), h=185), 80, True), "プール"), (tank(fit(reader(), w=330), 0, dx=50), "死海"),
-                                front=True, xs=(330, 950), art_y=258, mark_size=320, **T))
+                                front=True, xs=(330, 950), art_y=272, mark_size=296, **T))
     a3 = k.only_here(None, None, (35.47, 31.79), "海より約430m低い", (985, 455), art=(k.outlined(fit(reader(), w=430), 4, (20, 50, 70)), 985, 295),
                      base=lake_map(), **T)
     k.put(a3, "ラベル_死海", k.text("死海", 60), 545, 440, "死海")
