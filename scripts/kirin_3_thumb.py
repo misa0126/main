@@ -15,10 +15,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).parent))
+import daicho_haikei as bg  # noqa: E402
 import kirin_thumb as kt  # noqa: E402
 from kirin_2_thumb import T, giraffe, sized  # noqa: E402
 from material_collector import thumb_kata as k  # noqa: E402
-from material_collector.thumb_haikei import haikei  # noqa: E402
 
 HERE = Path(__file__).parent
 
@@ -78,11 +78,11 @@ def with_bones(im, w=270, h=218):
 
 
 def plans():
-    a1 = k.versus(haikei("風景", "夕焼け", 5), (sized(giraffe(2.7, 7, num=False), 352), "キリン"), (human(320), "人間"), sign="＝", **T, art_y=270)
-    a2 = k.lineup(haikei("斑点紙", "青緑", 8),
+    a1 = k.versus(bg.savanna_hiru(), (sized(giraffe(2.7, 7, num=False), 352), "キリン"), (human(320), "人間"), sign="＝", **T, art_y=270)
+    a2 = k.lineup(bg.kirin_moyou(),
                   [(with_bones(human(195)), "人間"), (with_bones(icon("nezumi", 185)), "ネズミ"),
                    (with_bones(icon("kujira", 185)), "クジラ"), (with_bones(sized(giraffe(2.3), 208)), "キリン")], 3, **T, art_y=268)
-    a3 = k.bg_layers(haikei("もや", "紫", 3))
+    a3 = k.bg_layers(bg.hakubutsukan())
     ln = Image.new("RGBA", (k.W, 16), (255, 255, 255, 255))
     ImageDraw.Draw(ln).rectangle((0, 3, k.W, 12), fill=k.RED + (255,))
     a3.append(("境目の線", ln, 0, 316, ""))
@@ -97,4 +97,4 @@ def plans():
 
 
 if __name__ == "__main__":
-    k.build(plans(), sys.argv[1], "kirin3_")
+    k.build(plans(), sys.argv[1], "no2_")

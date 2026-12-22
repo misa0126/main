@@ -19,8 +19,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).parent))
+import daicho_haikei as bg  # noqa: E402
 from material_collector import flat_icon, thumb_kata as k  # noqa: E402
-from material_collector.thumb_haikei import haikei  # noqa: E402
 from mouchou_2_thumb import smooth, tube  # noqa: E402
 from naze_tori_densen_figs import sparrow  # noqa: E402
 
@@ -104,7 +104,7 @@ def main(out):
     right = Image.new("RGBA", (460, 250), (0, 0, 0, 0))
     paste(right, wire(460, 24), 230, 228)
     paste(right, k.outlined(bird_m, 5), 230, 114)
-    p1 = k.versus(haikei("斑点紙", "水色", 5), (left, "2本に触れる＝感電"), (right, "1本だけ＝平気"), "⇔", art_y=255, **T)
+    p1 = k.versus(bg.aozora_tettou(), (left, "2本に触れる＝感電"), (right, "1本だけ＝平気"), "⇔", art_y=255, **T)
     k.corners(p1)
 
     # 案2 主役1つ
@@ -113,13 +113,13 @@ def main(out):
     paste(hero, k.outlined(bird_l, 7), W / 2, 186)
     for x, r in ((215, 12), (W - 215, -12)):
         paste(hero, k.outlined(bolt.rotate(r, resample=Image.BICUBIC, expand=True), 5), x, 225)
-    p2 = k.one_hero(haikei("風景", "夕焼け", 3), hero, art_y=320, **T)
+    p2 = k.one_hero(bg.yuuyake_machi(), hero, art_y=320, **T)
     k.corners(p2)
 
     # 案3 目盛りと境目(境目の線=電線)
     line_y = 298
     man = k.outlined(reacher(236), 4, (20, 40, 70))
-    p3 = k.scale_line(haikei("もや", "紺", 4), [], line_y,
+    p3 = k.scale_line(bg.kaminari(), [], line_y,
                       [(k.outlined(bird_s, 5), "平気", 400, line_y - 84, True)], font=k.SANS, line_color=(255, 190, 30), **T)
     at = next(i for i, p in enumerate(p3) if p[0] == "境目の線")
     ground = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -133,7 +133,7 @@ def main(out):
         lay = k.text(v, 58, kana=1)
         k.put(p3, f"目盛り_{v}", lay, 26 + lay.width / 2, y, v)
 
-    k.build([("案1_型1_比べ", p1), ("案2_型2_主役1つ", p2), ("案3_型5_目盛りと境目", p3)], out, "tori")
+    k.build([("案1_型1_比べ", p1), ("案2_型2_主役1つ", p2), ("案3_型5_目盛りと境目", p3)], out, "no5_")
 
 
 if __name__ == "__main__":

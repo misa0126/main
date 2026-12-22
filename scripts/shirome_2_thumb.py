@@ -9,8 +9,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import daicho_haikei as bg  # noqa: E402
 from material_collector import thumb_kata as k  # noqa: E402
 from thumb_kata_mihon import plans  # noqa: E402
 
 if __name__ == "__main__":
-    k.build([(f"案{i}_{n}", ps) for i, (n, ps) in enumerate(plans()[:3], 1)], sys.argv[1], "shirome2_")
+    made = []
+    for i, ((n, ps), scene) in enumerate(zip(plans()[:3], (bg.jungle, bg.takibi, bg.savanna_yuu)), 1):
+        ps[0] = ("背景", scene(), 0, 0, "")       # 見本の模様を、この回の話の背景に替える
+        made.append((f"案{i}_{n}", ps))
+    k.build(made, sys.argv[1], "no1_")

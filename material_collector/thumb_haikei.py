@@ -211,6 +211,28 @@ def kingumo(seed, base=((26, 18, 12), (62, 42, 26), (110, 78, 44))):
     return finish(a * (1 - f) + gold * f, 0.35)
 
 
+def egaku(body, seed=1, wash=0.28, grain=12, dark=0.45, blur=0.8):
+    """その回の話に合わせて新しく描く背景。body は 1280×720 の SVG の中身(平らな塗りでよい)。
+    絵の具のむら・紙のざらつき・ふちの暗さを足して、描いた質感にする(ユーザーの希望。2026年12月22日
+    「その回の話に合わせて背景を毎回新しく描く形にして」)。実例: scripts/shukyo_shoku_tabu_3_thumb.py"""
+    import json
+    import subprocess
+    import tempfile
+    from pathlib import Path
+    js = ("const {chromium}=require('playwright');(async()=>{const s=JSON.parse(require('fs').readFileSync(process.argv[2]));"
+          "const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});"
+          "await p.setContent('<body style=\"margin:0\">'+s);await p.screenshot({path:process.argv[3]});await b.close()})()")
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t)
+        (t / "s.json").write_text(json.dumps(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" style="display:block">{body}</svg>'), encoding="utf-8")
+        (t / "r.js").write_text(js, encoding="utf-8")
+        subprocess.run(["node", t / "r.js", t / "s.json", t / "o.png"], check=True)
+        img = Image.open(t / "o.png").convert("RGB").filter(ImageFilter.GaussianBlur(blur))
+    a = np.asarray(img, np.float32) * (1 - wash / 2 + wash * noise(seed, 4, 6, 0.65))[..., None]
+    a = a + ((noise(seed + 5, 40, 3) - 0.5) * grain * 2 + (np.random.default_rng(seed).random((H, W)) - 0.5) * grain)[..., None]
+    return finish(a, dark)
+
+
 PAPER = {"青緑": (110, 214, 194), "黄": (250, 206, 70), "生成り": (236, 220, 184), "桃": (244, 160, 150), "水色": (140, 204, 240)}
 PAINT = {"赤": (214, 24, 30), "緑": (30, 190, 50), "青": (30, 110, 230), "黄": (245, 190, 30)}
 
