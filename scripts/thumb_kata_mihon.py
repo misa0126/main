@@ -52,7 +52,7 @@ def plans():
     apes = ["ゴリラ", "チンパンジー", "オランウータン"]
     return [
         ("型1_比べ", k.corners(k.versus(haikei("もや", "青緑"), (eye("チンパンジー", 460), "チンパンジー"), (eye("人間", 460), "人間"), **T))),
-        ("型2_主役1つ", k.one_hero(haikei("波線", "赤", 4), eye("人間", 740), **T, font=k.MINCHO)),
+        ("型2_主役1つ", k.corners(k.one_hero(haikei("波線", "赤", 4), eye("人間", 740), **T, font=k.MINCHO))),
         ("型3_並べる", k.corners(k.lineup(haikei("風景", "昼", 2), [(eye(a, 262), a) for a in apes] + [(eye("人間", 262), "人間")], 3, **T))),
         ("型4_絵と矢印", k.corners(k.photo_arrow(haikei("放射", "緑", 5), "ここが茶色", (965, 215), (800, 285), (1080, 185),
                                           art=(eye("チンパンジー", 620), 560, 315), **T))),
