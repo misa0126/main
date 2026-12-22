@@ -16,8 +16,8 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).parent))
+import daicho_haikei as bg  # noqa: E402
 from material_collector import thumb_kata as k  # noqa: E402
-from material_collector.thumb_haikei import haikei  # noqa: E402
 from naze_mouchou_thumb import smooth  # noqa: E402
 
 T = dict(top="いらないはずの", main="盲腸の正体", red="盲腸")
@@ -109,15 +109,15 @@ def rows(n, per, h, cols, gap=10):
 
 def plans():
     whole, ap = colon(455)
-    a1 = k.one_hero(haikei("波線", "赤", 4), k.outlined(whole, 5), **T, art_y=318, font=k.MINCHO)
+    a1 = k.one_hero(bg.onaka(), k.outlined(whole, 5), **T, art_y=318, font=k.MINCHO)
     x, y = 640 - whole.width // 2, 318 - whole.height // 2
     k.glow(a1, ap, x, y, (255, 215, 80), 30, 2.2)
     a1.append(("虫垂", ap, x, y, ""))
     k.put(a1, "ラベル_虫垂", k.text("虫垂", 78, red="虫垂", color="黄"), 255, 435, "虫垂")
     a1 = k.corners(a1)      # ユーザー「左右に配置がバランスいい」
-    a2 = k.corners(k.versus(haikei("もや", "青緑"), (k.outlined(appendix(262, GRAY, GRAY), 5), "いらない？"),
+    a2 = k.corners(k.versus(bg.shujutsu(), (k.outlined(appendix(262, GRAY, GRAY), 5), "いらない？"),
                             (k.outlined(appendix(262, GOLD, germs=True), 5), "菌の避難所"), **T))
-    a3 = k.scale_line(haikei("斑点紙", "生成り", 3), [(222, "生まれた"), (398, "消えた")], 336,
+    a3 = k.scale_line(bg.jintaizu(), [(222, "生まれた"), (398, "消えた")], 336,
                       [(rows(32, 11, 50, GOLD, 5), "", 625, 222, False), (rows(6, 11, 50, GRAY, 5), "", 472, 398, False)], font=k.SANS, **T)
     k.put(a3, "ラベル_32回", k.text("32回", 96, red="32回", color="黄"), 1125, 222, "32回")
     k.put(a3, "ラベル_7回未満", k.text("7回もない", 66), 850, 398, "7回もない")
@@ -126,4 +126,4 @@ def plans():
 
 
 if __name__ == "__main__":
-    k.build(plans(), sys.argv[1], "mouchou2_")
+    k.build(plans(), sys.argv[1], "no3_")

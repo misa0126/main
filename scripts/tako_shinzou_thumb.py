@@ -21,6 +21,9 @@ from PIL import Image
 from material_collector import thumb_kata as k
 from material_collector.thumb_haikei import haikei
 
+sys.path.insert(0, str(Path(__file__).parent))
+import daicho_haikei as bg  # noqa: E402
+
 TOP, MAIN, CORE = "心臓が3つ", "血は青い", "3つ"
 EDGE = "#3B0F1E"
 
@@ -101,13 +104,13 @@ def words(ps, font=k.SANS):
 
 def plans():
     a1 = words(k.one_hero(haikei("水中", "", 4), tako(338), art_y=328))
-    a2 = k.photo_arrow(haikei("斑点紙", "水色", 6), "10円玉と同じ銅", (850, 290), (735, 290), (980, 450), art=(drop(265), 620, 325), note_size=58)
+    a2 = k.photo_arrow(bg.kaitei(), "10円玉と同じ銅", (850, 290), (735, 290), (980, 450), art=(drop(265), 620, 325), note_size=58)
     a2.append(("絵_タコ", t := k.outlined(icon("tako_icon", 330), 5), 290 - t.width // 2, 325 - t.height // 2, ""))
     a2.append(("絵_10円玉", c := coin(190), 980 - c.width // 2, 285 - c.height // 2, ""))
     words(a2)
-    a3 = words(k.maru_batsu(haikei("もや", "紫", 5), (hearts(1, 172), "1つだと足りない"), (tako(216), "タコは3つ"), art_y=286, mark_size=284, xs=(335, 945)), k.MINCHO)
+    a3 = words(k.maru_batsu(bg.takotsubo(), (hearts(1, 172), "1つだと足りない"), (tako(216), "タコは3つ"), art_y=286, mark_size=284, xs=(335, 945)), k.MINCHO)
     return [("案1_型2_心臓3つのタコ", k.corners(a1)), ("案2_型4_タコと青い血", k.corners(a2)), ("案3_型6_1つとタコの3つ", k.corners(a3))]
 
 
 if __name__ == "__main__":
-    k.build(plans(), sys.argv[1], "tako")
+    k.build(plans(), sys.argv[1], "no6_")

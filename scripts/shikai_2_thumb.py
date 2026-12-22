@@ -17,6 +17,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).parent))
+import daicho_haikei as scene  # noqa: E402
 from material_collector import thumb_kata as k  # noqa: E402
 from material_collector.thumb_haikei import haikei  # noqa: E402
 from mouchou_2_thumb import fit, smooth, tube  # noqa: E402
@@ -114,7 +115,7 @@ def lake_map(west=33.1, south=30.55, span=4.6):
             if dead:        # 南の小さい部分(塩をとる池)は、文字にかかるので出さない
                 r_geo = max(getattr(r.geometry, "geoms", [r.geometry]), key=lambda g: g.area)
             poly(spot if dead else bg, r_geo if dead else r.geometry, (60, 235, 255, 255) if dead else (40, 105, 160, 255), (255, 255, 255, 255) if dead else (30, 70, 110, 255))
-    paper = haikei("斑点紙", "生成り", 3).convert("RGB").resize(bg.size)          # 地図に紙の質感
+    paper = scene.chisou(bg.size)          # 地図に高さの線
     rgb = ImageChops.multiply(bg.convert("RGB"), paper.point(lambda v: min(255, int(v * 1.25))))
     bg = Image.blend(bg.convert("RGB"), rgb, 0.8).convert("RGBA")
     return bg.resize((W, H), Image.LANCZOS), spot.resize((W, H), Image.LANCZOS), pt
@@ -128,7 +129,7 @@ def plans():
     i = next(n for n, p in enumerate(a1) if p[0] == "矢印")
     a1.insert(i, ("手前の水", water(W, H, 372, (70, 205, 215), (6, 70, 110), alpha=120), 0, 0, ""))
     a1 = k.corners(a1)
-    a2 = k.corners(k.maru_batsu(haikei("もや", "紫", 6), (tank(fit(sinker(), h=185), 80, True), "プール"), (tank(fit(reader(), w=330), 0, dx=50), "死海"),
+    a2 = k.corners(k.maru_batsu(scene.shio_no_kishi(), (tank(fit(sinker(), h=185), 80, True), "プール"), (tank(fit(reader(), w=330), 0, dx=50), "死海"),
                                 front=True, xs=(330, 950), art_y=272, mark_size=296, **T))
     a3 = k.only_here(None, None, (35.47, 31.79), "海より約430m低い", (985, 455), art=(k.outlined(fit(reader(), w=430), 4, (20, 50, 70)), 985, 295),
                      base=lake_map(), **T)
@@ -138,4 +139,4 @@ def plans():
 
 
 if __name__ == "__main__":
-    k.build(plans(), sys.argv[1], "shikai2_")
+    k.build(plans(), sys.argv[1], "no4_")

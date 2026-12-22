@@ -10,11 +10,14 @@
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from material_collector import thumb_kata as k
-from material_collector.thumb_haikei import haikei
+
+sys.path.insert(0, str(Path(__file__).parent))
+import daicho_haikei as bg  # noqa: E402
 
 T = dict(top="なぜ人は", main="行列に並ぶ？", red="行列")
 BLUE, GREEN, ORANGE, PURPLE, PINK, TEAL = (70, 140, 225), (70, 175, 95), (245, 150, 50), (150, 105, 210), (235, 105, 140), (45, 170, 175)
@@ -94,16 +97,16 @@ def plans():
     s = shop(250, (225, 60, 55))
     crowd = group([(s, 20, 280)] + row(3, 140, 56, 285, 292) + row(8, 140, 54, 0, 318, 2), 600, 322)
     empty = group([(shop(250, (60, 125, 215)), 0, 290)], 400, 300)
-    a1 = k.versus(haikei("風景", "昼", 4), (empty, "空いている店"), (crowd, "行列の店"), sign="＜", **T, art_y=282)
-    a2 = k.lineup(haikei("斑点紙", "水色", 6),
+    a1 = k.versus(bg.shoutengai(), (empty, "空いている店"), (crowd, "行列の店"), sign="＜", **T, art_y=282)
+    a2 = k.lineup(bg.kaisatsu(),
                   [(person(225, c), "客") for c in (BLUE, GREEN, PURPLE, PINK)] + [(person(225, ORANGE), "アルバイト")],
                   4, **T, art_y=266, name_size=44)
     few = group(row(2, 230, 120, 0, 240), 400, 250)
     many = group(row(6, 150, 60, 25, 180, 3) + row(7, 150, 60, 0, 240, 1) + row(6, 150, 60, 25, 300), 640, 305)
-    a3 = k.before_after(haikei("もや", "紺", 3), haikei("もや", "夕雲", 5), "最初の数人", "大行列", **T, lart=few.resize((int(few.width * .9), int(few.height * .9)), Image.LANCZOS), rart=many, art_y=290)
+    a3 = k.before_after(bg.yuuenchi(False), bg.yuuenchi(True), "最初の数人", "大行列", **T, lart=few.resize((int(few.width * .9), int(few.height * .9)), Image.LANCZOS), rart=many, art_y=290)
     a3 = [(n, im, x + 48, y, w) if im is many or (n == "光" and x > k.W // 2 - 90) else (n, im, x, y, w) for n, im, x, y, w in a3]
     return [("案1_型1_空いた店＜行列の店", k.corners(a1)), ("案2_型3_1人だけアルバイト", k.corners(a2)), ("案3_型7_数人→大行列", a3)]
 
 
 if __name__ == "__main__":
-    k.build(plans(), sys.argv[1], "gyouretsu_")
+    k.build(plans(), sys.argv[1], "no7_")
