@@ -399,9 +399,10 @@ def land_map(extent, hot, sea=((20, 80, 135), (8, 38, 80)), land=(116, 134, 140)
     return bg.resize((W, H), Image.LANCZOS), top.resize((W, H), Image.LANCZOS), pt
 
 
-def only_here(extent, hot, at, note, note_at, top="", main="", red="", art=None, font=SANS, band_color=RED):
-    """型8 地図でここだけ: 上に赤い帯で問い、帯の三角が地図の1か所(at=経度,緯度)を指す。hot の国だけ光る。art=(絵, x, y)"""
-    bg, spot, pt = land_map(extent, hot)
+def only_here(extent, hot, at, note, note_at, top="", main="", red="", art=None, font=SANS, band_color=RED, base=None):
+    """型8 地図でここだけ: 上に赤い帯で問い、帯の三角が地図の1か所(at=経度,緯度)を指す。hot の国だけ光る。art=(絵, x, y)。
+    国ではなく湖などを光らせるときは base=(背景, 光る所の画像, 緯度経度→画素) を渡す"""
+    bg, spot, pt = base or land_map(extent, hot)
     ps = [("背景", bg, 0, 0, "")]
     glow(ps, spot, 0, 0, (255, 200, 60), 26, 2.4)
     ps += [("光る国", spot, 0, 0, ""), ("文字の後ろを暗く", shade(0, 130, 0.35), 0, 0, "")]
