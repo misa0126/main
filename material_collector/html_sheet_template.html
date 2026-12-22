@@ -1491,8 +1491,8 @@ async function ovRender0(o, BW, BH, H) {
     });
     if (lbl) {
       // ラベル: 横向きの矢印なら上に、縦向きなら右に
-      if (horiz) lbl.draw(ctx, cx - lbl.w / 2, cy - (o.fat ? hw / 2 + 6 * k : th * 1.6) - lbl.h, true);
-      else lbl.draw(ctx, cx + hw / 2 + 14 * k, cy - lbl.h / 2, true);
+      if (horiz) lbl.draw(ctx, cx - lbl.w / 2, cy - hw / 2 - 12 * k - lbl.h, true);
+      else lbl.draw(ctx, cx + hw / 2 + 18 * k, cy - lbl.h / 2, true);
     }
     if (o.mark) {
       const r = Math.max(th * 1.5, 26 * k);
@@ -1796,7 +1796,7 @@ function zkWater(o, BW, BH, k) {
 }
 // 棒人間のポーズ(高さ1の中で、首・腰・手足の点。x は右向きのとき前が+)
 const ZK_POSES = {
-  "立つ": { head: [0, 0.12], neck: [0, 0.24], hip: [0, 0.6], arms: [[[-0.1, 0.42], [-0.15, 0.58]], [[0.1, 0.42], [0.15, 0.58]]], legs: [[[-0.07, 0.78], [-0.12, 0.98]], [[0.07, 0.78], [0.12, 0.98]]], face: "ふつう" },
+  "立つ": { head: [0, 0.12], neck: [0, 0.24], hip: [0, 0.6], arms: [[[-0.19, 0.38], [-0.27, 0.52]], [[0.19, 0.38], [0.27, 0.52]]], legs: [[[-0.07, 0.78], [-0.12, 0.98]], [[0.07, 0.78], [0.12, 0.98]]], face: "ふつう" },
   "歩く": { head: [0.02, 0.12], neck: [0.01, 0.24], hip: [0, 0.6], arms: [[[-0.1, 0.42], [-0.16, 0.56]], [[0.1, 0.41], [0.18, 0.54]]], legs: [[[-0.08, 0.78], [-0.17, 0.98]], [[0.08, 0.78], [0.14, 0.98]]], legsB: [[[0.02, 0.79], [-0.02, 0.98]], [[-0.01, 0.79], [0.04, 0.98]]], armsB: [[[-0.02, 0.43], [0.0, 0.58]], [[0.02, 0.43], [0.04, 0.58]]], face: "ふつう" },
   "走る": { head: [0.1, 0.13], neck: [0.07, 0.25], hip: [0, 0.58], arms: [[[0.17, 0.38], [0.26, 0.28]], [[-0.1, 0.42], [-0.22, 0.36]]], legs: [[[0.16, 0.72], [0.1, 0.96]], [[-0.1, 0.76], [-0.3, 0.84]]], legsB: [[[0.04, 0.76], [-0.06, 0.96]], [[0.12, 0.7], [0.04, 0.9]]], armsB: [[[0.05, 0.42], [0.12, 0.52]], [[0.0, 0.42], [0.06, 0.54]]], face: "ふつう" },
   "座る": { head: [0, 0.22], neck: [0, 0.34], hip: [0, 0.68], arms: [[[0.08, 0.5], [0.2, 0.62]], [[0.04, 0.5], [0.16, 0.64]]], legs: [[[0.24, 0.7], [0.24, 0.98]], [[0.2, 0.71], [0.18, 0.98]]], seat: true, face: "ふつう" },
@@ -1814,8 +1814,8 @@ const ZK_POSE_NAMES = Object.keys(ZK_POSES);
 // 話の中身に合わせたポーズ(ユーザーの希望。2026年12月22日「現在ある型だけじゃなくて内容にあった棒人間を作って使ってほしい」)
 // hold=持ち物、rot=体の回転(度)、headAt=頭の中心
 Object.assign(ZK_POSES, {
-  "浮く": { neck: [0, 0.24], hip: [0, 0.6], arms: [[[0.14, 0.34], [0.12, 0.14]], [[-0.1, 0.42], [-0.05, 0.56]]], legs: [[[-0.17, 0.76], [0.0, 0.92]], [[0.03, 0.8], [0.02, 1.0]]], rot: 90, face: "気持ちいい" },
-  "新聞を読む": { neck: [0, 0.24], hip: [0, 0.6], arms: [[[-0.16, 0.42], [-0.33, 0.36]], [[-0.1, 0.44], [-0.33, 0.44]]], legs: [[[-0.17, 0.76], [0.0, 0.92]], [[0.03, 0.8], [0.02, 1.0]]], rot: 90, face: "気持ちいい", hold: "新聞" },
+  "浮く": { neck: [0, 0.24], hip: [0, 0.6], arms: [[[0.14, 0.34], [0.12, 0.14]], [[-0.1, 0.42], [-0.05, 0.56]]], legs: [[[-0.1, 0.78], [-0.09, 0.99]], [[0.06, 0.8], [0.07, 1.0]]], rot: 90, face: "気持ちいい" },
+  "新聞を読む": { neck: [0, 0.24], hip: [0, 0.6], arms: [[[-0.16, 0.42], [-0.33, 0.36]], [[-0.1, 0.44], [-0.33, 0.44]]], legs: [[[-0.1, 0.78], [-0.09, 0.99]], [[0.06, 0.8], [0.07, 1.0]]], rot: 90, face: "気持ちいい", hold: "新聞" },
   "うつ伏せ": { neck: [0, 0.24], hip: [-0.03, 0.6], arms: [[[0.18, 0.36], [0.3, 0.24]], [[-0.16, 0.36], [-0.3, 0.26]]], legs: [[[-0.15, 0.74], [-0.24, 0.92]], [[-0.03, 0.8], [-0.12, 0.98]]], rot: 90, face: "焦る", mark: "汗" },
   "沈む": { neck: [0, 0.26], hip: [0, 0.6], arms: [[[-0.24, 0.24], [-0.34, 0.02]], [[0.24, 0.24], [0.34, 0.02]]], legs: [[[-0.14, 0.74], [-0.08, 0.96]], [[0.12, 0.78], [0.2, 0.96]]], face: "焦る" },
   "縛られる": { neck: [0, 0.24], hip: [0, 0.62], arms: [[[-0.15, 0.4], [-0.03, 0.52]], [[0.15, 0.4], [0.03, 0.52]]], legs: [[[-0.03, 0.8], [-0.05, 0.98]], [[0.03, 0.8], [0.05, 0.98]]], face: "泣く", hold: "縄" },
@@ -1851,36 +1851,44 @@ function zkStick(o, BH, phase) {
     if (J.feet) P.legs = J.feet.map(u).map((q, k) => zkBend(P.hip, q, 0.2, 0.21, k ? -1 : 1));
   }
   const Hh = BH * ({ "特大": 0.4, "大": 0.28, "中": 0.2, "小": 0.15, "極小": 0.11 }[o.size] || 0.2);
-  // 顔は大きく、表情は豊かに(頭の半径は高さの22%。ユーザーの希望。2026年12月21日「顔が小さくて表情が見えない」、
-  // 22日「もう少し顔大きくして表情見えるように豊かにしてほしい」)
+  // まるい人: 大きい丸い頭・もちのような体・短くて太い手足・点の目(ユーザーの希望。2026年12月22日「もっとまるっこく親しみやすいほうがいい」「表情もなんかきもい」)
   const rot = (o.rot != null ? o.rot : P.rot != null ? P.rot : P.lie ? 90 : 0) * Math.PI / 180;
-  const lw = Hh * 0.075, ol = Math.max(2, Hh * 0.022), hr = Hh * ZK_STICK_HEAD, walk = zkWalks(o);
+  const ol = Math.max(2, Hh * 0.018), hr = Hh * ZK_STICK_HEAD, walk = zkWalks(o), LIMB = Hh * 0.125, BODY = Hh * 0.25;
   const c = zkCanvas(Hh * 2.3, Hh * 2.3), ctx = c.getContext("2d");
-  const fill = zkColor(o.tint || o.color, "白"), INK = "#14161C", flip = o.facing === "左";
+  const skin = "#FFFDF7", fill = o.tint || o.color ? zkColor(o.tint || o.color, "白") : skin, INK = "#2E2A36", flip = o.facing === "左";
   ctx.translate(c.width / 2, c.height / 2);
   if (flip) ctx.scale(-1, 1);
   ctx.rotate(rot); ctx.translate(0, -Hh * 0.5);
+  const arms0 = phase && P.armsB ? P.armsB : P.arms, legs0 = phase && P.legsB ? P.legsB : P.legs;
+  // 手足は短く、体は少し長く見せる(ポーズの点は前のまま使い、描くときに縮める)
+  const N = P.neck, hipY = P.hip, bodyEnd = [N[0] + (hipY[0] - N[0]) * 0.86, N[1] + (hipY[1] - N[1]) * 0.86];
+  const sh = [N[0] * 0.8 + hipY[0] * 0.2, N[1] + (hipY[1] - N[1]) * 0.2];
+  const legs = legs0.map((l, i) => { const st = [bodyEnd[0] + (l[0][0] - hipY[0] >= 0 ? 0.045 : -0.045), bodyEnd[1]]; return [st, ...l.map(q => [st[0] + (q[0] - hipY[0]) * 0.8, st[1] + (q[1] - hipY[1]) * 0.74])]; });
+  const arms = arms0.map(a => [sh, ...a.map(q => [sh[0] + (q[0] - sh[0]) * 1.02, sh[1] + (q[1] - sh[1]) * 0.96])]);
   const pt = ([x, y]) => [x * Hh, y * Hh];
-  const arms = phase && P.armsB ? P.armsB : P.arms, legs = phase && P.legsB ? P.legsB : P.legs;
-  const sh = [P.neck[0] * 0.7 + P.hip[0] * 0.3, P.neck[1] + (P.hip[1] - P.neck[1]) * 0.15];
-  const paths = [[P.neck, P.hip], ...arms.map(a => [sh, ...a]), ...legs.map(l => [P.hip, ...l])];
-  if (P.seat) paths.push([[-0.06, 0.74], [0.34, 0.74]], [[0.3, 0.74], [0.3, 0.98]]);
-  const line = (list, w, col) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = "round"; ctx.lineJoin = "round";
-    for (const p of list) { ctx.beginPath(); p.forEach((q, i) => { const [x, y] = pt(q); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); } };
-  // 頭は、あごが首の少し下に来る所に置く(headAt があればそこ)
-  const [hx, hy] = P.headAt ? pt(P.headAt) : [pt(P.neck)[0], pt(P.neck)[1] - hr + Hh * 0.02];
+  // なめらかに曲がる線(ひじ・ひざを角ばらせない)
+  const curve = (p) => { const q = p.map(pt); ctx.beginPath(); ctx.moveTo(...q[0]); if (q.length < 3) ctx.lineTo(...q[1]); else ctx.quadraticCurveTo(q[1][0] * 1.35 - (q[0][0] + q[2][0]) * 0.175, q[1][1] * 1.35 - (q[0][1] + q[2][1]) * 0.175, ...q[2]); };
+  const line = (list, w, col) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = "round"; ctx.lineJoin = "round"; for (const p of list) { curve(p); ctx.stroke(); } };
+  const body = [[[N[0], N[1] + 0.05], bodyEnd]];
+  const [hx, hy] = P.headAt ? pt(P.headAt) : [pt(N)[0], pt(N)[1] - hr + Hh * 0.02];
   const hold = o.hold || P.hold, hand = pt(arms[0][arms[0].length - 1]);
+  const head = (r, col) => { ctx.fillStyle = col; ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); ctx.beginPath(); ctx.ellipse(0, 0, r * 1.08, r, 0, 0, Math.PI * 2); ctx.restore(); ctx.fill(); };
+  const layer = (list, w, col) => { line(list, w + ol * 2, INK); line(list, w, col); };
   if (hold === "袋") zkProp(ctx, hold, [-0.24 * Hh, 0.32 * Hh], Hh, ol, INK, rot, flip);
-  ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = lw; ctx.shadowOffsetY = lw * 0.3;
-  line(paths, lw + ol * 2, INK); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(hx, hy, hr + ol, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-  line(paths, lw, fill); ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(hx, hy, hr, 0, Math.PI * 2); ctx.fill();
+  // うすい影をまとめて付けてから、奥から順に描く
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = Hh * 0.05; ctx.shadowOffsetY = Hh * 0.015;
+  line([...legs, ...arms], LIMB + ol * 2, INK); line(body, BODY + ol * 2, INK); head(hr + ol, INK); ctx.restore();
+  if (P.seat) layer([[[-0.12, 0.8], [0.3, 0.8]]], LIMB * 0.7, "#C99A5B");
+  // 体と手足は1つのかたまりにぬる(中に線を入れない)
+  line([...legs, ...arms], LIMB, fill); line(body, BODY, fill);
+  head(hr + ol, INK); head(hr, skin);
   // 顔は、体を横にしても正面を向ける(寝ている人・浮く人の表情も読めるように)
   ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if (P.lie && flip) ctx.scale(-1, 1); zkFace(ctx, o.face || P.face, hr, INK); ctx.restore();
-  if (P.handFront) { const f = [arms[0]]; line(f, lw + ol * 2, INK); line(f, lw, fill); }
-  if (hold && hold !== "袋") zkProp(ctx, hold, hold === "縄" ? [0, 0.4 * Hh] : hand, Hh, ol, INK, rot, flip);
+  if (P.handFront) { const f = [arms[0]]; line(f, LIMB + ol * 2, INK); line(f, LIMB, fill); line(body, BODY - ol, fill); }
+  if (hold && hold !== "袋") zkProp(ctx, hold, hold === "縄" ? [0, 0.38 * Hh] : hand, Hh, ol, INK, rot, flip);
   // 汗・怒りの印・！・？・電球(頭の横に。いつもまっすぐ)
   const mark = o.mark || P.mark;
-  if (mark) { ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if (flip) ctx.scale(-1, 1); ctx.translate((flip ? -1 : 1) * hr * 1.32, -hr * 0.95); zkMarkDraw(ctx, mark, hr, ol, INK); ctx.restore(); }
+  if (mark) { ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if (flip) ctx.scale(-1, 1); ctx.translate((flip ? -1 : 1) * hr * 1.4, -hr * 0.9); zkMarkDraw(ctx, mark, hr * 0.8, ol, INK); ctx.restore(); }
   // 歩く・走るは2コマを入れかえるので、2コマとも同じ大きさに切る
   if (walk) { const t = zkCanvas(Hh * (hold ? 1.5 : 1.2), Hh * 1.5); t.getContext("2d").drawImage(c, (t.width - c.width) / 2, (t.height - c.height) / 2); return { c: t, ax: 0.5, ay: 0.5 }; }
   // まわりの空いた所を切り取る(枠の端に寄せたとき、見えない余白で押し戻されないように)
@@ -1889,41 +1897,30 @@ function zkStick(o, BH, phase) {
   const t = zkCanvas(x1 - x0 + 1, y1 - y0 + 1); t.getContext("2d").drawImage(c, -x0, -y0);
   return { c: t, ax: (c.width / 2 - x0) / t.width, ay: (c.height / 2 - y0) / t.height };
 }
-// 棒人間の顔(r=頭の半径。真ん中が0,0)。白目・まゆ・口の中・ほお・涙まで描いて、遠くからでも気持ちが分かるようにする
+// まるい人の顔(r=頭の半径。真ん中が0,0)。点の目・小さい口・うすいほおだけ。白目・歯・舌・青ざめた色は描かない(ユーザーの指摘「表情もなんかきもい」)
 function zkFace(ctx, face, r, INK) {
-  const dx = r * 0.08, ex = r * 0.42, ey = -r * 0.08, lw = Math.max(2, r * 0.1);
-  const P = (pts, w) => { ctx.lineWidth = w || lw; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(dx + x * r, y * r) : ctx.moveTo(dx + x * r, y * r)); ctx.stroke(); };
+  const dx = r * 0.06, ex = r * 0.4, ey = r * 0.1, my = r * 0.36, lw = Math.max(2, r * 0.085);
   const both = f => [-1, 1].forEach(f);
-  const eye = (R, look, white) => both(k => {
-    const x = dx + k * ex;
-    if (white) { ctx.fillStyle = "#FFF"; ctx.lineWidth = lw * 0.8; ctx.beginPath(); ctx.ellipse(x, ey, r * 0.25, r * 0.3, 0, 0, 7); ctx.fill(); ctx.stroke(); }
-    ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(x + look[0] * r, ey + look[1] * r, R * r * 0.88, R * r * 1.1, 0, 0, 7); ctx.fill();
-    ctx.fillStyle = "#FFF"; ctx.beginPath(); ctx.arc(x + (look[0] + R * 0.28) * r, ey + (look[1] - R * 0.4) * r, R * r * 0.32, 0, 7); ctx.fill();
-  });
-  const brow = (inY, outY) => both(k => P([[k * 0.62, outY], [k * 0.2, inY]], lw * 1.15));
-  const cheek = col => both(k => { ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(dx + k * r * 0.66, r * 0.26, r * 0.17, r * 0.11, 0, 0, 7); ctx.fill(); });
-  const arcEyes = up => both(k => { ctx.beginPath(); ctx.arc(dx + k * ex, ey + (up ? r * 0.1 : -r * 0.06), r * 0.2, up ? Math.PI * 1.08 : Math.PI * 0.08, up ? Math.PI * 1.92 : Math.PI * 0.92); ctx.lineWidth = lw * 1.1; ctx.stroke(); });
-  const open = (w, h, y, tongue) => { ctx.fillStyle = "#7A1F2B"; ctx.lineWidth = lw * 0.9; ctx.beginPath(); ctx.moveTo(dx - w * r, y * r); ctx.quadraticCurveTo(dx, (y + 0.06) * r, dx + w * r, y * r); ctx.quadraticCurveTo(dx + w * r * 0.9, (y + h) * r, dx, (y + h) * r); ctx.quadraticCurveTo(dx - w * r * 0.9, (y + h) * r, dx - w * r, y * r); ctx.closePath(); ctx.fill();
-    if (tongue) { ctx.save(); ctx.clip(); ctx.fillStyle = "#FF8A8A"; ctx.beginPath(); ctx.ellipse(dx, (y + h) * r, w * r * 0.6, h * r * 0.45, 0, 0, 7); ctx.fill(); ctx.restore(); } ctx.stroke(); };
-  const wave = y => { ctx.lineWidth = lw; ctx.beginPath(); for (let i = 0; i <= 12; i++) { const x = dx + (-0.34 + 0.68 * i / 12) * r, yy = (y + Math.sin(i / 12 * Math.PI * 3) * 0.06) * r; i ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy); } ctx.stroke(); };
-  const smile = (w, y, up) => { ctx.lineWidth = lw; ctx.beginPath(); ctx.arc(dx, y * r, w * r, up ? Math.PI * 1.15 : Math.PI * 0.15, up ? Math.PI * 1.85 : Math.PI * 0.85); ctx.stroke(); };
-  const squeeze = () => both(k => P([[k * 0.62, -0.26], [k * 0.26, -0.08], [k * 0.62, 0.1]], lw * 1.1));
-  ctx.strokeStyle = INK; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  const path = (pts) => { ctx.lineWidth = lw; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); };
+  const dots = (ox = 0, oy = 0) => both(k => { ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(dx + k * ex + ox * r, ey + oy * r, r * 0.085, r * 0.115, 0, 0, 7); ctx.fill(); });
+  const closed = (up) => both(k => { ctx.lineWidth = lw; ctx.beginPath(); ctx.arc(dx + k * ex, ey + (up ? r * 0.07 : -r * 0.05), r * 0.13, up ? Math.PI * 1.1 : Math.PI * 0.1, up ? Math.PI * 1.9 : Math.PI * 0.9); ctx.stroke(); });
+  const cheek = (a = 0.5) => both(k => { ctx.fillStyle = `rgba(255,140,140,${a})`; ctx.beginPath(); ctx.ellipse(dx + k * r * 0.66, ey + r * 0.24, r * 0.14, r * 0.09, 0, 0, 7); ctx.fill(); });
+  const mouth = (w, down) => { ctx.lineWidth = lw; ctx.beginPath(); ctx.arc(dx, my + (down ? r * 0.12 : -r * 0.04), w * r, down ? Math.PI * 1.2 : Math.PI * 0.2, down ? Math.PI * 1.8 : Math.PI * 0.8); ctx.stroke(); };
+  const brow = (inn, out) => both(k => path([[dx + k * r * 0.52, ey - r * out], [dx + k * r * 0.28, ey - r * inn]]));
+  const drop = (x, y, q) => { ctx.fillStyle = "#7CCBFF"; ctx.beginPath(); ctx.moveTo(x, y - q * 1.3); ctx.quadraticCurveTo(x + q * 1.3, y + q * 0.4, x, y + q); ctx.quadraticCurveTo(x - q * 1.3, y + q * 0.4, x, y - q * 1.3); ctx.fill(); };
+  ctx.strokeStyle = INK; ctx.lineCap = "round"; ctx.lineJoin = "round"; cheek(["焦る", "困る", "泣く", "怒る"].includes(face) ? 0.3 : 0.5);
   switch (face) {
-    case "寝る": arcEyes(false); smile(0.14, 0.36); break;
-    case "気持ちいい": cheek("rgba(255,120,130,.55)"); arcEyes(true); smile(0.24, 0.26); break;
-    case "笑う": cheek("rgba(255,120,130,.5)"); eye(0.17, [0, 0]); brow(-0.52, -0.46); open(0.32, 0.32, 0.26, true); break;
-    case "大笑い": cheek("rgba(255,120,130,.6)"); arcEyes(true); brow(-0.56, -0.44); open(0.44, 0.46, 0.2, true); break;
-    case "驚く": eye(0.1, [0, 0], true); brow(-0.66, -0.56); ctx.fillStyle = "#7A1F2B"; ctx.lineWidth = lw * 0.9; ctx.beginPath(); ctx.ellipse(dx, r * 0.54, r * 0.17, r * 0.24, 0, 0, 7); ctx.fill(); ctx.stroke(); break;
-    case "焦る": ctx.fillStyle = "rgba(90,140,220,.32)"; ctx.beginPath(); ctx.arc(0, 0, r, Math.PI * 1.12, Math.PI * 1.88); ctx.closePath(); ctx.fill(); eye(0.09, [0, 0.02], true); brow(-0.6, -0.4); open(0.34, -0.32, 0.66, false); break;
-    case "困る": eye(0.15, [0, 0.02]); brow(-0.54, -0.32); wave(0.46); break;
-    case "泣く": brow(-0.5, -0.28); arcEyes(false); both(k => { ctx.fillStyle = "#6CCBFF"; ctx.lineWidth = lw * 0.5; ctx.beginPath(); ctx.moveTo(dx + (k * 0.42 - 0.1) * r, 0.08 * r); ctx.lineTo(dx + (k * 0.42 + 0.1) * r, 0.08 * r); ctx.lineTo(dx + (k * 0.46 + 0.12) * r, 0.62 * r); ctx.quadraticCurveTo(dx + k * 0.46 * r, 0.78 * r, dx + (k * 0.46 - 0.12) * r, 0.62 * r); ctx.closePath(); ctx.fill(); ctx.stroke(); }); open(0.2, -0.24, 0.66, false); break;
-    case "怒る": eye(0.15, [0, 0.03]); brow(-0.24, -0.5); ctx.fillStyle = "#FFF"; ctx.lineWidth = lw * 0.9; ctx.beginPath(); ctx.rect(dx - 0.32 * r, 0.34 * r, 0.64 * r, 0.24 * r); ctx.fill(); ctx.stroke(); both(k => P([[k * 0.11, 0.34], [k * 0.11, 0.58]], lw * 0.6)); break;
-    case "苦い": squeeze(); wave(0.38); ctx.fillStyle = "#FF8A8A"; ctx.lineWidth = lw * 0.8; ctx.beginPath(); ctx.moveTo(dx - 0.02 * r, 0.4 * r); ctx.lineTo(dx + 0.24 * r, 0.4 * r); ctx.quadraticCurveTo(dx + 0.28 * r, 0.76 * r, dx + 0.11 * r, 0.76 * r); ctx.quadraticCurveTo(dx - 0.06 * r, 0.76 * r, dx - 0.02 * r, 0.4 * r); ctx.fill(); ctx.stroke(); break;
-    case "痛い": squeeze(); brow(-0.4, -0.56); open(0.3, -0.26, 0.64, false); ctx.fillStyle = "#6CCBFF"; ctx.beginPath(); ctx.arc(dx + 0.76 * r, 0.12 * r, 0.1 * r, 0, 7); ctx.fill(); break;
-    case "得意": eye(0.14, [0.03, 0]); brow(-0.36, -0.52); cheek("rgba(255,120,130,.45)"); ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(dx - 0.2 * r, 0.44 * r); ctx.quadraticCurveTo(dx + 0.12 * r, 0.6 * r, dx + 0.36 * r, 0.3 * r); ctx.stroke(); break;
-    case "考える": eye(0.13, [0.07, -0.08], true); both(k => P([[k * 0.62, k > 0 ? -0.62 : -0.44], [k * 0.22, k > 0 ? -0.58 : -0.46]], lw * 1.15)); P([[-0.02, 0.5], [0.26, 0.44]]); break;
-    default: eye(0.16, [0, 0]); brow(-0.46, -0.44); smile(0.2, 0.3);
+    case "寝る": closed(false); mouth(0.09); break;
+    case "気持ちいい": closed(true); mouth(0.14); break;
+    case "笑う": case "大笑い": closed(true); ctx.fillStyle = "#E8757A"; ctx.lineWidth = lw * 0.8; ctx.beginPath(); ctx.moveTo(dx - r * 0.17, my - r * 0.04); ctx.lineTo(dx + r * 0.17, my - r * 0.04); ctx.arc(dx, my - r * 0.04, r * 0.17, 0, Math.PI); ctx.closePath(); ctx.fill(); ctx.stroke(); break;
+    case "驚く": case "焦る": dots(); if (face === "焦る") brow(0.34, 0.24); ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(dx, my + r * 0.08, r * 0.075, r * 0.1, 0, 0, 7); ctx.fill(); break;
+    case "困る": dots(); brow(0.34, 0.24); mouth(0.12, true); break;
+    case "泣く": closed(false); brow(0.34, 0.24); mouth(0.12, true); drop(dx + ex, ey + r * 0.3, r * 0.1); break;
+    case "怒る": dots(); brow(0.2, 0.34); mouth(0.12, true); break;
+    case "苦い": case "痛い": both(k => path([[dx + k * r * 0.5, ey - r * 0.12], [dx + k * r * 0.3, ey], [dx + k * r * 0.5, ey + r * 0.12]])); mouth(0.12, true); break;
+    case "得意": dots(); brow(0.26, 0.34); mouth(0.16); break;
+    case "考える": dots(0.05, -0.06); path([[dx - r * 0.06, my + r * 0.03], [dx + r * 0.1, my + r * 0.03]]); break;
+    default: dots(); mouth(0.12);
   }
 }
 function zkMarkDraw(ctx, mark, hr, ol, INK) {
@@ -1966,7 +1963,7 @@ function zkLoop(im, o, r, BH, from, to, delay) {
   }, 40);
 }
 // 棒人間の頭の大きさ(高さに対する半径)と、印の大きさ(頭に対する倍率)
-const ZK_STICK_HEAD = 0.22;
+const ZK_STICK_HEAD = 0.235;
 // 動く=: 何秒で動くか(ふつう)と、歩く・走るの足を入れかえる間かく
 const ZK_MOVE_SEC = 1.2, ZK_STEP_SEC = 0.15;
 const zkWalks = o => o.kind === "棒人間" && ["歩く", "走る", "運ぶ"].includes(o.pose);
@@ -2246,6 +2243,8 @@ async function zkAudit() {
           if ((["枠", "丸"].includes(ka) && ["棒人間", "絵"].includes(kb)) || (["枠", "丸"].includes(kb) && ["棒人間", "絵"].includes(ka))) continue;
           if (["水そう", "湖"].includes(ka) !== ["水そう", "湖"].includes(kb)) continue;
           if ((ka === "印" || kb === "印") && w > 0 && h > -1 && !(w > 1 && h > 1)) { out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)} と ${name(boxes[b].o)} がくっついている(すき間 ${(-h).toFixed(1)}%)`); continue; }
+          // 矢印と文字は、くっついて見えないように、すき間を1%くらいあける(ユーザーの指摘。2026年12月22日「文字と➔重なってる所ある」)
+          if ([ka, kb].includes("矢印") && [ka, kb].some(t => ["文字", "吹き出し", "引き出し"].includes(t)) && w > -0.7 && h > -1 && !(w > 1 && h > 1)) { out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)} と ${name(boxes[b].o)} が近すぎる(すき間 横${(-w).toFixed(1)}・縦${(-h).toFixed(1)}%)`); continue; }
           if (w > 1 && h > 1) out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)}(${A.map(v => v.toFixed(0)).join(",")}) と ${name(boxes[b].o)}(${B.map(v => v.toFixed(0)).join(",")}) が重なる(${w.toFixed(1)}×${h.toFixed(1)}%)`);
         }
       }
