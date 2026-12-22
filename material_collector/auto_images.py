@@ -54,6 +54,11 @@ def numbered_keywords(table_text: str) -> list[dict]:
     return rows
 
 
+def is_drawn(row: dict) -> bool:
+    """検索しない番号(自分で描く「自作」の絵と、flat_icon で作る「fluent 〜」の絵)。"""
+    return "自作" in row["ja"] or row["en"].strip().startswith("fluent ")
+
+
 UNDERLAY_MIN_W = 1280  # 図解の下地にする写真の、横の大きさの目安
 
 
@@ -113,8 +118,9 @@ def cmd_candidates(table: Path, work: Path) -> int:
         key = str(row["no"])
         if key in data and data[key]["cands"]:
             continue
-        if is_background(row["ja"]):
-            # 図解の背景は検索せず、「python -m material_collector.zukai 背景」で作る
+        if is_background(row["ja"]) or is_drawn(row):
+            # 図解の背景は「python -m material_collector.zukai 背景」で、自作の絵・fluent の絵は別のコマンドで作るので検索しない
+            # (検索が多すぎると、Yahoo! が途中から候補0件を返すようになる。2026年12月22日、筋肉痛の回)
             data[key] = {**row, "cands": []}
             continue
         query = row["ja"].strip()[len(UNDERLAY_PREFIX):].strip() if is_underlay(row["ja"]) else row["ja"]
@@ -131,13 +137,14 @@ def cmd_candidates(table: Path, work: Path) -> int:
             cands = sorted(uniq, key=lambda c: (c["w"] < UNDERLAY_MIN_W, -c["w"] * c["h"]))
         data[key] = {**row, "cands": cands[:PER_KEYWORD]}
         print(f"{row['no']:03d} {row['ja']}: 候補{len(data[key]['cands'])}件", flush=True)
-        time.sleep(0.8)
+        cand_path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")  # 途中で止まっても続きからできるように
+        time.sleep(1.5)
     cand_path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
     font, small = _font(22), _font(18)
     sheets = work / "一覧"
     sheets.mkdir(exist_ok=True)
-    keys = [str(r["no"]) for r in rows]
+    keys = [str(r["no"]) for r in rows if not is_drawn(r)]
     for start in range(0, len(keys), SHEET_ROWS):
         chunk = keys[start:start + SHEET_ROWS]
         sheet = Image.new("RGB", (PER_KEYWORD * (THUMB + 8) + 8, len(chunk) * (THUMB + 70)), "white")

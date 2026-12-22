@@ -94,7 +94,8 @@ def nerve(alert=False):
     return ("-20 -20 140 122" if alert else "-20 -20 140 122", s)
 
 
-FIG = {"muscle": muscle(), "muscle_crack": muscle(True), "pain": pain, "lactate": ("16 16 68 68", lactate(50, 50)), "ngf": ("16 16 68 68", ngf(50, 50)),
+tea = ("0 0 124 104", '<path d="M36 6 Q30 14 36 22 M56 4 Q50 13 56 22 M76 6 Q70 14 76 22" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M92 40 Q118 38 114 58 Q110 74 84 72" stroke="#fff" stroke-width="8" fill="none"/><path d="M10 34 H98 Q98 84 72 88 H36 Q10 84 10 34Z" fill="#fff" stroke="#D5DAE3" stroke-width="2"/><ellipse cx="54" cy="35" rx="44" ry="9" fill="#fff" stroke="#D5DAE3" stroke-width="2"/><ellipse cx="54" cy="36" rx="38" ry="6.4" fill="#8A2F12"/><ellipse cx="54" cy="95" rx="52" ry="6" fill="#fff" stroke="#D5DAE3" stroke-width="2"/>')
+FIG = {"tea": tea, "muscle": muscle(), "muscle_crack": muscle(True), "pain": pain, "lactate": ("16 16 68 68", lactate(50, 50)), "ngf": ("16 16 68 68", ngf(50, 50)),
        "lactate3": ("0 0 124 112", lactate(34, 74) + lactate(90, 74) + lactate(62, 34)), "ngf3": ("0 0 124 112", ngf(34, 74) + ngf(90, 74) + ngf(62, 34)),
        "sugar": hexsugar(), "brady": ("16 16 68 68", ball(50, 50, 32, "#FF8A5C", "#FFD3BF", "合図", 20, "#4A1500")),
        "road_flat": road_flat, "road_down": road_down, "arm_up": arm(True), "arm_down": arm(False), "stairs": stairs(), "stairs_down": stairs("down"), "stairs_up": stairs("up"),
