@@ -21,6 +21,10 @@
   絵    … 検索ワードで探す画像(番号が付き、ふつうの画像と同じように貼る。背景は透明にする)。「|名前」も書ける
   文字  … 「」の中の文字(「\\n」で改行)。箱=色 で色付きの箱の上に出す
   矢印  … → ← ↑ ↓ ↔ ↗ ↘ ↙ ↖ のどれか。前に ✕ か ○ を付けると、矢印のまん中に✕・○が付く
+          太さ: 細・(ふつう)・太・太さ=数。太さは意味で変える(弱い流れは細い点線、強い流れは太く)。
+          位置=30,40 先=60,40 と書くと、その2点をつなぐ。曲げ=8 で弓なり、点線、下「〜」で線の下にも言葉
+          (2026年12月22日「矢印の太さ変えたり」。例: 矢印 → 「一晩」 下「工事」 位置=35,30 先=61,30)
+          「絵 … 高さ=40」で、自作の図の大きさを画面の高さの%で決める
   枠    … 強調の四角い枠(幅=・高さ= は画像の枠に対する%)
   棒    … 数字をくらべる棒グラフの棒(塗った横長の四角。位置=は棒の左の端、幅=が長さ、高さ=が太さ。書かなければ黄)
   消す  … この行で、それまでに出した図解を全部消す(見出しは残る。「消す 全部」なら見出しも消す)
@@ -43,7 +47,7 @@
           手=30,10/-20,50 足=-12,98/12,98 頭=0,4 首=0,24 腰=0,60 回転=90(高さの%。横は体の真ん中が0で前が+、縦はてっぺんが0で
           足が98。手・足は2つを / で区切る。ひじ・ひざは自動。書かない所は元のポーズのまま。回転=90 で横になって頭が右)
           動く=横%,縦% で、出ているあいだずっと、書いた位置とその位置のあいだを行ったり来たりする(秒=1.5 で片道の速さ。
-          歩く・走るは足を動かし続け、戻るときは向きを変える)。動く= のない 歩く・走る は、その場で足を動かし続ける
+          歩く・走るは足を動かし続け、戻るときは向きを変える)。動く= のない棒人間は動かない。動かすのは、動きそのものが話の所だけ
           丸い頭・太い体・点の目の「まるい人」(2026年12月22日「もっとまるっこく親しみやすく」「表情もきもい」)。1本で8画面くらいまで。
           物で言える所は「絵 カミソリ=fluent razor」のように物の絵にする(同じ日「棒人間多用しすぎ」)
           例: ~12: 棒人間 歩く 位置=25,40 動く=45,40 小 @駅へ
@@ -205,6 +209,12 @@ def _option(token: str, spec: dict) -> bool:
         spec["faint"] = True
     elif token == "太":
         spec["fat"] = True
+    elif token == "細":
+        spec["fine"] = True
+    elif token == "点線":
+        spec["dotted"] = True
+    elif m := re.fullmatch(r"(太さ|曲げ)[=＝](-?\d+(?:\.\d+)?)", token):
+        spec["thick" if m.group(1) == "太さ" else "bend"] = float(m.group(2))
     elif token == "軸":
         spec["axis"] = True
     elif token == "題":
@@ -298,12 +308,16 @@ def parse_overlay(at: int, body: str) -> dict:
         spec["mark"] = {"×": "✕", "x": "✕", "X": "✕", "〇": "○"}.get(m.group(1), m.group(1))
         spec["dir"] = m.group(2)
         rest = m.group(3)
+        below = re.search(r"下「([^」]*)」", rest)
+        if below:
+            spec["label2"] = below.group(1)
+            rest = rest[:below.start()] + rest[below.end():]
         label = re.search(r"「(.*)」", rest)
         if label:
             spec["label"] = label.group(1).replace("\\n", "\n")
             rest = rest[:label.start()] + rest[label.end():]
-    if kind == "薄く":
-        # 「薄く」だけなら見出しのほかを全部、「薄く「炭水化物」「脂質」」ならその文字の入った図解だけ薄くする
+    if kind in ("薄く", "消す"):
+        # 「薄く」だけなら見出しのほかを全部、「薄く「炭水化物」「脂質」」ならその文字の入った図解だけ薄くする(「消す「敏感」」も同じ)
         spec["match"] = [t.replace("\\n", "\n") for t in re.findall(r"「(.*?)」", rest)]
         rest = re.sub(r"「.*?」", " ", rest)
     tokens = rest.split()
@@ -331,7 +345,7 @@ def parse_overlay(at: int, body: str) -> dict:
     if kind in TEXT_KINDS:
         src = f"{kind}「{spec['text']}」 {spec['opts']}"
     elif kind == "矢印":
-        src = f"矢印 {spec['mark']}{spec['dir']} " + (f"「{spec['label']}」 " if spec.get("label") else "") + spec["opts"]
+        src = f"矢印 {spec['mark']}{spec['dir']} " + (f"「{spec['label']}」 " if spec.get("label") else "") + (f"下「{spec['label2']}」 " if spec.get("label2") else "") + spec["opts"]
     elif kind in ("消す", "薄く"):
         src = " ".join([kind] + spec["targets"] + [f"「{t}」" for t in spec.get("match", [])])
     elif kind in ("暗く", "戻す"):
@@ -429,13 +443,13 @@ def mute_photo(img):
     sat = np.asarray(img.convert("HSV"), dtype="float32")[..., 1].mean() / 255
     if sat > 0.55:  # 色の強すぎる写真だけ少し落とす(るーいの背景は色が残っている)
         img = ImageEnhance.Color(img).enhance(0.55 / sat)
-    img = img.filter(ImageFilter.GaussianBlur(4))
+    img = img.filter(ImageFilter.GaussianBlur(13))
     arr = np.asarray(img, dtype="float32")
     lum = arr @ np.array([0.299, 0.587, 0.114], dtype="float32")
-    arr = arr * float(np.clip(55.0 / max(float(lum.mean()), 1), 0.25, 1.0))  # 平均の明るさを55くらいに(暗い写真はそのまま)
-    hi = float(np.percentile(lum, 98)) * float(np.clip(55.0 / max(float(lum.mean()), 1), 0.25, 1.0))
-    if hi > 150:  # 明るい空・光の所だけ残っていると白い文字が読めないので、明るい所を抑える
-        arr = np.where(arr > 110, 110 + (arr - 110) * 0.35, arr)
+    arr = arr * float(np.clip(42.0 / max(float(lum.mean()), 1), 0.25, 1.0))  # 平均の明るさを42くらいに(暗い写真はそのまま)
+    hi = float(np.percentile(lum, 98)) * float(np.clip(42.0 / max(float(lum.mean()), 1), 0.25, 1.0))
+    if hi > 95:  # 明るい空・光の所だけ残っていると白い文字が読めないので、明るい所を抑える
+        arr = np.where(arr > 80, 80 + (arr - 80) * 0.3, arr)
     yy, xx = np.mgrid[0:h, 0:w]
     vignette = np.clip(1 - 0.35 * (((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2), 0, 1)[..., None]
     arr = arr * (0.75 + 0.25 * vignette)
