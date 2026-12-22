@@ -2062,6 +2062,9 @@ const zkClears = (c, o) => c.match && c.match.length ? c.match.some(t => (o.text
 const zkDims = (c, o) => o.title || o.kind === "印" || o.curtain || o.shock ? false : c.match && c.match.length ? c.match.some(t => (o.text || o.label || "").includes(t))
   : c.targets && c.targets.length ? c.targets.includes(o.kind) : !["見出し", "写真"].includes(o.kind);
 const ZK_DIM = 0.4;
+// 図解 o を消す行の命令(「消す」か、見出しなら次の見出し)。YMM4に並べるときの終わりに使う。見本(ovVisible)と必ず同じにする
+// (2026-12-22、見出しだけ「消す 全部」で消えず、YMM4で次の図に重なっていた。ユーザー「所々文字重なりまくってる」)
+const zkGone = (list, o, at, end) => list.find(c => c !== o && c.at > at && c.at <= end && (c.kind === "消す" ? zkClears(c, o) : !!(o.title && c.title)));
 function ovVisible(list, line) {
   let shown = [];
   for (const o of list) {
@@ -2647,14 +2650,13 @@ async function placeIntoYmm4(pickedFile) {
   layout.forEach((seg, i) => {
     const endF = i + 1 < layout.length && layout[i + 1].u < U ? frameOf(layout[i + 1].u) : endOfVoices;
     const list = segOverlays(seg);
-    const clears = list.filter(o => o.kind === "消す"), dims = list.filter(o => o.kind === "薄く");
+    const dims = list.filter(o => o.kind === "薄く");
     for (const o of list) {
       if (o.kind === "消す" || o.kind === "薄く") continue;
       if (o.at > seg.end) { log(`図解「${ovLabel(o)}」(${o.at}行目)は、区切り(${seg.start}〜${seg.end}行目)の外なので置きませんでした。`, "ng"); continue; }
       const at = Math.max(o.at, seg.start);
       const start = frameOf(LINE_U[at - 1]);
-      // 見出し(題)は、次の題が出る行で入れかわる
-      const clr = o.title ? list.find(c => c.title && c !== o && c.at > at && c.at <= seg.end) : clears.find(c => c.at > at && c.at <= seg.end && zkClears(c, o));
+      const clr = zkGone(list, o, at, seg.end);
       let end = clr ? frameOf(LINE_U[clr.at - 1]) : endF;
       // 衝撃は次の「~行」まで。伏せた文字は「開く=」の行まで(そこから開いた文字に入れかわる)
       if (o.until && o.until <= seg.end) end = Math.min(end, frameOf(LINE_U[o.until - 1]));
@@ -2723,6 +2725,7 @@ async function placeIntoYmm4(pickedFile) {
     zkCount++;
     const stem = `zukai_${String(zkCount).padStart(3, "0")}`;
     const path = await zkSave(`${stem}.png`, blob);
+    (window.zkNames = window.zkNames || {})[stem] = [o.kind, o.text || o.label || o.kind]; // 重なりの検査(ymm4_kasanari.py)で使う
     const endAll = p.dimFrom ? p.end : p.start + p.length;
     let lay;
     if (o.dimmer) {

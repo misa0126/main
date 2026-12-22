@@ -128,6 +128,24 @@ class SceneTableTest(unittest.TestCase):
         self.assertIn("https://www.bing.com/images/search?q=", html)
 
 
+class ZukaiEndTest(unittest.TestCase):
+    """YMM4に並べる図解の終わり(zkGone)が、見本(ovVisible)と同じになる(見出しも「消す 全部」で消える)"""
+
+    def test_title_is_removed_by_clear_all(self):
+        import shutil
+        import subprocess
+        if not shutil.which("node"):
+            self.skipTest("node がない")
+        template = (Path(__file__).resolve().parents[1] / "material_collector" / "html_sheet_template.html").read_text(encoding="utf-8")
+        code = template[template.index("const zkClears ="):template.index("// 図解・テロップの回の下地の枠(画面の%)")] + """
+const list = [{kind:"文字",title:true,text:"見出し",at:1},{kind:"文字",text:"敏感",at:2},{kind:"絵",label:"牛",at:2},{kind:"消す",match:["敏感"],targets:[],at:3},{kind:"消す",targets:["全部"],at:5},{kind:"文字",text:"次",at:5}];
+const bad = [];
+for (const o of list) if (o.kind !== "消す") { const g = zkGone(list, o, o.at, 9); for (let n = o.at; n <= 9; n++) if (ovVisible(list, n).includes(o) !== (!g || n < g.at)) bad.push(o.text + n); }
+process.stdout.write(bad.join() + "/" + zkGone(list, list[0], 1, 9).at);"""
+        out = subprocess.run(["node", "-e", code], capture_output=True, text=True, encoding="utf-8", check=True).stdout
+        self.assertEqual(out, "/5")
+
+
 if __name__ == "__main__":
     unittest.main()
 
