@@ -50,6 +50,30 @@ class CheckScenesTest(unittest.TestCase):
         self.assertIn("台本のどこにも出てこない", result[2][0])
 
 
+class ZukaiNotesTest(unittest.TestCase):
+    """図解の文字の、いらない改行と、絵のない画面を知らせる(ユーザーの希望。2026-12-22)"""
+
+    SCRIPT = "魔理沙「死海の塩分は約30％だ」\n魔理沙「海は約3％だ」\n"
+
+    def notes(self, table):
+        found = []
+        check(self.SCRIPT, table, found)
+        return found
+
+    def test_needless_line_break(self):
+        found = self.notes("1: 下地 死海=Dead Sea @死海\n~1: 水そう 位置=50,40 幅=40 高さ=24\n~1: 文字「死海\\n【約30％】」 位置=50,60 @死海\n")
+        self.assertEqual(len(found), 1)
+        self.assertIn("1行で書く", found[0])
+
+    def test_text_only_screen(self):
+        found = self.notes("1: 下地 死海=Dead Sea @死海\n~1: 文字「死海 【約30％】」 位置=50,60 @死海\n")
+        self.assertEqual(len(found), 1)
+        self.assertIn("絵・図がない", found[0])
+
+    def test_good_screen(self):
+        self.assertEqual(self.notes("1: 下地 死海=Dead Sea @死海\n~1: 湖 位置=48,40 幅=60 高さ=28 出口 水位=80 塩=60\n~1: 文字「死海 【約30％】」 位置=50,62 @死海\n"), [])
+
+
 if __name__ == "__main__":
     unittest.main()
 

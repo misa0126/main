@@ -15,6 +15,7 @@
   - 霊夢のセリフから始まっている(あいづち・ツッコミは前の区切りに含める)
   - きっかけの言葉が、出し始めのセリフに出てこない(切り替えが早すぎる。前置きの「ところが」の行ではなく、話が出てくる行から出す)
   - きっかけ(@)が書いていない
+  - 図解の文字に、1行で入るのに改行がある / 図解の画面が文字だけで、絵・図がない
   (区切りの長さは見ない。話が変わる所なら1セリフで変えてよく、同じ話題なら何セリフ続いてもよい。ユーザーの希望)
 """
 
@@ -57,7 +58,12 @@ def _first_hit(words: list[str], lines: list[dict], first: int, last: int) -> in
     return None
 
 
-def check(script_text: str, table_text: str) -> list[dict]:
+ONE_LINE = 14  # この字数までの図解の文字は1行で入る
+DRAWN = ("絵", "写真", "矢印", "棒", "円グラフ", "グラフ", "時計", "玉", "棒人間", "水そう", "湖", "丸", "線")
+
+
+def check(script_text: str, table_text: str, notes: list[str] | None = None) -> list[dict]:
+    notes = [] if notes is None else notes
     lines = _script_rows(script_text)
     segments = parse_scene_table(table_text)
     total = len(lines)
@@ -90,6 +96,15 @@ def check(script_text: str, table_text: str) -> list[dict]:
                     "no": base + k + 1, "topic": seg["topic"], "ja": "図解 " + seg["keywords"][k].ja, "triggers": seg["triggers"][k],
                     "first": ov["at"], "last": ov["at"], "seg_start": False, "joined": True, "overlay": True,
                 })
+        # 図解の文字の、いらない改行と、絵のない画面(ユーザーの希望。2026年12月22日「1行で済む所の不要な改行が多い」「ここ図書いてほしい」)
+        for ov in seg["shapes"]:
+            text = ov.get("text") or ""
+            plain = re.sub(r"[［］【】《》\n]", "", text)
+            if ov["kind"] == "文字" and "\n" in text and len(plain) <= ONE_LINE:
+                notes.append(f"{ov['at']}行: 「{plain}」は{len(plain)}字なので1行で書く(改行をやめる)")
+        drawn = [ov for ov in list(seg["overlay"]) + seg["shapes"] if ov and ov["kind"] in DRAWN]
+        if any(ov["kind"] == "文字" for ov in seg["shapes"]) and not drawn:
+            notes.append(f"{seg['start']}行からの区切り「{seg['topic']}」: 文字だけで、絵・図がない")
         for ov in seg["shapes"]:
             if ov["kind"] not in ("消す", "薄く", "暗く", "戻す"):
                 images.append({
@@ -142,7 +157,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    images = check(args.script.read_text(encoding="utf-8"), args.table.read_text(encoding="utf-8"))
+    notes: list[str] = []
+    images = check(args.script.read_text(encoding="utf-8"), args.table.read_text(encoding="utf-8"), notes)
     flagged = [img for img in images if img["warnings"]]
     for img in images:
         if not (args.all or img["warnings"]):
@@ -153,8 +169,10 @@ def main(argv: list[str] | None = None) -> int:
         for offset, line in enumerate(img["lines"]):
             if line.get("head", True):
                 print(f"    {img['first'] + offset}: {line['speaker']}「{line['text'][:40]}」")
+    for note in notes:
+        print(f"⚠ 図解 {note}")
     print(f"\n画像{len(images)}枚のうち、直したほうがよさそうな所があるのは{len(flagged)}枚です。")
-    return 1 if flagged else 0
+    return 1 if flagged or notes else 0
 
 
 if __name__ == "__main__":

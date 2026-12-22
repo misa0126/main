@@ -1546,6 +1546,7 @@ async function ovRender0(o, BW, BH, H) {
   // ユーザーの希望(2026年12月18日「るーいだと図を作ったり動かしたりしてて見やすいけどこれ基本フォントばっかじゃない？」)
   // 棒人間: るーいの白い棒人間(白くぬって黒いふち)。ポーズ・表情・向きを変えられる。自分で描くので検索は要らない
   if (o.kind === "棒人間") return zkStick(o, BH, o.phase || 0);
+  if (o.kind === "水そう" || o.kind === "湖") return zkWater(o, BW, BH, k);
   if (o.kind === "時計") {
     const d = BH * ({ "特大": 0.5, "大": 0.38, "中": 0.28, "小": 0.19, "極小": 0.13 }[o.size] || 0.28), pad = d * 0.1;
     const c = zkCanvas(d + pad * 2, d + pad * 2), ctx = c.getContext("2d"), cx = c.width / 2, cy = c.height / 2, R = d / 2;
@@ -1730,6 +1731,48 @@ function zkShrink(o, r, BW, BH) {
   const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(r.c, 0, 0, c.width, c.height);
   return Object.assign({}, r, { c });
 }
+// 水そう・湖: 水と塩の粒を描く(ユーザーの希望。2026年12月22日「ここ図書いてほしいなイラスト出してほしいなって所もある」)
+function zkWater(o, BW, BH, k) {
+  const w = BW * (o.w || (o.kind === "湖" ? 46 : 24)) / 100, h = BH * (o.h || 28) / 100, pad = 14 * k, lw = Math.max(4, 6 * k);
+  const c = zkCanvas(w + pad * 2, h + pad * 2), x = c.getContext("2d");
+  x.translate(pad, pad);
+  const lake = o.kind === "湖", lv = Math.max(0, Math.min(100, o.level == null ? 75 : o.level)) / 100;
+  const rim = lake ? h * 0.12 : 0, bottom = lake ? h * 0.86 : h - lw, sy = o.outlet && lake ? rim + h * 0.05 : bottom - (bottom - rim) * lv;
+  // くぼみの形(水そうは四角)
+  const basin = () => { x.beginPath(); if (lake) { x.moveTo(w * 0.1, rim); x.bezierCurveTo(w * 0.2, bottom, w * 0.28, bottom, w * 0.42, bottom); x.lineTo(w * 0.58, bottom); x.bezierCurveTo(w * 0.72, bottom, w * 0.8, bottom, w * 0.9, rim); } else { x.moveTo(lw / 2, 0); x.lineTo(lw / 2, bottom); x.lineTo(w - lw / 2, bottom); x.lineTo(w - lw / 2, 0); } };
+  if (lake) {
+    x.save(); x.shadowColor = "rgba(0,0,0,0.6)"; x.shadowBlur = pad * 0.8;
+    x.fillStyle = "#8C6A48"; x.beginPath(); x.moveTo(0, rim); x.lineTo(w * 0.1, rim); x.bezierCurveTo(w * 0.2, bottom, w * 0.28, bottom, w * 0.42, bottom); x.lineTo(w * 0.58, bottom); x.bezierCurveTo(w * 0.72, bottom, w * 0.8, bottom, w * 0.9, rim);
+    x.lineTo(w, rim); x.lineTo(w, h); x.lineTo(0, h); x.closePath(); x.fill(); x.restore();
+    if (o.outlet) { x.clearRect(w * 0.7, 0, w * 0.3, sy + h * 0.06); }
+  }
+  // 水(基本は水色。色= で変えられる)
+  const col = zkColor(o.tint || o.color, "水色"), own = o.tint || o.color;
+  x.save(); basin(); x.closePath(); x.clip();
+  const g = x.createLinearGradient(0, sy, 0, bottom);
+  g.addColorStop(0, own ? col + "CC" : "rgba(96,200,245,0.66)"); g.addColorStop(1, own ? col + "99" : "rgba(28,110,190,0.74)");
+  x.fillStyle = g; x.beginPath(); x.moveTo(0, h); x.lineTo(0, sy);
+  const n = Math.max(3, Math.round(w / (60 * k))), a = Math.min(h * 0.02, 5 * k) * (lv > 0.02 ? 1 : 0);
+  for (let i = 0; i <= n * 8; i++) x.lineTo(w * i / (n * 8), sy + a * Math.sin(i / 8 * Math.PI * 2));
+  x.lineTo(w, h); x.closePath(); x.fill();
+  x.strokeStyle = "rgba(225,250,255,0.95)"; x.lineWidth = lw * 0.6; x.beginPath();
+  for (let i = 0; i <= n * 8; i++) x.lineTo(w * i / (n * 8), sy + a * Math.sin(i / 8 * Math.PI * 2));
+  x.stroke();
+  // 塩の粒(いつも同じ場所に出るように、決まった式で散らす)
+  const s = Math.max(5 * k, 7 * k), N = Math.round(o.salt || 0);
+  x.fillStyle = "#FFFFFF"; x.strokeStyle = "rgba(20,60,110,0.55)"; x.lineWidth = 1.5 * k;
+  const m0 = lake ? 0.2 : 0.05, span = 1 - m0 * 2, y0 = sy + s * 2, y1 = bottom - s * 1.3;
+  for (let i = 0; i < N && y1 > y0; i++) {
+    const u = (i * 0.56984 + 0.13) % 1, v = (i * 0.75488 + 0.31) % 1, px = w * (m0 + span * u), py = y0 + (y1 - y0) * v;
+    x.save(); x.translate(px, py); x.rotate(i * 1.3); x.fillRect(-s / 2, -s / 2, s, s); x.strokeRect(-s / 2, -s / 2, s, s); x.restore();
+  }
+  x.restore();
+  if (lake && o.outlet) { // 右のふちから流れ出る川
+    x.fillStyle = "rgba(70,170,230,0.95)"; x.beginPath(); x.moveTo(w * 0.84, sy); x.lineTo(w, sy + h * 0.02); x.lineTo(w, sy + h * 0.09); x.lineTo(w * 0.8, sy + h * 0.07); x.closePath(); x.fill();
+  }
+  if (!lake) { x.strokeStyle = "rgba(0,0,0,0.55)"; x.lineWidth = lw * 1.8; basin(); x.stroke(); x.strokeStyle = "#FFFFFF"; x.lineWidth = lw; basin(); x.stroke(); }
+  return { c, ax: 0.5, ay: 0.5 };
+}
 // 棒人間のポーズ(高さ1の中で、首・腰・手足の点。x は右向きのとき前が+)
 const ZK_POSES = {
   "立つ": { head: [0, 0.12], neck: [0, 0.24], hip: [0, 0.6], arms: [[[-0.1, 0.42], [-0.15, 0.58]], [[0.1, 0.42], [0.15, 0.58]]], legs: [[[-0.07, 0.78], [-0.12, 0.98]], [[0.07, 0.78], [0.12, 0.98]]], face: "ふつう" },
@@ -1890,7 +1933,7 @@ function refreshPreviews() {
   zkTimer = requestAnimationFrame(() => { zkTimer = null; document.querySelectorAll(".zkwrap").forEach(w => drawPreview(w)); });
 }
 // 「消す」で消えるか(「消す」だけなら見出しのほか全部、「消す 吹き出し」ならその種類だけ)
-const zkClears = (c, o) => !o.title && (c.targets && c.targets.length ? c.targets.includes(o.kind) : !["見出し", "印"].includes(o.kind));
+const zkClears = (c, o) => (c.targets || []).includes("全部") ? o.kind !== "印" && o.kind !== "写真" : !o.title && (c.targets && c.targets.length ? c.targets.includes(o.kind) : !["見出し", "印"].includes(o.kind));
 // 「薄く」で薄くなるか(「薄く」だけなら見出しのほか全部、「薄く「脂質」」ならその文字の入った図解、「薄く 絵」ならその種類)
 // ユーザーの希望(2026-12-12、参考の動画で「文字のコントラスト低くなったり」): 前に出した物を薄くして、次の物を目立たせる
 const zkDims = (c, o) => o.title || o.kind === "印" || o.curtain || o.shock ? false : c.match && c.match.length ? c.match.some(t => (o.text || o.label || "").includes(t))
@@ -2075,6 +2118,10 @@ async function zkAudit() {
           // 枠・丸で物を囲むのは、るーいの見せ方(大事な所を黄色い枠・水色の丸で囲む)なので、中に収まっていれば重なりに数えない
           const inside = (O, I) => I[0] >= O[0] - 0.5 && I[1] >= O[1] - 0.5 && I[2] <= O[2] + 0.5 && I[3] <= O[3] + 0.5;
           if ((["枠", "丸"].includes(ka) && inside(A, B)) || (["枠", "丸"].includes(kb) && inside(B, A))) continue;
+          // 水そう・湖は、中に人・魚・塩の名前などを重ねて見せる物なので、重なりに数えない
+          // 丸・枠は人や絵の一部を囲んで見せる物なので、人・絵とは重なってよい
+          if ((["枠", "丸"].includes(ka) && ["棒人間", "絵"].includes(kb)) || (["枠", "丸"].includes(kb) && ["棒人間", "絵"].includes(ka))) continue;
+          if (["水そう", "湖"].includes(ka) !== ["水そう", "湖"].includes(kb)) continue;
           if ((ka === "印" || kb === "印") && w > 0 && h > -1 && !(w > 1 && h > 1)) { out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)} と ${name(boxes[b].o)} がくっついている(すき間 ${(-h).toFixed(1)}%)`); continue; }
           if (w > 1 && h > 1) out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)}(${A.map(v => v.toFixed(0)).join(",")}) と ${name(boxes[b].o)}(${B.map(v => v.toFixed(0)).join(",")}) が重なる(${w.toFixed(1)}×${h.toFixed(1)}%)`);
         }
