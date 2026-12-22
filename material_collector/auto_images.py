@@ -74,6 +74,8 @@ def search_yahoo(session: requests.Session, query: str) -> list[dict]:
         orig = m.group("orig").encode().decode("unicode_escape") if "\\u" in m.group("orig") else m.group("orig")
         if orig in seen:
             continue
+        if re.match(r"https?://lookaside\.(fbsbx|instagram)\.com/", orig):
+            continue  # Facebook・Instagram の画像は元の大きさで取れず、小さな見本になる(2026年12月22日、カレン・カーペンターで34枚)
         seen.add(orig)
         found.append({"thumb": m.group("thumb"), "orig": orig, "w": int(m.group("w")), "h": int(m.group("h")),
                       "page": m.group("page")})
