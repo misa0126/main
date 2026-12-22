@@ -279,6 +279,10 @@ def f_washer():
     return o
 
 
+def hanger():
+    return (420, 210), '<path d="M210 74 V58 C250 50 244 8 208 12 C190 14 184 28 188 40" fill="none" stroke="#dfe6ec" stroke-width="15" stroke-linecap="round"/><path d="M210 74 L398 176 Q408 196 386 196 H34 Q12 196 22 176 Z" fill="none" stroke="#dfe6ec" stroke-width="15" stroke-linejoin="round"/>'
+
+
 def cable_icon():
     return (700, 420), '''<path d="M60 150 H430 V290 H60 Z" fill="#2f3a46"/><ellipse cx="60" cy="220" rx="26" ry="70" fill="#26303a"/><rect x="60" y="164" width="370" height="24" fill="#566675"/>
 <ellipse cx="430" cy="220" rx="26" ry="70" fill="#43515f"/><path d="M430 180 H640 V260 H430 Z" fill="#e59a4a"/><rect x="430" y="188" width="210" height="14" fill="#ffd29a"/><ellipse cx="640" cy="220" rx="15" ry="40" fill="#ffbe78"/><ellipse cx="430" cy="220" rx="15" ry="40" fill="#e59a4a"/>'''
@@ -304,7 +308,7 @@ if __name__ == "__main__":
         if ja in FIGS:
             size, body, ext = (W, H), FIGS[ja](), "jpg"
         else:
-            size, body = (SP, sparrow()) if "スズメ" in ja else (EA, eagle()) if "ワシ" in ja else cable_icon()
+            size, body = (SP, sparrow()) if "スズメ" in ja else (EA, eagle()) if "ワシ" in ja else hanger() if "ハンガー" in ja else cable_icon()
             ext = "png"
         k = 1 if ext == "jpg" else 900 / max(size)
         for old in out.glob(f"{r['no']:03d}_*"):
