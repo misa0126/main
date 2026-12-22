@@ -268,6 +268,14 @@ def _is_reading_table(path: Path, text: str) -> bool:
     return bool(data) and not any("=" in l for l in data)
 
 
+def ending_note(script_text: str) -> str:
+    """最後が霊夢のセリフのまま終わっていたら、知らせる文を返す(ユーザーの希望。2026年12月22日「毎回台本魔理沙の返しで終わってほしい」)。"""
+    speakers = re.findall(r"^\s*(霊夢|魔理沙)「", script_text, re.M)
+    if speakers and speakers[-1] == "霊夢":
+        return "★台本が霊夢のセリフで終わっている。霊夢のボケのあとに、魔理沙の短い返しを1行足す"
+    return ""
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="台本の長いセリフを「」の中で改行し、区切り表・読みの表の行番号を付け直す")
     parser.add_argument("script")
@@ -289,6 +297,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"折り返しました: {script_path}(セリフ{len(mapping)}個、行番号が変わったセリフ{changed}個、2つ以上に分けたセリフ{split}個)")
     for path in tables:
         print(f"行番号を付け直しました: {path}")
+    if ending_note(wrapped):
+        print(ending_note(wrapped))
     return 0
 
 

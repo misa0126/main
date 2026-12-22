@@ -29,6 +29,7 @@ from pathlib import Path
 import re
 
 from .html_sheet import image_groups, parse_scene_table, script_utterances
+from .wrap_script import ending_note
 
 REIMU = "霊夢"
 HEAD = 2  # 出し始めの何セリフ以内に、きっかけの言葉が出てくればよいか
@@ -174,8 +175,11 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"    {img['first'] + offset}: {line['speaker']}「{line['text'][:40]}」")
     for note in notes:
         print(f"⚠ 図解 {note}")
+    ending = ending_note(args.script.read_text(encoding="utf-8"))
+    if ending:
+        print(ending)
     print(f"\n画像{len(images)}枚のうち、直したほうがよさそうな所があるのは{len(flagged)}枚です。")
-    return 1 if flagged or notes else 0
+    return 1 if flagged or notes or ending else 0
 
 
 if __name__ == "__main__":
