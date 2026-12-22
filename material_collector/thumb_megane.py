@@ -1,9 +1,9 @@
-"""魔理沙の立ち絵に眼鏡をかけた画像(背景は透明)を作る。
+"""霊夢・魔理沙の立ち絵に眼鏡をかけた画像(背景は透明)を作る。
 
     python -m material_collector.thumb_megane 出力フォルダ
 
-眼鏡の形ごとに、7つの表情の「眼鏡をかけた魔理沙」と、眼鏡だけの透明PNGを書き出す。
-どちらも marisa_<表情>.png と同じ大きさ(460x385)なので、同じ位置に重ねればぴったり合う。
+眼鏡の形ごとに、7つの表情の「眼鏡をかけた霊夢・魔理沙」と、眼鏡だけの透明PNGを書き出す。
+どちらも元の <キャラ>_<表情>.png と同じ大きさなので、同じ位置に重ねればぴったり合う。
 """
 
 from __future__ import annotations
@@ -18,6 +18,9 @@ from .thumb_faces import ASSETS, EXPRESSIONS
 S = 8
 SIZE = (460, 385)
 EYES = [(148, 273), (242, 273)]  # レンズの中心(marisa_*.png の座標)
+
+# キャラ: 名前, 眼鏡の位置のずれ(魔理沙が基準。目の間隔は2人とも同じ)
+CHARS = {"reimu": ("霊夢", 21, -81), "marisa": ("魔理沙", 0, 0)}
 
 # 形: 半分の幅, 半分の高さ, 角の丸み(None は丸), ふちの太さ, 色, つやの色, 上のふちを付けるか
 STYLES = {
@@ -92,10 +95,13 @@ def main() -> int:
         folder = out / style
         folder.mkdir(parents=True, exist_ok=True)
         g = glasses(style)
-        g.save(folder / "眼鏡だけ.png")
-        for expr in EXPRESSIONS:
-            base = Image.open(ASSETS / f"marisa_{expr}.png").convert("RGBA")
-            Image.alpha_composite(base, g).save(folder / f"魔理沙_{expr}.png", optimize=True)
+        for name, (label, dx, dy) in CHARS.items():
+            for expr in EXPRESSIONS:
+                base = Image.open(ASSETS / f"{name}_{expr}.png").convert("RGBA")
+                layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
+                layer.paste(g, (dx, dy))
+                Image.alpha_composite(base, layer).save(folder / f"{label}_{expr}.png", optimize=True)
+            layer.save(folder / f"眼鏡だけ_{label}.png")
         print("作成しました:", folder)
     return 0
 
