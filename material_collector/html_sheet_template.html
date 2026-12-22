@@ -994,7 +994,7 @@ function segOverlays(seg) {
   // 図解の回で、下地ではない写真(人物・作品・絵)1枚の区切りは、ぼかした背景の上に写真のカードを真ん中に置く
   const auto = zkAutoCard(seg) ? [{ kind: "写真", pos: [50, 35.8], size: "中", auto: true, at: seg.start, ord: -1, src: "写真", trigger: "-" }] : [];
   const list = seg.images.filter(x => x.ov).map(img => Object.assign({}, img.ov, { img }))
-    .concat((seg.shapes || []).concat(auto).map(o => o.kind === "写真" ? Object.assign({}, o, { img: base }) : o))
+    .concat((seg.shapes || []).concat(auto).map(o => o.kind === "写真" || o.kind === "説明" ? Object.assign({}, o, { img: base }) : o))
     .sort((a, b) => (a.at - b.at) || ((a.ord || 0) - (b.ord || 0)));
   // 章の印は、いちばん上(写真のカードの前)に描く
   const all = zkPeers(zkExpand(seg, list));
@@ -1045,6 +1045,11 @@ function zkExpand(seg, list) {
   if (badge && !list.some(o => (o.kind === "印" || (o.kind === "消す" && (o.targets || []).includes("印"))) && o.at <= seg.start)) out.push(Object.assign({}, badge, { at: seg.start, ord: -2, inherit: true }));
   const ats = [...new Set(list.map(o => o.at))].sort((a, b) => a - b);
   for (const o of list) {
+    if (o.kind === "説明") {
+      // 写真の下の1行。次の「説明」か「消す」まで出し、いつも1つだけにする
+      out.push(Object.assign({}, o, { until: ats.find(a => a > o.at && list.some(q => q.at === a && (q.kind === "説明" || q.kind === "消す"))) || null }));
+      continue;
+    }
     if (o.reveal != null && (o.kind === "文字" || o.kind === "吹き出し")) {
       // 「？？？」で伏せる演出はやめた(ユーザーの希望。2026年12月16日「？？？の演出いらない」)。「開く=」の行から、そのまま出す
       out.push(Object.assign({}, o, { at: o.reveal }));
@@ -1659,6 +1664,22 @@ async function ovRender0(o, BW, BH, H) {
     bmp.close && bmp.close();
     return { c, ax: 0.5, ay: 0.5, inner: { x: pad + bd, y: pad + bd, w, h } };
   }
+  if (o.kind === "説明") {
+    // 写真の下の端に重ねる1行(ユーザーの希望。2026年12月22日「画像が入った時のテキストが微妙」。前は小さくした写真の横の
+    // 空いた所に文字だけを置いていたので、写真と文字に目が分かれた)。写真の幅いっぱいの、下へ濃くなる帯の上に出す
+    const blob = o.img && pasted.get(o.img.no), px = BH * 0.066;
+    let pw = BW * 0.5;
+    if (blob) { const b = await createImageBitmap(blob); pw = b.width * Math.min(BW * (ZK_PANEL.w - 2) / 100 / b.width, BH * 0.683 / b.height); b.close && b.close(); }
+    const plain = zkCanvas(4, 4).getContext("2d"); plain.font = `900 ${px}px ${zkFamily()}`;
+    const runs = o.text.split(/([［【][^］】]*[］】])/).filter(Boolean).map(t => /^[［【]/.test(t) ? [t.slice(1, -1), zkColor(o.emph, "黄")] : [t, zkColor(o.color, "白")]);
+    const tw = runs.reduce((a, [t]) => a + plain.measureText(t).width, 0), maxW = BW * (ZK_SAFE.rightX - ZK_SAFE.leftX - 2) / 100, f = Math.min(1, maxW / tw);
+    const w = Math.max(pw, tw * f + px * 1.4), h = BH * ZK_NOTE_H / 100, c = zkCanvas(w, h), ctx = c.getContext("2d");
+    const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "rgba(8,10,16,0)"); g.addColorStop(0.35, "rgba(8,10,16,0.72)"); g.addColorStop(1, "rgba(8,10,16,0.88)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    ctx.font = `900 ${px * f}px ${zkFamily()}`; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+    let x = (w - tw * f) / 2; for (const [t, col] of runs) { ctx.strokeStyle = "#0A0C12"; ctx.lineWidth = px * 0.12; ctx.strokeText(t, x, h * 0.6); ctx.fillStyle = col; ctx.fillText(t, x, h * 0.6); x += ctx.measureText(t).width; }
+    return { c, ax: 0.5, ay: 0.5, note: f };
+  }
   if (o.kind === "絵") {
     const blob = pasted.get(o.img.no);
     if (!blob) return null;
@@ -1780,63 +1801,153 @@ const ZK_POSES = {
   "走る": { head: [0.1, 0.13], neck: [0.07, 0.25], hip: [0, 0.58], arms: [[[0.17, 0.38], [0.26, 0.28]], [[-0.1, 0.42], [-0.22, 0.36]]], legs: [[[0.16, 0.72], [0.1, 0.96]], [[-0.1, 0.76], [-0.3, 0.84]]], legsB: [[[0.04, 0.76], [-0.06, 0.96]], [[0.12, 0.7], [0.04, 0.9]]], armsB: [[[0.05, 0.42], [0.12, 0.52]], [[0.0, 0.42], [0.06, 0.54]]], face: "ふつう" },
   "座る": { head: [0, 0.22], neck: [0, 0.34], hip: [0, 0.68], arms: [[[0.08, 0.5], [0.2, 0.62]], [[0.04, 0.5], [0.16, 0.64]]], legs: [[[0.24, 0.7], [0.24, 0.98]], [[0.2, 0.71], [0.18, 0.98]]], seat: true, face: "ふつう" },
   "寝る": { head: [0, 0.12], neck: [0, 0.24], hip: [0, 0.6], arms: [[[-0.08, 0.42], [-0.1, 0.58]], [[0.08, 0.42], [0.1, 0.58]]], legs: [[[-0.05, 0.78], [-0.06, 0.98]], [[0.05, 0.78], [0.06, 0.98]]], lie: true, face: "寝る" },
-  "喜ぶ": { head: [0, 0.16], neck: [0, 0.28], hip: [0, 0.62], arms: [[[-0.15, 0.2], [-0.22, 0.04]], [[0.15, 0.2], [0.22, 0.04]]], legs: [[[-0.09, 0.8], [-0.15, 0.98]], [[0.09, 0.8], [0.15, 0.98]]], face: "笑う" },
-  "驚く": { head: [0, 0.14], neck: [0, 0.26], hip: [0, 0.6], arms: [[[-0.18, 0.3], [-0.26, 0.18]], [[0.18, 0.3], [0.26, 0.18]]], legs: [[[-0.09, 0.78], [-0.15, 0.98]], [[0.09, 0.78], [0.15, 0.98]]], face: "驚く", mark: "！" },
-  "困る": { head: [0, 0.13], neck: [0, 0.25], hip: [0, 0.6], arms: [[[0.16, 0.3], [0.1, 0.1]], [[-0.1, 0.42], [-0.14, 0.58]]], legs: [[[-0.07, 0.78], [-0.12, 0.98]], [[0.07, 0.78], [0.12, 0.98]]], face: "困る", mark: "汗" },
+  "喜ぶ": { head: [0, 0.16], neck: [0, 0.28], hip: [0, 0.62], arms: [[[-0.24, 0.24], [-0.33, 0.02]], [[0.24, 0.24], [0.33, 0.02]]], legs: [[[-0.09, 0.8], [-0.15, 0.98]], [[0.09, 0.8], [0.15, 0.98]]], face: "笑う" },
+  "驚く": { head: [0, 0.14], neck: [0, 0.26], hip: [0, 0.6], arms: [[[-0.22, 0.34], [-0.34, 0.2]], [[0.22, 0.34], [0.34, 0.2]]], legs: [[[-0.09, 0.78], [-0.15, 0.98]], [[0.09, 0.78], [0.15, 0.98]]], face: "驚く", mark: "！" },
+  "困る": { head: [0, 0.13], neck: [0, 0.25], hip: [0, 0.6], arms: [[[0.24, 0.36], [0.22, 0.12]], [[-0.1, 0.42], [-0.14, 0.58]]], legs: [[[-0.07, 0.78], [-0.12, 0.98]], [[0.07, 0.78], [0.12, 0.98]]], face: "困る", mark: "汗" },
   "怒る": { head: [0, 0.13], neck: [0, 0.25], hip: [0, 0.6], arms: [[[-0.18, 0.4], [-0.06, 0.55]], [[0.18, 0.4], [0.06, 0.55]]], legs: [[[-0.09, 0.78], [-0.15, 0.98]], [[0.09, 0.78], [0.15, 0.98]]], face: "怒る", mark: "怒" },
-  "考える": { head: [0, 0.13], neck: [0, 0.25], hip: [0, 0.6], arms: [[[0.14, 0.42], [0.06, 0.24]], [[-0.04, 0.44], [0.1, 0.46]]], legs: [[[-0.07, 0.78], [-0.12, 0.98]], [[0.07, 0.78], [0.12, 0.98]]], face: "ふつう", mark: "？" },
+  "考える": { head: [0, 0.13], neck: [0, 0.25], hip: [0, 0.6], handFront: true, arms: [[[0.2, 0.44], [0.13, 0.22]], [[-0.04, 0.44], [0.14, 0.46]]], legs: [[[-0.07, 0.78], [-0.12, 0.98]], [[0.07, 0.78], [0.12, 0.98]]], face: "考える", mark: "？" },
   "指す": { head: [0, 0.12], neck: [0, 0.24], hip: [0, 0.6], arms: [[[0.18, 0.3], [0.34, 0.28]], [[-0.1, 0.42], [-0.14, 0.58]]], legs: [[[-0.07, 0.78], [-0.12, 0.98]], [[0.07, 0.78], [0.12, 0.98]]], face: "ふつう" },
-  "疲れる": { head: [0.12, 0.26], neck: [0.06, 0.34], hip: [0, 0.64], arms: [[[0.1, 0.5], [0.12, 0.68]], [[0.02, 0.5], [0.04, 0.68]]], legs: [[[-0.03, 0.8], [-0.1, 0.98]], [[0.06, 0.8], [0.1, 0.98]]], face: "困る", mark: "汗" },
+  "疲れる": { head: [0.12, 0.26], neck: [0.06, 0.34], headAt: [0.14, 0.2], hip: [0, 0.64], arms: [[[0.1, 0.5], [0.12, 0.68]], [[0.02, 0.5], [0.04, 0.68]]], legs: [[[-0.03, 0.8], [-0.1, 0.98]], [[0.06, 0.8], [0.1, 0.98]]], face: "困る", mark: "汗" },
   "倒れる": { head: [0, 0.12], neck: [0, 0.24], hip: [0, 0.6], arms: [[[-0.14, 0.36], [-0.24, 0.3]], [[0.14, 0.36], [0.24, 0.3]]], legs: [[[-0.07, 0.78], [-0.12, 0.98]], [[0.07, 0.78], [0.12, 0.98]]], lie: true, face: "困る" },
 };
 const ZK_POSE_NAMES = Object.keys(ZK_POSES);
+// 話の中身に合わせたポーズ(ユーザーの希望。2026年12月22日「現在ある型だけじゃなくて内容にあった棒人間を作って使ってほしい」)
+// hold=持ち物、rot=体の回転(度)、headAt=頭の中心
+Object.assign(ZK_POSES, {
+  "浮く": { neck: [0, 0.24], hip: [0, 0.6], arms: [[[0.14, 0.34], [0.12, 0.14]], [[-0.1, 0.42], [-0.05, 0.56]]], legs: [[[-0.17, 0.76], [0.0, 0.92]], [[0.03, 0.8], [0.02, 1.0]]], rot: 90, face: "気持ちいい" },
+  "新聞を読む": { neck: [0, 0.24], hip: [0, 0.6], arms: [[[-0.16, 0.42], [-0.33, 0.36]], [[-0.1, 0.44], [-0.33, 0.44]]], legs: [[[-0.17, 0.76], [0.0, 0.92]], [[0.03, 0.8], [0.02, 1.0]]], rot: 90, face: "気持ちいい", hold: "新聞" },
+  "うつ伏せ": { neck: [0, 0.24], hip: [-0.03, 0.6], arms: [[[0.18, 0.36], [0.3, 0.24]], [[-0.16, 0.36], [-0.3, 0.26]]], legs: [[[-0.15, 0.74], [-0.24, 0.92]], [[-0.03, 0.8], [-0.12, 0.98]]], rot: 90, face: "焦る", mark: "汗" },
+  "沈む": { neck: [0, 0.26], hip: [0, 0.6], arms: [[[-0.24, 0.24], [-0.34, 0.02]], [[0.24, 0.24], [0.34, 0.02]]], legs: [[[-0.14, 0.74], [-0.08, 0.96]], [[0.12, 0.78], [0.2, 0.96]]], face: "焦る" },
+  "縛られる": { neck: [0, 0.24], hip: [0, 0.62], arms: [[[-0.15, 0.4], [-0.03, 0.52]], [[0.15, 0.4], [0.03, 0.52]]], legs: [[[-0.03, 0.8], [-0.05, 0.98]], [[0.03, 0.8], [0.05, 0.98]]], face: "泣く", hold: "縄" },
+  "飛び込む": { neck: [0, 0.26], hip: [0, 0.62], arms: [[[-0.27, 0.12], [-0.24, -0.3]], [[0.27, 0.12], [0.24, -0.3]]], legs: [[[-0.04, 0.8], [-0.05, 1.0]], [[0.05, 0.8], [0.09, 0.99]]], rot: 135, face: "大笑い" },
+  "顔をつける": { neck: [0.16, 0.5], hip: [-0.12, 0.5], headAt: [0.34, 0.66], arms: [[[0.02, 0.62], [-0.1, 0.7]], [[0.06, 0.64], [-0.04, 0.74]]], legs: [[[-0.1, 0.74], [-0.14, 0.98]], [[-0.04, 0.74], [-0.02, 0.98]]], face: "焦る" },
+  "水をかける": { neck: [0, 0.24], hip: [0, 0.6], arms: [[[0.2, 0.42], [0.36, 0.34]], [[0.16, 0.5], [0.34, 0.46]]], legs: [[[-0.09, 0.78], [-0.15, 0.98]], [[0.09, 0.78], [0.15, 0.98]]], face: "大笑い", hold: "水しぶき" },
+  "なめる": { neck: [0, 0.24], hip: [0, 0.6], arms: [[[0.24, 0.4], [0.17, 0.14]], [[-0.13, 0.42], [-0.16, 0.58]]], legs: [[[-0.07, 0.78], [-0.12, 0.98]], [[0.07, 0.78], [0.12, 0.98]]], face: "苦い", handFront: true },
+  "ひらめく": { neck: [0, 0.24], hip: [0, 0.6], arms: [[[0.22, 0.3], [0.34, 0.08]], [[-0.18, 0.4], [-0.05, 0.52]]], legs: [[[-0.09, 0.78], [-0.15, 0.98]], [[0.09, 0.78], [0.15, 0.98]]], face: "大笑い", mark: "電球" },
+  "運ぶ": { neck: [0.12, 0.34], hip: [-0.04, 0.62], headAt: [0.26, 0.2], arms: [[[0.14, 0.52], [-0.1, 0.46]], [[0.06, 0.52], [-0.14, 0.5]]], legs: [[[0.12, 0.76], [0.08, 0.98]], [[-0.1, 0.8], [-0.2, 0.96]]], legsB: [[[0.02, 0.8], [-0.06, 0.98]], [[0.04, 0.78], [0.0, 0.94]]], face: "焦る", mark: "汗", hold: "袋" },
+  "ひげそり": { neck: [0, 0.24], hip: [0, 0.6], arms: [[[0.26, 0.38], [0.24, 0.14]], [[-0.13, 0.42], [-0.16, 0.58]]], legs: [[[-0.07, 0.78], [-0.12, 0.98]], [[0.07, 0.78], [0.12, 0.98]]], face: "痛い", hold: "カミソリ", handFront: true },
+  "湯船": { neck: [-0.06, 0.4], hip: [-0.02, 0.76], arms: [[[-0.2, 0.52], [-0.3, 0.46]], [[0.12, 0.54], [0.24, 0.5]]], legs: [[[0.18, 0.6], [0.32, 0.84]], [[0.22, 0.66], [0.38, 0.86]]], face: "気持ちいい" },
+  "落ちる": { neck: [0, 0.26], hip: [0.04, 0.6], arms: [[[-0.24, 0.26], [-0.32, 0.04]], [[0.24, 0.26], [0.36, 0.08]]], legs: [[[-0.14, 0.7], [-0.24, 0.58]], [[0.2, 0.72], [0.3, 0.56]]], face: "焦る", mark: "！" },
+  "得意げ": { neck: [0, 0.24], hip: [0, 0.6], arms: [[[-0.2, 0.4], [-0.05, 0.54]], [[0.2, 0.4], [0.05, 0.54]]], legs: [[[-0.09, 0.78], [-0.15, 0.98]], [[0.09, 0.78], [0.15, 0.98]]], face: "得意" },
+  "泣く": { neck: [0, 0.24], hip: [0, 0.6], arms: [[[-0.22, 0.38], [-0.2, 0.16]], [[0.22, 0.38], [0.2, 0.16]]], legs: [[[-0.07, 0.78], [-0.1, 0.98]], [[0.07, 0.78], [0.1, 0.98]]], face: "泣く" },
+});
+// 手足の先だけを書いたときに、ひじ・ひざの位置を決める(2本の骨の長さは a, b。side=曲がる向き)
+function zkBend(p, q, a, b, side) {
+  let dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy) || 0.001; const m = (a + b) * 0.999;
+  if (d > m) { q = [p[0] + dx / d * m, p[1] + dy / d * m]; dx = q[0] - p[0]; dy = q[1] - p[1]; d = m; }
+  const t = Math.max(-1, Math.min(1, (a * a + d * d - b * b) / (2 * a * d))), h = a * Math.sqrt(1 - t * t);
+  return [[p[0] + dx / d * a * t - dy / d * h * side, p[1] + dy / d * a * t + dx / d * h * side], q];
+}
 // 棒人間を描く。phase=1 は歩く・走るの2コマ目(足と手を入れかえる)
 function zkStick(o, BH, phase) {
-  const P = ZK_POSES[o.pose] || ZK_POSES["立つ"];
+  let P = ZK_POSES[o.pose] || ZK_POSES["立つ"];
+  // 頭=・腰=・手=・足=(高さの%。体の真ん中が横0、てっぺんが縦0): 話に合わせて自由にポーズを作る
+  if (o.joints) {
+    const J = o.joints, u = p => [p[0] / 100, p[1] / 100];
+    P = Object.assign({}, P); if (J.head) { P.headAt = u(J.head); P.neck = J.neck ? u(J.neck) : [P.headAt[0] * 0.8, P.headAt[1] + ZK_STICK_HEAD]; }
+    if (J.neck) P.neck = u(J.neck); if (J.hip) P.hip = u(J.hip);
+    const sh0 = [P.neck[0] * 0.7 + P.hip[0] * 0.3, P.neck[1] + (P.hip[1] - P.neck[1]) * 0.15];
+    if (J.hands) P.arms = J.hands.map(u).map(q => zkBend(sh0, q, 0.2, 0.2, q[0] >= sh0[0] ? 1 : -1));
+    if (J.feet) P.legs = J.feet.map(u).map((q, k) => zkBend(P.hip, q, 0.2, 0.21, k ? -1 : 1));
+  }
   const Hh = BH * ({ "特大": 0.4, "大": 0.28, "中": 0.2, "小": 0.15, "極小": 0.11 }[o.size] || 0.2);
-  // 顔は大きく(頭の半径は高さの16%。前の10%では表情が見えなかった。ユーザーの希望。2026年12月21日「棒人間は顔が小さくて表情が見えないから顔を大きくする」)。
-  // 汗・怒り・！・？の印も大きくして、上と横に余白をとる(体の真ん中は今までと同じ所)
-  const lw = Hh * 0.075, ol = Math.max(2, Hh * 0.022), hr = Hh * ZK_STICK_HEAD, padX = Hh * 0.15, padY = Hh * 0.32;
-  const span = Hh * 1.3 + padX * 2, W = (P.lie ? Math.max(span, Hh * 1.1 + padY * 2) : span) + lw * 4, c = zkCanvas(W, P.lie ? W : Hh + padY * 2 + lw * 4), ctx = c.getContext("2d");
-  const fill = zkColor(o.tint || o.color, "白"), INK = "#14161C";
+  // 顔は大きく、表情は豊かに(頭の半径は高さの22%。ユーザーの希望。2026年12月21日「顔が小さくて表情が見えない」、
+  // 22日「もう少し顔大きくして表情見えるように豊かにしてほしい」)
+  const rot = (o.rot != null ? o.rot : P.rot != null ? P.rot : P.lie ? 90 : 0) * Math.PI / 180;
+  const lw = Hh * 0.075, ol = Math.max(2, Hh * 0.022), hr = Hh * ZK_STICK_HEAD, walk = zkWalks(o);
+  const c = zkCanvas(Hh * 2.3, Hh * 2.3), ctx = c.getContext("2d");
+  const fill = zkColor(o.tint || o.color, "白"), INK = "#14161C", flip = o.facing === "左";
   ctx.translate(c.width / 2, c.height / 2);
-  if (P.lie) ctx.rotate(Math.PI / 2);  // 寝る・倒れる: 横に倒す(頭が右)
-  ctx.translate(0, -Hh * 0.5);
-  if (o.facing === "左") ctx.scale(-1, 1);
+  if (flip) ctx.scale(-1, 1);
+  ctx.rotate(rot); ctx.translate(0, -Hh * 0.5);
   const pt = ([x, y]) => [x * Hh, y * Hh];
   const arms = phase && P.armsB ? P.armsB : P.arms, legs = phase && P.legsB ? P.legsB : P.legs;
   const sh = [P.neck[0] * 0.7 + P.hip[0] * 0.3, P.neck[1] + (P.hip[1] - P.neck[1]) * 0.15];
   const paths = [[P.neck, P.hip], ...arms.map(a => [sh, ...a]), ...legs.map(l => [P.hip, ...l])];
   if (P.seat) paths.push([[-0.06, 0.74], [0.34, 0.74]], [[0.3, 0.74], [0.3, 0.98]]);
-  const stroke = (w, col) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = "round"; ctx.lineJoin = "round";
-    for (const p of paths) { ctx.beginPath(); p.forEach((q, i) => { const [x, y] = pt(q); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); } };
-  // 大きくした頭は、あごが首の少し下に来る所に置く(肩・腕の付け根は隠さない)
-  const [hx] = pt(P.head), hy = pt(P.neck)[1] - hr + Hh * 0.02;
+  const line = (list, w, col) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    for (const p of list) { ctx.beginPath(); p.forEach((q, i) => { const [x, y] = pt(q); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); } };
+  // 頭は、あごが首の少し下に来る所に置く(headAt があればそこ)
+  const [hx, hy] = P.headAt ? pt(P.headAt) : [pt(P.neck)[0], pt(P.neck)[1] - hr + Hh * 0.02];
+  const hold = o.hold || P.hold, hand = pt(arms[0][arms[0].length - 1]);
+  if (hold === "袋") zkProp(ctx, hold, [-0.24 * Hh, 0.32 * Hh], Hh, ol, INK, rot, flip);
   ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = lw; ctx.shadowOffsetY = lw * 0.3;
-  stroke(lw + ol * 2, INK); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(hx, hy, hr + ol, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-  stroke(lw, fill); ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(hx, hy, hr, 0, Math.PI * 2); ctx.fill();
-  // 顔(右向きなら目は少し前に寄る)。目・口・眉は太く大きく(遠くからでも表情が分かるように。2026年12月21日)
-  const face = o.face || P.face, ex = hr * 0.5, ey = hy - hr * 0.1, dx = hr * 0.16;
-  ctx.fillStyle = INK; ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2, hr * 0.13); ctx.lineCap = "round";
-  if (face === "寝る" || face === "笑う") {
-    for (const s of [-1, 1]) { ctx.beginPath(); face === "笑う" ? ctx.arc(hx + dx + s * ex * 0.75, ey + hr * 0.08, hr * 0.17, Math.PI * 1.1, Math.PI * 1.9) : (ctx.moveTo(hx + dx + s * ex * 0.75 - hr * 0.16, ey), ctx.lineTo(hx + dx + s * ex * 0.75 + hr * 0.16, ey)); ctx.stroke(); }
-  } else for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(hx + dx + s * ex * 0.75, ey, hr * (face === "驚く" ? 0.17 : 0.13), 0, Math.PI * 2); ctx.fill(); }
-  if (face === "怒る") for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(hx + dx + s * ex * 1.2, ey - hr * 0.42); ctx.lineTo(hx + dx + s * ex * 0.3, ey - hr * 0.22); ctx.stroke(); }
-  if (face === "困る") for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(hx + dx + s * ex * 1.15, ey - hr * 0.24); ctx.lineTo(hx + dx + s * ex * 0.35, ey - hr * 0.4); ctx.stroke(); }
-  const my = hy + hr * 0.42; ctx.beginPath();
-  if (face === "笑う") { ctx.arc(hx + dx, my - hr * 0.16, hr * 0.32, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke(); }
-  else if (face === "驚く") { ctx.ellipse(hx + dx, my, hr * 0.15, hr * 0.19, 0, 0, Math.PI * 2); ctx.stroke(); }
-  else if (face === "困る" || face === "怒る") { ctx.arc(hx + dx, my + hr * 0.22, hr * 0.28, Math.PI * 1.2, Math.PI * 1.8); ctx.stroke(); }
-  else if (face !== "寝る") { ctx.moveTo(hx + dx - hr * 0.2, my); ctx.lineTo(hx + dx + hr * 0.2, my); ctx.stroke(); }
-  // 汗・怒りの印・！・？(頭の横に)
+  line(paths, lw + ol * 2, INK); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(hx, hy, hr + ol, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  line(paths, lw, fill); ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(hx, hy, hr, 0, Math.PI * 2); ctx.fill();
+  // 顔は、体を横にしても正面を向ける(寝ている人・浮く人の表情も読めるように)
+  ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if (P.lie && flip) ctx.scale(-1, 1); zkFace(ctx, o.face || P.face, hr, INK); ctx.restore();
+  if (P.handFront) { const f = [arms[0]]; line(f, lw + ol * 2, INK); line(f, lw, fill); }
+  if (hold && hold !== "袋") zkProp(ctx, hold, hold === "縄" ? [0, 0.4 * Hh] : hand, Hh, ol, INK, rot, flip);
+  // 汗・怒りの印・！・？・電球(頭の横に。いつもまっすぐ)
   const mark = o.mark || P.mark;
-  if (mark && !P.lie) {
-    const mx = hx + hr * 1.55, myy = hy - hr * 0.85, hr0 = hr; { const hr = hr0 * ZK_STICK_MARK;
-    if (mark === "汗") { const k = 1.6; ctx.fillStyle = "#80D8FF"; ctx.strokeStyle = INK; ctx.lineWidth = ol * 1.3; ctx.beginPath(); ctx.moveTo(mx, myy - hr * 0.35 * k); ctx.quadraticCurveTo(mx + hr * 0.3 * k, myy + hr * 0.1 * k, mx, myy + hr * 0.25 * k); ctx.quadraticCurveTo(mx - hr * 0.3 * k, myy + hr * 0.1 * k, mx, myy - hr * 0.35 * k); ctx.fill(); ctx.stroke(); }
-    else if (mark === "怒") { ctx.lineCap = "round"; for (const [col, lw2] of [[INK, hr * 0.2 + ol * 2], ["#FF8082", hr * 0.2]]) { ctx.strokeStyle = col; ctx.lineWidth = lw2; for (const [a, b] of [[[-1, -0.3], [-0.3, -0.3]], [[0.3, -0.3], [1, -0.3]], [[-1, 0.3], [-0.3, 0.3]], [[0.3, 0.3], [1, 0.3]]]) { ctx.beginPath(); ctx.moveTo(mx + a[0] * hr * 0.35, myy + a[1] * hr * 1.1); ctx.quadraticCurveTo(mx, myy, mx + b[0] * hr * 0.35, myy + b[1] * hr * 1.1); ctx.stroke(); } } }
-    else { ctx.save(); if (o.facing === "左") ctx.scale(-1, 1); const fx = o.facing === "左" ? -mx : mx; ctx.font = `900 ${hr * 2}px ${zkFamily()}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = ol * 2; ctx.strokeStyle = INK; ctx.strokeText(mark, fx, myy); ctx.fillStyle = mark === "！" ? "#FFFF80" : "#80FFFF"; ctx.fillText(mark, fx, myy); ctx.restore(); }
-  } }
-  return { c, ax: 0.5, ay: 0.5 };
+  if (mark) { ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if (flip) ctx.scale(-1, 1); ctx.translate((flip ? -1 : 1) * hr * 1.32, -hr * 0.95); zkMarkDraw(ctx, mark, hr, ol, INK); ctx.restore(); }
+  // 歩く・走るは2コマを入れかえるので、2コマとも同じ大きさに切る
+  if (walk) { const t = zkCanvas(Hh * (hold ? 1.5 : 1.2), Hh * 1.5); t.getContext("2d").drawImage(c, (t.width - c.width) / 2, (t.height - c.height) / 2); return { c: t, ax: 0.5, ay: 0.5 }; }
+  // まわりの空いた所を切り取る(枠の端に寄せたとき、見えない余白で押し戻されないように)
+  const d = ctx.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+  for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const t = zkCanvas(x1 - x0 + 1, y1 - y0 + 1); t.getContext("2d").drawImage(c, -x0, -y0);
+  return { c: t, ax: (c.width / 2 - x0) / t.width, ay: (c.height / 2 - y0) / t.height };
+}
+// 棒人間の顔(r=頭の半径。真ん中が0,0)。白目・まゆ・口の中・ほお・涙まで描いて、遠くからでも気持ちが分かるようにする
+function zkFace(ctx, face, r, INK) {
+  const dx = r * 0.08, ex = r * 0.42, ey = -r * 0.08, lw = Math.max(2, r * 0.1);
+  const P = (pts, w) => { ctx.lineWidth = w || lw; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(dx + x * r, y * r) : ctx.moveTo(dx + x * r, y * r)); ctx.stroke(); };
+  const both = f => [-1, 1].forEach(f);
+  const eye = (R, look, white) => both(k => {
+    const x = dx + k * ex;
+    if (white) { ctx.fillStyle = "#FFF"; ctx.lineWidth = lw * 0.8; ctx.beginPath(); ctx.ellipse(x, ey, r * 0.25, r * 0.3, 0, 0, 7); ctx.fill(); ctx.stroke(); }
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(x + look[0] * r, ey + look[1] * r, R * r * 0.88, R * r * 1.1, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = "#FFF"; ctx.beginPath(); ctx.arc(x + (look[0] + R * 0.28) * r, ey + (look[1] - R * 0.4) * r, R * r * 0.32, 0, 7); ctx.fill();
+  });
+  const brow = (inY, outY) => both(k => P([[k * 0.62, outY], [k * 0.2, inY]], lw * 1.15));
+  const cheek = col => both(k => { ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(dx + k * r * 0.66, r * 0.26, r * 0.17, r * 0.11, 0, 0, 7); ctx.fill(); });
+  const arcEyes = up => both(k => { ctx.beginPath(); ctx.arc(dx + k * ex, ey + (up ? r * 0.1 : -r * 0.06), r * 0.2, up ? Math.PI * 1.08 : Math.PI * 0.08, up ? Math.PI * 1.92 : Math.PI * 0.92); ctx.lineWidth = lw * 1.1; ctx.stroke(); });
+  const open = (w, h, y, tongue) => { ctx.fillStyle = "#7A1F2B"; ctx.lineWidth = lw * 0.9; ctx.beginPath(); ctx.moveTo(dx - w * r, y * r); ctx.quadraticCurveTo(dx, (y + 0.06) * r, dx + w * r, y * r); ctx.quadraticCurveTo(dx + w * r * 0.9, (y + h) * r, dx, (y + h) * r); ctx.quadraticCurveTo(dx - w * r * 0.9, (y + h) * r, dx - w * r, y * r); ctx.closePath(); ctx.fill();
+    if (tongue) { ctx.save(); ctx.clip(); ctx.fillStyle = "#FF8A8A"; ctx.beginPath(); ctx.ellipse(dx, (y + h) * r, w * r * 0.6, h * r * 0.45, 0, 0, 7); ctx.fill(); ctx.restore(); } ctx.stroke(); };
+  const wave = y => { ctx.lineWidth = lw; ctx.beginPath(); for (let i = 0; i <= 12; i++) { const x = dx + (-0.34 + 0.68 * i / 12) * r, yy = (y + Math.sin(i / 12 * Math.PI * 3) * 0.06) * r; i ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy); } ctx.stroke(); };
+  const smile = (w, y, up) => { ctx.lineWidth = lw; ctx.beginPath(); ctx.arc(dx, y * r, w * r, up ? Math.PI * 1.15 : Math.PI * 0.15, up ? Math.PI * 1.85 : Math.PI * 0.85); ctx.stroke(); };
+  const squeeze = () => both(k => P([[k * 0.62, -0.26], [k * 0.26, -0.08], [k * 0.62, 0.1]], lw * 1.1));
+  ctx.strokeStyle = INK; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  switch (face) {
+    case "寝る": arcEyes(false); smile(0.14, 0.36); break;
+    case "気持ちいい": cheek("rgba(255,120,130,.55)"); arcEyes(true); smile(0.24, 0.26); break;
+    case "笑う": cheek("rgba(255,120,130,.5)"); eye(0.17, [0, 0]); brow(-0.52, -0.46); open(0.32, 0.32, 0.26, true); break;
+    case "大笑い": cheek("rgba(255,120,130,.6)"); arcEyes(true); brow(-0.56, -0.44); open(0.44, 0.46, 0.2, true); break;
+    case "驚く": eye(0.1, [0, 0], true); brow(-0.66, -0.56); ctx.fillStyle = "#7A1F2B"; ctx.lineWidth = lw * 0.9; ctx.beginPath(); ctx.ellipse(dx, r * 0.54, r * 0.17, r * 0.24, 0, 0, 7); ctx.fill(); ctx.stroke(); break;
+    case "焦る": ctx.fillStyle = "rgba(90,140,220,.32)"; ctx.beginPath(); ctx.arc(0, 0, r, Math.PI * 1.12, Math.PI * 1.88); ctx.closePath(); ctx.fill(); eye(0.09, [0, 0.02], true); brow(-0.6, -0.4); open(0.34, -0.32, 0.66, false); break;
+    case "困る": eye(0.15, [0, 0.02]); brow(-0.54, -0.32); wave(0.46); break;
+    case "泣く": brow(-0.5, -0.28); arcEyes(false); both(k => { ctx.fillStyle = "#6CCBFF"; ctx.lineWidth = lw * 0.5; ctx.beginPath(); ctx.moveTo(dx + (k * 0.42 - 0.1) * r, 0.08 * r); ctx.lineTo(dx + (k * 0.42 + 0.1) * r, 0.08 * r); ctx.lineTo(dx + (k * 0.46 + 0.12) * r, 0.62 * r); ctx.quadraticCurveTo(dx + k * 0.46 * r, 0.78 * r, dx + (k * 0.46 - 0.12) * r, 0.62 * r); ctx.closePath(); ctx.fill(); ctx.stroke(); }); open(0.2, -0.24, 0.66, false); break;
+    case "怒る": eye(0.15, [0, 0.03]); brow(-0.24, -0.5); ctx.fillStyle = "#FFF"; ctx.lineWidth = lw * 0.9; ctx.beginPath(); ctx.rect(dx - 0.32 * r, 0.34 * r, 0.64 * r, 0.24 * r); ctx.fill(); ctx.stroke(); both(k => P([[k * 0.11, 0.34], [k * 0.11, 0.58]], lw * 0.6)); break;
+    case "苦い": squeeze(); wave(0.38); ctx.fillStyle = "#FF8A8A"; ctx.lineWidth = lw * 0.8; ctx.beginPath(); ctx.moveTo(dx - 0.02 * r, 0.4 * r); ctx.lineTo(dx + 0.24 * r, 0.4 * r); ctx.quadraticCurveTo(dx + 0.28 * r, 0.76 * r, dx + 0.11 * r, 0.76 * r); ctx.quadraticCurveTo(dx - 0.06 * r, 0.76 * r, dx - 0.02 * r, 0.4 * r); ctx.fill(); ctx.stroke(); break;
+    case "痛い": squeeze(); brow(-0.4, -0.56); open(0.3, -0.26, 0.64, false); ctx.fillStyle = "#6CCBFF"; ctx.beginPath(); ctx.arc(dx + 0.76 * r, 0.12 * r, 0.1 * r, 0, 7); ctx.fill(); break;
+    case "得意": eye(0.14, [0.03, 0]); brow(-0.36, -0.52); cheek("rgba(255,120,130,.45)"); ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(dx - 0.2 * r, 0.44 * r); ctx.quadraticCurveTo(dx + 0.12 * r, 0.6 * r, dx + 0.36 * r, 0.3 * r); ctx.stroke(); break;
+    case "考える": eye(0.13, [0.07, -0.08], true); both(k => P([[k * 0.62, k > 0 ? -0.62 : -0.44], [k * 0.22, k > 0 ? -0.58 : -0.46]], lw * 1.15)); P([[-0.02, 0.5], [0.26, 0.44]]); break;
+    default: eye(0.16, [0, 0]); brow(-0.46, -0.44); smile(0.2, 0.3);
+  }
+}
+function zkMarkDraw(ctx, mark, hr, ol, INK) {
+  const r = hr * 1.15; ctx.lineCap = ctx.lineJoin = "round";
+  if (mark === "汗") { const k = 1.5; ctx.fillStyle = "#80D8FF"; ctx.strokeStyle = INK; ctx.lineWidth = ol * 1.2; ctx.beginPath(); ctx.moveTo(0, -r * 0.4 * k); ctx.quadraticCurveTo(r * 0.34 * k, r * 0.1 * k, 0, r * 0.26 * k); ctx.quadraticCurveTo(-r * 0.34 * k, r * 0.1 * k, 0, -r * 0.4 * k); ctx.fill(); ctx.stroke(); }
+  else if (mark === "怒") { for (const [col, w] of [[INK, r * 0.2 + ol * 2], ["#FF8082", r * 0.2]]) { ctx.strokeStyle = col; ctx.lineWidth = w; for (const [a, b] of [[[-1, -0.3], [-0.3, -1]], [[0.3, -1], [1, -0.3]], [[-1, 0.3], [-0.3, 1]], [[0.3, 1], [1, 0.3]]]) { ctx.beginPath(); ctx.moveTo(a[0] * r * 0.4, a[1] * r * 0.4); ctx.quadraticCurveTo((a[0] + b[0]) * r * 0.1, (a[1] + b[1]) * r * 0.1, b[0] * r * 0.4, b[1] * r * 0.4); ctx.stroke(); } } }
+  else if (mark === "電球") { ctx.translate(0, -r * 0.35); ctx.strokeStyle = INK; ctx.lineWidth = ol * 1.2; ctx.shadowColor = "#FFE94A"; ctx.shadowBlur = r * 0.6; ctx.fillStyle = "#FFE94A"; ctx.beginPath(); ctx.arc(0, 0, r * 0.42, Math.PI * 0.8, Math.PI * 2.2); ctx.lineTo(r * 0.18, r * 0.55); ctx.lineTo(-r * 0.18, r * 0.55); ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0; ctx.stroke(); ctx.fillStyle = "#B8BEC8"; ctx.beginPath(); ctx.rect(-r * 0.18, r * 0.55, r * 0.36, r * 0.22); ctx.fill(); ctx.stroke(); }
+  else { ctx.font = `900 ${r * 1.7}px ${zkFamily()}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = ol * 2.4; ctx.strokeStyle = INK; ctx.strokeText(mark, 0, 0); ctx.fillStyle = mark === "！" ? "#FFFF80" : "#80FFFF"; ctx.fillText(mark, 0, 0); }
+}
+// 棒人間の持ち物(at=手の位置)。体の回転に関係なく、まっすぐ描く
+function zkProp(ctx, kind, at, H, ol, INK, rot, flip) {
+  ctx.save(); ctx.translate(at[0], at[1]); ctx.strokeStyle = INK; ctx.lineWidth = ol * 1.2; ctx.lineJoin = ctx.lineCap = "round";
+  const box = (x, y, w, h, col) => { ctx.fillStyle = col; ctx.beginPath(); ctx.rect(x * H, y * H, w * H, h * H); ctx.fill(); ctx.stroke(); };
+  if (kind === "縄") { for (const y of [0, 0.06, 0.12]) for (const [w, col] of [[H * 0.05 + ol * 2, INK], [H * 0.05, "#C99A5B"]]) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(-0.13 * H, y * H); ctx.lineTo(0.13 * H, (y + 0.02) * H); ctx.stroke(); } ctx.restore(); return; }
+  ctx.rotate(-rot);
+  if (kind === "新聞") { const L = (x, y, w) => { ctx.fillStyle = "#8A8F98"; ctx.fillRect(x * H, y * H, w * H, 0.016 * H); };
+    box(-0.24, -0.24, 0.24, 0.32, "#F3F1E7"); box(0, -0.24, 0.24, 0.32, "#E6E3D6"); ctx.fillStyle = INK; ctx.fillRect(-0.21 * H, -0.21 * H, 0.18 * H, 0.05 * H); for (let i = 0; i < 5; i++) { L(-0.21, -0.12 + i * 0.036, 0.18); L(0.03, -0.12 + i * 0.036, 0.18); } ctx.fillStyle = "#6CA8C8"; ctx.fillRect(0.03 * H, -0.21 * H, 0.18 * H, 0.07 * H); }
+  else if (kind === "カミソリ") { ctx.rotate(0.5); box(-0.02, -0.02, 0.04, 0.24, "#4FA3E0"); box(-0.08, -0.08, 0.16, 0.06, "#DCE3EA"); }
+  else if (kind === "袋") { ctx.rotate(-0.25); ctx.fillStyle = "#D9B27C"; ctx.beginPath(); ctx.moveTo(-0.07 * H, -0.24 * H); ctx.bezierCurveTo(-0.3 * H, -0.12 * H, -0.28 * H, 0.22 * H, -0.12 * H, 0.23 * H); ctx.lineTo(0.12 * H, 0.23 * H); ctx.bezierCurveTo(0.28 * H, 0.22 * H, 0.3 * H, -0.12 * H, 0.07 * H, -0.24 * H); ctx.closePath(); ctx.fill(); ctx.stroke(); box(-0.09, -0.3, 0.18, 0.07, "#B98B52"); if (flip) ctx.scale(-1, 1); ctx.fillStyle = "#FFF"; ctx.font = `900 ${H * 0.2}px ${zkFamily()}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = ol * 2; ctx.strokeText("塩", 0, 0.03 * H); ctx.fillText("塩", 0, 0.03 * H); }
+  else if (kind === "水しぶき") { ctx.fillStyle = "#6CCBFF"; for (const [x, y, q] of [[0.08, 0, 1.2], [0.2, -0.08, 1.5], [0.18, 0.08, 1], [0.32, -0.02, 1.2], [0.3, -0.16, 0.9], [0.42, 0.06, 1], [0.44, -0.1, 0.8]]) { ctx.beginPath(); ctx.ellipse(x * H, y * H, 0.036 * q * H, 0.027 * q * H, -0.3, 0, 7); ctx.fill(); ctx.stroke(); } }
+  else if (kind === "本") { box(-0.16, -0.1, 0.16, 0.2, "#F6F4EC"); box(0, -0.1, 0.16, 0.2, "#EAE7DA"); }
+  else if (kind === "スマホ") { box(-0.05, -0.1, 0.1, 0.18, "#2B3340"); ctx.fillStyle = "#8FD3FF"; ctx.fillRect(-0.035 * H, -0.08 * H, 0.07 * H, 0.13 * H); }
+  else if (kind === "コップ") { ctx.fillStyle = "#9FDCF7"; ctx.beginPath(); ctx.moveTo(-0.06 * H, -0.1 * H); ctx.lineTo(0.06 * H, -0.1 * H); ctx.lineTo(0.045 * H, 0.07 * H); ctx.lineTo(-0.045 * H, 0.07 * H); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  ctx.restore();
 }
 // 動くイラストのくり返し(画像リストの見本)。im が画面から外れたら止まる
 function zkLoop(im, o, r, BH, from, to, delay) {
@@ -1855,12 +1966,13 @@ function zkLoop(im, o, r, BH, from, to, delay) {
   }, 40);
 }
 // 棒人間の頭の大きさ(高さに対する半径)と、印の大きさ(頭に対する倍率)
-const ZK_STICK_HEAD = 0.16, ZK_STICK_MARK = 1.5;
+const ZK_STICK_HEAD = 0.22;
 // 動く=: 何秒で動くか(ふつう)と、歩く・走るの足を入れかえる間かく
 const ZK_MOVE_SEC = 1.2, ZK_STEP_SEC = 0.15;
-const zkWalks = o => o.kind === "棒人間" && ["歩く", "走る"].includes(o.pose);
+const zkWalks = o => o.kind === "棒人間" && ["歩く", "走る", "運ぶ"].includes(o.pose);
 function zkPlace(o, r, BW, BH) {
   const w = r.c.width, h = r.c.height;
+  if (o.kind === "説明") return [50, ZK_NOTE_Y - ZK_NOTE_H / 2];
   if (r.band) return [50, h / 2 / BH * 100];
   if (o.auto) return [o.pos[0], o.pos[1]];
   // 進み具合の印は、画面の右上の決まった所に置く(下地の枠からはみ出してよい)(見出しにかからないよう、余白を数えずに置く)
@@ -1888,6 +2000,8 @@ function zkPlace(o, r, BW, BH) {
   return [x, y];
 }
 // 字幕の帯と霊夢・魔理沙の場所(画面の%)。ユーザーのYMM4の画面で測った(2026年12月13日。帯は縦71.8%から、霊夢は横15%・縦48%から、魔理沙は横81%・縦45%から)
+// 「説明」の帯の高さと、下の端(写真のカードの写真の下の端。画面の%)
+const ZK_NOTE_H = 13, ZK_NOTE_Y = 69.9;
 const ZK_SAFE = { bottom: 70.5, leftX: 16.5, leftY: 46, rightX: 79.5, rightY: 43 };
 // 図解を置いてよい所(画面の%)。図解の回は、下地の枠(横の真ん中78%・上から字幕の帯の上まで)からはみ出さない
 // (ユーザーの希望。2026年12月14日「図解の時画像からはみ出さないでほしい」)
@@ -1915,7 +2029,8 @@ async function zkCardFoot(seg, BW, BH) {
   if (!r || !r.inner) return null;
   const [x, y] = zkPlace(o, r, BW, BH);
   const top = y - r.c.height / 2 / BH * 100, left = x - r.c.width / 2 / BW * 100;
-  return { x: left + (r.inner.x + r.inner.w / 2) / BW * 100, y: top + (r.inner.y + r.inner.h) / BH * 100, h: r.inner.h / BH * 100 };
+  const lift = (seg.shapes || []).some(x => x.kind === "説明") ? ZK_NOTE_H - 2.5 : 0;  // 説明の帯があるときは、名前を帯の上に
+  return { x: left + (r.inner.x + r.inner.w / 2) / BW * 100, y: top + (r.inner.y + r.inner.h) / BH * 100 - lift, h: r.inner.h / BH * 100 };
 }
 // 写真1枚だけの区切りの、後ろのぼかした写真の動き(左右・上下・寄る・引く)。区切りごとに決まった乱数で選ぶ
 // (ユーザーの希望。2026年12月13日「後ろのがぞうを動かしてほしい」「枠はみ出て黒いとこ出ることなく左右、上下、アップなどランダムで」)
@@ -2031,7 +2146,7 @@ async function drawPreview(wrap) {
     if (o.kind === "写真" && base && captionOf(base) && r.inner) {
       const top = y - r.c.height / 2 / BH * 100, left = x - r.c.width / 2 / BW * 100;
       const fx = left + (r.inner.x + r.inner.w / 2) / BW * 100, fy = top + (r.inner.y + r.inner.h) / BH * 100;
-      box.append(el("div", { class: "zkcap", style: `left:${fx}%;top:${fy - 2.2}%` }, captionOf(base)));
+      box.append(el("div", { class: "zkcap", style: `left:${fx}%;top:${fy - 2.2 - ((seg.shapes || []).some(x => x.kind === "説明") ? ZK_NOTE_H - 2.5 : 0)}%` }, captionOf(base)));
     }
   }
   // 図解の回の見本には、字幕の帯と霊夢・魔理沙の場所の目安を重ねる(YMM4には置かない)
@@ -2061,6 +2176,7 @@ async function zkAudit() {
       // 「暗く」の幕の下に隠れた図解は数えない
       const dimIx = vis0.map(o => !!o.dimmer).lastIndexOf(true), vis = dimIx >= 0 ? vis0.slice(dimIx) : vis0;
       for (const o of vis) {
+        if (o.kind === "説明") { const r = await ovRender(o, BW, BH, H); if (r && r.note < 0.95) out.push(`${seg.start}区切り ${line}行: 説明「${o.text}」 が長くて ${Math.round(r.note * 100)}% に小さくなった(言葉を削る)`); if (!zkAutoCard(seg)) out.push(`${seg.start}区切り ${line}行: 説明「${o.text}」 は、写真1枚だけの区切りに書く`); continue; }
         if (o.faint || o.curtain || (sh && !o.shock && !o.chapter)) continue;
         let b = cache.get(o);
         if (!b) {
@@ -2114,6 +2230,8 @@ async function zkAudit() {
           if ((ka === "棒" && kb === "文字") || (ka === "文字" && kb === "棒")) { const T = ka === "棒" ? B : A, R = ka === "棒" ? A : B, cy = (T[1] + T[3]) / 2; if (cy > R[1] && cy < R[3]) continue; }
           // 章の印は、くっついて見えないように、ほかの物と縦に1%以上あける(ユーザーの指摘。2026年12月15日「章とテキスト被ってない？」)
           // 章の印は写真のカードの上に出す(ユーザーの希望)ので、写真との重なりは数えない
+          // 写真1枚のカードの上に、写っている物を指す引き出し・丸・矢印を重ねるのはよい
+          if ((boxes[a].o.auto && ["引き出し", "丸", "矢印"].includes(kb)) || (boxes[b].o.auto && ["引き出し", "丸", "矢印"].includes(ka))) continue;
           if ((ka === "印" && kb === "写真") || (ka === "写真" && kb === "印")) continue;
           // 枠・丸で物を囲むのは、るーいの見せ方(大事な所を黄色い枠・水色の丸で囲む)なので、中に収まっていれば重なりに数えない
           const inside = (O, I) => I[0] >= O[0] - 0.5 && I[1] >= O[1] - 0.5 && I[2] <= O[2] + 0.5 && I[3] <= O[3] + 0.5;

@@ -104,6 +104,15 @@ class OverlayTest(unittest.TestCase):
         self.assertEqual([o["kind"] for o in segs[0]["shapes"]], ["文字", "矢印", "文字", "消す"])
         self.assertEqual([o["kind"] for o in segs[1]["shapes"]], ["枠"])
 
+    def test_note_stick_and_water(self):
+        o = parse_overlay(1, "説明「1年に【約1m】低下」 強調=赤 @低下")
+        self.assertEqual((o["kind"], o["text"]), ("説明", "1年に【約1m】低下"))
+        o = parse_overlay(1, "棒人間 沈む 位置=32,38 大 手=-12,55/12,55 持つ=新聞 顔=焦る @真水")
+        self.assertEqual((o["pose"], o["face"], o["size"]), ("沈む", "焦る", "大"))
+        self.assertIn("新聞", o.values())
+        o = parse_overlay(1, "水そう 位置=66,41 幅=26 高さ=32 水位=80 塩=1 @塩")
+        self.assertEqual((o["kind"], o["pos"]), ("水そう", [66.0, 41.0]))
+
     def test_overlay_outside_segment_is_an_error(self):
         with self.assertRaises(ValueError):
             parse_scene_table("## a\n1: 甲\n~3: 文字「x」\n3: 乙\n")
