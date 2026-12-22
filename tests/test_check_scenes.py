@@ -29,6 +29,22 @@ class CheckScenesTest(unittest.TestCase):
     def test_good_table_has_no_warnings(self):
         self.assertEqual(warnings("1: 将棋 @将棋\n3: 熱 @熱\n5: 駒袋 @駒袋\n"), [[], [], []])
 
+    def test_person_photo_before_name_is_said(self):
+        script = "\n".join([
+            "魔理沙「ジョー・フレージャーに勝った」", "魔理沙「シングルも出した」", "魔理沙「長年の主治医が手紙を書いた」",
+            "魔理沙「そして1人の男と出会う」", "魔理沙「名トレーナーの、ジョー・マーティンだ」", "魔理沙「マーティンは喜んだ」",
+        ])
+
+        def named(row: str) -> str:
+            return "".join(check(script, "1: 本人 @-\n" + row)[1]["warnings"])
+
+        self.assertIn("台本で名前を言うか", named("3: 医者|ファーディ・パチェコ @主治医\n"))
+        self.assertIn("台本で名前を言うか", named("3: 先生|チャラン・シン @主治医\n"))  # 「シングル」の「シン」では出たことにならない
+        self.assertIn("5 行目から", named("3: 名トレーナー|ジョー・マーティン @主治医\n"))
+        self.assertEqual(named("4: 名トレーナー|ジョー・マーティン 位置=50,90 @1人の男\n"), "")  # 次のセリフで名前が出る
+        self.assertEqual(named("6: 名トレーナー|ジョー・マーティン @喜んだ\n"), "")
+        self.assertEqual(named("3: 両親|本人の両親 @主治医\n"), "")
+
     def test_switch_too_early(self):
         result = warnings("1: 将棋 @将棋\n3: 駒袋 @駒袋\n")
         self.assertIn("5 行目で初めて", result[1][0])

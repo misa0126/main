@@ -556,7 +556,8 @@ function dbGetKey(key) {
 // 区切り表を直して画像リストを作り直すと、番号が変わって別の画像リストとして扱われる。
 // 前の版の画像リストで貼った画像と、書きかえた名前テロップを、同じ検索ワード(なければ同じ開始行)の番号へ引き継ぐ。
 // cands: 前の版の { order(新しい版ほど小さい), ja, start, value }。targets: 引き継ぐ先の画像。返り値: 番号 → 引き継ぐ value
-function matchPrevious(cands, targets) {
+// sameWordOnly: 検索ワードが同じものだけ引き継ぐ
+function matchPrevious(cands, targets, sameWordOnly = false) {
   const startOf = {};
   for (const seg of layout) for (const img of seg.images) startOf[img.no] = seg.start;
   const used = new Set();  // 同じ場面のものは1回だけ使う(「検索ワード|開始行」)
@@ -578,7 +579,7 @@ function matchPrevious(cands, targets) {
   // 同じ検索ワードのものは、ほかの番号で使ったものでもよい(本人の写真の使い回しなど)
   for (const img of rest) if (!take(img, c => c.ja === img.ja, true)) rest2.push(img);
   // 検索ワードを変えた番号は、同じ場面(同じ開始行)のものを使う
-  for (const img of rest2) take(img, c => c.start === startOf[img.no]);
+  if (!sameWordOnly) for (const img of rest2) take(img, c => c.start === startOf[img.no]);
   return result;
 }
 async function takeOverPrevious() {
@@ -588,9 +589,10 @@ async function takeOverPrevious() {
   // 貼った画像(まだ貼っていない番号だけ)
   const empty = ALL.filter(i => !pasted.has(i.no));
   if (db && empty.length) {
-    const cands = [];
+    const cands = [], autoCands = [];
     for (const [order, version] of prev.entries()) {
-      // 前の版で Claude が入れたままの画像は引き継がない(この版にも Claude が選び直した画像が入っているので)。ユーザーが貼った画像だけ引き継ぐ
+      // 前の版で Claude が入れたままの画像は引き継がない(この版にも Claude が選び直した画像が入っているので)。ユーザーが貼った画像だけ引き継ぐ。
+      // ただし、この版に Claude の画像が入っていない番号(一部だけ直した画像リスト)には、同じ検索ワードの Claude の画像も引き継ぐ
       const key = DATA.title + ":" + version.id;
       let autoNos = new Set(), legacy = false;
       if (DATA.preload) {
@@ -599,13 +601,21 @@ async function takeOverPrevious() {
       }
       for (const img of version.images) {
         const blob = await dbGetKey(key + ":" + img.no);
-        if (!blob || autoNos.has(img.no) || (legacy && blob.type === "image/jpeg")) continue;
-        cands.push({ order, ja: img.ja, start: img.start, value: blob });
+        if (!blob) continue;
+        const auto = autoNos.has(img.no) || (legacy && blob.type === "image/jpeg");
+        (auto ? autoCands : cands).push({ order, ja: img.ja, start: img.start, value: blob });
       }
     }
     const got = matchPrevious(cands, empty);
     for (const [no, blob] of got) { pasted.set(no, blob); dbPut(no, blob); renderPaste(no); }
-    if (got.size) messages.push(`画像を${got.size}枚`);
+    const still = empty.filter(i => !pasted.has(i.no) && !(DATA.preload && String(i.no) in DATA.preload));
+    const gotAuto = autoCands.length ? matchPrevious(autoCands, still, true) : new Map();
+    if (gotAuto.size) {
+      const auto = preloadNos();
+      for (const [no, blob] of gotAuto) { pasted.set(no, blob); dbPut(no, blob); renderPaste(no); auto.add(no); }
+      savePreloadNos(auto);
+    }
+    if (got.size + gotAuto.size) messages.push(`画像を${got.size + gotAuto.size}枚`);
   }
   // 画面で書きかえた名前テロップ(この版でまだ書きかえていない番号だけ)
   const noEdit = ALL.filter(i => !(i.no in capEdits));

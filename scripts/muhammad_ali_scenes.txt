@@ -1,6 +1,7 @@
 # モハメド・アリ 区切り表(行番号は muhammad_ali.txt の空行を除いた行)
 # 人物の生涯解説なので写真だけ(図解なし)。1つの話のまとまりに1枚。主人公の写真には名前を付けない。
 # 本人の写真は多いので、番号ごとに別の写真を当てる。映画『アリ』など再現映画の写真は使わない。
+# 台本で名前を言わない人(元王者・教団の指導者・主治医など)の写真は使わず、アリのその頃の写真にする。
 
 ## オープニング
 1: 自転車 1950年代 アメリカ 少年 白黒写真=1950s Schwinn bicycle boy black and white photo @自転車
@@ -12,7 +13,7 @@
 27: 人種隔離 アメリカ南部 1950年代 白黒写真=segregation colored entrance sign 1940s 1950s American South @肌の色
 31: モハメド・アリ 子供の頃=Cassius Clay childhood photo boy @宝物
 32: コロンビア・オーディトリアム ルイビル=Columbia Auditorium Louisville Spalding University Cassius Clay gym @公会堂
-35: ジョー・マーティン カシアス・クレイ=Joe Martin police officer boxing trainer Cassius Clay|ジョー・マーティン 位置=73,90 @警察官
+37: ジョー・マーティン カシアス・クレイ=Joe Martin police officer boxing trainer Cassius Clay|ジョー・マーティン 位置=73,90 @ジョー・マーティン
 46: エメット・ティル=Emmett Till portrait 1954|エメット・ティル @エメット・ティル
 52: カシアス・クレイ 10代 練習=teenage Cassius Clay training late 1950s Louisville @練習の鬼
 56: カシアス・クレイ アマチュア ゴールデングローブ=Cassius Clay Golden Gloves amateur 1959 1960 @アマチュア
@@ -24,7 +25,6 @@
 
 ## 第2章
 78: カシアス・クレイ プロデビュー 1960年=Cassius Clay Tunney Hunsaker 1960 professional debut @プロのボクサー
-81: アーチー・ムーア カシアス・クレイ=Archie Moore Cassius Clay|アーチー・ムーア @元王者
 85: アンジェロ・ダンディー カシアス・クレイ=Angelo Dundee Cassius Clay 1960s|アンジェロ・ダンディー 位置=25,90 @アンジェロ・ダンディー
 87: ゴージャス・ジョージ プロレスラー=Gorgeous George wrestler 1950s|ゴージャス・ジョージ @先生
 95: カシアス・クレイ 1963年 大口=Cassius Clay 1963 mouth open shouting @自分のもの
@@ -38,7 +38,6 @@
 
 ## 第3章
 132: モハメド・アリ 1964年 記者会見 イスラム=Muhammad Ali 1964 press Nation of Islam @イスラム教徒
-141: イライジャ・ムハンマド モハメド・アリ=Elijah Muhammad Muhammad Ali 1960s|イライジャ・ムハンマド 位置=22,75 @指導者
 146: マルコムX モハメド・アリ=Malcolm X Cassius Clay 1964|マルコムX 位置=75,95 @マルコムX
 152: マルコムX 演説=Malcolm X speaking 1964 1965|マルコムX @マルコム
 156: アーニー・テレル モハメド・アリ 1967年=Ernie Terrell Muhammad Ali 1967 fight|アーニー・テレル 位置=25,95 @新しい名前
@@ -50,7 +49,7 @@
 ## 第4章
 192: モハメド・アリ 大学 講演 1967年=Muhammad Ali speaking college campus 1967 1968 @口を使った
 195: モハメド・アリ ミュージカル バック・ホワイト=Muhammad Ali Buck White Broadway musical 1969 @ミュージカル
-201: ロッキー・マルシアノ モハメド・アリ 1969年=Rocky Marciano Muhammad Ali Super Fight 1969|ロッキー・マルシアノ 位置=68,92 @コンピューター
+201: モハメド・アリ 1969年 ポートレート=Muhammad Ali 1969 portrait exile years photo @カメラの前
 209: ジョー・フレージャー 1970年=Joe Frazier heavyweight champion 1970 portrait|ジョー・フレージャー @ボクサー
 215: ベトナム戦争 反対デモ 1969年 白黒写真=anti Vietnam War protest 1969 Washington @戦争反対
 216: モハメド・アリ 1970年 ジェリー・クォーリー 復帰戦=Muhammad Ali Jerry Quarry 1970 Atlanta comeback @1970年10月
@@ -64,27 +63,27 @@
 244: ケン・ノートン モハメド・アリ 1973年=Ken Norton Muhammad Ali 1973 fight|ケン・ノートン 位置=28,90 @ケン・ノートン
 247: ジョージ・フォアマン 1973年=George Foreman 1973 heavyweight champion|ジョージ・フォアマン @怪物
 252: キンシャサ 1974年 ポスター アリ フォアマン=Rumble in the Jungle 1974 Kinshasa Zaire poster billboard @キンシャサ
-254: モブツ大統領 モハメド・アリ 1974年=Mobutu Sese Seko Muhammad Ali 1974|モブツ大統領 位置=72,95 @大統領
 256: モハメド・アリ ザイール 1974年 子供たち=Muhammad Ali Zaire 1974 crowd children street @人気者
 262: アリ フォアマン ロープ・ア・ドープ 1974年=Ali rope-a-dope Foreman 1974 ropes fight Kinshasa|フォアマン 位置=66,90 @1974年10月30日
 272: フォアマン ダウン アリ キンシャサの奇跡=Foreman knocked down Ali 1974 eighth round @連打
 282: アリ フレージャー 1974年 再戦=Ali Frazier II 1974 fight|フレージャー 位置=30,92 @1勝1敗
 284: モハメド・アリ ゴリラ 人形 1975年 フレージャー=Muhammad Ali 1975 gorilla toy Joe Frazier press conference Manila|フレージャー 位置=62,92 @マニラ
-288: モハメド・アリ ベロニカ・ポルシェ=Muhammad Ali Veronica Porche 1975|ベロニカ・ポルシェ 位置=75,92 @大騒ぎ
+288: モハメド・アリ マニラ 1975年 到着=Muhammad Ali arrives Manila 1975 Philippines crowd @大騒ぎ
 293: アリ フレージャー マニラ 1975年 試合=Thrilla in Manila October 1 1975 fight action|フレージャー 位置=28,92 @本番
 297: エディ・ファッチ ジョー・フレージャー=Eddie Futch Joe Frazier Manila corner|フレージャー 位置=70,95 @トレーナー
 300: モハメド・アリ マニラ コーナー 疲労=Muhammad Ali exhausted corner Manila 1975 after fight @アリも
 305: マービス・フレージャー ジョー・フレージャー=Marvis Frazier Joe Frazier father son|マービス・フレージャー 位置=28,90 @息子
 
 ## 第6章
-310: アントニオ猪木 1976年=Antonio Inoki 1976|アントニオ猪木 @挑戦状
+309: モハメド・アリ 1976年 ポートレート=Muhammad Ali 1976 portrait photo @引退を考えた
+312: アントニオ猪木 1976年=Antonio Inoki 1976|アントニオ猪木 @アントニオ猪木
 316: アリ 猪木 記者会見 1976年=Muhammad Ali Antonio Inoki press conference 1976|アントニオ猪木 位置=57,95 @会見
 321: モハメド・アリ 来日 1976年 羽田=Muhammad Ali arrives Tokyo June 1976 @日本に着いて
 328: 猪木 アリ 日本武道館 1976年 試合=Inoki Ali fight June 26 1976 Budokan kick|アントニオ猪木 位置=80,92 @日本武道館
 333: モハメド・アリ 1976年 足 猪木戦 後=Muhammad Ali 1976 leg injury Inoki hospital @両足
 335: 炎のファイター INOKI BOM-BA-YE レコード ジャケット=Antonio Inoki Bom-Ba-Ye record cover Honoo no Fighter @映画の曲
-341: ファーディ・パチェコ モハメド・アリ=Ferdie Pacheco Muhammad Ali doctor|ファーディ・パチェコ 位置=17,90 @主治医
-346: レオン・スピンクス モハメド・アリ 1978年=Leon Spinks Muhammad Ali February 1978|レオン・スピンクス 位置=37,92 @若手
+341: モハメド・アリ 1977年=Muhammad Ali 1977 boxing photo Earnie Shavers @1977年
+346: レオン・スピンクス モハメド・アリ 1978年=Leon Spinks Muhammad Ali February 1978|レオン・スピンクス 位置=37,92 @レオン・スピンクス
 347: モハメド・アリ 1978年 3度目 王者=Muhammad Ali September 1978 New Orleans Spinks rematch victory @7か月後
 352: モハメド・アリ ロールスロイス=Muhammad Ali Rolls-Royce car 1970s @金
 358: ラリー・ホームズ モハメド・アリ 1980年=Larry Holmes Muhammad Ali 1980 fight|ラリー・ホームズ 位置=72,85 @ラリー・ホームズ
