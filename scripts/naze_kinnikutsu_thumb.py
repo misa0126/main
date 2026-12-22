@@ -29,6 +29,13 @@ ICONS = json.load(open(sys.argv[2], encoding="utf-8"))["icons"]
 BICEPS = ICONS["flexed-biceps-light"]["body"].replace("#ffd7c2", "#FFC49A").replace("#f1b99b", "#D4845A")
 
 
+MOYA = "もやなし" not in sys.argv      # 最後に「もやなし」と書くと、絵の具のむら・ざらつきなし(ふちの暗さだけ)の版になる
+
+
+def haikei(s, seed):
+    return egaku(s, seed, dark=0.33) if MOYA else egaku(s, seed, wash=0, grain=0, dark=0.25, blur=0.4)
+
+
 def fig(name, h, r=5):
     vb, body = FIG[name]
     return k.outlined(fit(svg(tuple(map(float, vb.split())), body, 900), h), r)
@@ -66,7 +73,7 @@ def hiru_yoru():
     s += '<rect y="300" width="1280" height="420" fill="url(#n)"/><circle cx="1090" cy="560" r="330" fill="#FFD98A" opacity=".25"/><circle cx="1090" cy="560" r="210" fill="#FFE7A8" opacity=".35"/><circle cx="1090" cy="560" r="105" fill="#FFF3C4"/>'
     for y, x0, w in ((345, 760, 300), (392, 60, 260), (430, 930, 240)):
         s += f'<path d="M{x0} {y}q{w / 2} -16 {w} 0q{-w / 2} 12 {-w} 0Z" fill="#FFD0B0" opacity=".55"/>'
-    return egaku(s, 21, dark=0.3)
+    return haikei(s, 21)
 
 
 def asa():
@@ -83,7 +90,7 @@ def asa():
         for i in range(1, 5):
             s += f'<path d="M{x0 + sg * i * 43} 0Q{x0 + sg * i * 41} 300 {x0 + sg * i * 19} 540" stroke="#93382F" stroke-width="6" fill="none" opacity=".5"/>'
     s += '<rect x="110" width="1060" height="16" fill="#6B3E22"/><path d="M0 590Q640 510 1280 590V720H0Z" fill="#2F8FA0"/><path d="M0 632Q640 560 1280 632" stroke="#8FD6DE" stroke-width="10" fill="none" opacity=".6"/>'
-    return egaku(s, 23, dark=0.35)
+    return haikei(s, 23)
 
 
 def yama():
@@ -102,7 +109,7 @@ def yama():
         s += f'<rect x="{x - 9}" y="{y:.0f}" width="18" height="330" fill="#4B3320"/>'
         for j in range(4):
             s += f'<path d="M{x} {y - 90 + j * 62:.0f}L{x - 52 - j * 9} {y + 14 + j * 62:.0f}H{x + 52 + j * 9}Z" fill="{("#1F6B42", "#2A7D4D")[j % 2]}"/>'
-    return egaku(s, 25, dark=0.35)
+    return haikei(s, 25)
 
 
 def plans():
@@ -117,4 +124,4 @@ def plans():
 
 
 if __name__ == "__main__":
-    k.build(plans(), sys.argv[1], "kinniku")
+    k.build(plans(), sys.argv[1], "kinniku" if MOYA else "kinniku_moyanashi")
