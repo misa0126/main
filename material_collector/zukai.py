@@ -470,7 +470,7 @@ def _luma(rgb):
     return rgb[..., 0] * 0.299 + rgb[..., 1] * 0.587 + rgb[..., 2] * 0.114
 
 
-def readable_icon(icon, base, pos, size: str):
+def readable_icon(icon, base, pos, size: str, flat: bool = False):
     """icon(RGBA)を、base(下に敷く画像。なければ None)の pos(%)の所に重ねても見えるように直す。(直した画像, 説明) を返す。"""
     import numpy as np
     from PIL import Image, ImageFilter
@@ -498,7 +498,10 @@ def readable_icon(icon, base, pos, size: str):
     gray = sat < 60  # 色の付いていない所(黒・白・灰)
     note = []
     # 2026年12月12日(参考の動画は、中くらいの明るさの写真の上でも黒いシルエットのまま白い光のふち): 黒→白は、とても暗い所だけ
-    if icon_lum < 110 and bg_lum < 70:
+    # flat: 色の付いた平らなイラスト(fluent)と自作の絵。白黒を入れかえると髪や服が白くなって別人に見えるので、そのまま使う(2026年12月22日、筋肉痛の回)
+    if flat:
+        pass
+    elif icon_lum < 110 and bg_lum < 70:
         rgb = np.where(gray[..., None], 255 - rgb, rgb)
         note.append("黒→白")
     elif icon_lum > 160 and bg_lum > 150:
@@ -515,11 +518,13 @@ def readable_icon(icon, base, pos, size: str):
 def cmd_icon_colors(table: Path, work: Path) -> int:
     from PIL import Image
 
+    from .auto_images import is_drawn, numbered_keywords
     from .html_sheet import parse_scene_table
 
     folder = work / "選んだ画像"
     backup = work / "絵の色前"
     files = {int(p.name[:3]): p for p in folder.glob("[0-9][0-9][0-9]_*") if p.name[:3].isdigit()}
+    flat = {r["no"] for r in numbered_keywords(table.read_text(encoding="utf-8")) if is_drawn(r)}
     no, fixed = 0, 0
     for seg in parse_scene_table(table.read_text(encoding="utf-8")):
         nos = []
@@ -541,7 +546,7 @@ def cmd_icon_colors(table: Path, work: Path) -> int:
                 src.write_bytes(path.read_bytes())
             icon = Image.open(src)
             icon.load()
-            out, note = readable_icon(icon, base, ov.get("pos", [50, 50]), ov.get("size", "中"))
+            out, note = readable_icon(icon, base, ov.get("pos", [50, 50]), ov.get("size", "中"), flat=n in flat)
             out_path = path.with_suffix(".png")
             out.save(out_path)
             if out_path != path:
