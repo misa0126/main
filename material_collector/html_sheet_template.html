@@ -1525,7 +1525,7 @@ async function ovRender0(o, BW, BH, H) {
     ctx.fillStyle = "rgba(20,20,24,0.9)"; ctx.beginPath(); ctx.arc(P[0], P[1], dot, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(P[0], P[1], dot * 0.6, 0, Math.PI * 2); ctx.fill();
     tb.draw(ctx, tx - tb.w / 2, ty - tb.h / 2, true);
-    return { c, ax: (tx - minX) / c.width, ay: (ty - minY) / c.height, fixed: true };
+    return { c, ax: (tx - minX) / c.width, ay: (ty - minY) / c.height, fixed: true, body: [(ux0 - minX) / c.width, (ty - tb.h / 2 - minY) / c.height, (ux1 - minX) / c.width, (uy - minY) / c.height] };
   }
   // 円グラフ: 割合=30,70(上から時計回り)、色分け=オレンジ,黄緑(書かなければ オレンジ・黄緑・青…)
   if (o.kind === "円グラフ") {
@@ -2192,6 +2192,8 @@ async function zkAudit() {
             b.r = [Math.min(b.r[0], b.r[0] + dx), Math.min(b.r[1], b.r[1] + dy), Math.max(b.r[2], b.r[2] + dx), Math.max(b.r[3], b.r[3] + dy)];
           }
           if (r.tip) b.tip = [L + r.tip[0] * r.c.width / BW * 100, T + r.tip[1] * r.c.height / BH * 100];
+          // 引き出しは、線の先が絵を指すのが役目なので、絵との重なりは言葉(と下線)の所だけで見る(2026年12月22日)
+          if (r.body) b.body = [L + r.body[0] * r.c.width / BW * 100, T + r.body[1] * r.c.height / BH * 100, L + r.body[2] * r.c.width / BW * 100, T + r.body[3] * r.c.height / BH * 100];
           // 枠に入らず小さくなった文字(となりと大きさがそろわなくなる)
           if (r !== r0) b.shrunk = r.c.width / r0.c.width;
           // 自動で寄せられて、書いた位置からずれた物(上の絵と下の札の真ん中がずれる。ユーザーの指摘。2026年12月16日「イラストがずれてる所ある」)
@@ -2223,7 +2225,8 @@ async function zkAudit() {
           if (!boxes[a].o.auto && ((A[3] > ZK_SAFE.leftY + 0.3 && A[0] < ZK_SAFE.leftX - 0.3) || (A[3] > ZK_SAFE.rightY + 0.3 && A[2] > ZK_SAFE.rightX + 0.3))) out.push(`${seg.start}区切り ${line}行: ${name(boxes[a].o)} が霊夢・魔理沙の場所にかかる`);
         }
         for (let b = a + 1; b < boxes.length; b++) {
-          const B = boxes[b].r;
+          const A = boxes[a].body && boxes[b].o.kind === "絵" ? boxes[a].body : boxes[a].r;
+          const B = boxes[b].body && boxes[a].o.kind === "絵" ? boxes[b].body : boxes[b].r;
           const w = Math.min(A[2], B[2]) - Math.max(A[0], B[0]), h = Math.min(A[3], B[3]) - Math.max(A[1], B[1]);
           const ka = boxes[a].o.kind, kb = boxes[b].o.kind;
           // 棒の上に重ねた数字(参考の動画の形)は重なりに数えない
