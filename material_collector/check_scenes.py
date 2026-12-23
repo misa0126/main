@@ -212,6 +212,16 @@ def title_call_note(script_text: str, table_text: str) -> str | None:
     return None
 
 
+MAX_PERSON_IMAGES = 75  # 人物の回は70枚前後(ユーザーの希望。2026年12月23日)
+
+
+def count_note(table_text: str, count: int) -> str | None:
+    """人物の回(図解なし)で画像が多すぎれば知らせる"""
+    if re.search(r"^~\d+:", table_text, re.M) or count <= MAX_PERSON_IMAGES:
+        return None
+    return f"★画像が{count}枚で多い。人物の回は70枚前後に(短い区切り・同じ話の途中の区切りを、前の画像につなげる)"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="区切り表の画像の切り替えが、台本の話とずれていないか確かめる")
     parser.add_argument("script", type=Path)
@@ -243,8 +253,11 @@ def main(argv: list[str] | None = None) -> int:
     title = title_call_note(args.script.read_text(encoding="utf-8"), args.table.read_text(encoding="utf-8"))
     if title:
         print(title)
+    many = count_note(args.table.read_text(encoding="utf-8"), len(images))
+    if many:
+        print(many)
     print(f"\n画像{len(images)}枚のうち、直したほうがよさそうな所があるのは{len(flagged)}枚です。")
-    return 1 if flagged or notes or ending or opening or title else 0
+    return 1 if flagged or notes or ending or opening or title or many else 0
 
 
 if __name__ == "__main__":
