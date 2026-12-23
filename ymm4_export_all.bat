@@ -23,6 +23,7 @@ $LoadSeconds = 600      # プロジェクトを開くまで待つ時間
 $StallMinutes = 30      # 出力がこの時間まったく進まなければ失敗にする
 $MaxHours = 8           # 1本にかけてよい時間
 $PollSeconds = 3
+$QuickSeconds = 9       # 動画が最後まで書けていて、YMM4 がファイルを手放していれば、これだけで次へ進む
 $DoneSeconds = 60       # この時間、大きさが変わらずYMM4も休んでいたら、できあがり
 
 Add-Type -TypeDefinition @'
@@ -90,7 +91,44 @@ public static class YW {
       }
     } catch { return false; }
   }
-  public static void SetText(IntPtr h, string t) { SendMessageW(h, 0x000C, IntPtr.Zero, t); }
+  // 全部選んで、キーで打ったのと同じように入れかえる。WM_SETTEXT だけだと、見た目は変わっても、
+  // 保存の窓が元の名前のまま別の場所へ保存することがあった
+  [DllImport("user32.dll", EntryPoint="SendMessageW")] static extern IntPtr SendPtr(IntPtr h, uint m, IntPtr w, IntPtr l);
+  [DllImport("user32.dll")] static extern IntPtr GetParent(IntPtr h);
+  public static void SetText(IntPtr h, string t) {
+    SendPtr(h, 0x0007, IntPtr.Zero, IntPtr.Zero);
+    SendPtr(h, 0x00B1, IntPtr.Zero, (IntPtr)(-1));
+    SendMessageW(h, 0x00C2, (IntPtr)1, t);
+    if (GetText(h) != t) SendMessageW(h, 0x000C, IntPtr.Zero, t);
+    SendPtr(GetParent(h), 0x0111, (IntPtr)((0x0300 << 16) | GetDlgCtrlID(h)), h);
+  }
+  // 出力を始めてから新しくできた動画ファイルを、パソコン全体で覚えておく
+  static List<System.IO.FileSystemWatcher> eyes = new List<System.IO.FileSystemWatcher>();
+  static List<string> born = new List<string>();
+  static void Add(string path) {
+    string e = "";
+    try { e = System.IO.Path.GetExtension(path).ToLowerInvariant(); } catch { }
+    if (Array.IndexOf(new[] { ".mp4", ".avi", ".wmv", ".mov", ".webm", ".mkv" }, e) < 0) return;
+    lock (born) { if (!born.Contains(path)) born.Add(path); }
+  }
+  public static void Watch(string[] roots) {
+    Unwatch();
+    lock (born) born.Clear();
+    foreach (var root in roots) {
+      try {
+        var w = new System.IO.FileSystemWatcher(root);
+        w.IncludeSubdirectories = true;
+        w.InternalBufferSize = 65536;
+        w.NotifyFilter = System.IO.NotifyFilters.FileName;
+        w.Created += (o, a) => Add(a.FullPath);
+        w.Renamed += (o, a) => Add(a.FullPath);
+        w.EnableRaisingEvents = true;
+        eyes.Add(w);
+      } catch { }
+    }
+  }
+  public static void Unwatch() { foreach (var w in eyes) { try { w.Dispose(); } catch { } } eyes.Clear(); }
+  public static string[] Born() { lock (born) return born.ToArray(); }
   public static string GetText(IntPtr h) { var s = new StringBuilder(4096); SendGet(h, 0x000D, (IntPtr)4096, s); return s.ToString(); }
   // 黒い画面をクリックすると止まってしまう「簡易編集モード」を切る
   public static void NoQuickEdit() { var h = GetStdHandle(-10); uint m; if (GetConsoleMode(h, out m)) SetConsoleMode(h, (m & ~0x40u) | 0x80u); }
@@ -167,7 +205,7 @@ function Save-Scene($name) {
 
 # この道具が開いた YMM4 を閉じる(プロジェクトは保存済みなので、保存の確認には「いいえ」)
 function Close-Ymm {
-  $end = (Get-Date).AddSeconds(60)
+  $end = (Get-Date).AddSeconds(20)
   while (@(Get-Ymm).Count -gt 0 -and (Get-Date) -lt $end) {
     $no = $null
     foreach ($h in @(Get-Tops)) {
@@ -261,9 +299,21 @@ function Get-Size($files) {
   return $sum
 }
 
+# 出力を始めてから、作業フォルダの外に新しくできた動画。$names があれば、名前がそれで始まるものだけ
+function Get-Strays($work, $names) {
+  $r = foreach ($p in [YW]::Born()) {
+    if ($p.StartsWith($work) -or -not (Test-Path -LiteralPath $p -PathType Leaf)) { continue }
+    $n = [IO.Path]::GetFileName($p)
+    if ($null -ne $names -and @($names | Where-Object { $_ -and $n.StartsWith($_) }).Count -eq 0) { continue }
+    Get-Item -LiteralPath $p -Force
+  }
+  $r | Sort-Object { Get-Size @($_) } -Descending | Select-Object -First 1
+}
+
 # 出力の進み具合を見張る。YMM4 が働いているあいだは、絶対に閉じない。
 # 終わり = ファイルが閉じられて、大きさが変わらず、YMM4 も休んでいる
-function Wait-Export($work) {
+function Wait-Export($work, $names = @()) {
+  $told = $false
   $start = Get-Date
   $lastMove = $start; $still = $start; $shown = $start; $quiet = $start; $tick = $start
   $lastSize = [int64]-1; $lastCpu = -1.0
@@ -271,7 +321,17 @@ function Wait-Export($work) {
     Start-Sleep -Seconds $PollSeconds
     $ps = @(Get-Ymm)
     if ($ps.Count -eq 0) { throw '出力の途中でYMM4が自分で閉じた(YMM4が落ちた)' }
+    # 作業フォルダになければ、ほかの場所に新しくできた動画を探す(名前が合うものを先に)
     $files = @(Get-ChildItem -LiteralPath $work -File)
+    $sure = $true
+    if ($files.Count -eq 0) {
+      $files = @(Get-Strays $work $names)
+      if ($files.Count -eq 0) { $sure = $false; $files = @(Get-Strays $work $null) }
+      if ($files.Count -gt 0 -and -not $told) {
+        $told = $true
+        Say "  (動画は別の場所に保存されています: $($files[0].FullName))" 'Yellow'
+      }
+    }
     $size = Get-Size $files
     $cpu = [double](($ps | ForEach-Object { $_.TotalProcessorTime.TotalSeconds } | Measure-Object -Sum).Sum)
     $now = Get-Date
@@ -282,15 +342,20 @@ function Wait-Export($work) {
     if ($rate -ge 0.3) { $quiet = $now; $lastMove = $now }
     $busy = @(Get-Tops | Where-Object { [YW]::Title($_) -like '*Progress*' }).Count -gt 0
     $stillSec = ($now - $still).TotalSeconds
+    $quietSec = ($now - $quiet).TotalSeconds
+    # 動画が最後まで書けていて、YMM4 がもうそのファイルを開いていなければ、すぐ次へ進む
+    if ($sure -and $size -gt 0 -and $stillSec -ge $QuickSeconds) {
+      if (@($files | Where-Object { -not ([YW]::Mp4Done($_.FullName) -and (Test-Free $_.FullName)) }).Count -eq 0) { return $files }
+    }
     # 動画が最後まで書けていれば、窓が残っていても、YMM4 が何かしていても、次へ進む
     if ($size -gt 0 -and $stillSec -ge $DoneSeconds) {
-      if (@($files | Where-Object { [YW]::Mp4Done($_.FullName) }).Count -gt 0) { return }
-      if (-not $busy -and $stillSec -ge 10 * $DoneSeconds -and $quietSec -ge 10 * $DoneSeconds) { return }
+      if (($sure -or $quietSec -ge $DoneSeconds) -and @($files | Where-Object { [YW]::Mp4Done($_.FullName) }).Count -gt 0) { return $files }
+      if (-not $busy -and $stillSec -ge 10 * $DoneSeconds -and $quietSec -ge 10 * $DoneSeconds) { return $files }
     }
-    $quietSec = ($now - $quiet).TotalSeconds
     if (-not $busy -and $size -gt 0 -and $stillSec -ge $DoneSeconds -and $quietSec -ge $DoneSeconds) {
-      if (@($files | Where-Object { -not (Test-Free $_.FullName) }).Count -eq 0) { return }
+      if (@($files | Where-Object { -not (Test-Free $_.FullName) }).Count -eq 0) { return $files }
     }
+    if ($files.Count -eq 0 -and $quietSec -ge 10 * $DoneSeconds) { throw '動画の保存先が見つからない(YMM4は休んでいるのに、新しい動画がどこにもない)' }
     if (($now - $lastMove).TotalMinutes -ge $StallMinutes) { throw "出力が $StallMinutes 分のあいだ進まない" }
     if (($now - $start).TotalHours -ge $MaxHours) { throw "出力が $MaxHours 時間たっても終わらない" }
     if (($now - $shown).TotalMinutes -ge 2) {
@@ -301,7 +366,19 @@ function Wait-Export($work) {
 }
 
 # 作業フォルダの動画を「2_できた動画」へ移す
-function Save-Videos($work) {
+function Save-Videos($work, $found = $null, $names = @(), $stem = '') {
+  if ($found -and -not $found.FullName.StartsWith($work)) {
+    $to = $found.FullName
+    # 名前が合う動画だけ移す。合わないものは、ほかの物かもしれないので動かさない
+    if (@($names | Where-Object { $_ -and $found.Name.StartsWith($_) }).Count -gt 0) {
+      $to = Get-Free $OutDir $stem $found.Extension
+      try { Move-Item -LiteralPath $found.FullName -Destination $to } catch {
+        Say "  (移せなかったので、元の場所に置いておきます: $($found.FullName))" 'Yellow'
+        $to = $found.FullName
+      }
+    } else { Say "  (動画はここにあります: $to)" 'Yellow' }
+    return [pscustomobject]@{ Path = $to; Time = (Get-Minutes $to); Done = [YW]::Mp4Done($to) }
+  }
   $main = Get-ChildItem -LiteralPath $work -File | Sort-Object Length -Descending | Select-Object -First 1
   if (-not $main) { throw '動画のファイルが見つからない' }
   $time = Get-Minutes $main.FullName
@@ -355,21 +432,26 @@ function Export-One($file) {
     }
     Start-Sleep -Seconds 2
     $edit = [YW]::Child($dialog, 1001, 'Edit')
+    $names = @($stem, [IO.Path]::GetFileNameWithoutExtension([YW]::GetText($edit)))
+    Say "  保存の窓に初めに入っていた名前: $([YW]::GetText($edit))"
     [YW]::SetText($edit, $target)
     Start-Sleep -Milliseconds 500
     if ([YW]::GetText($edit) -ne $target) { throw '保存する名前を書きこめない' }
+    [YW]::Watch([string[]]@([IO.DriveInfo]::GetDrives() | Where-Object { $_.IsReady -and $_.DriveType -ne 'CDRom' } | ForEach-Object { $_.RootDirectory.FullName }))
     [void][YW]::PostMessageW([YW]::Child($dialog, 1, 'Button'), 0xF5, [IntPtr]::Zero, [IntPtr]::Zero)
 
+    [void](Wait-For 60 '保存の窓が閉じるの' { @(Get-Tops) -notcontains $dialog })
     Say '  出力中です'
-    Wait-Export $work
+    $found = @(Wait-Export $work $names)[0]
 
     Say '  出力が終わりました。YMM4を閉じています'
     Close-Ymm
-    return (Save-Videos $work)
+    return (Save-Videos $work $found $names $stem)
   } catch {
     Save-Scene '失敗'
     throw
   } finally {
+    [YW]::Unwatch()
     Close-Ymm
     # できた動画が残っているときは消さない。消すのは、途中までのファイルだけ
     $left = @(Get-ChildItem -LiteralPath $work -File -ErrorAction SilentlyContinue | Where-Object { [YW]::Mp4Done($_.FullName) })
@@ -398,7 +480,7 @@ function Start-All {
   foreach ($d in $InDir, $OutDir, $DoneDir, $LogDir) { [void](New-Item -ItemType Directory -Force -Path $d) }
   [YW]::NoQuickEdit()
   $script:Exe = Find-Exe
-  Say '道具の版: 3'
+  Say '道具の版: 5'
   Say "YMM4: $Exe"
 
   while (@(Get-Ymm).Count -gt 0) {
@@ -459,6 +541,8 @@ function Start-All {
       } catch {
         $why = $_.Exception.Message
         Say "  ★失敗: $why" 'Red'
+        # 出力はしたのに見つからないときは、何時間もかけてやり直さない
+        if ($why -like '動画の保存先*') { $tries[$next.Name] = 2 }
         if ([int]$tries[$next.Name] -ge 2) { $ng += "$($next.BaseName): $why" }
       }
     }
