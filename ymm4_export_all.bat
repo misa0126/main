@@ -68,6 +68,28 @@ public static class YW {
     long n; bool ok = GetFileSizeEx(h, out n); CloseHandle(h);
     return ok ? n : -1;
   }
+  // mp4 が最後まで書けているか(目次の moov があり、中の箱がファイルの終わりまでぴったり続く)
+  public static bool Mp4Done(string path) {
+    try {
+      using (var f = new System.IO.FileStream(path, System.IO.FileMode.Open, System.IO.FileAccess.Read, (System.IO.FileShare)7)) {
+        long pos = 0, len = f.Length; bool moov = false, mdat = false;
+        var b = new byte[16];
+        while (pos + 8 <= len) {
+          f.Position = pos;
+          if (f.Read(b, 0, 16) < 8) return false;
+          long n = 0;
+          for (int i = 0; i < 4; i++) n = n * 256 + b[i];
+          string t = Encoding.ASCII.GetString(b, 4, 4);
+          if (n == 1) { n = 0; for (int i = 8; i < 16; i++) n = n * 256 + b[i]; }
+          if (n < 8) return false;
+          if (t == "moov") moov = true;
+          if (t == "mdat") mdat = true;
+          pos += n;
+        }
+        return moov && mdat && pos == len;
+      }
+    } catch { return false; }
+  }
   public static void SetText(IntPtr h, string t) { SendMessageW(h, 0x000C, IntPtr.Zero, t); }
   public static string GetText(IntPtr h) { var s = new StringBuilder(4096); SendGet(h, 0x000D, (IntPtr)4096, s); return s.ToString(); }
   // 黒い画面をクリックすると止まってしまう「簡易編集モード」を切る
@@ -260,8 +282,13 @@ function Wait-Export($work) {
     if ($rate -ge 0.3) { $quiet = $now; $lastMove = $now }
     $busy = @(Get-Tops | Where-Object { [YW]::Title($_) -like '*Progress*' }).Count -gt 0
     $stillSec = ($now - $still).TotalSeconds
+    # 動画が最後まで書けていれば、窓が残っていても、YMM4 が何かしていても、次へ進む
+    if ($size -gt 0 -and $stillSec -ge $DoneSeconds) {
+      if (@($files | Where-Object { [YW]::Mp4Done($_.FullName) }).Count -gt 0) { return }
+      if (-not $busy -and $stillSec -ge 10 * $DoneSeconds -and $quietSec -ge 10 * $DoneSeconds) { return }
+    }
     $quietSec = ($now - $quiet).TotalSeconds
-    if (-not $busy -and $size -gt 0 -and $stillSec -ge $DoneSeconds -and ($quietSec -ge $DoneSeconds -or $stillSec -ge 10 * $DoneSeconds)) {
+    if (-not $busy -and $size -gt 0 -and $stillSec -ge $DoneSeconds -and $quietSec -ge $DoneSeconds) {
       if (@($files | Where-Object { -not (Test-Free $_.FullName) }).Count -eq 0) { return }
     }
     if (($now - $lastMove).TotalMinutes -ge $StallMinutes) { throw "出力が $StallMinutes 分のあいだ進まない" }
@@ -271,6 +298,22 @@ function Wait-Export($work) {
       Say ('  出力中… {0:N0} 分たった / {1:N0} MB (ファイル {2} 個、YMM4の働き {3:N1}、進み具合の窓 {4})' -f ($now - $start).TotalMinutes, ($size / 1MB), $files.Count, $rate, $busy)
     }
   }
+}
+
+# 作業フォルダの動画を「2_できた動画」へ移す
+function Save-Videos($work) {
+  $main = Get-ChildItem -LiteralPath $work -File | Sort-Object Length -Descending | Select-Object -First 1
+  if (-not $main) { throw '動画のファイルが見つからない' }
+  $time = Get-Minutes $main.FullName
+  $saved = $null
+  foreach ($f in @(Get-ChildItem -LiteralPath $work -File)) {
+    $to = Get-Free $OutDir $f.BaseName $f.Extension
+    for ($i = 1; $true; $i++) {
+      try { Move-Item -LiteralPath $f.FullName -Destination $to; break } catch { if ($i -ge 10) { throw }; Start-Sleep -Seconds 3 }
+    }
+    if ($f.FullName -eq $main.FullName) { $saved = $to }
+  }
+  return [pscustomobject]@{ Path = $saved; Time = $time; Done = [YW]::Mp4Done($saved) }
 }
 
 function Export-One($file) {
@@ -320,22 +363,34 @@ function Export-One($file) {
     Say '  出力中です'
     Wait-Export $work
 
-    $main = Get-ChildItem -LiteralPath $work -File | Sort-Object Length -Descending | Select-Object -First 1
-    $time = Get-Minutes $main.FullName
-    $saved = $null
-    foreach ($f in @(Get-ChildItem -LiteralPath $work -File)) {
-      $to = Get-Free $OutDir $f.BaseName $f.Extension
-      Move-Item -LiteralPath $f.FullName -Destination $to
-      if ($f.FullName -eq $main.FullName) { $saved = $to }
-    }
-    return [pscustomobject]@{ Path = $saved; Time = $time }
+    Say '  出力が終わりました。YMM4を閉じています'
+    Close-Ymm
+    return (Save-Videos $work)
   } catch {
     Save-Scene '失敗'
     throw
   } finally {
     Close-Ymm
-    # 失敗したときの途中のファイルごと、この道具が作った作業フォルダだけを消す
-    Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue
+    # できた動画が残っているときは消さない。消すのは、途中までのファイルだけ
+    $left = @(Get-ChildItem -LiteralPath $work -File -ErrorAction SilentlyContinue | Where-Object { [YW]::Mp4Done($_.FullName) })
+    if ($left.Count -eq 0) { Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue }
+  }
+}
+
+# 前に途中で止めたときの作業フォルダに、できあがった動画が残っていたら取り出す
+function Restore-Videos {
+  foreach ($d in @(Get-ChildItem -LiteralPath $OutDir -Directory | Where-Object { $_.Name -like '作業中_*' })) {
+    $v = Get-ChildItem -LiteralPath $d.FullName -File | Where-Object { [YW]::Mp4Done($_.FullName) } | Select-Object -First 1
+    if (-not $v) { continue }
+    try {
+      $r = Save-Videos $d.FullName
+      Say "前にできていた動画を取り出しました: $([IO.Path]::GetFileName($r.Path))" 'Green'
+      Remove-Item -LiteralPath $d.FullName -Force -ErrorAction SilentlyContinue
+      $proj = Join-Path $InDir ($v.BaseName + '.ymmp')
+      if ((Test-Path -LiteralPath $proj) -and (Get-Item -LiteralPath $proj).LastWriteTime -lt $v.LastWriteTime) {
+        Move-Item -LiteralPath $proj -Destination (Get-Free $DoneDir $v.BaseName '.ymmp')
+      }
+    } catch { Say "★前の動画を取り出せませんでした($($d.FullName)): $($_.Exception.Message)" 'Yellow' }
   }
 }
 
@@ -343,9 +398,13 @@ function Start-All {
   foreach ($d in $InDir, $OutDir, $DoneDir, $LogDir) { [void](New-Item -ItemType Directory -Force -Path $d) }
   [YW]::NoQuickEdit()
   $script:Exe = Find-Exe
-  Say '道具の版: 2'
+  Say '道具の版: 3'
   Say "YMM4: $Exe"
 
+  while (@(Get-Ymm).Count -gt 0) {
+    [void](Read-Host 'YMM4が開いています。保存して閉じてから、Enter を押してください')
+  }
+  Restore-Videos
   $queue = Get-Queue
   if ($queue.Count -eq 0) {
     Say '「1_ここに入れる」フォルダに、YMM4で保存した .ymmp を入れてから、もう一度ダブルクリックしてください。' 'Yellow'
@@ -370,9 +429,6 @@ function Start-All {
   } catch { }
   if ($bad -and (Read-Host '素材が見つからないまま進めますか？ (y = 進める / Enter = やめる)') -ne 'y') { return }
 
-  while (@(Get-Ymm).Count -gt 0) {
-    [void](Read-Host 'YMM4が開いています。保存して閉じてから、Enter を押してください')
-  }
   $off = (Read-Host '全部終わったらパソコンの電源を切りますか？ (y = 切る / Enter = 切らない)') -eq 'y'
   Say '始めます。このままパソコンにさわらずに置いておいてください(画面のロックもしない)。' 'Cyan'
 
@@ -390,10 +446,10 @@ function Start-All {
       Say "■ $($next.BaseName)" 'Cyan'
       try {
         $r = Export-One $next
-        if (-not $r.Time -and $r.Path -like '*.mp4') {
+        if (-not $r.Done -and $r.Path -like '*.mp4') {
           $tries[$next.Name] = 2
-          $ng += "$($next.BaseName): 動画はできたが長さを読めない。再生して確かめてください"
-          Say '  ★動画の長さが読めません。再生して確かめてください' 'Yellow'
+          $ng += "$($next.BaseName): 動画が最後まで書けていないかもしれない。再生して確かめてください"
+          Say '  ★動画が最後まで書けていないかもしれません。再生して確かめてください' 'Yellow'
           continue
         }
         Move-Item -LiteralPath $next.FullName -Destination (Get-Free $DoneDir $next.BaseName $next.Extension)
