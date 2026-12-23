@@ -26,6 +26,21 @@ def person(c, dots=True, k=1.0):
 BODY = "M60 50Q92 50 97 78L108 128Q104 138 96 131L85 94V214Q84 222 74 222Q66 222 66 214V150H54V214Q54 222 46 222Q36 222 35 214V94L24 131Q16 138 12 128L23 78Q28 50 60 50Z"
 
 
+def dog_belly():
+    """おなかを見せた犬。わきの下から足の付け根まで、2本の線に乳首が並ぶ"""
+    c, d = "#C98B52", "#8A5A32"
+    s = f'<path d="M96 196Q124 190 112 158" stroke="#fff" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M96 196Q124 190 112 158" stroke="{c}" stroke-width="11" fill="none" stroke-linecap="round"/>'
+    for x, y in ((22, 100), (98, 100), (28, 204), (92, 204)):
+        s += f'<ellipse cx="{x}" cy="{y}" rx="13" ry="22" fill="{c}" {W}/>'
+    s += f'<ellipse cx="60" cy="146" rx="42" ry="68" fill="{c}" {W}/><ellipse cx="60" cy="150" rx="31" ry="56" fill="#F6E3C8"/>'
+    s += f'<circle cx="60" cy="44" r="34" fill="{c}" {W}/><path d="M34 20Q12 22 14 56Q26 64 34 46Z" fill="{d}" {W}/><path d="M86 20Q108 22 106 56Q94 64 86 46Z" fill="{d}" {W}/>'
+    s += f'<ellipse cx="60" cy="56" rx="17" ry="13" fill="#F6E3C8"/><ellipse cx="60" cy="50" rx="6" ry="4.4" fill="{INK}"/>' + eyes(60, 38, 13, 4) + smile(60, 59, 6, 5)
+    for i in range(5):
+        y = 108 + i * 21
+        s += dot(46, y, 5) + dot(74, y, 5)
+    return s
+
+
 def lined(mode, c="#7E8CA6"):
     """体(正面)に、わきの下から足の付け根までの2本の線と点"""
     s = f'<circle cx="60" cy="24" r="23" fill="{c}" {W}/><path d="{BODY}" fill="{c}" {W}/>'
@@ -217,7 +232,7 @@ os_.FIG.update({
     "ooze": ("-3 0 166 104", ooze()), "nip": ("-3 -24 166 128", nip()),
     "mouse_f": (M, mouse(O, 10)), "mouse_f0": (M, mouse(O, 0)), "mouse_m": (M, mouse(B, 0)), "mouse_m10": (M, mouse(B, 10)),
     "eraser": ("-4 -10 166 130", eraser()), "egg": ("0 0 80 80", f'<circle cx="40" cy="40" r="37" fill="{SKIN}" {W}/><circle cx="40" cy="40" r="13" fill="{PINK}"/>'),
-    "line2": (L, lined("line")), "line5": (L, lined("five")), "line1": (L, lined("one")), "line3": (L, lined("three")), "line8": (L, lined("eight")),
+    "line2": (L, lined("line")), "line5": (L, dog_belly()), "line1": (L, lined("one")), "line3": (L, lined("three")), "line8": (L, lined("eight")),
     "people30": ("-2 -3 172 202", people30()), "embryo": ("20 0 92 144", embryo()), "xy": ("-6 -8 126 96", chrom("xy")), "xx": ("-6 -8 126 96", chrom("xx")),
     "fork1": ("-2 -16 478 178", fork(False)), "fork2": ("-2 -16 478 178", fork(True)),
     "bud": (U, bud()), "bud_half": (U, bud("half")), "bud_no": (U, bud("no")), "bud_rec": (U, bud(rec="on")), "bud_free": (U, bud(rec="off")),
