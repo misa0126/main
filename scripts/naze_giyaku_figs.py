@@ -180,6 +180,17 @@ def needle():
     return f'<path d="M8 74Q50 60 92 74V96H8Z" fill="{SK}" {W}/>' + "".join(f'<path d="M{x} 70V28" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M{x} 70V28" stroke="#8E97A6" stroke-width="3.5" stroke-linecap="round"/><path d="M{x} 28V6" stroke="{O}" stroke-width="8" stroke-linecap="round"/>' for x in (28, 50, 72))
 
 
+def sham(pushed=False):
+    """偽のはり: 押すと針が柄の中に引っこみ、皮膚に刺さらない"""
+    top = 26 if pushed else 4
+    tip = 82
+    return f'<path d="M4 84Q50 78 96 84V104H4Z" fill="{SK}" {W}/><path d="M50 {top+40}V{tip}" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M50 {top+40}V{tip}" stroke="#8E97A6" stroke-width="4" stroke-linecap="round"/><rect x="38" y="{top}" width="24" height="44" rx="5" fill="#E8EDF4" {W}/>' + (f'<path d="M50 {top+8}V{top+44}" stroke="#8E97A6" stroke-width="4" stroke-dasharray="5 4"/>' if pushed else f'<path d="M44 {top+8}H56M44 {top+16}H56" stroke="#AEB7C4" stroke-width="3" stroke-linecap="round"/>')
+
+
+def pill(c):
+    return f'<ellipse cx="50" cy="56" rx="44" ry="34" fill="#00000055" {W}/><ellipse cx="50" cy="56" rx="44" ry="34" fill="{c}"/><ellipse cx="50" cy="56" rx="44" ry="34" fill="#000" opacity=".22"/><ellipse cx="50" cy="44" rx="44" ry="34" fill="{c}"/><path d="M24 28Q36 18 52 17" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>'
+
+
 def airway():
     return f'<circle cx="50" cy="50" r="47" fill="#F3A6A0" {W}/><circle cx="50" cy="50" r="36" fill="#E0796F"/><path d="M50 38Q58 40 60 49Q59 59 49 61Q40 58 41 48Q43 39 50 38Z" fill="{INK}"/>'
 
@@ -213,6 +224,8 @@ os_.FIG.update({
     "syr4": ("10 -14 226 110", "".join(g(i * 58, 0, syr(O)) for i in range(4))), "syr_w": one(syr("#fff"), "10 -14 36 110"),
     "head_front": one(head_front(), "4 0 116 122"), "alarm": one(alarm(), "-14 12 148 76"), "alarm_low": one(alarm(False), "10 12 100 76"),
     "box_n_real": one(box(True, True), "-2 0 218 84"), "box_n_fake": one(box(True, False), "-2 0 218 84"), "box_p_real": one(box(False, True), "-2 0 218 84"), "box_p_fake": one(box(False, False), "-2 0 218 84"),
+    "sham1": one(sham(), "2 0 96 106"), "sham2": one(sham(True), "2 0 96 106"),
+    **{f"pill_{n}": one(pill(c), "3 6 94 88") for n, c in (("red", "#F0605F"), ("yellow", "#FFD84D"), ("blue", "#5AA9F0"), ("green", "#6CC98A"))},
     "needle": one(needle(), "5 0 90 98"), "airway": one(airway(), "0 0 100 100"), "ume": one(ume(), "4 0 92 98"), "hand_pill": one(hand_pill(), "0 22 138 88"), "glass": one(glass(), "2 0 76 108"),
 })
 if __name__ == "__main__":
