@@ -1,0 +1,89 @@
+# カレン・カーペンター その2 区切り表(行番号は karen_carpenter_2.txt の空行を除いた行)
+# 1つの話のまとまりに画像1枚。人物の回なので写真・ジャケットだけ(図解・自作の図・いらすとやは使わない)。
+# 再現ドラマ・映画の場面写真は使わない。冒頭のドラマーは名前を伏せているので、ドラムの写真にする。
+# ボケを止める山場(ソロアルバムの中止、最期の朝)は、写真1枚のまま続ける。
+# 主人公カレンだけの写真には |名前 を付けない。
+## オープニング
+1: ドラムセット 1970年代 ヴィンテージ ラディック=vintage Ludwig drum kit 1970s @ドラマー/家具
+20: カレン・カーペンター 1970年代 笑顔=Karen Carpenter portrait 1970s @カレン・カーペンター
+## 生い立ち
+21: ニューヘイブン 1950年代 白黒写真=New Haven Connecticut 1950s downtown @ニューヘイブン
+24: カーペンターズ 子供時代 兄妹=Karen and Richard Carpenter childhood|リチャード・カーペンター 位置=85,72 @リチャード
+35: リチャード・カーペンター 少年時代 ピアノ=young Richard Carpenter piano childhood|リチャード・カーペンター 位置=15,69 @レコード
+42: ダウニー カリフォルニア 1960年代=Downey California 1960s vintage @ダウニー
+## ドラムとの出会い
+49: マーチングバンド 高校 1960年代 カラー写真=1960s high school marching band parade photograph @体育/楽団
+60: カレン・カーペンター 若い頃 ドラム=young Karen Carpenter drums 1960s @あれがやりたい
+75: リチャード・カーペンター・トリオ=Richard Carpenter Trio 1966 Wes Jacobs @三人組
+81: ハリウッド・ボウル 1960年代=Hollywood Bowl 1960s @野外会場
+87: ジョー・オズボーン ベース=Joe Osborn bass player|ジョー・オズボーン @オズボーン
+93: カレン・カーペンター 16歳 1966年=Karen Carpenter 1966 teenager singing @歌ってみないか
+103: カレン・カーペンター マジック・ランプ レコード=Karen Carpenter Magic Lamp Records Looking for Love 45 @500枚
+107: カーペンターズ スタジオ 録音=Carpenters recording studio Karen Richard 1970|リチャード・カーペンター 位置=70,44 @ガレージ
+113: ディズニーランド 1967年 メインストリート=Disneyland 1967 Main Street Coke Corner @ディズニーランド
+123: カーペンターズ スペクトラム バンド 1968=Spectrum band Karen Richard Carpenter 1968 @6人のバンド
+## カーペンターズの誕生
+131: ハーブ・アルパート トランペット 1960年代=Herb Alpert 1960s trumpet|ハーブ・アルパート @ある男
+141: カーペンターズ オファリング アルバム=Carpenters Offering 1969 album cover @最初のアルバム
+145: バート・バカラック 1970年=Burt Bacharach 1970 piano|バート・バカラック @バカラック
+150: カーペンターズ 遙かなる影 シングル=Carpenters They Long to Be Close to You single sleeve @全米1位
+153: カーペンターズ 愛のプレリュード ジャケット=Carpenters We've Only Just Begun single sleeve @愛のプレリュード
+157: カーペンターズ グラミー賞 1971年=Carpenters Grammy Awards 1971|リチャード・カーペンター 位置=36,49 @グラミー賞
+## ドラムから前へ
+159: カレン・カーペンター ドラム 歌う 1971=Karen Carpenter singing behind drums 1971 @ドラム
+175: カレン・カーペンター ライブ 1973 立って歌う=Karen Carpenter concert 1973 singing standing @静かな歌
+181: ハル・ブレイン ドラマー=Hal Blaine drummer 1960s|ハル・ブレイン @ハル・ブレイン
+188: カーペンターズ ナウ・アンド・ゼン アルバム=Carpenters Now and Then album cover 1973 @1973年のアルバム
+193: カレン・カーペンター スタジオ ドラム=Karen Carpenter drums studio 1973 @ドラム/注文
+203: カーペンターズ トップ・オブ・ザ・ワールド ジャケット=Carpenters Top of the World single sleeve @トップ・オブ・ザ・ワールド
+207: ポール・マッカートニー 1970年代=Paul McCartney 1970s|ポール・マッカートニー @ポール・マッカートニー
+209: ジョン・レノン 1970年代=John Lennon 1974|ジョン・レノン @ジョン・レノン
+213: バディ・リッチ ドラム=Buddy Rich drummer|バディ・リッチ @バディ・リッチ
+## 頂点と日本
+216: カーペンターズ ホワイトハウス ニクソン 1973=Carpenters White House Nixon 1973|ニクソン大統領 位置=32,46 @ホワイトハウス
+221: カーペンターズ 両親 家族写真=Carpenters family Agnes Harold Karen Richard|アグネス・カーペンター 位置=15,65 @手紙/アグネス
+225: カーペンターズ 来日 1974年=Carpenters Japan 1974 arrival|リチャード・カーペンター 位置=38,36 @日本
+231: カーペンターズ ひばり児童合唱団 シング 武道館=Carpenters Budokan 1974 Sing children choir @ひばり児童合唱団/武道館
+235: カレン・カーペンター リードシスター Tシャツ=Karen Carpenter Lead Sister T-shirt @あだ名
+## 病気の始まり
+244: カレン・カーペンター 衣装 ドレス 1974=Karen Carpenter 1974 dress stage @衣装
+263: カーペンターズ プリーズ・ミスター・ポストマン ジャケット=Carpenters Please Mr. Postman single sleeve @1975年
+265: カレン・カーペンター ドラマー 1975=Karen Carpenter drummer 1975 @ドラマー部門
+268: ジョン・ボーナム レッド・ツェッペリン=John Bonham Led Zeppelin|ジョン・ボーナム @ジョン・ボーナム
+274: カレン・カーペンター 1975年 ステージ=Karen Carpenter 1975 concert thin @その体
+290: カーペンターズ 家族 ダウニー 自宅=Carpenters family home Karen Richard parents|リチャード・カーペンター 位置=33,45 @兄や母
+296: カーペンターズ 1976年 来日 武道館=Carpenters 1976 Japan tour Budokan @翌年
+302: カレン・カーペンター ドラムソロ 1976=Karen Carpenter drum solo 1976 @太鼓/この年の公演
+## 一人暮らしと歌
+309: カレン・カーペンター ミッキーマウス 自宅=Karen Carpenter Mickey Mouse home Century City @暮らし
+317: カーペンターズ 青春の輝き ジャケット=Carpenters I Need to Be in Love single sleeve @いちばん好き
+329: リチャード・カーペンター 1978年=Richard Carpenter 1978 piano|リチャード・カーペンター 位置=20,60 @兄
+338: カーペンターズ 1978年 兄妹=Karen and Richard Carpenter 1978|リチャード・カーペンター 位置=37,57 @リチャード
+## 幻のソロアルバム
+345: ニューヨーク 1979年 街並み=New York City 1979 Manhattan street @ニューヨーク
+349: フィル・ラモーン カレン・カーペンター=Phil Ramone producer 1970s|フィル・ラモーン @フィル・ラモーン
+353: マイケル・ジャクソン 1979年 オフ・ザ・ウォール=Michael Jackson Off the Wall 1979 photo|マイケル・ジャクソン @オフ・ザ・ウォール
+357: カレン・カーペンター 1979年 ソロ=Karen Carpenter 1979 solo album photo session @50万ドル
+366: カレン・カーペンター 1980年=Karen Carpenter 1980 photo @泣きくずれた
+## 結婚
+379: トム・バリス カレン・カーペンター=Tom Burris Karen Carpenter|トム・バリス @1人の男
+384: カレン・カーペンター 結婚式 1980年=Karen Carpenter wedding 1980 Tom Burris|トム・バリス 位置=66,52 @結婚式
+396: カレン・カーペンター 1981年=Karen Carpenter 1981 Made in America @1981年
+## 治療と最後の日々
+403: ニューヨーク 1982年 マンハッタン=New York 1982 Manhattan Park Avenue @ニューヨーク
+407: スティーブン・レベンクロン=Steven Levenkron psychotherapist|スティーブン・レベンクロン @スティーブン・レベンクロン
+423: カーペンターズ ヴォイス・オブ・ザ・ハート アルバム=Carpenters Voice of the Heart album cover @スタジオ
+430: レノックス・ヒル病院 ニューヨーク=Lenox Hill Hospital New York 1980s @心臓/入院
+437: カレン・カーペンター 刺しゅう You Win I Gain=Karen Carpenter You Win I Gain needlepoint @刺しゅう
+447: カーペンターズ クリスマス カレン=Karen Carpenter Christmas special|リチャード・カーペンター 位置=27,65 @クリスマス/学校
+451: カレン・カーペンター 1983年 最後の写真=Karen Carpenter last photo January 1983 Grammy|リチャード・カーペンター 位置=78,65 @年が明ける
+457: ダウニー カーペンターズ 実家=Carpenter family house Downey Newville Avenue @母
+462: カレン・カーペンター 白黒 ポートレート=Karen Carpenter black and white portrait @台所/コーヒー
+## 歌は続く
+472: カレン・カーペンター 葬儀 1983年=Karen Carpenter funeral Downey 1983 @葬儀
+474: カレン・カーペンター 雑誌 表紙 1983=People magazine Karen Carpenter 1983 cover @世界中
+480: カレン・カーペンター 1979年 録音 スタジオ ヘッドホン=Karen Carpenter recording studio headphones @ソロアルバム
+482: 未成年 ドラマ 1995 いしだ壱成=Miseinen 1995 TBS drama @未成年
+485: 青春の輝き ベスト・オブ・カーペンターズ CD ジャケット=22 Hits of the Carpenters Japan CD cover @ベスト盤
+487: カレン・カーペンター 遠い初恋 アルバム=Karen Carpenter solo album cover 1996 @ソロアルバム
+493: カレン・カーペンター 歌う 名場面=Karen Carpenter singing beautiful photo 1970s @期待にこたえる
