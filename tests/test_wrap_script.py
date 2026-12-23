@@ -1,6 +1,20 @@
 import unittest
 
-from material_collector.wrap_script import renumber, split_serif, wrap_body, wrap_script
+from material_collector.wrap_script import reimu_note, renumber, split_serif, wrap_body, wrap_script
+
+
+class ReimuNoteTest(unittest.TestCase):
+    HEAD = "魔理沙「それじゃあ、解説していくぜ！」\n霊夢「よろしくお願いします！」\n"
+
+    def test_too_many(self):
+        self.assertIn("しゃべりすぎ", reimu_note(self.HEAD + "魔理沙「あ」\n霊夢「い」\n" * 30))
+
+    def test_person_is_not_checked(self):
+        head = "魔理沙「それじゃあ、今回は大山康晴の生涯を詳しく見ていくぜ！」\n霊夢「楽しみね」\n"
+        self.assertEqual(reimu_note(head + "魔理沙「あ」\n霊夢「い」\n" * 30), "")
+
+    def test_few_is_fine(self):
+        self.assertEqual(reimu_note(self.HEAD + ("魔理沙「あ」\n" * 7 + "霊夢「い」\n") * 8), "")
 
 
 class WrapBodyTest(unittest.TestCase):
