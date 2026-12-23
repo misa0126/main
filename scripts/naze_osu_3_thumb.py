@@ -89,7 +89,7 @@ def plans():
     a.paste(osu, (0, 0), m.resize((k.W, k.H)).filter(ImageFilter.GaussianBlur(9)))
     b = k.cover(Image.open(sys.argv[3]))
     b = ImageEnhance.Contrast(b.convert("RGB")).enhance(1.1).convert("RGBA")
-    return [("案1_デルタ風_眠るライオンの版画", t.ichigyou(a, SEGS, y=125)), ("案2_るーい風_絵の具のライオン", t.ichigyou(b, SEGS, y=118)), ("案3_砕けて消えるオス", t.ichigyou(kudake(), SEGS, y=440))]
+    return [("案1_デルタ風_眠るライオンの版画", t.ichigyou(a, SEGS, y=125)), ("案2_るーい風_絵の具のライオン", t.ichigyou(b, SEGS, y=118)), ("案3_砕けて消えるオス", t.ichigyou(kudake(), SEGS, y=418))]
 
 
 if __name__ == "__main__":
