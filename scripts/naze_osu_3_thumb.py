@@ -94,4 +94,4 @@ def plans():
 
 
 if __name__ == "__main__":
-    k.build(plans(), sys.argv[1], "osuE")
+    k.build(plans(), sys.argv[1], "osuF")

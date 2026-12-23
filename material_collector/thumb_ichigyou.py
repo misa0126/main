@@ -5,8 +5,6 @@
 実例: scripts/naze_osu_3_thumb.py"""
 from __future__ import annotations
 
-import urllib.request
-from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -35,25 +33,14 @@ def hanga(im, dark, light, mid=None, cx=.5, cy=.5, zoom=1.0, contrast=1.25, seed
     return Image.fromarray(np.clip(zara(a, 15, seed), 0, 255).astype(np.uint8)).convert("RGBA")
 
 
-FONT_B = "https://fonts.gstatic.com/s/notoserifjp/v34/xn71YHs72GKoTvER4Gn3b5eMRtWGkp6o7MjQ2bzWPebA.ttf"      # Noto Serif JP Bold
-
-
-def bold():
-    p = Path.home() / ".cache" / "material_collector" / "NotoSerifJP-Bold.ttf"
-    if not p.exists():
-        p.parent.mkdir(parents=True, exist_ok=True)
-        urllib.request.urlretrieve(FONT_B, p)
-    return str(p)
-
-
-def gin(t, width=1180, size=None, joshi=.76, tall=1.36, fat=12, aki=22):
+def gin(t, width=1180, size=None, joshi=.76, tall=1.32, fat=0, aki=24):
     """銀色の明朝1行。漢字とカタカナは同じ大きさにそろえ、助詞などのひらがなだけ joshi 倍にして、漢字の高さの真ん中に置く。
     字と字のすき間は、文字の枠ではなく見た目の形で測って同じにする。width か size(漢字の高さ)で大きさを決める"""
     f0, m, x = 400, 160, 160
     runs, boxes = [], []
     for c in t:
         hira = "ぁ" <= c <= "ゖ"
-        f = ImageFont.truetype(bold(), int(f0 * (joshi if hira else 1)))
+        f = ImageFont.truetype(str(tr.font_path()), int(f0 * (joshi if hira else 1)))
         l, a, r, b = f.getbbox(c, anchor="ls")
         kata = "ァ" <= c <= "ヺ"
         pad = 8 if kata else 0                                 # カタカナは形が斜めですき間が広く見える
@@ -69,16 +56,16 @@ def gin(t, width=1180, size=None, joshi=.76, tall=1.36, fat=12, aki=22):
         d.text((x0, base - up), c, font=f, fill=255, anchor="ls", stroke_width=fat, stroke_fill=255)
     a = np.asarray(big.resize(size, Image.LANCZOS), np.float32) / 255
     # 字の内がわの高さから光の当たり方を出して、ふちを浮き上がらせる
-    h = np.asarray(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3.2)), np.float32) / 255
+    h = np.asarray(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.8)), np.float32) / 255
     gy, gx = np.gradient(h)
-    light = np.clip((gx + gy) * 9, -1, 1)                    # 左上から光
+    light = np.clip((gx + gy) * 4, -1, 1)                    # 左上から光
     ys = np.where(a.max(1) > .5)[0]
     t = np.clip((np.arange(size[1]) - ys[0]) / (ys[-1] - ys[0]), 0, 1)[:, None]
-    v = np.clip(250 - 34 * t + light * np.where(light > 0, 14, 105), 60, 255) * 1.0
+    v = np.clip(255 - 16 * t + light * np.where(light > 0, 8, 62), 60, 255) * 1.0
     mask = Image.fromarray((a * 255).astype(np.uint8))
     out = Image.new("RGBA", size, (0, 0, 0, 0))
-    edge = mask.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(1.2))
-    for blur, k_ in ((26, 1.25), (9, 1.3)):
+    edge = mask.filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(1.6))
+    for blur, k_ in ((30, 1.5), (12, 1.7)):
         s = edge.filter(ImageFilter.GaussianBlur(blur)).point(lambda p, k_=k_: min(255, int(p * k_)))
         lay = Image.new("RGBA", size, (0, 0, 0, 255)); lay.putalpha(s); out.alpha_composite(lay)
     out.paste((0, 0, 0, 255), (0, 0), edge)
