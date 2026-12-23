@@ -125,6 +125,14 @@ class ReimuSentenceSplitTest(unittest.TestCase):
         self.assertEqual(out, "魔理沙「TSPのアルバム『The Last Resistance of\nthe Firebird』が発売された」\n")
         self.assertEqual(wrap_script(out)[0], out)
 
+    def test_opening_note(self):
+        from material_collector.wrap_script import opening_note
+        call = "魔理沙「今回は『なぜ？』\nについて解説していくぜ！」\n\n"
+        self.assertEqual(opening_note(call + "霊夢「よろしくお願いします！」\n魔理沙「まずは」\n"), "")
+        self.assertIn("よろしく", opening_note(call + "魔理沙「まずは」\n"))
+        self.assertIn("前置き", opening_note("魔理沙「答えから言うぜ」\n"))
+        self.assertEqual(opening_note("魔理沙「それじゃあ、生涯を詳しく見ていくぜ！」\n魔理沙「生まれたのは」\n"), "")
+
 
 if __name__ == "__main__":
     unittest.main()
