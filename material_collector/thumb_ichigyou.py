@@ -5,6 +5,9 @@
 実例: scripts/naze_osu_3_thumb.py"""
 from __future__ import annotations
 
+import urllib.request
+from pathlib import Path
+
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -32,23 +35,38 @@ def hanga(im, dark, light, mid=None, cx=.5, cy=.5, zoom=1.0, contrast=1.25, seed
     return Image.fromarray(np.clip(zara(a, 15, seed), 0, 255).astype(np.uint8)).convert("RGBA")
 
 
-def gin(segs, width=1220, tall=1.12, gap=.93):
-    """銀色の明朝1行。segs=[(文字, 大きさの割合)]。横幅が width になる大きさで描く"""
-    f0 = 400
-    fs = {r: ImageFont.truetype(str(tr.font_path()), int(f0 * r)) for _, r in segs}
-    m, x, runs = 160, 160, []
-    for t, r in segs:
-        for c in t:
-            q = c in "？！"
-            runs.append((x - (f0 * r * .1 if q else 0), c, fs[r]))
-            x += fs[r].getlength(c) * (gap - .14 if q else gap)
-    full = (int(x + m), int(f0 * 1.3 + m * 2))
-    q = width / (full[0] - m * 2)
+FONT_B = "https://fonts.gstatic.com/s/notoserifjp/v34/xn71YHs72GKoTvER4Gn3b5eMRtWGkp6o7MjQ2bzWPebA.ttf"      # Noto Serif JP Bold
+
+
+def bold():
+    p = Path.home() / ".cache" / "material_collector" / "NotoSerifJP-Bold.ttf"
+    if not p.exists():
+        p.parent.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(FONT_B, p)
+    return str(p)
+
+
+def gin(t, width=1180, size=None, joshi=.74, tall=1.04, fat=9, aki=26):
+    """銀色の明朝1行。漢字とカタカナは同じ大きさにそろえ、助詞などのひらがなだけ joshi 倍にして、漢字の高さの真ん中に置く。
+    字と字のすき間は、文字の枠ではなく見た目の形で測って同じにする。width か size(漢字の高さ)で大きさを決める"""
+    f0, m, x = 400, 160, 160
+    runs, boxes = [], []
+    for c in t:
+        hira = "ぁ" <= c <= "ゖ"
+        f = ImageFont.truetype(bold(), int(f0 * (joshi if hira else 1)))
+        l, a, r, b = f.getbbox(c, anchor="ls")
+        kata = "ァ" <= c <= "ヺ"
+        pad = 8 if kata else 0                                 # カタカナは形が斜めですき間が広く見える
+        runs.append((x - l - pad, c, f, hira))
+        x += r - l + aki - pad * 2
+    full = (int(x - aki + m), int(f0 * 1.3 + m * 2))
+    q = size / f0 if size else width / (full[0] - m * 2)
     size = (int(full[0] * q), int(full[1] * q * tall))
     big, base = Image.new("L", full, 0), m + int(f0 * .95)
     d = ImageDraw.Draw(big)
-    for x0, c, f in runs:
-        d.text((x0, base), c, font=f, fill=255, anchor="ls", stroke_width=4, stroke_fill=255)
+    for x0, c, f, hira in runs:
+        up = (f0 * .38 - f.size * .38) * .8 if hira else 0
+        d.text((x0, base - up), c, font=f, fill=255, anchor="ls", stroke_width=fat, stroke_fill=255)
     a = np.asarray(big.resize(size, Image.LANCZOS), np.float32) / 255
     # 字の内がわの高さから光の当たり方を出して、ふちを浮き上がらせる
     h = np.asarray(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3.2)), np.float32) / 255
@@ -56,7 +74,7 @@ def gin(segs, width=1220, tall=1.12, gap=.93):
     light = np.clip((gx + gy) * 9, -1, 1)                    # 左上から光
     ys = np.where(a.max(1) > .5)[0]
     t = np.clip((np.arange(size[1]) - ys[0]) / (ys[-1] - ys[0]), 0, 1)[:, None]
-    v = np.clip(250 - 34 * t + light * np.where(light > 0, 14, 125), 60, 255) * 1.0
+    v = np.clip(250 - 34 * t + light * np.where(light > 0, 14, 105), 60, 255) * 1.0
     mask = Image.fromarray((a * 255).astype(np.uint8))
     out = Image.new("RGBA", size, (0, 0, 0, 0))
     edge = mask.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(1.2))
@@ -68,8 +86,8 @@ def gin(segs, width=1220, tall=1.12, gap=.93):
     return out.crop(out.getchannel("A").getbbox())
 
 
-def ichigyou(bg, segs, y=360, width=1220, faces=190):
+def ichigyou(bg, moji, y=360, width=1180, faces=176, **kw):
     ps = [("背景", bg, 0, 0, "")]
-    k.put(ps, "文字", gin(segs, width), W // 2, y, "".join(t for t, _ in segs))
+    k.put(ps, "文字", gin(moji, width, **kw), W // 2, y, moji)
     re_, ma = tr.face("reimu", "ふつう", faces), tr.face("marisa", "ふつう", faces)
     return ps + [("霊夢", re_, 12, H - re_.height - 10, ""), ("魔理沙", ma, W - ma.width - 12, H - ma.height - 10, "")]

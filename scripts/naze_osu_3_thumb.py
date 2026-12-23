@@ -1,4 +1,4 @@
-"""オスの回(台帳ニッチ版 No.1)のサムネ、3回目。るーい・デルタのゆっくり科学の作り(material_collector/thumb_ichigyou.py)。文字は1行「オスはなぜいる？」。
+"""オスの回(台帳ニッチ版 No.1)のサムネ、3回目。るーい・デルタのゆっくり科学の作り(material_collector/thumb_ichigyou.py)。文字は「なぜ」を言わない名詞の1行(問いはタイトルに任せる)。
   案1 デルタ風: 眠るオスとメスのライオンの版画(Wellcome Collection V0021507、著作権切れ)。オスだけ燃えるオレンジ、メスとまわりは冷たい青
   案2 るーい風: 絵の具のたてがみのライオン(AIの絵。sd-turbo)
   案3: 砕けて消えていく ♂
@@ -13,7 +13,6 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 from material_collector import thumb_kata as k, thumb_ichigyou as t
 from material_collector.thumb_haikei import noise
 
-SEGS = [("オス", 1.0), ("は", .74), ("なぜいる？", .93)]
 
 
 def kudake(seed=4):
@@ -89,8 +88,9 @@ def plans():
     a.paste(osu, (0, 0), m.resize((k.W, k.H)).filter(ImageFilter.GaussianBlur(9)))
     b = k.cover(Image.open(sys.argv[3]))
     b = ImageEnhance.Contrast(b.convert("RGB")).enhance(1.1).convert("RGBA")
-    return [("案1_デルタ風_眠るライオンの版画", t.ichigyou(a, SEGS, y=125)), ("案2_るーい風_絵の具のライオン", t.ichigyou(b, SEGS, y=118)), ("案3_砕けて消えるオス", t.ichigyou(kudake(), SEGS, y=418))]
+    return [("案1_オスの存在理由", t.ichigyou(a, "オスの存在理由", y=118)), ("案2_オスの必要性", t.ichigyou(b, "オスの必要性", y=430, width=1080)),
+            ("案3_オスが消えない理由", t.ichigyou(kudake(), "オスが消えない理由", y=400, width=1220))]
 
 
 if __name__ == "__main__":
-    k.build(plans(), sys.argv[1], "osuC")
+    k.build(plans(), sys.argv[1], "osuD")
