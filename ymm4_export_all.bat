@@ -22,6 +22,8 @@ $Log = Join-Path $LogDir ('記録_' + (Get-Date -Format 'yyyyMMdd_HHmmss') + '.t
 $LoadSeconds = 600      # プロジェクトを開くまで待つ時間
 $StallMinutes = 30      # 出力がこの時間まったく進まなければ失敗にする
 $MaxHours = 8           # 1本にかけてよい時間
+$PollSeconds = 3
+$DoneSeconds = 60       # この時間、大きさが変わらずYMM4も休んでいたら、できあがり
 
 Add-Type -TypeDefinition @'
 using System;
@@ -55,6 +57,16 @@ public static class YW {
     IntPtr f = IntPtr.Zero;
     EnumChildWindows(h, (c, l) => { if (GetDlgCtrlID(c) == id && Cls(c) == cls) { f = c; return false; } return true; }, IntPtr.Zero);
     return f;
+  }
+  // 書いている途中のファイルは、フォルダの一覧では 0 のままのことがあるので、本当の大きさを直接聞く
+  [DllImport("kernel32.dll", CharSet=CharSet.Unicode, SetLastError=true)] static extern IntPtr CreateFileW(string n, uint a, uint sh, IntPtr sec, uint c, uint f, IntPtr t);
+  [DllImport("kernel32.dll")] static extern bool GetFileSizeEx(IntPtr h, out long n);
+  [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
+  public static long Size(string path) {
+    IntPtr h = CreateFileW(path, 0, 7, IntPtr.Zero, 3, 0, IntPtr.Zero);
+    if (h == (IntPtr)(-1)) return -1;
+    long n; bool ok = GetFileSizeEx(h, out n); CloseHandle(h);
+    return ok ? n : -1;
   }
   public static void SetText(IntPtr h, string t) { SendMessageW(h, 0x000C, IntPtr.Zero, t); }
   public static string GetText(IntPtr h) { var s = new StringBuilder(4096); SendGet(h, 0x000D, (IntPtr)4096, s); return s.ToString(); }
@@ -221,29 +233,42 @@ function Test-Free($path) {
   try { $s = [IO.File]::Open($path, 'Open', 'Read', 'None'); $s.Close(); return $true } catch { return $false }
 }
 
+function Get-Size($files) {
+  $sum = [int64]0
+  foreach ($f in $files) { $sum += [math]::Max([int64]$f.Length, [YW]::Size($f.FullName)) }
+  return $sum
+}
+
+# 出力の進み具合を見張る。YMM4 が働いているあいだは、絶対に閉じない。
+# 終わり = ファイルが閉じられて、大きさが変わらず、YMM4 も休んでいる
 function Wait-Export($work) {
   $start = Get-Date
-  $lastMove = Get-Date; $lastSize = -1; $lastCpu = 0.0; $still = Get-Date; $shown = Get-Date
+  $lastMove = $start; $still = $start; $shown = $start; $quiet = $start; $tick = $start
+  $lastSize = [int64]-1; $lastCpu = -1.0
   while ($true) {
-    Start-Sleep -Seconds 2
+    Start-Sleep -Seconds $PollSeconds
     $ps = @(Get-Ymm)
+    if ($ps.Count -eq 0) { throw '出力の途中でYMM4が自分で閉じた(YMM4が落ちた)' }
     $files = @(Get-ChildItem -LiteralPath $work -File)
-    $size = [int64](($files | Measure-Object Length -Sum).Sum)
+    $size = Get-Size $files
     $cpu = [double](($ps | ForEach-Object { $_.TotalProcessorTime.TotalSeconds } | Measure-Object -Sum).Sum)
     $now = Get-Date
+    $rate = 0.0
+    if ($lastCpu -ge 0) { $rate = ($cpu - $lastCpu) / [math]::Max(0.1, ($now - $tick).TotalSeconds) }
+    $lastCpu = $cpu; $tick = $now
     if ($size -ne $lastSize) { $lastSize = $size; $still = $now; $lastMove = $now }
-    if ([math]::Abs($cpu - $lastCpu) -gt 60) { $lastCpu = $cpu; $lastMove = $now }
-    $busy = @(Get-Tops | Where-Object { [YW]::Title($_) -like '*ProgressViewModel*' }).Count -gt 0
-    if (-not $busy -and $size -gt 0 -and ($now - $still).TotalSeconds -ge 20) {
+    if ($rate -ge 0.3) { $quiet = $now; $lastMove = $now }
+    $busy = @(Get-Tops | Where-Object { [YW]::Title($_) -like '*Progress*' }).Count -gt 0
+    $stillSec = ($now - $still).TotalSeconds
+    $quietSec = ($now - $quiet).TotalSeconds
+    if (-not $busy -and $size -gt 0 -and $stillSec -ge $DoneSeconds -and ($quietSec -ge $DoneSeconds -or $stillSec -ge 10 * $DoneSeconds)) {
       if (@($files | Where-Object { -not (Test-Free $_.FullName) }).Count -eq 0) { return }
     }
-    if ($ps.Count -eq 0) { throw '出力の途中でYMM4が閉じた' }
-    if (-not $busy -and $size -eq 0 -and ($now - $start).TotalMinutes -ge 3) { throw '出力が始まらない(またはすぐ止まった)' }
     if (($now - $lastMove).TotalMinutes -ge $StallMinutes) { throw "出力が $StallMinutes 分のあいだ進まない" }
     if (($now - $start).TotalHours -ge $MaxHours) { throw "出力が $MaxHours 時間たっても終わらない" }
-    if (($now - $shown).TotalMinutes -ge 5) {
+    if (($now - $shown).TotalMinutes -ge 2) {
       $shown = $now
-      Write-Host ('  出力中… {0:N0} 分たった / {1:N0} MB' -f ($now - $start).TotalMinutes, ($size / 1MB))
+      Say ('  出力中… {0:N0} 分たった / {1:N0} MB (ファイル {2} 個、YMM4の働き {3:N1}、進み具合の窓 {4})' -f ($now - $start).TotalMinutes, ($size / 1MB), $files.Count, $rate, $busy)
     }
   }
 }
@@ -318,6 +343,7 @@ function Start-All {
   foreach ($d in $InDir, $OutDir, $DoneDir, $LogDir) { [void](New-Item -ItemType Directory -Force -Path $d) }
   [YW]::NoQuickEdit()
   $script:Exe = Find-Exe
+  Say '道具の版: 2'
   Say "YMM4: $Exe"
 
   $queue = Get-Queue
