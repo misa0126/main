@@ -33,14 +33,14 @@ def hanga(im, dark, light, mid=None, cx=.5, cy=.5, zoom=1.0, contrast=1.25, seed
     return Image.fromarray(np.clip(zara(a, 15, seed), 0, 255).astype(np.uint8)).convert("RGBA")
 
 
-def gin(t, width=1180, size=None, joshi=.76, tall=1.32, fat=0, aki=24):
-    """銀色の明朝1行。漢字とカタカナは同じ大きさにそろえ、助詞などのひらがなだけ joshi 倍にして、漢字の高さの真ん中に置く。
+def gin(t, width=1180, size=None, joshi=.62, okuri=.78, tall=1.32, fat=0, aki=24):
+    """銀色の明朝1行。漢字とカタカナは同じ大きさ。助詞は joshi 倍、送りがななどは okuri 倍に小さくして、漢字の高さの真ん中に置く。
     字と字のすき間は、文字の枠ではなく見た目の形で測って同じにする。width か size(漢字の高さ)で大きさを決める"""
     f0, m, x = 400, 160, 160
     runs, boxes = [], []
     for c in t:
         hira = "ぁ" <= c <= "ゖ"
-        f = ImageFont.truetype(str(tr.font_path()), int(f0 * (joshi if hira else 1)))
+        f = ImageFont.truetype(str(tr.font_path()), int(f0 * (joshi if c in "のがはをにとでもへ" else okuri if hira else 1)))
         l, a, r, b = f.getbbox(c, anchor="ls")
         kata = "ァ" <= c <= "ヺ"
         pad = 8 if kata else 0                                 # カタカナは形が斜めですき間が広く見える
