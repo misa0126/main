@@ -293,16 +293,17 @@ def opening_note(script_text: str) -> str:
     return "\n".join(notes)
 
 
-REIMU_SHARE = 0.2  # 本編(オープニングとまとめの間)の霊夢のセリフの割合の上限
+REIMU_SHARE = 0.3  # テーマ回の本編(オープニングとまとめの間)の霊夢のセリフの割合の上限
 
 
 def reimu_note(script_text: str) -> str:
-    """本編で霊夢がしゃべりすぎていたら、知らせる文を返す(ユーザーの希望。2026年12月23日「解説まで喋ってたら邪魔に聞こえてきた」)。
+    """テーマ回の本編で霊夢がしゃべりすぎていたら、知らせる文を返す(ユーザーの希望。2026年12月23日「解説まで喋ってたら邪魔に聞こえてきた」)。
 
-    本編は「解説していくぜ」「見ていくぜ」のあとの霊夢のあいさつの次から、全体の9割まで(残りはまとめとして数えない)。
+    人物の生涯解説(「〜の生涯を詳しく見ていくぜ」)は調べない(ユーザーの希望。同じ日「人物は変えないで」)。
+    本編は「解説していくぜ」のあとの霊夢のあいさつの次から、全体の9割まで(残りはまとめとして数えない)。
     """
     spoken = re.findall(r"^\s*(霊夢|魔理沙)「(.*?)」\s*$", script_text, re.M | re.S)
-    start = next((i for i, (_, text) in enumerate(spoken) if re.search(r"(解説し|見)ていく(ぜ|ぞ)", text)), None)
+    start = next((i for i, (_, text) in enumerate(spoken) if re.search(r"解説していく(ぜ|ぞ)", text) and "生涯" not in text), None)
     if start is None:
         return ""
     body = [who for who, _ in spoken[start + 2 : int(len(spoken) * 0.9)]]
@@ -310,8 +311,8 @@ def reimu_note(script_text: str) -> str:
     if len(body) < 30 or count <= len(body) * REIMU_SHARE:
         return ""
     return (
-        f"★本編で霊夢がしゃべりすぎ({len(body)}セリフ中{count}、{round(count / len(body) * 100)}%。目安は15%、上限は20%)。"
-        "話を進める質問と大事な驚きだけ残し、感想・相づち・言い直し・ボケを消す"
+        f"★本編で霊夢がしゃべりすぎ({len(body)}セリフ中{count}、{round(count / len(body) * 100)}%。目安は25%、上限は30%)。"
+        "質問・驚き・各章で効いているボケは残し、相づち・数字のくり返し・言い直しを消す"
     )
 
 
