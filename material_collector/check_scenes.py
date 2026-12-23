@@ -193,6 +193,25 @@ def check(script_text: str, table_text: str, notes: list[str] | None = None) -> 
     return images
 
 
+def title_call_note(script_text: str, table_text: str) -> str | None:
+    """図解の回で、タイトルコール(「今回は『〜』について解説していくぜ」)のセリフに題の「印」がなければ知らせる
+
+    ユーザーの希望(2026年12月23日): タイトルコールで、題の文字を毎回バンッと出す。
+    """
+    if not re.search(r"^~\d+:", table_text, re.M):
+        return None  # 人物の生涯解説(図解なし)
+    rows = [l.strip() for l in script_text.splitlines() if l.strip()]
+    starts = [i for i, l in enumerate(rows) if re.match(r"\S{1,6}「", l)]
+    for k, i in enumerate(starts):
+        end = starts[k + 1] if k + 1 < len(starts) else len(rows)
+        if re.search(r"今回は『.+』.*解説", "".join(rows[i:end])):
+            marks = {int(n) for n in re.findall(r"^~(\d+):\s*印「(?!第.+?章)", table_text, re.M)}
+            if marks & set(range(i + 1, end + 1)):
+                return None
+            return f"⚠ タイトルコール({i + 1}行目)に題がない。「~{i + 1}: 印「(題)」 @-」を書く(文字がバンッと出る)"
+    return None
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="区切り表の画像の切り替えが、台本の話とずれていないか確かめる")
     parser.add_argument("script", type=Path)
@@ -218,8 +237,11 @@ def main(argv: list[str] | None = None) -> int:
     ending = ending_note(args.script.read_text(encoding="utf-8"))
     if ending:
         print(ending)
+    title = title_call_note(args.script.read_text(encoding="utf-8"), args.table.read_text(encoding="utf-8"))
+    if title:
+        print(title)
     print(f"\n画像{len(images)}枚のうち、直したほうがよさそうな所があるのは{len(flagged)}枚です。")
-    return 1 if flagged or notes or ending else 0
+    return 1 if flagged or notes or ending or title else 0
 
 
 if __name__ == "__main__":

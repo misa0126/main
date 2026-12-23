@@ -974,6 +974,8 @@ const ZK_TEXT_PX = { "文字": 66, "見出し": 72, "吹き出し": 60, "注": 4
 const ZK_DIR = { "→": 0, "↘": 45, "↓": 90, "↙": 135, "←": 180, "↖": 225, "↑": 270, "↗": 315, "↔": 0 };
 const ZK_REMARK = "図解自動配置";
 // 揺れ(画面の横の%ずつ、1コマ約3フレーム)と、写真のカードが寄っていく大きさ(%)
+// タイトルコールの題: 紙のカードが出てから wait 秒後に、zoom% の大きさから sec 秒で叩きつける
+const ZK_BANG = { zoom: 320, sec: 0.15, wait: 0.25 };
 const ZK_SHAKE = [0.7, -0.7, 0.45, -0.45, 0.2];
 const ZK_CARD_ZOOM = 100;  // 写真のカードは動かさない(ユーザーの希望。2026年12月15日「画像は動かないでほしい」。前は3%ゆっくり寄っていた)
 // 人物の生涯解説ではない回(図解のある画像リスト)は、画像の枠を横79%(1520×745)に広げる(ユーザーの希望。2026-12-09
@@ -1075,11 +1077,16 @@ function zkExpand(seg, list) {
     if (o.kind === "印") {
       // 章の始まり: 古い紙のカード(下地の枠いっぱい)の真ん中に、白い文字で章のタイトルを1行。そのセリフのあいだだけ出す
       // (るーいの「食の時間」「ブラックホールが時間と空間を入れ替える理由」。2026年12月18日)
-      const until = o.at + 1;
+      // 折り返して2行のセリフは、そのセリフが終わるまで(次の行までにすると、YMM4で長さが0になって出なかった。2026年12月23日)
+      let until = o.at + 1;
+      while (until <= LINE_U.length && !isUttStart(until)) until++;
       const m = o.text.match(/^\s*(第\s*[0-9０-９一二三四五六七八九十]+\s*章)\s*([\s\S]*)$/);
       const text = m && m[2].trim() ? `［${m[1].replace(/\s+/g, "")}］\n${m[2].trim()}` : o.text;
+      // 「第〇章」「まとめ」でない印は、タイトルコールの題。大きい文字を叩きつけて「バンッ」と出し、揺らす
+      // (ユーザーの希望。2026年12月23日「テキストをバンって表示するようにしてほしい毎回」)
+      const bang = !/^\s*(第\s*[0-9０-９一二三四五六七八九十]+\s*章|まとめ|序章|終章|おわりに|エピローグ)/.test(o.text);
       out.push({ kind: "幕", at: o.at, ord: 950, until, pos: [50, ZK_PANEL.h / 2], size: "中", src: "幕", trigger: "-", curtain: true, paper: true });
-      out.push(Object.assign({}, o, { kind: "文字", text, ord: 951, until, chapter: true, pos: [50, ZK_PANEL.h / 2], size: "特大", align: "center", box: null }));
+      out.push(Object.assign({}, o, { kind: "文字", text, ord: 951, until, chapter: true, pos: [50, ZK_PANEL.h / 2], size: "特大", align: "center", box: null }, bang ? { bang: true, shake: true } : {}));
       continue;
     }
     out.push(o);
@@ -1390,7 +1397,13 @@ async function ovRender0(o, BW, BH, H) {
   if (o.kind === "文字" || o.kind === "注" || o.kind === "印") {
     // るーい風: 文字の後ろに板・丸は敷かない(背景の上にじかに置く。2026年12月18日)。古い区切り表の 箱= 丸= は使わない
     o = Object.assign({}, o, { box: null, disc: null });
-    const px = pxOf(o.kind), pad = px * 0.5;
+    let px = pxOf(o.kind);
+    if (o.bang) {
+      // タイトルコールの題: 霊夢と魔理沙の間いっぱいの大きさにする
+      const t0 = zkTextBlock(o.text, px, "#FFFFFF", "#FFFFFF", "center");
+      px *= Math.min(BW * 0.6 / t0.w, BH * 0.5 / t0.h, 190 * k / px);
+    }
+    const pad = px * 0.5;
     const whitePlate = o.box === "白札", plate = o.box === "札" || whitePlate;
     const tb = zkTextBlock(o.text, px, zkColor(o.color, whitePlate ? "黒" : "白"), zkColor(o.emph, whitePlate ? "赤" : "黄"), o.align);
     // 箱=札: 暗い(白札は明るい)半透明の板。左右は広め、上下はせまく、角は丸めない(参考の動画の「セルロース」「適切な食事」)
@@ -2155,7 +2168,8 @@ async function drawPreview(wrap) {
         const [ux, uy] = mot.wipe, hz = Math.abs(ux) >= Math.abs(uy);
         const from = hz ? (ux > 0 ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)") : (uy > 0 ? "inset(0 0 100% 0)" : "inset(100% 0 0 0)");
         im.animate([{ clipPath: from }, { clipPath: "inset(0 0 0 0)" }], { duration: (mot.sec || 0.4) * 1000, easing: "linear" });
-      } else im.animate([{ transform: `${T} scale(${mot.pop / 100})`, opacity: 0 }, { transform: `${T} scale(1)`, opacity: 1 }], { duration: 400, easing: "ease-out" });
+      } else if (mot.bang) im.animate([{ transform: `${T} scale(${mot.pop / 100})` , opacity: 0 }, { transform: `${T} scale(1)`, opacity: 1 }], { duration: mot.sec * 1000, delay: ZK_BANG.wait * 1000, easing: "linear", fill: "backwards" });
+      else im.animate([{ transform: `${T} scale(${mot.pop / 100})`, opacity: 0 }, { transform: `${T} scale(1)`, opacity: 1 }], { duration: 400, easing: "ease-out" });
     } else if (o.at === line && !o.dim && im.animate) im.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "linear" });
     // 揺れ: 出たあと左右に小さく揺れる(衝撃の言葉にも付く)
     if (o.at === line && o.shake && im.animate) {
@@ -2355,6 +2369,7 @@ function zkMotion(o) {
   // まっすぐの矢印・線・棒は根元から伸び、円グラフは上から時計回りに広がる
   // (ユーザーの希望。2026年12月18日「るーいだと図を作ったり動かしたりしてて見やすい」「そういういい所も真似したい」)
   if (o.kind === "グラフ") return { wipe: [1, 0], sec: 1.2, frames: 12 };
+  if (o.bang) return { pop: ZK_BANG.zoom, sec: ZK_BANG.sec, bang: true };
   if (o.auto || o.inherit || o.shock) return null;
   if (o.kind === "矢印" && !["↷", "↶", "↔"].includes(o.dir)) {
     const a = o.to ? Math.atan2((o.to[1] - o.pos[1]) * 9, (o.to[0] - o.pos[0]) * 16) : ((ZK_DIR[o.dir] || 0) + (o.rot || 0)) * Math.PI / 180;
@@ -2665,7 +2680,8 @@ async function placeIntoYmm4(pickedFile) {
       if (o.kind === "消す" || o.kind === "薄く") continue;
       if (o.at > seg.end) { log(`図解「${ovLabel(o)}」(${o.at}行目)は、区切り(${seg.start}〜${seg.end}行目)の外なので置きませんでした。`, "ng"); continue; }
       const at = Math.max(o.at, seg.start);
-      const start = frameOf(LINE_U[at - 1]);
+      let start = frameOf(LINE_U[at - 1]);
+      if (o.bang) start += Math.round(ZK_BANG.wait * (video.FPS || 60));
       const clr = zkGone(list, o, at, seg.end);
       let end = clr ? frameOf(LINE_U[clr.at - 1]) : endF;
       // 衝撃は次の「~行」まで。伏せた文字は「開く=」の行まで(そこから開いた文字に入れかわる)
@@ -2771,7 +2787,7 @@ async function placeIntoYmm4(pickedFile) {
           zkItems.push(zkImage(wp, x, y, 100, { start: a, length: b - a }, lay, 100, false, false));
         }
       } else {
-        zkItems.push(zkImage(path, x, y, [mot.pop, 100], { start: first.start, length: introF }, lay, 100, true, false));
+        zkItems.push(zkImage(path, x, y, [mot.pop, 100], { start: first.start, length: introF }, lay, 100, !mot.bang, false));
       }
       first.start += introF; first.length -= introF; first.fi = false;
     }

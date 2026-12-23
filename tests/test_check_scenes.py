@@ -90,6 +90,16 @@ class ZukaiNotesTest(unittest.TestCase):
         self.assertEqual(self.notes("1: 下地 死海=Dead Sea @死海\n~1: 湖 位置=48,40 幅=60 高さ=28 出口 水位=80 塩=60\n~1: 文字「死海 【約30％】」 位置=50,62 @死海\n"), [])
 
 
+class TitleCallTest(unittest.TestCase):
+    SCRIPT = "霊夢「なぜ？」\n魔理沙「それじゃあ、今回は『なぜ〇〇なのか？』\nについて解説していくぜ！」\n霊夢「お願い」\n"
+
+    def test_missing_title_is_reported(self):
+        from material_collector.check_scenes import title_call_note
+        self.assertIn("2行目", title_call_note(self.SCRIPT, "1: 下地 空=sky @-\n~4: 印「第1章 はじめ」 @-\n"))
+        self.assertIsNone(title_call_note(self.SCRIPT, "1: 下地 空=sky @-\n~2: 印「なぜ〇〇なのか？」 @-\n"))
+        self.assertIsNone(title_call_note(self.SCRIPT, "1: 人物=person @-\n"))
+
+
 if __name__ == "__main__":
     unittest.main()
 
