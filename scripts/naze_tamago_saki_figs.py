@@ -179,7 +179,12 @@ def album():
     P = "-1 -5 122 147"
     s = "".join(g(i * 108, 0, frame(chi.person(c, False), P)) for i, c in enumerate((B, "#7DBCD6", "#94B0BC")))
     s += "".join(f'<circle cx="{338+i*22}" cy="58" r="6" fill="#fff"/>' for i in range(3))
-    return s + g(414, 0, frame(FISH, "0 0 120 70"))
+    return s + g(414, 0, frame('<text x="60" y="58" font-size="64" font-weight="900" text-anchor="middle" fill="#5E7C8C">?</text>', "0 0 120 70"))
+
+
+def eggs():
+    """卵が3段に15個"""
+    return "".join(g(x * 74, y * 92, egg(), .66) for y in range(3) for x in range(5))
 
 
 FISH = f'<path d="M84 35L116 10V60Z" fill="#5E8FB0" {W}/><path d="M4 36Q30 4 66 10Q88 16 96 35Q88 56 64 60Q28 64 4 36Z" fill="#7FB2D0" {W}/><path d="M44 12Q58 -4 72 12Z" fill="#5E8FB0" {W}/><circle cx="24" cy="31" r="5" fill="{INK}"/><path d="M40 24Q48 36 40 48" stroke="#5E8FB0" stroke-width="3" fill="none"/>'
@@ -204,7 +209,7 @@ os_.FIG.update({
     "wall": ("-3 -3 62 206", wall()), "sand": ("2 10 746 84", sands()), "spectrum": ("-2 -2 608 118", spectrum()),
     "row": ("-4 -30 1004 182", row()), "row1": ("-4 -30 1004 182", row(1)), "row3": ("-4 -30 1004 182", row(3)), "row2": ("-4 -30 1004 182", row(2)),
     "album": ("-3 -3 516 122", album()), "man_a": ("-1 -5 122 147", chi.person(B, False)), "man_b": ("-1 -5 122 147", chi.person("#6FC4E6", False)),
-    "tag_g": ("0 0 134 130", tag(GN, O)), "fish": ("0 0 120 70", FISH),
+    "tag_g": ("0 0 134 130", tag(GN, O)), "fish": ("-3 -3 104 122", frame(FISH, "0 0 120 70")), "eggs": ("-2 -2 370 274", eggs()),
 })
 os_.MAPS.clear()
 os_.MAPS["map_th"] = lambda p, n: os_.region(p, n, 107, 19, 36, ("Thailand",), (), (("バンノンワット", 102.3, 15.3), ("日本", 131, 33)))
