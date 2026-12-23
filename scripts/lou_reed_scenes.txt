@@ -1,0 +1,103 @@
+# ルー・リード 区切り表(行番号は lou_reed.txt の空行を除いた行)
+# 人物の生涯解説なので写真だけ(図解なし)。1つの話のまとまりに1枚。主人公の写真には名前を付けない。
+# 本人の写真は多いので、番号ごとに別の写真を当てる。台本で名前を言わない人の写真は使わない。
+# 電気ショック・ケイルを追い出す所・最期は、写真1枚のまま動かさない。
+
+## オープニング
+1: レコード店 1970年代 白黒写真=record store 1970s customers photograph @レコード
+14: ルー・リード 1975年=Lou Reed 1975 portrait @この男
+
+## 第1章
+20: ブルックリン 1940年代 白黒写真=Brooklyn New York 1940s street photograph @ブルックリン
+26: フリーポート ロングアイランド 古写真=Freeport Long Island New York 1950s street photograph @フリーポート
+28: ブルックリン・ドジャース エベッツ・フィールド=Ebbets Field Brooklyn Dodgers 1950s @野球チーム
+33: ルー・リード 高校時代=Lou Reed high school yearbook photo Freeport 1959 @学校
+38: ザ・ジェイズ ソー・ブルー レコード=The Jades So Blue Leave Her For Me 1958 single Time Records @レコード
+44: ルー・リード 高校 卒業アルバム=Lou Reed high school yearbook 1959 @不安定
+57: ルー・リード 若い頃 白黒写真=young Lou Reed early 1960s black and white @記憶
+
+## 第2章
+65: ファイブ・スポット・カフェ ジャズ 1959年=Five Spot Cafe New York 1959 jazz club @ジャズクラブ
+72: シラキューズ大学 1960年代=Syracuse University campus 1960s photograph @シラキューズ
+75: ルー・リード 大学時代=Lou Reed Syracuse University student 1960s band @深夜番組
+87: デルモア・シュワルツ=Delmore Schwartz poet portrait|デルモア・シュワルツ @先生
+98: ルー・リード 1964年=Lou Reed 1964 @そのとおり
+110: シラキューズ大学 卒業証書 ルー・リード=Lou Reed Syracuse University diploma @卒業
+
+## 第3章
+113: ピックウィック・レコード ルー・リード=Pickwick Records Soundsville Lou Reed 1964 album @作曲係
+119: ザ・プリミティヴズ ジ・オーストリッチ レコード=The Primitives The Ostrich 1964 Pickwick single @ダチョウ
+126: ジョン・ケイル 若い頃=young John Cale 1960s viola|ジョン・ケイル @ジョン・ケイル
+134: ルー・リード ジョン・ケイル 1965年=Lou Reed John Cale 1965 1966|ジョン・ケイル 位置=22,70 @秀才
+139: スターリング・モリソン 若い頃=Sterling Morrison Velvet Underground 1960s|スターリング・モリソン @モリソン
+141: ヴェルヴェット・アンダーグラウンド マイケル・リー 本=The Velvet Underground Michael Leigh 1963 paperback book cover @本の題名
+145: ヴェルヴェット・アンダーグラウンド 1965年=Velvet Underground 1965 band photo @1965年
+150: モーリン・タッカー ドラム=Maureen Tucker drums Velvet Underground 1960s|モーリン・タッカー @モーリン・タッカー
+156: ヴェルヴェット・アンダーグラウンド 1966年 ライブ=Velvet Underground 1966 live performance @3曲
+160: アンディ・ウォーホル 1960年代=Andy Warhol 1960s portrait Factory|アンディ・ウォーホル 位置=64,68 @一目ぼれ
+165: エクスプローディング・プラスティック・イネヴィタブル=Exploding Plastic Inevitable 1966 Velvet Underground light show @見せ物
+169: ニコ 1960年代 歌手=Nico singer 1966 portrait|ニコ @ニコ
+172: ヴェルヴェット・アンダーグラウンド ニコ 1966年=Velvet Underground and Nico 1966 group photo @1966年
+177: ヴェルヴェット・アンダーグラウンド・アンド・ニコ バナナ ジャケット=The Velvet Underground & Nico banana album cover @バナナ
+184: デルモア・シュワルツ 晩年=Delmore Schwartz 1960s older photograph|デルモア・シュワルツ @相手
+190: ブライアン・イーノ=Brian Eno 1970s portrait|ブライアン・イーノ @ブライアン・イーノ
+
+## 第4章
+196: ヴェルヴェット・アンダーグラウンド 1968年=Velvet Underground 1968 White Light White Heat promo photo @次のアルバム
+200: ジョン・ケイル 1968年=John Cale 1967 1968 Velvet Underground portrait|ジョン・ケイル @ケイル
+209: ヴェルヴェット・アンダーグラウンド 1969年=Velvet Underground 1969 Doug Yule live @レコードは売れない
+211: ルー・リード 1970年=Lou Reed 1970 1971 photo @実家
+219: ルー・リード 1972年 ソロ アルバム ジャケット=Lou Reed 1972 debut solo album cover @ソロ
+220: デヴィッド・ボウイ 1972年=David Bowie 1972 Ziggy Stardust portrait|デヴィッド・ボウイ @ファン
+225: ルー・リード デヴィッド・ボウイ 1972年=Lou Reed David Bowie 1972 Dorchester Hotel|デヴィッド・ボウイ 位置=31,56 @新作
+226: ミック・ロンソン=Mick Ronson 1972 guitar|ミック・ロンソン @ミック・ロンソン
+232: ウォーホル ファクトリー 仲間=Andy Warhol Factory 1960s silver studio crowd|アンディ・ウォーホル 位置=51,72 @ウォーホル
+237: ルー・リード 1972年 ライブ=Lou Reed 1972 live London King's Cross @ワイルド・サイド
+248: ワイルド・サイドを歩け シングル=Lou Reed Walk on the Wild Side 1972 single sleeve @ベース
+253: トランスフォーマー ルー・リード ジャケット=Lou Reed Transformer album cover @トランスフォーマー
+
+## 第5章
+259: ベルリン ルー・リード ジャケット=Lou Reed Berlin 1973 album cover @ベルリン
+265: ルー・リード 1973年=Lou Reed 1973 portrait @彼自身の暮らし
+271: サリー・キャント・ダンス ルー・リード ジャケット=Lou Reed Sally Can't Dance album cover @派手なアルバム
+274: ルー・リード 1974年 金髪=Lou Reed 1974 blond hair live @1曲
+277: メタル・マシーン・ミュージック ジャケット=Lou Reed Metal Machine Music album cover @雑音
+289: ルー・リード 1975年 インタビュー=Lou Reed 1975 press interview sunglasses @けんか
+299: ルー・リード 1976年=Lou Reed 1976 @暮らし
+302: ルー・リード レイチェル・ハンフリーズ=Lou Reed Rachel Humphreys 1970s|レイチェル・ハンフリーズ 位置=22,58 @レイチェル
+308: コニー・アイランド・ベイビー ジャケット=Lou Reed Coney Island Baby album cover @曲の中
+315: ルー・リード デヴィッド・ボウイ 1979年 ロンドン=Lou Reed David Bowie 1979 London restaurant Chelsea Rendezvous|デヴィッド・ボウイ 位置=56,51 @ボウイ
+
+## 第6章
+323: ルー・リード 1980年=Lou Reed 1980 portrait @断ち始める
+328: ルー・リード シルヴィア・モラレス=Lou Reed Sylvia Morales 1980s|シルヴィア・モラレス 位置=25,78 @シルヴィア
+330: ルー・リード 太極拳=Lou Reed tai chi practice @中国拳法
+334: ブルー・マスク ルー・リード ジャケット=Lou Reed The Blue Mask album cover @歌にも変化
+337: ルー・リード ホンダ スクーター 広告=Lou Reed Honda scooter ad 1980s @ホンダ
+339: ニューヨーク ルー・リード ジャケット=Lou Reed New York 1989 album cover @ニューヨーク
+342: アンディ・ウォーホル 晩年 1986年=Andy Warhol 1986 portrait|アンディ・ウォーホル @大切な人
+345: ルー・リード ジョン・ケイル 1989年=Lou Reed John Cale 1989 1990 Songs for Drella|ジョン・ケイル 位置=35,45 @追悼
+352: ソングス・フォー・ドレラ ジャケット=Songs for Drella album cover Lou Reed John Cale @ソングス・フォー・ドレラ
+355: プラハ 1990年 街=Prague 1989 Velvet Revolution Wenceslas Square @チェコスロバキア
+358: ヴァーツラフ・ハヴェル 1990年=Vaclav Havel 1990 president portrait|ヴァーツラフ・ハヴェル @ハヴェル
+369: プラスティック・ピープル・オブ・ザ・ユニヴァース=Plastic People of the Universe band 1970s @地元のバンド
+373: ルー・リード ハヴェル プラハ=Lou Reed Vaclav Havel Prague 1990|ヴァーツラフ・ハヴェル 位置=79,62 @小さなクラブ
+
+## 第7章
+389: ヴェルヴェット・アンダーグラウンド 再結成 1993年=Velvet Underground 1993 reunion Lou Reed John Cale Sterling Morrison Maureen Tucker @再結成
+395: スターリング・モリソン 1990年代=Sterling Morrison 1993 portrait|スターリング・モリソン 位置=48,61 @モリソン
+398: ロックの殿堂 1996年 ヴェルヴェット・アンダーグラウンド=Velvet Underground Rock and Roll Hall of Fame 1996 induction @ロックの殿堂
+401: ローリー・アンダーソン 1990年代=Laurie Anderson 1990s portrait|ローリー・アンダーソン @出会い
+407: ルー・リード ローリー・アンダーソン 1990年代=Lou Reed Laurie Anderson 1990s couple|ローリー・アンダーソン 位置=38,93 @デート
+415: ルー・リード 1997年=Lou Reed 1997 live @1997年
+420: ルー・リード 1995年 サングラス=Lou Reed mid 1990s portrait glasses @冗談
+428: ルー・リード 太極拳 任広義=Lou Reed Tai Chi Master Ren GuangYi @太極拳
+432: ルー・リード ローリー・アンダーソン 2008年=Lou Reed Laurie Anderson 2008|ローリー・アンダーソン 位置=69,53 @ローリー
+444: ルー・リード メタリカ=Lou Reed Metallica Lulu 2011 photo|メタリカ @メタリカ
+448: ルル メタリカ ルー・リード ジャケット=Lou Reed Metallica Lulu album cover @ルル
+
+## 最終章
+453: ルー・リード 2013年=Lou Reed 2013 @静かに
+467: ルー・リード 肖像 白黒写真=Lou Reed black and white portrait @彼
+472: ルーリーディア クモ=Loureedia annulipes velvet spider @クモ
+479: ルー・リード ステージ ギター=Lou Reed on stage guitar 2000s @歌い続けた
