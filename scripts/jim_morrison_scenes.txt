@@ -1,0 +1,98 @@
+# ジム・モリソン 区切り表(行番号は jim_morrison.txt の空行を除いた行)
+# 人物の生涯解説なので写真だけ(図解・自作の図なし)。1つの話のまとまりに1枚。主人公の写真には名前を付けない。
+# 本人の写真は多いので、番号ごとに別の写真を当てる。1991年の映画『ドアーズ』(ヴァル・キルマー)の写真は使わない。
+# 台本で名前を言わない人(レコード会社の社長・仲間・高校の先生など)の写真は使わない。
+
+## オープニング
+1: レコード店 1960年代 白黒写真=1960s record store black and white photograph @-
+18: ジム・モリソン 1967年 ポートレート=Jim Morrison 1967 portrait @ジム・モリソン
+
+## 第1章
+19: ジム・モリソン 赤ちゃん 母=baby Jim Morrison 1944 with mother childhood photo @生まれた
+20: スティーヴ・モリソン 海軍少将=George Stephen Morrison Rear Admiral US Navy portrait|スティーヴ・モリソン @スティーヴ
+25: モリソン家 家族写真 1950年代=Jim Morrison family photo childhood parents Andy Anne @両親
+30: アルバカーキ 1940年代 街並み 白黒写真=Albuquerque New Mexico Central Avenue 1940s black and white @引っ越し
+33: ニューメキシコ 砂漠 道路 1940年代=New Mexico desert highway 1940s black and white @砂漠
+44: ジム・モリソン 子供の頃=Jim Morrison childhood school photo boy @自分だけの物語
+47: ジム・モリソン 少年時代=young Jim Morrison boy 1950s photo @いたずら
+54: ジム・モリソン 高校時代=Jim Morrison high school yearbook George Washington High School Alexandria 1961 @本だけは
+61: アメリカ議会図書館 1950年代=Library of Congress reading room 1950s photograph @国会図書館
+65: フリードリヒ・ニーチェ=Friedrich Nietzsche portrait photograph|ニーチェ @ニーチェ
+
+## 第2章
+70: ジム・モリソン 1961年 フロリダ=Jim Morrison 1962 Florida student photo @大学
+73: メアリー・ワーベロウ=Mary Werbelow Jim Morrison girlfriend|メアリー 位置=48,95 @メアリー
+79: ジム・モリソン 1963年 逮捕写真 タラハシー=Jim Morrison 1963 mugshot Tallahassee @酒の失敗
+83: ジム・モリソン UCLA 学生時代=Jim Morrison UCLA film student 1964 @歌手になる気
+85: カリフォルニア大学ロサンゼルス校 1960年代=UCLA campus 1960s Royce Hall photograph @カリフォルニア大学
+91: 空母ボノム・リシャール=USS Bon Homme Richard CVA-31 1964 @ボノム・リシャール
+95: ジム・モリソン 父 艦橋 1964年=Jim Morrison with father bridge USS Bon Homme Richard 1964|スティーヴ・モリソン 位置=68,97 @艦橋
+100: ジム・モリソン 1965年=Jim Morrison 1965 photo @1965年
+105: ベニスビーチ 1960年代 白黒写真=Venice Beach California 1960s black and white photograph @ベニスビーチ
+111: ジム・モリソン ノート 詩 手書き=Jim Morrison notebook handwritten poem lyrics @書きとめて
+
+## 第3章
+115: レイ・マンザレク 1960年代=Ray Manzarek 1960s portrait|レイ・マンザレク @気づいた男
+123: ジム・モリソン レイ・マンザレク 2人=Jim Morrison and Ray Manzarek together 1967|レイ・マンザレク 位置=25,79 @ムーンライト・ドライブ
+129: ジョン・デンズモア 1967年=John Densmore 1967 The Doors drummer|ジョン・デンズモア @2人が加わる + ロビー・クリーガー 1967年=Robby Krieger 1967 guitar The Doors|ロビー・クリーガー @2人が加わる
+131: ドアーズ 1966年 初期 写真=The Doors 1966 early band photo @ドアーズ
+138: スティーヴ・モリソン 1960年代 海軍=Captain George S. Morrison 1960s navy officer photo|スティーヴ・モリソン 位置=48,97 @父
+147: ロンドン・フォッグ サンセット大通り ドアーズ 1966年=The Doors London Fog Sunset Strip 1966 @ロンドン・フォッグ
+153: パメラ・カーソン=Pamela Courson portrait 1960s|パメラ・カーソン @パメラ
+156: ウィスキー・ア・ゴーゴー 1966年=Whisky a Go Go 1966 Sunset Strip The Doors marquee @ウィスキー・ア・ゴーゴー
+164: ジム・モリソン 1966年 舞台=Jim Morrison 1966 on stage singing club @事件
+172: サンセット・サウンド スタジオ=Sunset Sound Recorders studio Hollywood 1960s @録音
+
+## 第4章
+177: ドアーズ ファースト アルバム ジャケット=The Doors 1967 debut album cover @最初のアルバム/借金の心配
+181: ドアーズ ハートに火をつけて シングル ジャケット=The Doors Light My Fire single sleeve 1967 @ロビー
+188: ドアーズ 1967年 宣伝写真=The Doors 1967 Elektra publicity photo @レコード会社
+194: スティーヴ・モリソン 少将 昇進=Rear Admiral George S. Morrison youngest admiral 1967|スティーヴ・モリソン @少将
+204: ジム・モリソン 1967年 上半身裸 白黒=Jim Morrison Joel Brodsky young lion 1967 @ジムに夢中
+209: エド・サリヴァン=Ed Sullivan 1960s portrait|エド・サリヴァン @エド・サリヴァン
+216: ドアーズ エド・サリヴァン・ショー 1967年=The Doors Ed Sullivan Show September 1967 performance @舞台に上がり
+224: ニューヘイブン・アリーナ=New Haven Arena Connecticut @ニューヘイブン
+230: ジム・モリソン ニューヘイブン 1967年 舞台=Jim Morrison New Haven 1967 on stage police @即興の歌
+234: ジム・モリソン 逮捕 ニューヘイブン 1967年=Jim Morrison arrested New Haven December 1967 mugshot @逮捕
+
+## 第5章
+239: ジム・モリソン 1968年 トカゲの王=Jim Morrison 1968 Lizard King photo @トカゲの王
+241: ドアーズ 太陽を待ちながら ジャケット=The Doors Waiting for the Sun album cover @3枚目のアルバム
+244: ジム・モリソン 1968年 酒=Jim Morrison 1968 drinking beer @酒
+246: ポール・ロスチャイルド プロデューサー ドアーズ=Paul Rothchild producer The Doors studio|ポール・ロスチャイルド 位置=22,82 @ポール・ロスチャイルド
+252: ドアーズ 1968年 ヨーロッパ=The Doors 1968 Europe tour London Copenhagen @1968年
+262: ジム・モリソン マイアミ 1969年 ディナーキー=Jim Morrison Miami 1969 Dinner Key Auditorium @マイアミ
+273: ジム・モリソン 子羊 マイアミ 1969年=Jim Morrison lamb Miami 1969 concert @子羊
+278: ジム・モリソン 逮捕写真 1970年 マイアミ=Jim Morrison mugshot Dade County 1970 @逮捕状
+286: ドアーズ 1969年 写真=The Doors 1969 band photo @公演
+
+## 第6章
+289: ジム・モリソン ひげ 1969年=Jim Morrison beard 1969 @ひげ
+294: ジム・モリソン 1970年 ひげ 酒場=Jim Morrison 1970 beard bar @心配して
+301: ジム・モリソン 詩集 ザ・ローズ ニュー・クリーチャーズ 表紙=Jim Morrison The Lords and the New Creatures book cover @詩
+306: パメラ・カーソン ジム・モリソン 2人=Jim Morrison and Pamela Courson together 1969|パメラ・カーソン 位置=64,97 @パメラ
+312: パトリシア・ケネリー=Patricia Kennealy Morrison Jazz and Pop editor|パトリシア・ケネリー @パトリシア
+317: ジム・モリソン マイアミ 裁判 1970年=Jim Morrison Miami trial 1970 courthouse @マイアミの裁判
+326: スティーヴ・モリソン 役所への手紙 1970年=George S. Morrison letter to Florida Probation and Parole Commission 1970 @手紙
+335: ジム・モリソン 1970年 ライブ=Jim Morrison 1970 live concert microphone beard @ニューオーリンズ
+
+## 第7章
+344: ドアーズ 1970年 写真=The Doors 1970 band photo Morrison Hotel @終わったのは
+350: ドアーズ ワークショップ 1970年 録音=The Doors Workshop 1970 1971 LA Woman recording session @4人
+358: ドアーズ L.A.ウーマン ジャケット=The Doors L.A. Woman album cover 1971 @L.A.ウーマン
+363: ジム・モリソン 1971年 ロサンゼルス=Jim Morrison 1971 Los Angeles last photos @最後の曲
+367: パリ 1970年代 街並み マレ地区=Paris 1971 street Le Marais photograph @パリ
+371: ジム・モリソン パリ 1971年=Jim Morrison Paris 1971 @散歩
+378: ジム・モリソン パメラ パリ 1971年 サン・ルー=Jim Morrison Pamela Courson Saint-Leu-d'Esserent June 1971|パメラ・カーソン 位置=71,64 @パメラ
+382: パリ ボートレイイ通り 17番地=17 rue Beautreillis Paris Jim Morrison apartment @浴槽
+388: 空母ボノム・リシャール 1970年=USS Bon Homme Richard CVA-31 aircraft carrier 1970 aerial @空母
+
+## 最終章
+393: ペール・ラシェーズ墓地=Pere Lachaise cemetery Paris path @ペール・ラシェーズ
+395: アニエス・ヴァルダ 1970年代=Agnes Varda 1970s portrait|アニエス・ヴァルダ @アニエス・ヴァルダ
+398: パメラ・カーソン 1970年代=Pamela Courson 1970s photo|パメラ・カーソン 位置=27,95 @パメラ
+401: ジム・モリソン 墓 胸像 落書き 1980年代=Jim Morrison grave bust graffiti 1980s Pere Lachaise @墓
+404: ジム・モリソン 1969年 ポートレート=Jim Morrison 1969 portrait photo @マイアミ
+408: スティーヴ・モリソン ジム・モリソン 父 インタビュー=Admiral George S. Morrison interview When You're Strange father of Jim Morrison|スティーヴ・モリソン @父
+410: ジム・モリソン 墓石 ギリシャ語=Jim Morrison gravestone KATA TON DAIMONA EAYTOY @墓
+418: ジム・モリソン 1968年 舞台 マイク=Jim Morrison 1968 Hollywood Bowl singing microphone @スターとして
