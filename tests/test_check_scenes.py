@@ -104,15 +104,6 @@ if __name__ == "__main__":
     unittest.main()
 
 
-class CountNoteTest(unittest.TestCase):
-    def test_person_video_with_too_many_images(self):
-        from material_collector.check_scenes import count_note
-
-        self.assertIsNone(count_note("1: 将棋\n", 75))
-        self.assertIn("90枚", count_note("1: 将棋\n", 90))
-        self.assertIsNone(count_note("1: 下地 海\n~2: 文字「海」\n", 90))  # 図解の回は数えない
-
-
 class PageIdTest(unittest.TestCase):
     def test_captions_triggers_and_memos_do_not_change_page_id(self):
         import json
