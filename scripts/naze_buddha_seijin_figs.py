@@ -98,7 +98,7 @@ def mouse(c, e):
 
 def beast():
     """何の獣かまだ言わない所の、赤い目の影"""
-    return f'<path d="M4 58Q0 26 14 16L12 2L28 9Q40 5 52 9L68 2L66 16Q80 26 76 58Q58 62 40 58Q22 62 4 58Z" fill="#221A22" stroke="{RD}" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 24L35 30Q30 37 23 34ZM60 24L45 30Q50 37 57 34Z" fill="{RD}"/><path d="M24 44H56L52 51L47 45L42 52L37 45L32 52L28 45Z" fill="#fff"/>'
+    return f'<path d="M4 58Q0 26 14 16L12 2L28 9Q40 5 52 9L68 2L66 16Q80 26 76 58Q58 62 40 58Q22 62 4 58Z" fill="#6E2A3C" stroke="{RD}" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 24L35 30Q30 37 23 34ZM60 24L45 30Q50 37 57 34Z" fill="#FFFF80"/><path d="M24 44H56L52 51L47 45L42 52L37 45L32 52L28 45Z" fill="#fff"/>'
 
 
 os_.FIG = {
@@ -109,6 +109,7 @@ os_.FIG = {
     "palace": ("4 -10 232 164", palace()), "box_g": ("0 4 80 62", box("#F2B632", "#B9791A")), "box_t": ("0 4 80 62", box("#5C4636", "#2A1E18", True)),
     "ar_b": ("0 0 100 84", letter(1)), "ar_y": ("0 0 100 84", letter(2)), "ana": ("0 -6 220 156", well()),
     "mouse_w": ("-4 0 56 34", mouse("#fff", "#55504E")), "mouse_k": ("-4 0 56 34", mouse("#2B2B33", "#fff")), "kemono": ("0 -2 82 66", beast()),
+    "shirt": ("0 0 104 92", f'<path d="M34 6Q52 20 70 6L98 22L88 42L78 37V86H26V37L16 42L6 22Z" fill="#fff" stroke="#AEB6C2" stroke-width="2.5" stroke-linejoin="round"/><path d="M46 42Q56 36 60 46Q66 56 54 58Q42 58 46 42Z" fill="#D9891F"/><circle cx="68" cy="50" r="3.5" fill="#D9891F"/><circle cx="42" cy="66" r="3" fill="#D9891F"/><circle cx="60" cy="68" r="4" fill="#D9891F"/>'),
     "mitsu": ("0 0 24 36", f'<path d="M12 2Q24 20 22 25A10 10 0 0 1 2 25Q0 20 12 2Z" fill="#FFB92E" {W}/>'),
 }
 os_.MAPS = {"map_tabi": lambda p, n: os_.region(p, n, 72, 33, 57, (), (), (
