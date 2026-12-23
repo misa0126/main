@@ -313,6 +313,25 @@ def doorneck():
     return svg(484, 470, s, 2.2)
 
 
+def long_bones(n):
+    """1個1個を長くした首の骨(line_bones の2倍の長さの骨を、横向きに並べる)"""
+    s = "".join(f'<g transform="translate({4 + i * 62} 20) rotate(-90)">{bone_svg(0, 0, 58, 25)}</g>' for i in range(n))
+    return svg(n * 62 + 4, 40, s, 4)
+
+
+def heads(n, on=None):
+    """キリンを n 頭並べる。on 頭より後ろは薄くする"""
+    g = gir(3)
+    g = g.resize((int(g.width * 300 / g.height), 300), Image.LANCZOS)
+    off = g.copy()
+    off.putalpha(g.getchannel("A").point(lambda v: int(v * 0.3)))
+    per = 12 if n > 12 else n
+    out = Image.new("RGBA", (per * 250, -(-n // per) * 330))
+    for i in range(n):
+        out.alpha_composite(g if on is None or i < on else off, (i % per * 250 + 8, i // per * 330 + 15))
+    return out.crop(out.getbbox())
+
+
 def mammals():
     n = ("mouse", "elephant", "whale", "dog", "horse", "monkey", "lion", "rabbit", "bat", "giraffe")
     k = [m for m in n if m in icons()]
@@ -349,7 +368,8 @@ def make(spec, photos):
         return row([(gir(1.5, 7), 0.5), (gir(3, 7), 1)], 960)
     f = {"human": lambda: human("mark" in a, "lead" in a), "spine": lambda: spine(a[0], "lead" in a), "arm": arm, "train": lambda: train(a[0]), "house": lambda: house(a[0] == "on"),
          "dots": lambda: dots(*map(int, a)), "bones": lambda: bones(int(a[0])), "row": lambda: line_bones(int(a[0])),
-         "ruler": ruler, "reach": reach, "neuron": neuron, "cells": cells, "embryo": embryo, "talk": talk, "doorneck": doorneck, "mammals": mammals}
+         "rowlong": lambda: long_bones(int(a[0])), "heads": lambda: heads(*map(int, a)),
+         "bone1": lambda: svg(310, 70, f'<g transform="translate(12 35) rotate(-90)">{bone_svg(0, 0, 280, 62)}</g>', 4), "ruler": ruler, "reach": reach, "neuron": neuron, "cells": cells, "embryo": embryo, "talk": talk, "doorneck": doorneck, "mammals": mammals}
     return f[k]()
 
 

@@ -1,6 +1,7 @@
 # シド・バレット 区切り表(行番号は syd_barrett.txt の空行を除いた行)
 # 人物の生涯解説なので写真だけ(図解なし)。1つの話のまとまりに1枚。主人公の写真には名前を付けない。
 # 本人の写真は多いので、番号ごとに別の写真を当てる。再現映像・似た別人は使わない。
+# 台本で名前を言わない人(教団の先生・マネージャー・詩人)の写真は使わず、シドのその頃の写真か町の景色にする。
 
 ## オープニング
 1: アビイ・ロード・スタジオ 1970年代=Abbey Road Studios 1970s control room @-
@@ -23,7 +24,7 @@
 76: ピンク・フロイド 1965年=Pink Floyd 1965 early photo The Tea Set Bob Klose @再会
 81: サントロペ 1960年代 白黒写真=Saint-Tropez 1960s harbour photograph @南フランス
 87: シド・バレット 1965年=Syd Barrett 1965 @同じ年
-92: チャラン・シン 教団 1960年代=Maharaj Charan Singh 1960s|チャラン・シン @インドの宗教
+92: シド・バレット 1966年=Syd Barrett 1966 photo @インドの宗教
 102: ピンク・フロイド 1966年 初期 写真=Pink Floyd 1966 band photo Syd Barrett @その名前
 110: ピンク・アンダーソン=Pink Anderson blues singer|ピンク・アンダーソン @ピンク・アンダーソン + フロイド・カウンシル=Floyd Council blues singer|フロイド・カウンシル @フロイド・カウンシル
 115: ピンク・フロイド 1966年 オール・セインツ・ホール=Pink Floyd 1966 All Saints Hall live light show @教会のホール
@@ -51,10 +52,9 @@
 206: シド・バレット 1968年 ギター=Syd Barrett 1968 guitar @新曲
 215: ピンク・フロイド 1968年 4人=Pink Floyd 1968 four members @4人を乗せた車
 223: デヴィッド・ギルモア 1968年 ライブ=David Gilmour 1968 live|デヴィッド・ギルモア @ギルモア
-226: ピーター・ジェナー アンドリュー・キング マネージャー=Peter Jenner Andrew King Blackhill Enterprises|ピーター・ジェナー 位置=17,92 @マネージャー
+226: シド・バレット 1968年=Syd Barrett 1968 @-
 
 ## 第5章
-232: シド・バレット 1968年=Syd Barrett 1968 @録音
 238: シド・バレット 1969年 ミック・ロック=Syd Barrett 1969 Mick Rock photo @1969年
 251: イビサ島 1960年代=Ibiza 1960s photograph @スペインの島
 255: ギルモア ウォーターズ 1969年=David Gilmour Roger Waters 1969 @ウォーターズ
@@ -64,7 +64,7 @@
 276: その名はバレット ジャケット=Syd Barrett Barrett album cover 1970 insects @その名はバレット
 280: シド・バレット スターズ 1972年=Syd Barrett Stars 1972 Twink Jack Monck @スターズ
 284: シド・バレット 1971年=Syd Barrett 1971 Rolling Stone Mick Rock garden @音楽新聞
-293: ピート・ブラウン 詩人 1970年代=Pete Brown poet lyricist 1970s|ピート・ブラウン 位置=62,92 @詩の朗読会
+293: ケンブリッジ 1970年代 街並み=Cambridge England 1970s street photograph @地元
 300: シド・バレット 1970年代=Syd Barrett 1970s @1974年
 
 ## 第6章

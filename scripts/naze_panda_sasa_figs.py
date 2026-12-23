@@ -1,6 +1,6 @@
 """パンダの回の自作の絵(平らなイラスト)と地図。区切り表の「自作=名前」の番号に入れる。
 PYTHONPATH=. python scripts/naze_panda_sasa_figs.py scripts/naze_panda_sasa_scenes.txt <作業フォルダ> [Natural Earth を置くフォルダ]"""
-import importlib.util, json, math, subprocess, sys, tempfile
+import importlib.util, json, math, re, subprocess, sys, tempfile
 from pathlib import Path
 from PIL import Image
 from material_collector.auto_images import numbered_keywords, safe_name
@@ -94,7 +94,24 @@ liver = ("0 0 110 80", '<path d="M8 40 Q6 12 40 8 Q80 2 102 20 Q100 36 76 40 Q58
 _k = '<path d="M34 8 Q8 8 8 42 Q8 76 32 76 Q48 74 42 58 Q34 46 42 32 Q50 10 34 8Z" fill="#C9574B" stroke="#fff" stroke-width="2.5"/><path d="M18 30 Q20 18 30 17" stroke="#EE9B8F" stroke-width="4" fill="none" stroke-linecap="round"/>'
 kidney = ("0 0 110 84", _k + f'<g transform="translate(110 0) scale(-1 1)">{_k}</g>')
 
-FIG = {"bamboo": bamboo, "bamboo3": bamboo3, "sasa": sasa, "panda_sit": panda_sit, "paw5": paw(5, True), "paw6": paw(6), "paw7": paw(7), "gut_short": gut_short,
+shoot = ("0 0 70 100", '<path d="M35 3 Q60 40 60 97 H10 Q10 40 35 3Z" fill="#B9854F" stroke="#fff" stroke-width="2.5"/><path d="M35 5 Q52 34 47 58 Q30 48 24 26Z" fill="#8F5E33"/><path d="M20 34 Q36 48 38 78 Q20 72 11 64Z" fill="#7A4E2A"/><path d="M59 66 Q48 70 38 96 H60Z" fill="#8F5E33"/><path d="M35 3 L31 14 L41 15Z" fill="#6CC24A"/>')
+
+
+
+
+def dry(body):
+    """竹の絵の緑を、枯れた茶色に変える"""
+    def f(m):
+        r, g, b = (int(m[1][i:i + 2], 16) for i in (0, 2, 4))
+        y = .3 * r + .6 * g + .1 * b
+        return "#%02X%02X%02X" % (min(255, int(y * 1.15)), int(y * .85), int(y * .5)) if g > r and g > b else m[0]
+    return re.sub(r"#([0-9A-Fa-f]{6})", f, body)
+
+
+bamboo_dry = (bamboo[0], dry(bamboo[1]))
+fang = ("0 0 90 100", '<path d="M4 6 H86 V26 Q66 36 45 34 Q24 36 4 26Z" fill="#F28B95" stroke="#fff" stroke-width="2.5"/>'
+        + "".join(f'<path d="M{x} 26 Q{x+w/2} 20 {x+w} 26 Q{x+w} {26+h*.55} {x+w/2} {26+h} Q{x} {26+h*.55} {x} 26Z" fill="#fff" stroke="#8a8a8a" stroke-width="1.5"/>' for x, w, h in ((10, 20, 68), (31, 9, 18), (40.5, 9, 18), (50, 9, 18), (60, 20, 68))))
+FIG = {"bamboo_dry": bamboo_dry, "fang": fang, "shoot": shoot, "bamboo": bamboo, "bamboo3": bamboo3, "sasa": sasa, "panda_sit": panda_sit, "paw5": paw(5, True), "paw6": paw(6), "paw7": paw(7), "gut_short": gut_short,
        "stomach1": stomach1, "stomach4": stomach4, "poop": poop, "shop_meat": shop("焼肉", "#D9443F"), "shop_meat_run": shop("焼肉", "#D9443F", True),
        "shop_buffet": shop("食べ放題", G2, icon="sasa"), "receptor": receptor(), "receptor_broken": receptor(True), "recipe": recipe(), "recipe_broken": recipe(True),
        "liver": liver, "kidney": kidney}

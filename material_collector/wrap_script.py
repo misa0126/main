@@ -276,6 +276,46 @@ def ending_note(script_text: str) -> str:
     return ""
 
 
+def opening_note(script_text: str) -> str:
+    """オープニングの決まり(ユーザーの希望。2026年12月23日)を外れていたら、知らせる文を返す。
+
+    「〜について解説していくぜ」のあとは霊夢「よろしくお願いします！」。「答えから言うぜ」のような前置きは使わない。
+    """
+    notes = []
+    spoken = re.findall(r"^\s*(霊夢|魔理沙)「(.*?)」\s*$", script_text, re.M | re.S)
+    for i, (_, text) in enumerate(spoken):
+        if re.search(r"解説していく(ぜ|ぞ)", text):
+            if i + 1 >= len(spoken) or spoken[i + 1] != ("霊夢", "よろしくお願いします！"):
+                notes.append("★「〜について解説していくぜ！」のすぐあとに、霊夢「よろしくお願いします！」を入れる")
+            break
+    if re.search(r"(答え|結論)(から|を先に)(先に)?(言う|言え|言お|話す|話そ)", script_text):
+        notes.append("★「答えから言うぜ」のような前置きは使わない。前置きなしで、答えの中身をそのまま言う")
+    return "\n".join(notes)
+
+
+REIMU_SHARE = 0.3  # テーマ回の本編(オープニングとまとめの間)の霊夢のセリフの割合の上限
+
+
+def reimu_note(script_text: str) -> str:
+    """テーマ回の本編で霊夢がしゃべりすぎていたら、知らせる文を返す(ユーザーの希望。2026年12月23日「解説まで喋ってたら邪魔に聞こえてきた」)。
+
+    人物の生涯解説(「〜の生涯を詳しく見ていくぜ」)は調べない(ユーザーの希望。同じ日「人物は変えないで」)。
+    本編は「解説していくぜ」のあとの霊夢のあいさつの次から、全体の9割まで(残りはまとめとして数えない)。
+    """
+    spoken = re.findall(r"^\s*(霊夢|魔理沙)「(.*?)」\s*$", script_text, re.M | re.S)
+    start = next((i for i, (_, text) in enumerate(spoken) if re.search(r"解説していく(ぜ|ぞ)", text) and "生涯" not in text), None)
+    if start is None:
+        return ""
+    body = [who for who, _ in spoken[start + 2 : int(len(spoken) * 0.9)]]
+    count = body.count("霊夢")
+    if len(body) < 30 or count <= len(body) * REIMU_SHARE:
+        return ""
+    return (
+        f"★本編で霊夢がしゃべりすぎ({len(body)}セリフ中{count}、{round(count / len(body) * 100)}%。目安は25%、上限は30%)。"
+        "質問・驚き・各章で効いているボケは残し、相づち・数字のくり返し・言い直しを消す"
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="台本の長いセリフを「」の中で改行し、区切り表・読みの表の行番号を付け直す")
     parser.add_argument("script")
@@ -299,6 +339,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"行番号を付け直しました: {path}")
     if ending_note(wrapped):
         print(ending_note(wrapped))
+    if opening_note(wrapped):
+        print(opening_note(wrapped))
+    if reimu_note(wrapped):
+        print(reimu_note(wrapped))
     return 0
 
 

@@ -238,9 +238,19 @@ FIGS = {
     "下地 店の前の道 自作": f_front, "下地 坂を転がる雪の玉 自作": f_snow, "下地 信用金庫の行列 自作": f_bank,
     "下地 積み上げた札束 自作": f_cash, "下地 煙の部屋に1人 自作": lambda: f_smoke(1), "下地 煙の部屋に3人 自作": lambda: f_smoke(3),
 }
+def groups8():
+    """3人ずつの8グループ(4×2)"""
+    o = ""
+    for g in range(8):
+        x, y = (g % 4) * 215, (g // 4) * 215
+        o += f'<rect x="{x+5}" y="{y+5}" width="200" height="200" rx="26" fill="#fff" fill-opacity=".9"/>' + "".join(g_at(body(WEAR[(g * 3 + i) % 9], g + i), x + 50 + i * 55, y + 190) for i in reversed(range(3)))
+    return (860, 430), o
+
+
 ICONS = {
+    "8つのグループ 自作": groups8,
     "周りの人たち 自作": lambda: q_icon(5, 70), "不思議の行列 自作": lambda: q_icon(4, 66), "答えの行列 自作": lambda: q_icon(4, 66),
-    "見られる人たち 自作": lambda: q_icon(4, 66), "並んでいる人 自作": lambda: q_icon(4, 66), "最初の数人 自作": lambda: q_icon(3, 78),
+    "見られる人たち 自作": lambda: q_icon(4, 66), "並んでいる人 自作": lambda: q_icon(4, 66), "それでも並ぶ人 自作": lambda: q_icon(4, 66), "最初の数人 自作": lambda: q_icon(3, 78),
     "15人の行列 自作": lambda: q_icon(15), "16人目 自作": lambda: ((90, 190), g_at(body("#e8433c", 1), 45, 184)),
     "17人目 自作": lambda: ((90, 190), g_at(body(YEL, 2), 45, 184)),
     "傘の1人 自作": lambda: ((190, 320), g_at(umbrella(UMB[0]), 68, 312)), "傘の20人 自作": crowd_umb,

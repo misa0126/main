@@ -16,12 +16,32 @@ def ball(x, y, r, c, c2, label, size, tc="#3A2A00"):
     return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" stroke="#fff" stroke-width="2.5"/><path d="M{x-r*.68} {y-r*.28} A{r*.74} {r*.74} 0 0 1 {x-r*.2} {y-r*.7}" stroke="{c2}" stroke-width="{r*.14}" fill="none" stroke-linecap="round"/>{t}'
 
 
-def muscle(cracks=False):
+def leg(n):
+    """すね。n が大きいほど、痛みに敏感な赤い所が広い(注射のあと・3時間後・次の日)。"""
+    d = "M34 4 Q30 40 38 70 Q42 96 40 118 Q38 134 52 136 L86 137 Q94 128 84 122 L64 114 Q62 92 68 66 Q74 36 70 4Z"
+    spot = "" if not n else f'<clipPath id="g{n}"><path d="{d}"/></clipPath><g clip-path="url(#g{n})"><ellipse cx="52" cy="58" rx="{11 if n == 1 else 30}" ry="{13 if n == 1 else 48}" fill="#F0504A"/></g>'
+    return ("26 0 70 142", f'<path d="{d}" fill="{SK}"/>{spot}<path d="{d}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>')
+
+
+def people(n):
+    """10人のうち n 人が黄色。"""
+    s = "".join(f'<g transform="translate({i*30} 0)" fill="{Y if i < n else "#8A93A0"}"><circle cx="13" cy="10" r="8.5"/><path d="M1 44 V32 Q1 21 13 21 Q25 21 25 32 V44Z"/></g>' for i in range(10))
+    return ("0 0 296 46", s)
+
+
+def peak():
+    """登って下りる階段。左が登り、右が下り。"""
+    n, w, h = 5, 20, 14
+    xs = [(i * w, (n - i) * h) for i in range(n)] + [((n + i) * w, (i + 1) * h) for i in range(n)]
+    return ("-2 8 206 76", "".join(f'<rect x="{x}" y="{y}" width="{w+.6}" height="{84-y}" fill="#C9CED6"/><rect x="{x}" y="{y}" width="{w+.6}" height="4.5" fill="#fff"/>' for x, y in xs))
+
+
+def muscle(cracks=0):
     s = f'<rect x="2" y="30" width="26" height="14" rx="6" fill="#FFF3E0"/><rect x="132" y="30" width="26" height="14" rx="6" fill="#FFF3E0"/><path d="M16 37 Q42 2 80 2 Q118 2 144 37 Q118 72 80 72 Q42 72 16 37Z" fill="{R}" stroke="#fff" stroke-width="2.5"/>'
     for k in (-24, -12, 0, 12, 24):
         s += f'<path d="M28 {37+k*.12} Q80 {37+k*2.1} 132 {37+k*.12}" stroke="{R3 if k % 24 else R2}" stroke-width="2.6" fill="none"/>'
     if cracks:
-        for x, y, a in ((58, 26, 12), (92, 46, -18), (102, 21, 25), (70, 55, 5)):
+        for x, y, a in ((58, 26, 12), (92, 46, -18), (102, 21, 25), (70, 55, 5))[-cracks:]:
             s += f'<path transform="translate({x} {y}) rotate({a})" d="M-2 -8 L3 -3 L-3 2 L2 8" stroke="#fff" stroke-width="5.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path transform="translate({x} {y}) rotate({a})" d="M-2 -8 L3 -3 L-3 2 L2 8" stroke="{DK}" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>'
     return ("0 0 160 74", s)
 
@@ -52,7 +72,7 @@ def arm(up):
     s += f'<path d="M{x-10} {y+22} Q{x-9} {y+3} {x+3} {y+3} Q{x+15} {y+3} {x+16} {y+22}" stroke="#C98A3C" stroke-width="4" fill="none"/><path d="M{x-17} {y+20} H{x+23} L{x+27} {y+58} H{x-21}Z" fill="#F2B45A" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="{x+3}" cy="{y}" r="11" fill="{SK2}"/>'
     a = f'M128 {y+44} V{y+4}' if up else f'M128 {y-30} V{y+10}'
     h = f'M118 {y+14} L128 {y+2} L138 {y+14}' if up else f'M118 {y} L128 {y+12} L138 {y}'
-    s += f'<path d="{a} {h}" stroke="{"#80FFFF" if up else "#FF8082"}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    s += f'<path d="{a} {h}" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
     return ("4 0 144 168", s)
 
 
@@ -62,7 +82,7 @@ def stairs(arrow=None):
     if arrow:
         down = arrow == "down"
         p = ("M42 22 L116 70", "M100 72 L116 70 L111 54") if down else ("M116 70 L42 22", "M58 20 L42 22 L47 38")
-        s += f'<path d="{p[0]} {p[1]}" stroke="{Y if down else W}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+        s += f'<path d="{p[0]} {p[1]}" stroke="{W}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
     return ("0 14 132 112" if arrow else "0 38 132 88", s)
 
 
@@ -95,7 +115,7 @@ def nerve(alert=False):
 
 
 tea = ("0 0 124 104", '<path d="M36 6 Q30 14 36 22 M56 4 Q50 13 56 22 M76 6 Q70 14 76 22" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M92 40 Q118 38 114 58 Q110 74 84 72" stroke="#fff" stroke-width="8" fill="none"/><path d="M10 34 H98 Q98 84 72 88 H36 Q10 84 10 34Z" fill="#fff" stroke="#D5DAE3" stroke-width="2"/><ellipse cx="54" cy="35" rx="44" ry="9" fill="#fff" stroke="#D5DAE3" stroke-width="2"/><ellipse cx="54" cy="36" rx="38" ry="6.4" fill="#8A2F12"/><ellipse cx="54" cy="95" rx="52" ry="6" fill="#fff" stroke="#D5DAE3" stroke-width="2"/>')
-FIG = {"tea": tea, "muscle": muscle(), "muscle_crack": muscle(True), "pain": pain, "lactate": ("16 16 68 68", lactate(50, 50)), "ngf": ("16 16 68 68", ngf(50, 50)),
+FIG = {"tea": tea, "muscle": muscle(), "muscle_crack": muscle(4), "muscle_crack1": muscle(1), "muscle_pull": ("-34 0 228 74", muscle()[1] + '<path d="M-4 37 H-26 M-16 26 L-28 37 L-16 48 M164 37 H186 M176 26 L188 37 L176 48" stroke="#FF8082" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'), "leg0": leg(0), "leg1": leg(1), "leg2": leg(2), "people9": people(9), "peak": peak(), "pain": pain, "lactate": ("16 16 68 68", lactate(50, 50)), "ngf": ("16 16 68 68", ngf(50, 50)),
        "lactate3": ("0 0 124 112", lactate(34, 74) + lactate(90, 74) + lactate(62, 34)), "ngf3": ("0 0 124 112", ngf(34, 74) + ngf(90, 74) + ngf(62, 34)),
        "sugar": hexsugar(), "brady": ("16 16 68 68", ball(50, 50, 32, "#FF8A5C", "#FFD3BF", "合図", 20, "#4A1500")),
        "road_flat": road_flat, "road_down": road_down, "arm_up": arm(True), "arm_down": arm(False), "stairs": stairs(), "stairs_down": stairs("down"), "stairs_up": stairs("up"),

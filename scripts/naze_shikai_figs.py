@@ -111,6 +111,19 @@ def lake_shapes(d, out):
         img.save(out / f"{n}.png")
 
 
+def tofu(path):
+    """白い豆腐1丁(平らな絵)。"""
+    k, img = 8, Image.new("RGBA", (960, 720))
+    dr = ImageDraw.Draw(img)
+    q = lambda *a: [(x * k, y * k) for x, y in a]
+    dr.ellipse([4 * k, 58 * k, 116 * k, 88 * k], fill=(96, 150, 200, 255), outline=(40, 40, 44, 255), width=16)
+    dr.polygon(q((22, 30), (62, 40), (62, 76), (22, 64)), fill=(240, 238, 228, 255))
+    dr.polygon(q((62, 40), (98, 28), (98, 62), (62, 76)), fill=(218, 215, 202, 255))
+    dr.polygon(q((22, 30), (58, 19), (98, 28), (62, 40)), fill=(255, 254, 248, 255))
+    dr.line(q((22, 30), (58, 19), (98, 28), (98, 62), (62, 76), (22, 64), (22, 30)), fill=(40, 40, 44, 255), width=18, joint="curve")
+    img.save(path)
+
+
 SKY = ((34, 58, 92), (58, 84, 112))
 SOIL, SOIL2 = (104, 80, 56), (78, 58, 42)
 
@@ -186,6 +199,7 @@ if __name__ == "__main__":
     for n, a in {"死海": (35.49, 31.5), "紅海の北の端": (34.98, 29.5), "紅海": (34.6, 28.2)}.items():
         print("紅海の地図", n, [round(v, 1) for v in q(*a)])
     lake_shapes(ne, out)
+    tofu(out / "豆腐.png")
     sea_section(out / "断面_海と死海.jpg")
     two_lakes(out / "断面_2つの湖.jpg")
     sinkhole(out / "陥没穴_前.jpg", False)

@@ -556,7 +556,8 @@ function dbGetKey(key) {
 // 区切り表を直して画像リストを作り直すと、番号が変わって別の画像リストとして扱われる。
 // 前の版の画像リストで貼った画像と、書きかえた名前テロップを、同じ検索ワード(なければ同じ開始行)の番号へ引き継ぐ。
 // cands: 前の版の { order(新しい版ほど小さい), ja, start, value }。targets: 引き継ぐ先の画像。返り値: 番号 → 引き継ぐ value
-function matchPrevious(cands, targets) {
+// sameWordOnly: 検索ワードが同じものだけ引き継ぐ
+function matchPrevious(cands, targets, sameWordOnly = false) {
   const startOf = {};
   for (const seg of layout) for (const img of seg.images) startOf[img.no] = seg.start;
   const used = new Set();  // 同じ場面のものは1回だけ使う(「検索ワード|開始行」)
@@ -578,7 +579,7 @@ function matchPrevious(cands, targets) {
   // 同じ検索ワードのものは、ほかの番号で使ったものでもよい(本人の写真の使い回しなど)
   for (const img of rest) if (!take(img, c => c.ja === img.ja, true)) rest2.push(img);
   // 検索ワードを変えた番号は、同じ場面(同じ開始行)のものを使う
-  for (const img of rest2) take(img, c => c.start === startOf[img.no]);
+  if (!sameWordOnly) for (const img of rest2) take(img, c => c.start === startOf[img.no]);
   return result;
 }
 async function takeOverPrevious() {
@@ -588,9 +589,10 @@ async function takeOverPrevious() {
   // 貼った画像(まだ貼っていない番号だけ)
   const empty = ALL.filter(i => !pasted.has(i.no));
   if (db && empty.length) {
-    const cands = [];
+    const cands = [], autoCands = [];
     for (const [order, version] of prev.entries()) {
-      // 前の版で Claude が入れたままの画像は引き継がない(この版にも Claude が選び直した画像が入っているので)。ユーザーが貼った画像だけ引き継ぐ
+      // 前の版で Claude が入れたままの画像は引き継がない(この版にも Claude が選び直した画像が入っているので)。ユーザーが貼った画像だけ引き継ぐ。
+      // ただし、この版に Claude の画像が入っていない番号(一部だけ直した画像リスト)には、同じ検索ワードの Claude の画像も引き継ぐ
       const key = DATA.title + ":" + version.id;
       let autoNos = new Set(), legacy = false;
       if (DATA.preload) {
@@ -599,13 +601,21 @@ async function takeOverPrevious() {
       }
       for (const img of version.images) {
         const blob = await dbGetKey(key + ":" + img.no);
-        if (!blob || autoNos.has(img.no) || (legacy && blob.type === "image/jpeg")) continue;
-        cands.push({ order, ja: img.ja, start: img.start, value: blob });
+        if (!blob) continue;
+        const auto = autoNos.has(img.no) || (legacy && blob.type === "image/jpeg");
+        (auto ? autoCands : cands).push({ order, ja: img.ja, start: img.start, value: blob });
       }
     }
     const got = matchPrevious(cands, empty);
     for (const [no, blob] of got) { pasted.set(no, blob); dbPut(no, blob); renderPaste(no); }
-    if (got.size) messages.push(`画像を${got.size}枚`);
+    const still = empty.filter(i => !pasted.has(i.no) && !(DATA.preload && String(i.no) in DATA.preload));
+    const gotAuto = autoCands.length ? matchPrevious(autoCands, still, true) : new Map();
+    if (gotAuto.size) {
+      const auto = preloadNos();
+      for (const [no, blob] of gotAuto) { pasted.set(no, blob); dbPut(no, blob); renderPaste(no); auto.add(no); }
+      savePreloadNos(auto);
+    }
+    if (got.size + gotAuto.size) messages.push(`画像を${got.size + gotAuto.size}枚`);
   }
   // 画面で書きかえた名前テロップ(この版でまだ書きかえていない番号だけ)
   const noEdit = ALL.filter(i => !(i.no in capEdits));
@@ -964,6 +974,8 @@ const ZK_TEXT_PX = { "文字": 66, "見出し": 72, "吹き出し": 60, "注": 4
 const ZK_DIR = { "→": 0, "↘": 45, "↓": 90, "↙": 135, "←": 180, "↖": 225, "↑": 270, "↗": 315, "↔": 0 };
 const ZK_REMARK = "図解自動配置";
 // 揺れ(画面の横の%ずつ、1コマ約3フレーム)と、写真のカードが寄っていく大きさ(%)
+// タイトルコールの題: 紙のカードが出てから wait 秒後に、zoom% の大きさから sec 秒で叩きつける
+const ZK_BANG = { zoom: 320, sec: 0.15, wait: 0.25 };
 const ZK_SHAKE = [0.7, -0.7, 0.45, -0.45, 0.2];
 const ZK_CARD_ZOOM = 100;  // 写真のカードは動かさない(ユーザーの希望。2026年12月15日「画像は動かないでほしい」。前は3%ゆっくり寄っていた)
 // 人物の生涯解説ではない回(図解のある画像リスト)は、画像の枠を横79%(1520×745)に広げる(ユーザーの希望。2026-12-09
@@ -1065,11 +1077,16 @@ function zkExpand(seg, list) {
     if (o.kind === "印") {
       // 章の始まり: 古い紙のカード(下地の枠いっぱい)の真ん中に、白い文字で章のタイトルを1行。そのセリフのあいだだけ出す
       // (るーいの「食の時間」「ブラックホールが時間と空間を入れ替える理由」。2026年12月18日)
-      const until = o.at + 1;
+      // 折り返して2行のセリフは、そのセリフが終わるまで(次の行までにすると、YMM4で長さが0になって出なかった。2026年12月23日)
+      let until = o.at + 1;
+      while (until <= LINE_U.length && !isUttStart(until)) until++;
       const m = o.text.match(/^\s*(第\s*[0-9０-９一二三四五六七八九十]+\s*章)\s*([\s\S]*)$/);
       const text = m && m[2].trim() ? `［${m[1].replace(/\s+/g, "")}］\n${m[2].trim()}` : o.text;
+      // 「第〇章」「まとめ」でない印は、タイトルコールの題。大きい文字を叩きつけて「バンッ」と出し、揺らす
+      // (ユーザーの希望。2026年12月23日「テキストをバンって表示するようにしてほしい毎回」)
+      const bang = !/^\s*(第\s*[0-9０-９一二三四五六七八九十]+\s*章|まとめ|序章|終章|おわりに|エピローグ)/.test(o.text);
       out.push({ kind: "幕", at: o.at, ord: 950, until, pos: [50, ZK_PANEL.h / 2], size: "中", src: "幕", trigger: "-", curtain: true, paper: true });
-      out.push(Object.assign({}, o, { kind: "文字", text, ord: 951, until, chapter: true, pos: [50, ZK_PANEL.h / 2], size: "特大", align: "center", box: null }));
+      out.push(Object.assign({}, o, { kind: "文字", text, ord: 951, until, chapter: true, pos: [50, ZK_PANEL.h / 2], size: "特大", align: "center", box: null }, bang ? { bang: true, shake: true } : {}));
       continue;
     }
     out.push(o);
@@ -1269,14 +1286,16 @@ function zkPaper(w, h) {
 }
 // グラフの線: 値を左から右へなめらかにつなぐ(幅=・高さ= は画面の%。軸 で左と下に白い軸)
 function zkGraph(o, BW, BH, k) {
-  const w = BW * (o.w || 40) / 100, h = BH * (o.h || 24) / 100, lw = Math.max(3, 6 * k), pad = lw * 4;
+  const w = BW * (o.w || 40) / 100, h = BH * (o.h || 24) / 100, lw = Math.max(3, 9 * k), pad = lw * 4;
   const c = zkCanvas(w + pad * 2, h + pad * 2), ctx = c.getContext("2d");
   const v = o.values || [0, 1], lo = Math.min(...v), hi = Math.max(...v), span = hi - lo || 1;
   const P = v.map((y, i) => [pad + w * i / (v.length - 1), pad + h - (y - lo) / span * h]);
   ctx.lineCap = "round"; ctx.lineJoin = "round";
   if (o.axis) {
     ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.7)"; ctx.shadowBlur = lw; ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = lw * 0.8;
-    ctx.beginPath(); ctx.moveTo(pad, pad - lw * 2); ctx.lineTo(pad, pad + h); ctx.lineTo(pad + w + lw * 2, pad + h); ctx.stroke(); ctx.restore();
+    ctx.beginPath(); ctx.moveTo(pad, pad - lw * 2); ctx.lineTo(pad, pad + h); ctx.lineTo(pad + w + lw * 2, pad + h); ctx.stroke();
+    ctx.fillStyle = "#FFFFFF"; for (const [x, y, a] of [[pad, pad - lw * 3.4, 0], [pad + w + lw * 3.4, pad + h, Math.PI / 2]]) { ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(lw * 1.2, lw * 2.1); ctx.lineTo(-lw * 1.2, lw * 2.1); ctx.closePath(); ctx.fill(); ctx.restore(); }
+    ctx.restore();
   }
   ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.7)"; ctx.shadowBlur = lw * 1.5; ctx.strokeStyle = zkColor(o.color, "黄"); ctx.lineWidth = lw;
   ctx.beginPath(); ctx.moveTo(P[0][0], P[0][1]);
@@ -1378,7 +1397,13 @@ async function ovRender0(o, BW, BH, H) {
   if (o.kind === "文字" || o.kind === "注" || o.kind === "印") {
     // るーい風: 文字の後ろに板・丸は敷かない(背景の上にじかに置く。2026年12月18日)。古い区切り表の 箱= 丸= は使わない
     o = Object.assign({}, o, { box: null, disc: null });
-    const px = pxOf(o.kind), pad = px * 0.5;
+    let px = pxOf(o.kind);
+    if (o.bang) {
+      // タイトルコールの題: 霊夢と魔理沙の間いっぱいの大きさにする
+      const t0 = zkTextBlock(o.text, px, "#FFFFFF", "#FFFFFF", "center");
+      px *= Math.min(BW * 0.6 / t0.w, BH * 0.5 / t0.h, 190 * k / px);
+    }
+    const pad = px * 0.5;
     const whitePlate = o.box === "白札", plate = o.box === "札" || whitePlate;
     const tb = zkTextBlock(o.text, px, zkColor(o.color, whitePlate ? "黒" : "白"), zkColor(o.emph, whitePlate ? "赤" : "黄"), o.align);
     // 箱=札: 暗い(白札は明るい)半透明の板。左右は広め、上下はせまく、角は丸めない(参考の動画の「セルロース」「適切な食事」)
@@ -1467,46 +1492,53 @@ async function ovRender0(o, BW, BH, H) {
       });
       return { c, ax: 0.5, ay: 0.5 };
     }
-    // 太: 参考の動画の黒い太い矢印(➡)。短く太く、頭が大きい
-    const len = o.fat ? BW * 0.11 * sc * (o.len ? o.len / 11 : 1) : BW * 0.2 * sc * (o.len ? o.len / 20 : 1);
-    const th = (o.fat ? 15 : 8) * k * Math.sqrt(sc), head = th * 3.2, hw = th * 3.6;
-    const ang = ((ZK_DIR[o.dir] || 0) + (o.rot || 0)) * Math.PI / 180;
-    const lbl = o.label ? zkTextBlock(o.label, ZK_TEXT_PX["文字"] * 0.7 * k * sc, zkColor(o.color === "黒" ? "白" : o.color, "白"), zkColor(o.emph, "黄"), "center") : null;
-    const horiz = Math.abs(Math.cos(ang)) >= 0.7;
-    const lw = lbl ? lbl.w + 20 * k : 0, lh = lbl ? lbl.h + 16 * k : 0;
-    const pad = hw + 16 * k;
-    const aw = Math.abs(len * Math.cos(ang)) + pad * 2, ah = Math.abs(len * Math.sin(ang)) + pad * 2;
-    const W2 = horiz ? Math.max(aw, lw + pad) : aw + lw * 2, H2 = horiz ? ah + lh * 2 : Math.max(ah, lh + pad);
-    const c = zkCanvas(W2, H2), ctx = c.getContext("2d");
-    const cx = c.width / 2, cy = c.height / 2;
-    shadowed(ctx, () => {
-      ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
-      const both = o.dir === "↔", x0 = -len / 2, x1 = len / 2;
-      ctx.beginPath();
-      ctx.moveTo(x1, 0); ctx.lineTo(x1 - head, -hw / 2); ctx.lineTo(x1 - head, -th / 2);
-      if (both) { ctx.lineTo(x0 + head, -th / 2); ctx.lineTo(x0 + head, -hw / 2); ctx.lineTo(x0, 0); ctx.lineTo(x0 + head, hw / 2); ctx.lineTo(x0 + head, th / 2); }
-      else { ctx.lineTo(x0, -th / 2); ctx.lineTo(x0, th / 2); }
-      ctx.lineTo(x1 - head, th / 2); ctx.lineTo(x1 - head, hw / 2); ctx.closePath();
-      ctx.fillStyle = col; ctx.fill(); ctx.restore();
-    });
-    if (lbl) {
-      // ラベル: 横向きの矢印なら上に、縦向きなら右に
-      if (horiz) lbl.draw(ctx, cx - lbl.w / 2, cy - hw / 2 - 12 * k - lbl.h, true);
-      else lbl.draw(ctx, cx + hw / 2 + 18 * k, cy - lbl.h / 2, true);
+    // るーいの矢印: はっきり見える太さの白い線と、線に合った小さめの三角の頭。太さは話の意味で変えられる
+    // (ユーザーの希望。2026年12月22日「矢印の太さ変えたり」。前はどれも同じ細い線だった): 細 7・ふつう 12・太 22、太さ=数 でも書ける
+    // 先=横%,縦% を書くと、位置= の点から 先= の点まで引く。曲げ=数 で弓なり、点線 で点線、下「〜」で線の下にも言葉
+    const th = (o.thick || (o.fat ? 22 : o.fine ? 7 : 12)) * k * (o.to ? 1 : Math.sqrt(sc)), hl = th * (o.fat ? 1.5 : 2.1) + 6 * k, hw = th * (o.fat ? 2.3 : 2.6) + 8 * k, ed = Math.max(2, 3.2 * k);
+    let vx, vy;
+    if (o.to) { vx = (o.to[0] - o.pos[0]) * BW / 100; vy = (o.to[1] - o.pos[1]) * BH / 100; }
+    else {
+      const len = BW * (o.fat ? 0.09 : 0.16) * sc * (o.len ? o.len / (o.fat ? 9 : 16) / sc : 1), ang = ((ZK_DIR[o.dir] || 0) + (o.rot || 0)) * Math.PI / 180;
+      vx = len * Math.cos(ang); vy = len * Math.sin(ang);
     }
+    const L = Math.hypot(vx, vy) || 1, ux = vx / L, uy = vy / L, bend = (o.bend || 0) * BH / 100;
+    // 曲げ=: 進む向きの左がわ(→なら上)へふくらむ
+    const qx = vx / 2 + uy * bend * 2, qy = vy / 2 - ux * bend * 2;
+    const midX = vx / 4 + qx / 2, midY = vy / 4 + qy / 2;
+    const dirOf = (ax, ay, bx, by) => { const d = Math.hypot(bx - ax, by - ay) || 1; return [(bx - ax) / d, (by - ay) / d]; };
+    const e1 = bend ? dirOf(qx, qy, vx, vy) : [ux, uy], e0 = bend ? dirOf(qx, qy, 0, 0) : [-ux, -uy], both = o.dir === "↔";
+    const mk = s => s ? zkTextBlock(s, ZK_TEXT_PX["文字"] * 0.86 * k, zkColor(o.color === "黒" ? "白" : o.color, "白"), zkColor(o.emph, "黄"), "center") : null;
+    const lb = mk(o.label), lb2 = mk(o.label2), horiz = Math.abs(ux) >= 0.7;
+    const lh = Math.max(lb ? lb.h : 0, lb2 ? lb2.h : 0) + hw / 2 + 26 * k, lw = Math.max(lb ? lb.w : 0, lb2 ? lb2.w : 0);
+    const mg = hw + 20 * k;
+    const x0 = Math.min(0, vx, midX - (horiz ? lw / 2 : lw + hw)) - mg, x1 = Math.max(0, vx, midX + (horiz ? lw / 2 : lw + hw)) + mg;
+    const y0 = Math.min(0, vy, midY - lh) - mg, y1 = Math.max(0, vy, midY + lh) + mg;
+    const c = zkCanvas(x1 - x0, y1 - y0), ctx = c.getContext("2d"); ctx.translate(-x0, -y0);
+    const sx = both ? -e0[0] * hl * 0.8 : 0, sy = both ? -e0[1] * hl * 0.8 : 0, tx = vx - e1[0] * hl * 0.8, ty = vy - e1[1] * hl * 0.8;
+    const head = (px, py, d, g) => { const bx = px - d[0] * (hl + g), by = py - d[1] * (hl + g), nx = -d[1] * (hw / 2 + g), ny = d[0] * (hw / 2 + g); ctx.beginPath(); ctx.moveTo(px + d[0] * g * 1.6, py + d[1] * g * 1.6); ctx.lineTo(bx + nx, by + ny); ctx.lineTo(bx - nx, by - ny); ctx.closePath(); ctx.fill(); };
+    const body = (color, g) => {
+      ctx.strokeStyle = ctx.fillStyle = color; ctx.lineWidth = th + g * 2; ctx.lineCap = o.dotted ? "butt" : "butt"; ctx.setLineDash(o.dotted ? [th * 1.6, th * 1.3] : []);
+      ctx.beginPath(); ctx.moveTo(sx, sy); if (bend) ctx.quadraticCurveTo(qx, qy, tx, ty); else ctx.lineTo(tx, ty); ctx.stroke(); ctx.setLineDash([]);
+      head(vx, vy, e1, g); if (both) head(0, 0, e0, g);
+    };
+    ctx.save(); ctx.shadowColor = dark ? "rgba(255,255,255,0.35)" : "rgba(0,0,0,0.7)"; ctx.shadowBlur = 10 * k; ctx.shadowOffsetY = 2 * k; body(dark ? "#FFFFFF" : "#16161A", ed); ctx.restore();
+    body(col, 0);
+    // ラベル: 横向きなら上(下「〜」は下)に、縦向きなら右(下「〜」は左)に
+    if (lb) { if (horiz) lb.draw(ctx, midX - lb.w / 2, midY - hw / 2 - 13 * k - lb.h, true); else lb.draw(ctx, midX + hw / 2 + 16 * k, midY - lb.h / 2, true); }
+    if (lb2) { if (horiz) lb2.draw(ctx, midX - lb2.w / 2, midY + hw / 2 + 13 * k, true); else lb2.draw(ctx, midX - hw / 2 - 16 * k - lb2.w, midY - lb2.h / 2, true); }
     if (o.mark) {
       const r = Math.max(th * 1.5, 26 * k);
       ctx.lineCap = "round";
       if (o.mark === "✕") {
-        for (const [w, col2] of [[r * 0.78, "#FFFFFF"], [r * 0.48, "#E8363A"]]) {
+        for (const [w, col2] of [[r * 0.78, "#16161A"], [r * 0.5, "#FF7072"]]) {
           ctx.lineWidth = w; ctx.strokeStyle = col2; ctx.beginPath();
-          ctx.moveTo(cx - r, cy - r); ctx.lineTo(cx + r, cy + r); ctx.moveTo(cx + r, cy - r); ctx.lineTo(cx - r, cy + r); ctx.stroke();
+          ctx.moveTo(midX - r, midY - r); ctx.lineTo(midX + r, midY + r); ctx.moveTo(midX + r, midY - r); ctx.lineTo(midX - r, midY + r); ctx.stroke();
         }
-      } else {
-        for (const [w, col2] of [[r * 0.55, "#000"], [r * 0.32, "#4FE0E6"]]) { ctx.lineWidth = w; ctx.strokeStyle = col2; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke(); }
-      }
+      } else for (const [w, col2] of [[r * 0.55, "#16161A"], [r * 0.32, "#80FFFF"]]) { ctx.lineWidth = w; ctx.strokeStyle = col2; ctx.beginPath(); ctx.arc(midX, midY, r, 0, Math.PI * 2); ctx.stroke(); }
     }
-    return { c, ax: 0.5, ay: 0.5 };
+    // 位置に合わせる点: 先= があれば根元、なければ矢印のまん中
+    return o.to ? { c, ax: -x0 / c.width, ay: -y0 / c.height } : { c, ax: (vx / 2 - x0) / c.width, ay: (vy / 2 - y0) / c.height };
   }
   // 引き出し: 文字の下に線を引き、そこから斜めの線で「先=」の点を指す(参考の動画の「大量の蛋白質」「豊富に存在」)
   if (o.kind === "引き出し") {
@@ -1684,7 +1716,8 @@ async function ovRender0(o, BW, BH, H) {
     const blob = pasted.get(o.img.no);
     if (!blob) return null;
     const bmp = await createImageBitmap(blob);
-    const [fh, fw] = ZK_PIC[o.size] || ZK_PIC["中"];
+    // 高さ=: 自作の図など、大きさを画面の高さの%で決める(横は画面の6割まで)
+    const [fh, fw] = o.h ? [o.h / 100, 0.6] : ZK_PIC[o.size] || ZK_PIC["中"];
     const s = Math.min(BH * fh / bmp.height, BW * fw / bmp.width), w = bmp.width * s, h = bmp.height * s;
     const pad = (o.glow || o.sparkle ? 0.22 : 0.13) * Math.max(w, h);
     const c = zkCanvas(w + pad * 2, h + pad * 2), ctx = c.getContext("2d");
@@ -1966,7 +1999,8 @@ function zkLoop(im, o, r, BH, from, to, delay) {
 const ZK_STICK_HEAD = 0.235;
 // 動く=: 何秒で動くか(ふつう)と、歩く・走るの足を入れかえる間かく
 const ZK_MOVE_SEC = 1.2, ZK_STEP_SEC = 0.15;
-const zkWalks = o => o.kind === "棒人間" && ["歩く", "走る", "運ぶ"].includes(o.pose);
+// 動くのは「動く=」を書いた棒人間だけ(ユーザーの希望。2026年12月22日「棒人間の動きも必要なとこだけでいい」。前は歩く・走るがいつも足ぶみした)
+const zkWalks = o => o.kind === "棒人間" && !!o.move && ["歩く", "走る", "運ぶ"].includes(o.pose);
 function zkPlace(o, r, BW, BH) {
   const w = r.c.width, h = r.c.height;
   if (o.kind === "説明") return [50, ZK_NOTE_Y - ZK_NOTE_H / 2];
@@ -2045,12 +2079,15 @@ function refreshPreviews() {
   zkTimer = requestAnimationFrame(() => { zkTimer = null; document.querySelectorAll(".zkwrap").forEach(w => drawPreview(w)); });
 }
 // 「消す」で消えるか(「消す」だけなら見出しのほか全部、「消す 吹き出し」ならその種類だけ)
-const zkClears = (c, o) => (c.targets || []).includes("全部") ? o.kind !== "印" && o.kind !== "写真" : !o.title && (c.targets && c.targets.length ? c.targets.includes(o.kind) : !["見出し", "印"].includes(o.kind));
+const zkClears = (c, o) => c.match && c.match.length ? c.match.some(t => (o.text || o.label || "").includes(t)) : (c.targets || []).includes("全部") ? o.kind !== "印" && o.kind !== "写真" : !o.title && (c.targets && c.targets.length ? c.targets.includes(o.kind) : !["見出し", "印"].includes(o.kind));
 // 「薄く」で薄くなるか(「薄く」だけなら見出しのほか全部、「薄く「脂質」」ならその文字の入った図解、「薄く 絵」ならその種類)
 // ユーザーの希望(2026-12-12、参考の動画で「文字のコントラスト低くなったり」): 前に出した物を薄くして、次の物を目立たせる
 const zkDims = (c, o) => o.title || o.kind === "印" || o.curtain || o.shock ? false : c.match && c.match.length ? c.match.some(t => (o.text || o.label || "").includes(t))
   : c.targets && c.targets.length ? c.targets.includes(o.kind) : !["見出し", "写真"].includes(o.kind);
 const ZK_DIM = 0.4;
+// 図解 o を消す行の命令(「消す」か、見出しなら次の見出し)。YMM4に並べるときの終わりに使う。見本(ovVisible)と必ず同じにする
+// (2026-12-22、見出しだけ「消す 全部」で消えず、YMM4で次の図に重なっていた。ユーザー「所々文字重なりまくってる」)
+const zkGone = (list, o, at, end) => list.find(c => c !== o && c.at > at && c.at <= end && (c.kind === "消す" ? zkClears(c, o) : !!(o.title && c.title)));
 function ovVisible(list, line) {
   let shown = [];
   for (const o of list) {
@@ -2131,7 +2168,8 @@ async function drawPreview(wrap) {
         const [ux, uy] = mot.wipe, hz = Math.abs(ux) >= Math.abs(uy);
         const from = hz ? (ux > 0 ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)") : (uy > 0 ? "inset(0 0 100% 0)" : "inset(100% 0 0 0)");
         im.animate([{ clipPath: from }, { clipPath: "inset(0 0 0 0)" }], { duration: (mot.sec || 0.4) * 1000, easing: "linear" });
-      } else im.animate([{ transform: `${T} scale(${mot.pop / 100})`, opacity: 0 }, { transform: `${T} scale(1)`, opacity: 1 }], { duration: 400, easing: "ease-out" });
+      } else if (mot.bang) im.animate([{ transform: `${T} scale(${mot.pop / 100})` , opacity: 0 }, { transform: `${T} scale(1)`, opacity: 1 }], { duration: mot.sec * 1000, delay: ZK_BANG.wait * 1000, easing: "linear", fill: "backwards" });
+      else im.animate([{ transform: `${T} scale(${mot.pop / 100})`, opacity: 0 }, { transform: `${T} scale(1)`, opacity: 1 }], { duration: 400, easing: "ease-out" });
     } else if (o.at === line && !o.dim && im.animate) im.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "linear" });
     // 揺れ: 出たあと左右に小さく揺れる(衝撃の言葉にも付く)
     if (o.at === line && o.shake && im.animate) {
@@ -2152,6 +2190,17 @@ async function drawPreview(wrap) {
 }
 // 図解の重なりを調べる(Claude が渡す前に Playwright で呼ぶ。2026年12月13日「文字が重なってる所多い」「文字と画像も重なってる」)
 // 区切りごと・行ごとに、出ている図解の、色の付いた所(影を除く)の四角を比べ、重なり・字幕と霊夢・魔理沙の場所へのはみ出しを返す
+// 描いてある所(影は除く)どうしが重なっているか
+function zkInkHit(A, B, BW, BH) {
+  const x0 = Math.max(A.at0[0], B.at0[0]), y0 = Math.max(A.at0[1], B.at0[1]);
+  const x1 = Math.min(A.at0[0] + A.c.width, B.at0[0] + B.c.width), y1 = Math.min(A.at0[1] + A.c.height, B.at0[1] + B.c.height);
+  const w = Math.floor(x1 - x0), h = Math.floor(y1 - y0);
+  if (w < 1 || h < 1) return false;
+  const px = q => q.c.getContext("2d").getImageData(Math.round(x0 - q.at0[0]), Math.round(y0 - q.at0[1]), w, h).data, da = px(A), db = px(B);
+  let n = 0;
+  for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) { const i = (y * w + x) * 4 + 3; if (da[i] > 190 && db[i] > 190 && ++n > 12) return true; }
+  return false;
+}
 async function zkAudit() {
   await zkFontReady;
   // 貼ってある画像を読みこみ終わるまで待つ(待たないと、絵と文字の重なりを見落とす)
@@ -2186,7 +2235,7 @@ async function zkAudit() {
           const P0 = o.pos, [x, y] = zkPlace(o, r, BW, BH), t = tight(r.c);
           if (!t) continue;
           const L = x - r.c.width / 2 / BW * 100, T = y - r.c.height / 2 / BH * 100;
-          b = { o, r: [L + t[0] / BW * 100, T + t[1] / BH * 100, L + t[2] / BW * 100, T + t[3] / BH * 100] };
+          b = { o, c: r.c, at0: [L / 100 * BW, T / 100 * BH], r: [L + t[0] / BW * 100, T + t[1] / BH * 100, L + t[2] / BW * 100, T + t[3] / BH * 100] };
           if (o.move) {
             const [x2, y2] = zkPlace(Object.assign({}, o, { pos: o.move }), r, BW, BH), dx = x2 - x, dy = y2 - y;
             b.r = [Math.min(b.r[0], b.r[0] + dx), Math.min(b.r[1], b.r[1] + dy), Math.max(b.r[2], b.r[2] + dx), Math.max(b.r[3], b.r[3] + dy)];
@@ -2204,6 +2253,20 @@ async function zkAudit() {
           cache.set(o, b);
         }
         boxes.push(b);
+      }
+      // 少しだけずれた並び(0.2〜2.5%)と、大きすぎる絵(ユーザーの指摘。2026年12月22日「左右上下の並びがバラバラで気持ち悪い」「イラスト今大きすぎる」)
+      const put = boxes.filter(b => ["文字", "絵", "棒人間", "玉", "時計"].includes(b.o.kind) && !b.o.title && !b.o.move);
+      for (let a = 0; a < put.length; a++) {
+        const A = put[a];
+        if (A.o.kind === "絵" && !A.o.h && ["巨大", "特大", "大"].includes(A.o.size) && !A.big) { A.big = true; out.push(`${seg.start}区切り ${line}行: 絵${disp(A.o.img.no)} が大きすぎる(中か小にする。自作の図は 高さ=)`); }
+        for (let b = a + 1; b < put.length; b++) {
+          const B = put[b], key = [A.o.src, A.o.at, B.o.src, B.o.at].join("|");
+          if (seg._zkOff && seg._zkOff.has(key)) continue;
+          const mid = (A.o.align || "center") === "center" && (B.o.align || "center") === "center" || A.o.align === B.o.align;
+          const dx = Math.abs(A.o.pos[0] - B.o.pos[0]), dy = Math.abs(A.o.pos[1] - B.o.pos[1]);
+          const bx = mid && dx > 0.2 && dx <= 2.5, by = dy > 0.2 && dy <= 2.5;
+          if (bx || by) { (seg._zkOff = seg._zkOff || new Set()).add(key); out.push(`${seg.start}区切り ${line}行: ${A.o.kind}${A.o.text || ""}(${A.o.pos}) と ${B.o.kind}${B.o.text || ""}(${B.o.pos}) の${bx ? "横" : "縦"}がそろっていない`); }
+        }
       }
       const name = o => o.kind + (o.text != null ? "「" + o.text.replace(/\n/g, " ").slice(0, 14) + "」" : o.kind === "絵" ? (o.img ? disp(o.img.no) : "") : o.kind === "矢印" ? o.dir : "");
       for (let a = 0; a < boxes.length; a++) {
@@ -2229,6 +2292,9 @@ async function zkAudit() {
           const B = boxes[b].body && boxes[a].o.kind === "絵" ? boxes[b].body : boxes[b].r;
           const w = Math.min(A[2], B[2]) - Math.max(A[0], B[0]), h = Math.min(A[3], B[3]) - Math.max(A[1], B[1]);
           const ka = boxes[a].o.kind, kb = boxes[b].o.kind;
+          // グラフ・斜めの矢印・絵は四角く塗りつぶされていないので、描いてある所どうしが本当に重なっているかを見る。同じ軸に重ねたグラフは数えない
+          if (ka === "グラフ" && kb === "グラフ") continue;
+          if (w > 1 && h > 1 && !boxes[a].o.move && !boxes[b].o.move && [ka, kb].some(t => ["グラフ", "矢印", "絵", "棒人間"].includes(t)) && !zkInkHit(boxes[a], boxes[b], BW, BH)) continue;
           // 棒の上に重ねた数字(参考の動画の形)は重なりに数えない
           if ((ka === "棒" && kb === "文字") || (ka === "文字" && kb === "棒")) { const T = ka === "棒" ? B : A, R = ka === "棒" ? A : B, cy = (T[1] + T[3]) / 2; if (cy > R[1] && cy < R[3]) continue; }
           // 絵にわざと重ねた「✕」は数えない
@@ -2303,13 +2369,14 @@ function zkMotion(o) {
   // まっすぐの矢印・線・棒は根元から伸び、円グラフは上から時計回りに広がる
   // (ユーザーの希望。2026年12月18日「るーいだと図を作ったり動かしたりしてて見やすい」「そういういい所も真似したい」)
   if (o.kind === "グラフ") return { wipe: [1, 0], sec: 1.2, frames: 12 };
+  if (o.bang) return { pop: ZK_BANG.zoom, sec: ZK_BANG.sec, bang: true };
   if (o.auto || o.inherit || o.shock) return null;
   if (o.kind === "矢印" && !["↷", "↶", "↔"].includes(o.dir)) {
-    const a = ((ZK_DIR[o.dir] || 0) + (o.rot || 0)) * Math.PI / 180;
+    const a = o.to ? Math.atan2((o.to[1] - o.pos[1]) * 9, (o.to[0] - o.pos[0]) * 16) : ((ZK_DIR[o.dir] || 0) + (o.rot || 0)) * Math.PI / 180;
     return { wipe: [Math.cos(a), Math.sin(a)], sec: 0.4, frames: 6 };
   }
   if (o.kind === "線") return { wipe: o.vertical ? [0, 1] : [1, 0], sec: 0.5, frames: 6 };
-  if (o.kind === "棒") return { wipe: [1, 0], sec: 0.5, frames: 6 };
+  if (o.kind === "棒") return { wipe: (o.h || 9) * 9 > (o.w || 40) * 16 ? [0, -1] : [1, 0], sec: 0.5, frames: 6 };  // 縦長の棒は下から伸びる
   if (o.kind === "円グラフ") return { sweep: true, sec: 0.8, frames: 10 };
   return null;
 }
@@ -2608,14 +2675,14 @@ async function placeIntoYmm4(pickedFile) {
   layout.forEach((seg, i) => {
     const endF = i + 1 < layout.length && layout[i + 1].u < U ? frameOf(layout[i + 1].u) : endOfVoices;
     const list = segOverlays(seg);
-    const clears = list.filter(o => o.kind === "消す"), dims = list.filter(o => o.kind === "薄く");
+    const dims = list.filter(o => o.kind === "薄く");
     for (const o of list) {
       if (o.kind === "消す" || o.kind === "薄く") continue;
       if (o.at > seg.end) { log(`図解「${ovLabel(o)}」(${o.at}行目)は、区切り(${seg.start}〜${seg.end}行目)の外なので置きませんでした。`, "ng"); continue; }
       const at = Math.max(o.at, seg.start);
-      const start = frameOf(LINE_U[at - 1]);
-      // 見出し(題)は、次の題が出る行で入れかわる
-      const clr = o.title ? list.find(c => c.title && c !== o && c.at > at && c.at <= seg.end) : clears.find(c => c.at > at && c.at <= seg.end && zkClears(c, o));
+      let start = frameOf(LINE_U[at - 1]);
+      if (o.bang) start += Math.round(ZK_BANG.wait * (video.FPS || 60));
+      const clr = zkGone(list, o, at, seg.end);
       let end = clr ? frameOf(LINE_U[clr.at - 1]) : endF;
       // 衝撃は次の「~行」まで。伏せた文字は「開く=」の行まで(そこから開いた文字に入れかわる)
       if (o.until && o.until <= seg.end) end = Math.min(end, frameOf(LINE_U[o.until - 1]));
@@ -2684,6 +2751,7 @@ async function placeIntoYmm4(pickedFile) {
     zkCount++;
     const stem = `zukai_${String(zkCount).padStart(3, "0")}`;
     const path = await zkSave(`${stem}.png`, blob);
+    (window.zkNames = window.zkNames || {})[stem] = [o.kind, o.text || o.label || o.kind]; // 重なりの検査(ymm4_kasanari.py)で使う
     const endAll = p.dimFrom ? p.end : p.start + p.length;
     let lay;
     if (o.dimmer) {
@@ -2719,7 +2787,7 @@ async function placeIntoYmm4(pickedFile) {
           zkItems.push(zkImage(wp, x, y, 100, { start: a, length: b - a }, lay, 100, false, false));
         }
       } else {
-        zkItems.push(zkImage(path, x, y, [mot.pop, 100], { start: first.start, length: introF }, lay, 100, true, false));
+        zkItems.push(zkImage(path, x, y, [mot.pop, 100], { start: first.start, length: introF }, lay, 100, !mot.bang, false));
       }
       first.start += introF; first.length -= introF; first.fi = false;
     }

@@ -240,11 +240,31 @@ def hearts(n, stop=False):
     return svg((2, -4, 296, 112) if n == 3 else (90, -4, 120, 112), s, 900 if n == 3 else 500)
 
 
+def gillhearts():
+    return svg((0, 0, 190, 90), heart(48, 45, 80, ORANGE) + heart(142, 45, 80, ORANGE), 900)
+
+
+def jam():
+    """粒を増やしすぎて詰まった血"""
+    s = '<rect x="-30" y="20" width="440" height="180" fill="#CDEBF7"/>'
+    s += "".join(f'<circle cx="{x + (j % 2) * 33}" cy="{58 + j * 52}" r="34" fill="{BLUE}" stroke="{LINE}" stroke-width="6"/><ellipse cx="{x + (j % 2) * 33 - 11}" cy="{45 + j * 52}" rx="9" ry="5" fill="#fff" fill-opacity="0.6"/>' for j in range(3) for x in range(-10, 420, 66))
+    return svg((0, 0, 380, 220), s + f'<rect x="-30" y="0" width="440" height="22" fill="{SKIN}"/><rect x="-30" y="198" width="440" height="22" fill="{SKIN}"/>', 1100)
+
+
+def nautilus():
+    """オウムガイ(うず巻きの殻から腕が出ている)"""
+    arms = "".join(f'<path d="M232 {150 + i * 14} Q{290 + i * 4} {140 + i * 20} {318 - i * 6} {132 + i * 30}" fill="none" stroke="{LINE}" stroke-width="20" stroke-linecap="round"/><path d="M232 {150 + i * 14} Q{290 + i * 4} {140 + i * 20} {318 - i * 6} {132 + i * 30}" fill="none" stroke="{SKIN}" stroke-width="11" stroke-linecap="round"/>' for i in range(5))
+    shell = f'<circle cx="135" cy="125" r="112" fill="#FFF3E0" stroke="{LINE}" stroke-width="8"/>'
+    shell += "".join(f'<path d="M135 125 L{135 + 108 * math.cos(math.radians(a)):.0f} {125 + 108 * math.sin(math.radians(a)):.0f}" stroke="#D9823B" stroke-width="13" stroke-linecap="round"/>' for a in range(150, 331, 30))
+    shell += f'<path d="M135 125 m-44 0 a44 44 0 1 1 44 44" fill="#FFF3E0" stroke="{LINE}" stroke-width="8" stroke-linecap="round"/><circle cx="135" cy="125" r="10" fill="{LINE}"/>'
+    return svg((0, 0, 340, 270), arms + f'<ellipse cx="226" cy="172" rx="38" ry="48" fill="{SKIN}" stroke="{LINE}" stroke-width="8"/>' + shell + f'<circle cx="236" cy="150" r="13" fill="#fff" stroke="{LINE}" stroke-width="5"/><circle cx="238" cy="151" r="5" fill="{LINE}"/>', 1000)
+
+
 def build(spec):
     k, *a = spec.split()
-    return {"tako": lambda: tako(*a), "drop": lambda: drop(*a), "grain": lambda: grain(*a), "coin": coin, "trucks": lambda: trucks(*a), "rbc": lambda: rbc(*a),
+    return {"tako": lambda: tako(*a), "drop": lambda: drop(*a), "grain": lambda: grain(*a), "coin": coin, "trucks": lambda: trucks(*a), "rbc": lambda: jam() if a == ["jam"] else rbc(*a),
             "size": size, "gillnet": lambda: gillnet(*a), "fishloop": fishloop, "flow": lambda: flow(*a), "shell": lambda: shell(*a), "hheart": hheart,
-            "hearts": lambda: hearts(3), "heart": lambda: hearts(1), "heartstop": lambda: hearts(1, True)}[k]()
+            "gillhearts": gillhearts, "nautilus": nautilus, "hearts": lambda: hearts(3), "heart": lambda: hearts(1), "heartstop": lambda: hearts(1, True)}[k]()
 
 
 def render(specs):
@@ -263,7 +283,7 @@ for(const j of J){const p=await b.newPage({viewport:{width:j[1],height:j[2]}});a
 
 
 SAMPLE = ["tako", "tako gill", "tako main", "tako stop", "drop red", "drop blue", "drop clear", "grain hb", "grain hboff", "grain hc", "grain hcoff", "coin", "trucks full", "trucks part", "trucks four",
-          "rbc full", "rbc few", "rbc many", "rbc free", "size", "gillnet weak", "gillnet boost", "fishloop", "flow open", "flow closed", "shell ancestor", "shell mid", "hheart", "hearts", "heart", "heartstop"]
+          "rbc full", "rbc few", "rbc many", "rbc free", "size", "gillnet weak", "gillnet boost", "fishloop", "flow open", "flow closed", "shell ancestor", "shell mid", "hheart", "hearts", "heart", "heartstop", "gillhearts", "rbc jam", "nautilus"]
 
 if __name__ == "__main__":
     if sys.argv[1] == "見本":

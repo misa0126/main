@@ -29,6 +29,22 @@ class CheckScenesTest(unittest.TestCase):
     def test_good_table_has_no_warnings(self):
         self.assertEqual(warnings("1: 将棋 @将棋\n3: 熱 @熱\n5: 駒袋 @駒袋\n"), [[], [], []])
 
+    def test_person_photo_before_name_is_said(self):
+        script = "\n".join([
+            "魔理沙「ジョー・フレージャーに勝った」", "魔理沙「シングルも出した」", "魔理沙「長年の主治医が手紙を書いた」",
+            "魔理沙「そして1人の男と出会う」", "魔理沙「名トレーナーの、ジョー・マーティンだ」", "魔理沙「マーティンは喜んだ」",
+        ])
+
+        def named(row: str) -> str:
+            return "".join(check(script, "1: 本人 @-\n" + row)[1]["warnings"])
+
+        self.assertIn("台本で名前を言うか", named("3: 医者|ファーディ・パチェコ @主治医\n"))
+        self.assertIn("台本で名前を言うか", named("3: 先生|チャラン・シン @主治医\n"))  # 「シングル」の「シン」では出たことにならない
+        self.assertIn("5 行目から", named("3: 名トレーナー|ジョー・マーティン @主治医\n"))
+        self.assertEqual(named("4: 名トレーナー|ジョー・マーティン 位置=50,90 @1人の男\n"), "")  # 次のセリフで名前が出る
+        self.assertEqual(named("6: 名トレーナー|ジョー・マーティン @喜んだ\n"), "")
+        self.assertEqual(named("3: 両親|本人の両親 @主治医\n"), "")
+
     def test_switch_too_early(self):
         result = warnings("1: 将棋 @将棋\n3: 駒袋 @駒袋\n")
         self.assertIn("5 行目で初めて", result[1][0])
@@ -72,6 +88,16 @@ class ZukaiNotesTest(unittest.TestCase):
 
     def test_good_screen(self):
         self.assertEqual(self.notes("1: 下地 死海=Dead Sea @死海\n~1: 湖 位置=48,40 幅=60 高さ=28 出口 水位=80 塩=60\n~1: 文字「死海 【約30％】」 位置=50,62 @死海\n"), [])
+
+
+class TitleCallTest(unittest.TestCase):
+    SCRIPT = "霊夢「なぜ？」\n魔理沙「それじゃあ、今回は『なぜ〇〇なのか？』\nについて解説していくぜ！」\n霊夢「お願い」\n"
+
+    def test_missing_title_is_reported(self):
+        from material_collector.check_scenes import title_call_note
+        self.assertIn("2行目", title_call_note(self.SCRIPT, "1: 下地 空=sky @-\n~4: 印「第1章 はじめ」 @-\n"))
+        self.assertIsNone(title_call_note(self.SCRIPT, "1: 下地 空=sky @-\n~2: 印「なぜ〇〇なのか？」 @-\n"))
+        self.assertIsNone(title_call_note(self.SCRIPT, "1: 人物=person @-\n"))
 
 
 if __name__ == "__main__":
