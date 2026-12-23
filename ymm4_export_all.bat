@@ -23,7 +23,9 @@ $LoadSeconds = 600      # プロジェクトを開くまで待つ時間
 $StallMinutes = 30      # 出力がこの時間まったく進まなければ失敗にする
 $MaxHours = 8           # 1本にかけてよい時間
 $PollSeconds = 3
-$DoneSeconds = 60       # この時間、大きさが変わらずYMM4も休んでいたら、できあがり
+$QuickSeconds = 9       # 動画が最後まで書けていて、YMM4 がファイルを手放していれば、これだけで次へ進む
+$CloseSeconds = 12      # YMM4 が自分で閉じるのを待つ時間
+$DoneSeconds = 30       # この時間、大きさが変わらずYMM4も休んでいたら、できあがり
 
 Add-Type -TypeDefinition @'
 using System;
@@ -139,7 +141,7 @@ $Scope = [System.Windows.Automation.TreeScope]
 $CT = [System.Windows.Automation.ControlType]
 
 function Say($text, $color = 'Gray') {
-  Write-Host $text -ForegroundColor $color
+  Write-Host ((Get-Date -Format 'HH:mm:ss') + ' ' + $text) -ForegroundColor $color
   Add-Content -LiteralPath $Log -Value ((Get-Date -Format 'HH:mm:ss') + ' ' + $text) -Encoding UTF8
 }
 
@@ -203,23 +205,35 @@ function Save-Scene($name) {
 }
 
 # この道具が開いた YMM4 を閉じる(プロジェクトは保存済みなので、保存の確認には「いいえ」)
+# 本体の窓の中は探さない(タイムラインの部品が何百個もあり、探すだけで何分もかかることがある)
 function Close-Ymm {
-  $end = (Get-Date).AddSeconds(60)
-  while (@(Get-Ymm).Count -gt 0 -and (Get-Date) -lt $end) {
+  $begin = Get-Date
+  $asked = $begin.AddSeconds(-60)
+  while (@(Get-Ymm).Count -gt 0 -and ((Get-Date) - $begin).TotalSeconds -lt $CloseSeconds) {
+    $main = @(Get-Ymm | ForEach-Object { $_.MainWindowHandle })
     $no = $null
-    foreach ($h in @(Get-Tops)) {
-      try { $no = Find-In ($AE::FromHandle($h)) $CT::Button { param($n) $n -match '^(いいえ|保存しない|保存せず)' } } catch { }
+    foreach ($h in @(Get-Tops | Where-Object { $main -notcontains $_ })) {
+      $no = Find-No $h
       if ($no) { try { Press $no } catch { }; break }
     }
-    if (-not $no) { foreach ($h in @(Get-Tops)) { [void][YW]::PostMessageW($h, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) } }
-    Start-Sleep -Seconds 3
+    if (-not $no -and ((Get-Date) - $asked).TotalSeconds -ge 4) {
+      $asked = Get-Date
+      foreach ($h in @(Get-Tops)) { Send-Close $h }
+    }
+    Start-Sleep -Milliseconds 500
   }
   $left = @(Get-Ymm)
   if ($left.Count -gt 0) {
     Say '  YMM4が閉じないので、終了させます'
-    $left | Stop-Process -Force
-    Start-Sleep -Seconds 3
+    $left | Stop-Process -Force -ErrorAction SilentlyContinue
+    Start-Sleep -Seconds 2
   }
+}
+
+function Send-Close($h) { [void][YW]::PostMessageW($h, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) }
+
+function Find-No($h) {
+  try { Find-In ($AE::FromHandle($h)) $CT::Button { param($n) $n -match '^(いいえ|保存しない|保存せず)' } } catch { }
 }
 
 function Get-Registered {
@@ -312,7 +326,7 @@ function Get-Strays($work, $names) {
 # 出力の進み具合を見張る。YMM4 が働いているあいだは、絶対に閉じない。
 # 終わり = ファイルが閉じられて、大きさが変わらず、YMM4 も休んでいる
 function Wait-Export($work, $names = @()) {
-  $told = $false
+  $told = $false; $said = $false
   $start = Get-Date
   $lastMove = $start; $still = $start; $shown = $start; $quiet = $start; $tick = $start
   $lastSize = [int64]-1; $lastCpu = -1.0
@@ -342,10 +356,21 @@ function Wait-Export($work, $names = @()) {
     $busy = @(Get-Tops | Where-Object { [YW]::Title($_) -like '*Progress*' }).Count -gt 0
     $stillSec = ($now - $still).TotalSeconds
     $quietSec = ($now - $quiet).TotalSeconds
+    # 動画が最後まで書けていて、YMM4 がもうそのファイルを開いていなければ、すぐ次へ進む
+    # (YMM4 がまだ開いたままでも、休んでいれば書き終わっている)
+    if ($size -gt 0 -and $stillSec -ge $QuickSeconds) {
+      $full = @($files | Where-Object { -not [YW]::Mp4Done($_.FullName) }).Count -eq 0
+      $loose = @($files | Where-Object { -not (Test-Free $_.FullName) }).Count -eq 0
+      if ($full -and (($sure -and $loose) -or $quietSec -ge $QuickSeconds)) { return $files }
+      if (-not $said -and $quietSec -ge $QuickSeconds) {
+        $said = $true
+        Say "  書き終わったか確かめています(最後まで書けた: $full、手放した: $loose、進み具合の窓: $busy)"
+      }
+    }
     # 動画が最後まで書けていれば、窓が残っていても、YMM4 が何かしていても、次へ進む
     if ($size -gt 0 -and $stillSec -ge $DoneSeconds) {
       if (($sure -or $quietSec -ge $DoneSeconds) -and @($files | Where-Object { [YW]::Mp4Done($_.FullName) }).Count -gt 0) { return $files }
-      if (-not $busy -and $stillSec -ge 10 * $DoneSeconds -and $quietSec -ge 10 * $DoneSeconds) { return $files }
+      if (-not $busy -and $stillSec -ge 10 * $DoneSeconds -and $quietSec -ge 20 * $DoneSeconds) { return $files }
     }
     if (-not $busy -and $size -gt 0 -and $stillSec -ge $DoneSeconds -and $quietSec -ge $DoneSeconds) {
       if (@($files | Where-Object { -not (Test-Free $_.FullName) }).Count -eq 0) { return $files }
@@ -441,6 +466,7 @@ function Export-One($file) {
 
     Say '  出力が終わりました。YMM4を閉じています'
     Close-Ymm
+    Say '  動画を移しています'
     return (Save-Videos $work $found $names $stem)
   } catch {
     Save-Scene '失敗'
@@ -475,7 +501,7 @@ function Start-All {
   foreach ($d in $InDir, $OutDir, $DoneDir, $LogDir) { [void](New-Item -ItemType Directory -Force -Path $d) }
   [YW]::NoQuickEdit()
   $script:Exe = Find-Exe
-  Say '道具の版: 4'
+  Say '道具の版: 6'
   Say "YMM4: $Exe"
 
   while (@(Get-Ymm).Count -gt 0) {
