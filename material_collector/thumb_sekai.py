@@ -1,87 +1,64 @@
-"""チャンネルのアイコン(深い青緑・白い明朝・オレンジの輪と玉)に合わせたサムネの部品。
-ユーザーの希望(2026年12月23日、アイコンとサムネが合っていないと言って「逆　サムネを合わせにいってほしい」)。
-字は源ノ明朝の極太、太い黒ふちは付けない。色は 青緑・白・オレンジ の3色だけ。型(thumb_kata)はそのまま使う。
-実例: scripts/naze_osu_2_thumb.py"""
+"""伸びているゆっくり解説のサムネの字(縦長の極太明朝・白に黒ふち・赤い1語だけ特大)と、白く光る絵。
+ユーザーの希望(2026年12月23日「フォントとかニュアンスを合わせるってこと　伸びてるゆっくり解説を真似して」)。
+チャンネルのアイコンの字も明朝なので、字のふんいきがそろう。型は thumb_kata のまま。実例: scripts/naze_osu_2_thumb.py"""
 from __future__ import annotations
 
-import math
-
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from . import thumb_kata as k, thumb_rui as tr
-from .thumb_haikei import egaku
 
-TEAL, DEEP, CREAM, ORANGE = "#114E5C", "#0A333E", "#F5F0E6", "#E8853A"
-W, H = k.W, k.H
-
-
-def bg(base=TEAL, body="", seed=2):
-    """1色に、ごく弱い紙のざらつき。body に話に合わせた薄い線画(SVG)を足す"""
-    return egaku(f'<rect width="1280" height="720" fill="{base}"/>{body}', seed, wash=0.10, grain=5, dark=0.22, blur=0.5)
+COL = {"白": ((255, 255, 255), (222, 224, 230)), "赤": ((255, 46, 34), (196, 4, 14)), "黄": ((255, 236, 60), (250, 190, 10)),
+       "水色": ((150, 240, 255), (50, 190, 235)), "桃": ((255, 150, 150), (240, 80, 90))}
 
 
-def text(t, size, color=CREAM, hot="", hot_color=ORANGE, edge=DEEP, kana=0.86, max_w=W - 60):
-    """明朝の文字。hot の言葉だけ hot_color。ふちは背景となじむ色で細く、うしろに弱い影"""
-    f = {True: ImageFont.truetype(str(tr.font_path()), int(size * kana)), False: ImageFont.truetype(str(tr.font_path()), size)}
-    at = t.find(hot) if hot else -1
-    x, base, m = size // 3, int(size * 1.25), size // 3
-    runs = []
-    for i, c in enumerate(t):
-        ft = f["ぁ" <= c <= "ゖ"]
-        runs.append((x, c, ft, hot_color if at <= i < at + len(hot) and at >= 0 else color))
-        x += ft.getlength(c)
-    size_ = (int(x + m), int(size * 1.7))
-    out, sh = Image.new("RGBA", size_, (0, 0, 0, 0)), Image.new("RGBA", size_, (0, 0, 0, 0))
-    fat = max(1, round(size * 0.012))                       # 字と同じ色で少し太らせる
-    w = max(3, round(size * 0.05))
-    d, ds = ImageDraw.Draw(out), ImageDraw.Draw(sh)
-    for x0, c, ft, _ in runs:
-        ds.text((x0, base), c, font=ft, fill=edge, stroke_width=w + 2, stroke_fill=edge, anchor="ls")
-        d.text((x0, base), c, font=ft, fill=edge, stroke_width=w, stroke_fill=edge, anchor="ls")
-    for x0, c, ft, col in runs:
-        d.text((x0, base), c, font=ft, fill=col, stroke_width=fat, stroke_fill=col, anchor="ls")
-    sh = sh.filter(ImageFilter.GaussianBlur(size * 0.05))
-    sh.alpha_composite(out)
-    im = sh.crop(sh.getchannel("A").getbbox())
-    if im.width > max_w:
-        im = im.resize((max_w, int(im.height * max_w / im.width)), Image.LANCZOS)
-    return im
+def text(segs, tall=1.1, edge=0.085, max_w=k.W - 40):
+    """大小をまぜた1行。segs=[(文字, 大きさ, 色)]。下の線をそろえ、縦に tall 倍のばす"""
+    big = max(s for _, s, _ in segs)
+    m, S = int(big * 0.4), 1
+    fs = {s: ImageFont.truetype(str(tr.font_path()), s) for _, s, _ in segs}
+    x, base, runs = m, int(m + big), []
+    for t, s, c in segs:
+        for ch in t:
+            f = fs[s]
+            w = f.getlength(ch) * (0.84 if ch in "？！" else 0.95)
+            runs.append((x - (s * 0.06 if ch in "？！" else 0), ch, f, s, c))
+            x += w
+    size = (int(x + m), int(big * 1.25 + m * 2))
+    ol, out = Image.new("L", size, 0), Image.new("RGBA", size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(ol)
+    w = max(5, int(big * edge))
+    for x0, ch, f, s, _ in runs:
+        d.text((x0, base), ch, font=f, fill=255, anchor="ls", stroke_width=max(5, int(w * max(0.6, s / big))), stroke_fill=255)
+    sh = ol.filter(ImageFilter.GaussianBlur(w * 1.3)).point(lambda v: min(255, int(v * 1.7)))
+    out.paste((0, 0, 0, 255), (0, 0), sh)
+    out.paste((0, 0, 0, 255), (0, 0), ol)
+    for x0, ch, f, s, c in runs:
+        mask = Image.new("L", size, 0)
+        ImageDraw.Draw(mask).text((x0, base), ch, font=f, fill=255, anchor="ls", stroke_width=max(1, round(s * 0.014)), stroke_fill=255)
+        t = np.clip((np.arange(size[1]) - (base - s * 0.88)) / (s * 0.95), 0, 1)[:, None]
+        g = np.array(COL[c][0]) + (np.array(COL[c][1]) - np.array(COL[c][0])) * t
+        out.paste(Image.fromarray(np.repeat(g[:, None], size[0], 1).astype(np.uint8)), (0, 0), mask)
+    out = out.crop(out.getchannel("A").getbbox())
+    q = min(1, max_w / out.width)
+    return out.resize((int(out.width * q), int(out.height * q * tall)), Image.LANCZOS)
 
 
-def ring(rx, ry, tilt=-14, width=11, color=ORANGE, ball=22, ball_at=-38, edge=""):
-    """アイコンの輪と玉。edge に色を書くと細いふちが付く(絵の前を通るとき)。(うしろ半分, 前半分, 真ん中からのずれ) を同じ大きさの画像で返す"""
-    S, m = 2, ball + width + 6
-    half = int(max(rx, ry) + m)
-    out = []
-    a = math.radians(tilt)
-    pt = lambda t: ((half + rx * math.cos(t) * math.cos(a) - ry * math.sin(t) * math.sin(a)) * S,
-                    (half + rx * math.cos(t) * math.sin(a) + ry * math.sin(t) * math.cos(a)) * S)
-    for t0, t1 in ((180, 360), (0, 180)):
-        im = Image.new("RGBA", (half * 2 * S,) * 2, (0, 0, 0, 0))
-        d = ImageDraw.Draw(im)
-        ps = [pt(math.radians(t0 + (t1 - t0) * i / 160)) for i in range(161)]
-        if edge:
-            d.line(ps, fill=edge, width=(width + 10) * S, joint="curve")
-        d.line(ps, fill=color, width=width * S, joint="curve")
-        if t0 <= ball_at % 360 <= t1:
-            x, y = pt(math.radians(ball_at))
-            if edge:
-                q = (ball + 5) * S
-                d.ellipse((x - q, y - q, x + q, y + q), fill=edge)
-            d.ellipse((x - ball * S, y - ball * S, x + ball * S, y + ball * S), fill=color)
-        out.append(im.resize((half * 2,) * 2, Image.LANCZOS))
-    return out[0], out[1], half
+def white(im, lo=0.16, hi=1.0, gamma=0.55):
+    """色の付いた絵を、白い絵(形の線だけ濃い灰色)にする"""
+    a = np.asarray(im.convert("RGBA"), np.float32)
+    g = a[..., :3] @ np.array([.34, .5, .16], np.float32) / 255
+    s = g[a[..., 3] > 200]
+    p, q = np.percentile(s, (1, 55))
+    if q - p < .08:              # ほぼ1色の絵は、全体を白に
+        p = q - .4
+    v = (lo + (hi - lo) * np.clip((g - p) / max(.01, q - p), 0, 1) ** gamma) * 255
+    return Image.fromarray(np.dstack([v, v, v, a[..., 3]]).clip(0, 255).astype(np.uint8), "RGBA")
 
 
-def disc(d, fill, line=None, lw=7):
-    S = 3
-    im = Image.new("RGBA", (d * S,) * 2, (0, 0, 0, 0))
-    ImageDraw.Draw(im).ellipse((2, 2, d * S - 3, d * S - 3), fill=fill, outline=line, width=lw * S)
-    return im.resize((d, d), Image.LANCZOS)
-
-
-def flat(im, color):
-    """1色のシルエットにする"""
-    out = Image.new("RGBA", im.size, color)
-    out.putalpha(im.getchannel("A"))
-    return out
+def lit(parts, name, im, cx, cy, color=(255, 255, 255), radius=26, strength=1.5, edge=6):
+    """黒い線・白いふち・ぼんやりした光を付けて置く"""
+    im = k.outlined(k.outlined(im, 2, (0, 0, 0)), edge)
+    x, y = int(cx - im.width / 2), int(cy - im.height / 2)
+    k.glow(parts, im, x, y, color, radius, strength)
+    parts.append((name, im, x, y, ""))
