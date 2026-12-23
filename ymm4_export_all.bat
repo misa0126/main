@@ -23,6 +23,7 @@ $LoadSeconds = 600      # プロジェクトを開くまで待つ時間
 $StallMinutes = 30      # 出力がこの時間まったく進まなければ失敗にする
 $MaxHours = 8           # 1本にかけてよい時間
 $PollSeconds = 3
+$QuickSeconds = 9       # 動画が最後まで書けていて、YMM4 がファイルを手放していれば、これだけで次へ進む
 $DoneSeconds = 60       # この時間、大きさが変わらずYMM4も休んでいたら、できあがり
 
 Add-Type -TypeDefinition @'
@@ -204,7 +205,7 @@ function Save-Scene($name) {
 
 # この道具が開いた YMM4 を閉じる(プロジェクトは保存済みなので、保存の確認には「いいえ」)
 function Close-Ymm {
-  $end = (Get-Date).AddSeconds(60)
+  $end = (Get-Date).AddSeconds(20)
   while (@(Get-Ymm).Count -gt 0 -and (Get-Date) -lt $end) {
     $no = $null
     foreach ($h in @(Get-Tops)) {
@@ -342,6 +343,10 @@ function Wait-Export($work, $names = @()) {
     $busy = @(Get-Tops | Where-Object { [YW]::Title($_) -like '*Progress*' }).Count -gt 0
     $stillSec = ($now - $still).TotalSeconds
     $quietSec = ($now - $quiet).TotalSeconds
+    # 動画が最後まで書けていて、YMM4 がもうそのファイルを開いていなければ、すぐ次へ進む
+    if ($sure -and $size -gt 0 -and $stillSec -ge $QuickSeconds) {
+      if (@($files | Where-Object { -not ([YW]::Mp4Done($_.FullName) -and (Test-Free $_.FullName)) }).Count -eq 0) { return $files }
+    }
     # 動画が最後まで書けていれば、窓が残っていても、YMM4 が何かしていても、次へ進む
     if ($size -gt 0 -and $stillSec -ge $DoneSeconds) {
       if (($sure -or $quietSec -ge $DoneSeconds) -and @($files | Where-Object { [YW]::Mp4Done($_.FullName) }).Count -gt 0) { return $files }
@@ -475,7 +480,7 @@ function Start-All {
   foreach ($d in $InDir, $OutDir, $DoneDir, $LogDir) { [void](New-Item -ItemType Directory -Force -Path $d) }
   [YW]::NoQuickEdit()
   $script:Exe = Find-Exe
-  Say '道具の版: 4'
+  Say '道具の版: 5'
   Say "YMM4: $Exe"
 
   while (@(Get-Ymm).Count -gt 0) {
