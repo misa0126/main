@@ -1,0 +1,104 @@
+# スバス・チャンドラ・ボース 区切り表(行番号は chandra_bose.txt の空行を除いた行)
+# 人物の生涯解説なので写真だけ(図解・自作の図・地図なし)。1つの話のまとまりに1枚。主人公の写真には名前を付けない。
+# 戦争の話が多いので、いらすとやは使わず当時の写真を中心にする。再現映画・ドラマの場面写真は使わない。
+# 名前を言わない人(サンダルでたたかれた教授・兄の孫・世話役の軍人・途中の外交官など)の写真は使わず、ボースのその頃の写真か場所の写真にする。
+
+## オープニング
+1: 1940年代 ラジオ 家族 白黒写真=1940s family listening to radio photograph @ニュース
+21: スバス・チャンドラ・ボース 肖像写真=Subhas Chandra Bose portrait photograph @チャンドラ・ボース
+
+## 第1章
+23: スバス・チャンドラ・ボース 生家 カタック=Netaji birthplace Janakinath Bhawan Cuttack @カタック
+27: ボース家 家族写真 ジャナキナート=Janakinath Bose family photograph Subhas Chandra Bose family @父
+40: スバス・チャンドラ・ボース 少年時代=young Subhas Chandra Bose childhood student photo @勉強
+45: ヒマラヤ リシケシ 1910年代 古写真=Rishikesh Haridwar 1910s old photograph sadhu @旅
+51: プレジデンシー・カレッジ カルカッタ 古写真=Presidency College Calcutta old photograph @大学
+63: スバス・チャンドラ・ボース ケンブリッジ 学生=Subhas Chandra Bose Cambridge 1920 student @イギリス
+70: スバス・チャンドラ・ボース 兄 サラット・ボース=Sarat Chandra Bose with Subhas Chandra Bose|サラット・ボース @-
+78: スバス・チャンドラ・ボース 母 プラババティ=Prabhabati Devi mother of Subhas Chandra Bose @母
+
+## 第2章
+84: ガンディー 1921年=Mahatma Gandhi 1921 photograph|ガンディー @国民的な英雄/押しかけて
+96: スバス・チャンドラ・ボース 1920年代=Subhas Chandra Bose 1920s photograph @-
+100: マンダレー 監獄 古写真=Mandalay jail fort Burma old photograph @マンダレー
+105: スバス・チャンドラ・ボース 1928年 義勇隊 制服=Subhas Chandra Bose 1928 Calcutta Congress volunteers uniform GOC @軍服
+112: カルカッタ 市庁舎 1930年代 白黒写真=Calcutta 1930s street photograph black and white @カルカッタ
+116: スバス・チャンドラ・ボース ウィーン 1930年代=Subhas Chandra Bose Vienna 1930s @ヨーロッパ
+120: エミーリエ・シェンクル=Emilie Schenkl photograph|エミーリエ・シェンクル @エミーリエ
+129: バート・ガスタイン 1930年代 古写真=Bad Gastein 1930s old photograph @温泉町
+137: ボース エミーリエ 2人 写真=Subhas Chandra Bose and Emilie Schenkl together|エミーリエ @エミーリエ
+141: ボース ガンディー 1938年 ハリプラ=Subhas Chandra Bose Gandhi 1938 Haripura Congress|ガンディー @議長
+150: スバス・チャンドラ・ボース 1939年 トリプリ大会 病気=Subhas Chandra Bose 1939 Tripuri Congress stretcher ill @-
+
+## 第3章
+157: 1939年 第二次世界大戦 開戦 ロンドン 新聞=September 1939 war declared London newspaper photograph @戦争
+163: スバス・チャンドラ・ボース 1940年=Subhas Chandra Bose 1940 photograph @食べない
+168: ボースの家 カルカッタ エルギン・ロード=Netaji Bhawan Elgin Road Calcutta house @家
+177: スバス・チャンドラ・ボース 変装 ジアウッディン ひげ=Subhas Chandra Bose disguise Ziauddin beard 1941 @顔
+183: ボース 脱出の車 ヴァンダラー=Netaji great escape car Wanderer W24 @アメリカ車
+187: ペシャワール 1940年代 古写真=Peshawar 1930s old photograph bazaar @ペシャワール
+191: アフガニスタン カイバル峠 1930年代 古写真=Khyber Pass 1930s old photograph @アフガニスタン
+199: カーブル 1940年代 古写真=Kabul 1940s old photograph street @カーブル
+210: オルランド・マッツォッタ ボース 旅券=Orlando Mazzotta Subhas Chandra Bose Italian passport photo @マッツォッタ
+
+## 第4章
+215: ベルリン 1941年 白黒写真=Berlin 1941 Unter den Linden photograph @ベルリン
+223: スバス・チャンドラ・ボース ベルリン 1941年=Subhas Chandra Bose Berlin 1941 1942 @屋敷
+227: アドルフ・ヒトラー 1930年代 肖像=Adolf Hitler portrait photograph 1930s|アドルフ・ヒトラー @ヒトラー
+231: 自由インド軍団 ドイツ インド兵=Free India Legion Indische Legion soldiers 1942 @インド人の兵士
+233: ボース ラジオ 演説 ベルリン=Subhas Chandra Bose radio broadcast microphone Azad Hind Radio @ラジオ
+237: ボース 死亡 1942年 新聞=Subhas Chandra Bose newspaper 1942 air crash reported killed @1942年3月28日
+243: ボース ヒトラー 会談 1942年=Subhas Chandra Bose meeting Hitler 1942 handshake|ヒトラー @ヒトラー
+249: ボース ドイツ 1942年=Subhas Chandra Bose Germany 1942 portrait @ボース自身
+254: 日本軍 シンガポール 陥落 1942年=Japanese troops Singapore 1942 fall Fullerton @シンガポール
+258: ボース 娘 アニタ エミーリエ=Emilie Schenkl with daughter Anita baby 1943|エミーリエとアニタ @アニタ
+269: ボース Uボート U-180=Subhas Chandra Bose submarine U-180 1943 @Uボート
+273: ボース アビド・ハサン 潜水艦=Subhas Chandra Bose Abid Hasan submarine 1943|アビド・ハサン @ハサン
+279: Uボート 大西洋 白黒写真=German U-boat Atlantic 1943 photograph conning tower crew @敵の船
+290: 東條英機 1943年=Hideki Tojo 1943 photograph|東條英機 @東條英機
+295: 伊29 潜水艦 ボース 乗組員=I-29 submarine crew Subhas Chandra Bose 1943 @マダガスカル
+
+## 第5章
+303: 帝国ホテル ライト館 昭和 白黒写真=Imperial Hotel Tokyo Frank Lloyd Wright 1940s photograph @帝国ホテル
+311: ボース 東條英機 会談 1943年=Subhas Chandra Bose Tojo 1943 Tokyo meeting|東條英機 @6月10日
+322: スバス・チャンドラ・ボース 東京 1943年=Subhas Chandra Bose Tokyo 1943 @-
+328: ボース 記者会見 東京 1943年=Subhas Chandra Bose press conference Tokyo June 1943 @記者会見
+332: ラース・ビハーリー・ボース 中村屋=Rash Behari Bose Nakamuraya|ラース・ビハーリー・ボース @もうひとりのボース
+339: ラース・ビハーリー・ボース チャンドラ・ボース シンガポール 1943年=Rash Behari Bose Subhas Chandra Bose Singapore July 1943 @シンガポール
+343: ボース 演説 シンガポール 1943年 軍服=Subhas Chandra Bose speech Singapore 1943 INA soldiers @7月5日
+348: ラーニー・オブ・ジャーンシー連隊 ラクシュミ ボース=Rani of Jhansi Regiment Captain Lakshmi Bose 1943 @女性
+353: 自由インド仮政府 1943年=Provisional Government of Free India 1943 Azad Hind cabinet @自由インド仮政府
+364: インド国民軍 兵士 1943年=Indian National Army soldiers 1943 1944 photograph @食事
+378: 大東亜会議 1943年 ボース=Greater East Asia Conference 1943 Bose Tojo group photo @大東亜会議
+
+## 第6章
+384: インパール作戦 日本軍 1944年=Imphal 1944 Japanese troops Burma campaign @インパール
+395: 牟田口廉也=Renya Mutaguchi|牟田口廉也 @ボース
+398: インド国民軍 インパール 行軍=Indian National Army marching 1944 Burma front @インド国民軍
+403: インパール作戦 雨季 ジャングル=Imphal Kohima battlefield 1944 photograph @インパール
+408: スバス・チャンドラ・ボース 1944年 軍服=Subhas Chandra Bose 1944 uniform Burma @-
+415: ボース 演説 マイク 1944年=Subhas Chandra Bose speech microphone 1944 Rangoon @血を与えよ
+418: ガンディー 1940年代=Mahatma Gandhi 1944 photograph|ガンディー @国の父
+424: スバス・チャンドラ・ボース 軍帽 敬礼=Netaji Subhas Chandra Bose saluting military cap @勲章
+430: ラングーン 1945年 イギリス軍=Rangoon 1945 British troops photograph @ビルマ
+438: ボース 女性部隊 閲兵=Subhas Chandra Bose inspecting Rani of Jhansi regiment women @女性部隊
+444: スバス・チャンドラ・ボース 横顔=Subhas Chandra Bose profile photograph glasses @-
+
+## 第7章
+452: スバス・チャンドラ・ボース 1945年=Subhas Chandra Bose 1945 photograph @-
+460: 終戦 1945年8月 シンガポール 日本軍 降伏=Japanese surrender Singapore 1945 photograph @降伏
+464: ボース 最後の写真 サイゴン 1945年=last photo of Subhas Chandra Bose Saigon airport August 1945 @サイゴン
+468: 九七式重爆撃機=Mitsubishi Ki-21 heavy bomber Type 97 photograph @飛行機
+474: 台北 松山飛行場 1940年代 古写真=Taihoku Matsuyama airfield Formosa 1940s photograph @台北
+488: 台北 陸軍病院 南門 古写真=Taihoku army hospital Nanmon Taipei old photograph @病院
+495: スバス・チャンドラ・ボース 眼鏡 顔写真=Netaji Subhas Chandra Bose close up portrait black and white @息を引き取った
+
+## 第8章
+498: インド国民軍 裁判 レッド・フォート 1945年=INA trials Red Fort 1945 Sahgal Dhillon Shah Nawaz @兵士たち
+505: インド独立 1947年8月15日 デリー=India independence 15 August 1947 crowd Delhi photograph @インドは独立した
+508: ボース 死亡 1945年 新聞=Subhas Chandra Bose death 1945 newspaper @死んだと信じない
+513: エミーリエ・シェンクル アニタ 1940年代=Emilie Schenkl Anita Bose late 1940s|エミーリエとアニタ @エミーリエ
+517: サラット・ボース ウィーン 1948年 エミーリエ=Sarat Chandra Bose Vienna 1948 Emilie Anita|サラット・ボース @サラット
+518: 蓮光寺 杉並 ボース 胸像=Renkoji temple Tokyo Netaji bust @蓮光寺
+524: アニタ・ボース・プファフ=Anita Bose Pfaff|アニタ・ボース @アニタ
+525: スバス・チャンドラ・ボース 笑顔=Subhas Chandra Bose smiling photograph @-
