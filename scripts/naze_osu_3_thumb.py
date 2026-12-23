@@ -86,11 +86,12 @@ def plans():
     ImageDraw.Draw(m).polygon([(0, 506), (0, 425), (110, 385), (135, 330), (120, 240), (150, 165), (250, 125), (420, 140), (478, 205), (482, 300), (455, 350), (462, 395),
                                (430, 440), (375, 470), (330, 480), (260, 470), (140, 506)], fill=255)
     a.paste(osu, (0, 0), m.resize((k.W, k.H)).filter(ImageFilter.GaussianBlur(9)))
-    b = k.cover(Image.open(sys.argv[3]))
+    a = a.resize((1856, 1044), Image.LANCZOS).crop((170, 324, 1450, 1044))               # 真ん中の文字の上に目が出るようにずらす
+    b = Image.open(sys.argv[3]).resize((1600, 900), Image.LANCZOS).crop((255, 180, 1535, 900))   # 目が文字の上に出る
     b = ImageEnhance.Contrast(b.convert("RGB")).enhance(1.1).convert("RGBA")
-    return [("案1_オスの存在理由", t.ichigyou(a, "オスの存在理由", y=118)), ("案2_オスの必要性", t.ichigyou(b, "オスの必要性", y=430, width=1080)),
-            ("案3_オスが消えない理由", t.ichigyou(kudake(), "オスが消えない理由", y=400, width=1220))]
+    return [("案1_オスの存在理由", t.ichigyou(a, "オスの存在理由")), ("案2_オスの必要性", t.ichigyou(b, "オスの必要性", width=1200)),
+            ("案3_オスが消えない理由", t.ichigyou(kudake(), "オスが消えない理由", width=1240))]
 
 
 if __name__ == "__main__":
-    k.build(plans(), sys.argv[1], "osuD")
+    k.build(plans(), sys.argv[1], "osuE")

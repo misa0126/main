@@ -46,7 +46,7 @@ def bold():
     return str(p)
 
 
-def gin(t, width=1180, size=None, joshi=.74, tall=1.04, fat=9, aki=26):
+def gin(t, width=1180, size=None, joshi=.76, tall=1.36, fat=12, aki=22):
     """銀色の明朝1行。漢字とカタカナは同じ大きさにそろえ、助詞などのひらがなだけ joshi 倍にして、漢字の高さの真ん中に置く。
     字と字のすき間は、文字の枠ではなく見た目の形で測って同じにする。width か size(漢字の高さ)で大きさを決める"""
     f0, m, x = 400, 160, 160
@@ -86,8 +86,13 @@ def gin(t, width=1180, size=None, joshi=.74, tall=1.04, fat=9, aki=26):
     return out.crop(out.getchannel("A").getbbox())
 
 
-def ichigyou(bg, moji, y=360, width=1180, faces=176, **kw):
+def ichigyou(bg, moji, y=None, width=1220, faces=176, **kw):
     ps = [("背景", bg, 0, 0, "")]
-    k.put(ps, "文字", gin(moji, width, **kw), W // 2, y, moji)
+    im = gin(moji, width, **kw)
+    a = np.asarray(im)                                         # 影ではなく、白い字の形で真ん中を測る
+    ink = (a[..., 3] > 200) & (a[..., 0] > 120)
+    ys, xs = np.where(ink.any(1))[0], np.where(ink.any(0))[0]
+    y = H / 2 if y is None else y                              # 書かなければ、画面のちょうど真ん中
+    ps.append(("文字", im, round(W / 2 - (xs[0] + xs[-1] + 1) / 2), round(y - (ys[0] + ys[-1] + 1) / 2), moji))
     re_, ma = tr.face("reimu", "ふつう", faces), tr.face("marisa", "ふつう", faces)
     return ps + [("霊夢", re_, 12, H - re_.height - 10, ""), ("魔理沙", ma, W - ma.width - 12, H - ma.height - 10, "")]
