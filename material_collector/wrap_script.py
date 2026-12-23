@@ -293,6 +293,28 @@ def opening_note(script_text: str) -> str:
     return "\n".join(notes)
 
 
+REIMU_SHARE = 0.2  # 本編(オープニングとまとめの間)の霊夢のセリフの割合の上限
+
+
+def reimu_note(script_text: str) -> str:
+    """本編で霊夢がしゃべりすぎていたら、知らせる文を返す(ユーザーの希望。2026年12月23日「解説まで喋ってたら邪魔に聞こえてきた」)。
+
+    本編は「解説していくぜ」「見ていくぜ」のあとの霊夢のあいさつの次から、全体の9割まで(残りはまとめとして数えない)。
+    """
+    spoken = re.findall(r"^\s*(霊夢|魔理沙)「(.*?)」\s*$", script_text, re.M | re.S)
+    start = next((i for i, (_, text) in enumerate(spoken) if re.search(r"(解説し|見)ていく(ぜ|ぞ)", text)), None)
+    if start is None:
+        return ""
+    body = [who for who, _ in spoken[start + 2 : int(len(spoken) * 0.9)]]
+    count = body.count("霊夢")
+    if len(body) < 30 or count <= len(body) * REIMU_SHARE:
+        return ""
+    return (
+        f"★本編で霊夢がしゃべりすぎ({len(body)}セリフ中{count}、{round(count / len(body) * 100)}%。目安は15%、上限は20%)。"
+        "話を進める質問と大事な驚きだけ残し、感想・相づち・言い直し・ボケを消す"
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="台本の長いセリフを「」の中で改行し、区切り表・読みの表の行番号を付け直す")
     parser.add_argument("script")
@@ -318,6 +340,8 @@ def main(argv: list[str] | None = None) -> int:
         print(ending_note(wrapped))
     if opening_note(wrapped):
         print(opening_note(wrapped))
+    if reimu_note(wrapped):
+        print(reimu_note(wrapped))
     return 0
 
 
