@@ -246,7 +246,7 @@
 ~209: 文字「空き くっつく」 位置=67,46 緑 @くっつく
 ~211: 文字「パウリの排他原理」 題 黄 @パウリの排他原理
 214: ヴォルフガング・パウリ 物理学者 若い頃=Wolfgang Pauli physicist 1920s portrait|パウリ @パウリ
-216: アインシュタイン パウリ 2人=Einstein and Pauli together photograph 1926|アインシュタイン　　　パウリ @アインシュタイン
+216: アルベルト・アインシュタイン 物理学者 晩年=Albert Einstein portrait 1947|アインシュタイン @アインシュタイン
 
 ## 決まりのない世界
 218: 下地 古い講義室 黒板=old physics lecture hall blackboard @-
