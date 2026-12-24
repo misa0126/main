@@ -44,12 +44,10 @@ def sock(c, stripe="#fff"):
     return f'<path d="{d}" fill="{c}" {W}/><path d="M8 9H26" stroke="{stripe}" stroke-width="4"/><path d="M34 51Q32 42 42 37" stroke="{stripe}" stroke-width="2.2" fill="none"/>'
 FIG["sock1"] = ("0 0 50 56", sock(B))
 def socks(a, b):
-    s = ""
-    for i in range(a): s += g((i % 5) * 26, (i // 5) * 27, sock(B), .48)
-    for i in range(b): s += g(148 + (i % 5) * 26, (i // 5) * 27, sock(R), .48)
-    return s
-FIG["socks10"] = ("-3 -3 286 86", socks(10, 10))
-FIG["socks11"] = ("-3 -3 286 86", socks(11, 10) + f'<circle cx="13" cy="67" r="17" fill="none" stroke="{Y}" stroke-width="3"/>')
+    s = "".join(g((i % 5) * 26, (i // 5) * 27, sock(B), .48) for i in range(10)) + "".join(g((i % 5) * 26, 62 + (i // 5) * 27, sock(R), .48) for i in range(b))
+    return s + (g(134, 27, sock(B), .48) + f'<circle cx="146" cy="40" r="17" fill="none" stroke="{Y}" stroke-width="3"/>' if a > 10 else "")
+FIG["socks10"] = ("-3 -3 134 122", socks(10, 10))
+FIG["socks11"] = ("-3 -3 170 122", socks(11, 10))
 
 # 1個だけ多い(赤20・青21)
 def grid(c, n, cols=5, r=6, d=15, seed=0): return "".join(g((i % cols) * d, (i // cols) * d, ball(c, r, "", 1.3)) for i in range(n))
@@ -86,7 +84,7 @@ def pack(R1, cs, r, n, seed):
         if len(P) == n: break
     return "".join(g(round(x, 1), round(y, 1), ball(cs[i % len(cs)], r, "", 1.2)) for i, (x, y) in enumerate(P))
 FIG["grains"] = ("-34 -34 68 68", f'<circle r="31" fill="{INK}" fill-opacity=".6" stroke="#fff" stroke-width="2.500"/>' + pack(24, [B, OR, GN], 5, 14, 3))
-FIG["dirac"] = ("0 0 200 44", f'<rect x="1.500" y="1.500" width="197" height="41" rx="6" fill="#2F5D50" {W}/><text x="100" y="31" font-family="DejaVu Serif" font-style="italic" font-size="25" text-anchor="middle" fill="#fff">(iγ·∂ − m)ψ = 0</text>')
+FIG["dirac"] = ("0 0 200 44", f'<rect x="1.500" y="1.500" width="197" height="41" rx="6" fill="#2F5D50" {W}/><text x="100" y="31" font-family="DejaVu Serif" font-style="italic" font-size="21" text-anchor="middle" fill="#fff">(iγ·∂ − m)ψ = 0</text>')
 FIG["alone"] = ("-60 -34 120 68", g(0, 0, ball(R, 11)) + "".join(g(round(45 * math.cos(t) * (1.15 if abs(math.cos(t)) > .5 else 1)), round(24 * math.sin(t)), ball(B, 7, "", 1.6)) for t in [i * math.pi / 5 for i in range(10)]))
 
 # ダンス会場
