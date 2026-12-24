@@ -33,14 +33,16 @@ def hanga(im, dark, light, mid=None, cx=.5, cy=.5, zoom=1.0, contrast=1.25, seed
     return Image.fromarray(np.clip(zara(a, 15, seed), 0, 255).astype(np.uint8)).convert("RGBA")
 
 
-def gin(t, width=1180, size=None, joshi=.62, okuri=.78, tall=1.32, fat=0, aki=24):
+def gin(t, width=1180, size=None, joshi=.62, okuri=.78, tall=1.32, fat=0, aki=24, meishi=()):
     """銀色の明朝1行。漢字とカタカナは同じ大きさ。助詞は joshi 倍、送りがななどは okuri 倍に小さくして、漢字の高さの真ん中に置く。
+    meishi=("のど",) のように、ひらがなの名詞を書くと、その中の「の」などを助詞とまちがえず、同じ大きさにそろえる。
     字と字のすき間は、文字の枠ではなく見た目の形で測って同じにする。width か size(漢字の高さ)で大きさを決める"""
     f0, m, x = 400, 160, 160
     runs, boxes = [], []
-    for c in t:
+    naka = {i + n for w in meishi for i in range(len(t)) if t.startswith(w, i) for n in range(len(w))}
+    for i, c in enumerate(t):
         hira = "ぁ" <= c <= "ゖ"
-        f = ImageFont.truetype(str(tr.font_path()), int(f0 * (joshi if c in "のがはをにとでもへ" else okuri if hira else 1)))
+        f = ImageFont.truetype(str(tr.font_path()), int(f0 * (joshi if c in "のがはをにとでもへ" and i not in naka else okuri if hira else 1)))
         l, a, r, b = f.getbbox(c, anchor="ls")
         kata = "ァ" <= c <= "ヺ"
         pad = 8 if kata else 0                                 # カタカナは形が斜めですき間が広く見える
