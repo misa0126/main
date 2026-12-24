@@ -147,6 +147,14 @@ class ReimuSentenceSplitTest(unittest.TestCase):
         self.assertIn("前置き", opening_note("魔理沙「答えから言うぜ」\n"))
         self.assertEqual(opening_note("魔理沙「それじゃあ、生涯を詳しく見ていくぜ！」\n魔理沙「生まれたのは」\n"), "")
 
+    def test_rough_note(self):
+        from material_collector.wrap_script import rough_note
+        note = rough_note("霊夢「うん」\n\n魔理沙「長い\n話だ」\n\n魔理沙「お前の体も、\nあいつらもだ」\n")
+        self.assertIn("★4行: 「お前」「あいつ」", note)
+        self.assertIn("こいつ", rough_note("霊夢「こいつは何？」\n"))
+        # 『』の中のほかの人の言葉と、「奴隷」「ドイツ」は知らせない
+        self.assertEqual(rough_note("魔理沙「父は『お前は\n歌えない』と言った」\n魔理沙「奴隷もドイツにいた」\n"), "")
+
 
 if __name__ == "__main__":
     unittest.main()
