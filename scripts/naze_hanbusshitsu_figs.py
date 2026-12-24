@@ -101,7 +101,7 @@ def hall(shut):
 FIG["hall_open"] = ("-14 0 230 86", hall(False)); FIG["hall_shut"] = ("-14 0 230 86", hall(True))
 FIG["expand"] = ("0 -42 190 84", "".join(f'<circle cx="{x}" cy="0" r="{r}" fill="{c}" fill-opacity=".85" {W}/>' for x, r, c in ((14, 11, R), (66, 23, OR), (144, 39, "#4B7BD8"))) + arr(29, 41, 0) + arr(91, 103, 0))
 def space(full):
-    q = random.Random(5); s = f'<circle r="38" fill="#14182E" {W}/>'
+    q = random.Random(5); s = f'<circle r="38" fill="#2F439A" {W}/>'
     if full:
         s += "".join(f'<circle cx="{38*.8*q.uniform(-.8,.8):.1f}" cy="{38*.8*q.uniform(-.8,.8):.1f}" r="{q.uniform(.7,1.500):.1f}" fill="#fff"/>' for _ in range(22))
         s += g(-12, -12, star(Y, 10, 4.500, 5)) + g(13, 10, ball("#4FA8E8", 11) + '<path d="M-8 -2Q-3 -8 1 -4Q3 0 -2 3Q-6 4 -8 -2ZM3 4Q8 2 8 5Q6 9 3 8Z" fill="#6CCB6C"/>') + g(16, -18, star(Y, 5, 2.300, 5)) + g(-16, 16, star(Y, 6, 2.700, 5))
@@ -141,7 +141,7 @@ def scale(t):
     pan = lambda x, y, c: f'<path d="M{x} {y}L{x-15} {y+24}M{x} {y}L{x+15} {y+24}" stroke="#fff" stroke-width="2"/><path d="M{x-18} {y+24}H{x+18}Q{x+14} {y+34} {x} {y+34}Q{x-14} {y+34} {x-18} {y+24}Z" fill="{GY}" {W}/>' + g(x, y + 14, ball(c, 9.500, "", 2))
     return f'<path d="M60 12V84M42 86H78" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M22 {14+h}L98 {14-h}" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/><circle cx="60" cy="13" r="5" fill="{Y}" {W}/>' + pan(22, 14 + h, B) + pan(98, 14 - h, R)
 FIG["scale_even"] = ("0 0 120 90", scale(0)); FIG["scale_tilt"] = ("0 0 120 90", scale(1))
-FIG["dots500"] = ("-4 -4 154 124", "".join(g((i % 25) * 6.100, (i // 25) * 6.100, f'<circle r="2.100" fill="{Y if i==287 else GY}" opacity="{1 if i==287 else .7}"/>') for i in range(500)) + f'<circle cx="{(287%25)*6.1:.1f}" cy="{(287//25)*6.1:.1f}" r="7" fill="none" stroke="{Y}" stroke-width="2.200"/>')
+FIG["dots500"] = ("-4 -4 154 124", "".join(g((i % 25) * 6.100, (i // 25) * 6.100, f'<circle r="2.100" fill="#AFC3DE"/>') for i in range(500)))
 FIG["cond1"] = ("-14 -14 104 28", ball(R, 11) + arr(18, 44, 0) + g(62, 0, ball(B, 11)))
 coin = lambda sx=1: f'<g transform="scale({sx} 1)"><circle r="22" fill="{Y}" {W}/><circle r="16" fill="none" stroke="#C99A2E" stroke-width="2.500"/></g>' + txt(0, 7, "表", 19, "#8A6414")
 FIG["coin"] = ("-26 -26 52 52", coin())
@@ -176,7 +176,7 @@ def tank(w, h, sensors):
             s += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.700" fill="{OR}"/>'
     return s
 FIG["sk"] = ("-3 -3 45 52", tank(39, 41, (6, 5))); FIG["hk"] = ("-3 -3 74 85", tank(68, 71, (10, 9)))
-FIG["cavity"] = ("0 0 90 104", f'<path d="M0 0H90V104H0Z" fill="#6E5B4B"/><path d="M12 98V32Q14 7 45 7Q76 7 78 32V98Z" fill="#1B1E2A" {W}/><path d="M45 14V92" stroke="{Y}" stroke-width="2.500"/><path d="M40 20L45 12L50 20M40 86L45 94L50 86" stroke="{Y}" stroke-width="2.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+FIG["cavity"] = ("0 0 90 104", f'<path d="M0 0H90V104H0Z" fill="#B98D58"/><path d="M12 98V32Q14 7 45 7Q76 7 78 32V98Z" fill="#2F3F7A" {W}/><path d="M45 14V92" stroke="{Y}" stroke-width="2.500"/><path d="M40 20L45 12L50 20M40 86L45 94L50 86" stroke="{Y}" stroke-width="2.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
 FIG["ring"] = ("0 0 170 96", f'<rect x="2" y="2" width="166" height="92" rx="7" fill="#1E5E99" fill-opacity=".92" {W}/>' + "".join(f'<circle cx="{160}" cy="{y}" r="3.800" fill="{OR}"/>' for y in range(11, 92, 10)) + f'<path d="M78 48L146 18M78 48L146 78" stroke="{Y}" stroke-width="2.500" stroke-linecap="round"/><ellipse cx="146" cy="48" rx="9" ry="30" fill="{Y}" fill-opacity=".35" stroke="{Y}" stroke-width="3"/>' + f'<path d="M34 48H62" stroke="{B}" stroke-width="2.500" stroke-dasharray="5 5"/>' + g(8, 34, ghost(B), .5) + g(74, 48, star(Y, 11, 5, 8)))
 mag = lambda a: g(0, 0, f'<path d="M-11 0V-15H11V0" fill="none" stroke="{R}" stroke-width="8"/><path d="M-15 0H-7M7 0H15" stroke="#fff" stroke-width="6"/>', 1, a)
 FIG["trap"] = ("-50 -44 100 88", f'<rect x="-46" y="-40" width="92" height="80" rx="10" fill="{INK}" fill-opacity=".8" {W}/>' + g(0, -20, mag(0)) + g(0, 20, mag(180)) + g(0, 0, ball(R, 6.500, "-", 1.500)) + g(-30, 0, ball(R, 5, "", 1.2)) + g(30, 0, ball(R, 5, "", 1.2)))
@@ -196,13 +196,13 @@ def geo(ext, size, extra):
             if p.is_empty or p.geom_type != "Polygon": continue
             s += '<path fill-rule="evenodd" d="' + "".join("M" + "L".join("%s %s" % px(*c[:2]) for c in ring.coords) + "Z" for ring in [p.exterior, *p.interiors]) + '" fill="#7E9A78" stroke="#fff" stroke-width="1"/>'
     return f"0 0 {size} {H:.1f}", s + extra(px) + f'<rect x="1.500" y="1.500" width="{size-3}" height="{H-3:.1f}" fill="none" stroke="#fff" stroke-width="3"/>'
-def lab(x, y, t, c="#fff", a="start"): return f'<text x="{x}" y="{y}" font-family="Noto Sans CJK JP" font-weight="900" font-size="15" text-anchor="{a}" fill="{c}" stroke="#111" stroke-width="3.500" paint-order="stroke">{t}</text>'
+def lab(x, y, t, c="#fff", a="start"): return f'<text x="{x}" y="{y}" font-family="Noto Sans CJK JP" font-weight="900" font-size="24" text-anchor="{a}" fill="{c}" stroke="#111" stroke-width="5" paint-order="stroke">{t}</text>'
 def atami(px):
     a, b = px(139.767, 35.681), px(139.078, 35.104)
     return f'<path d="M{a[0]} {a[1]}L{b[0]} {b[1]}" stroke="{Y}" stroke-width="4" stroke-dasharray="7 5"/><circle cx="{a[0]}" cy="{a[1]}" r="6" fill="#fff" stroke="#111" stroke-width="1.500"/><circle cx="{b[0]}" cy="{b[1]}" r="6" fill="{Y}" stroke="#111" stroke-width="1.500"/>' + lab(a[0] + 10, a[1] - 6, "東京")
 def t2k(px):
     a, b = px(140.6, 36.45), px(137.31, 36.426)
-    return f'<path d="M{a[0]} {a[1]}L{b[0]+12} {b[1]}" stroke="{Y}" stroke-width="4" stroke-dasharray="7 5"/><circle cx="{a[0]}" cy="{a[1]}" r="6" fill="{B}" stroke="#111" stroke-width="1.500"/><circle cx="{b[0]}" cy="{b[1]}" r="6" fill="{Y}" stroke="#111" stroke-width="1.500"/>' + g((a[0] + b[0]) / 2 - 9, a[1] - 12, ghost(B), .42) + lab(a[0] - 4, a[1] - 13, "東海村", "#fff", "middle") + lab(b[0], b[1] + 23, "岐阜県", "#fff", "middle")
+    return f'<path d="M{a[0]} {a[1]}L{b[0]+12} {b[1]}" stroke="{Y}" stroke-width="4" stroke-dasharray="7 5"/><circle cx="{a[0]}" cy="{a[1]}" r="6" fill="{B}" stroke="#111" stroke-width="1.500"/><circle cx="{b[0]}" cy="{b[1]}" r="6" fill="{Y}" stroke="#111" stroke-width="1.500"/>' + g((a[0] + b[0]) / 2 - 9, a[1] - 12, ghost(B), .42) + lab(a[0] + 8, a[1] - 14, "東海村", "#fff", "end") + lab(b[0], b[1] + 30, "岐阜県", "#fff", "middle")
 FIG["atami"] = geo((138.7, 140.7, 34.75, 35.95), 300, atami)
 FIG["t2k_map"] = geo((136.2, 141.4, 34.7, 37.8), 340, t2k)
 
