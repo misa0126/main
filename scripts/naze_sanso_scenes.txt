@@ -116,7 +116,7 @@
 81: シアノバクテリア 顕微鏡=cyanobacteria microscope green filaments @発明
 83: 下地 夜明けの海 波=dark ocean waves at dawn @太陽
 ~83: 絵 太陽=fluent sun 位置=50,14 小 @太陽
-~83: 絵 シアノバクテリア 自作=cyano 位置=50,35 高さ=11 @こいつ
+~83: 絵 シアノバクテリア 自作=cyano 位置=50,35 高さ=11 @この細菌
 ~83: 文字「シアノバクテリア」 位置=50,48 緑 @-
 ~85: 絵 水=fluent droplet 位置=25,35 小 @水
 ~85: 文字「水」 位置=25,48 水色 @水
