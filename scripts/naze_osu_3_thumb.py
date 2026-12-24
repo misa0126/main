@@ -1,4 +1,4 @@
-"""オスの回(台帳ニッチ版 No.1)のサムネ、3回目。るーい・デルタのゆっくり科学の作り(material_collector/thumb_ichigyou.py)。文字は「なぜ」を言わない名詞の1行(問いはタイトルに任せる)。
+"""オスの回(台帳ニッチ版 No.1)のサムネ、3回目。るーい・デルタのゆっくり科学の作り(material_collector/thumb_ichigyou.py)。文字は3案とも台帳の「オスの存在理由」で、背景だけ変える。
   案1 デルタ風: 眠るオスとメスのライオンの版画(Wellcome Collection V0021507、著作権切れ)。オスだけ燃えるオレンジ、メスとまわりは冷たい青
   案2 るーい風: 絵の具のたてがみのライオン(AIの絵。sd-turbo)
   案3: 砕けて消えていく ♂
@@ -89,9 +89,9 @@ def plans():
     a = a.resize((1856, 1044), Image.LANCZOS).crop((170, 324, 1450, 1044))               # 真ん中の文字の上に目が出るようにずらす
     b = Image.open(sys.argv[3]).resize((1600, 900), Image.LANCZOS).crop((255, 180, 1535, 900))   # 目が文字の上に出る
     b = ImageEnhance.Contrast(b.convert("RGB")).enhance(1.1).convert("RGBA")
-    return [("案1_オスの存在理由", t.ichigyou(a, "オスの存在理由")), ("案2_オスの必要性", t.ichigyou(b, "オスの必要性", width=1200)),
-            ("案3_オスが消えない理由", t.ichigyou(kudake(), "オスが消えない理由", width=1240))]
+    return [("案1_オスの存在理由", t.ichigyou(a, "オスの存在理由")), ("案2_オスの存在理由", t.ichigyou(b, "オスの存在理由")),
+            ("案3_オスの存在理由", t.ichigyou(kudake(), "オスの存在理由"))]
 
 
 if __name__ == "__main__":
-    k.build(plans(), sys.argv[1], "osuG")
+    k.build(plans(), sys.argv[1], "osuH")
