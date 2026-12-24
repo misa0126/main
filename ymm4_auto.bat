@@ -19,9 +19,11 @@ $ErrorActionPreference = 'Stop'
 $Here = $env:HERE
 $LogDir = Join-Path $Here '自動_記録'
 $Seen = Join-Path $LogDir '終わったZIP.txt'
+$WaitMemo = Join-Path $LogDir '待っている.txt'
 $ExeMemo = Join-Path $LogDir 'YMM4の場所.txt'
 $Log = Join-Path $LogDir ('記録_' + (Get-Date -Format 'yyyyMMdd_HHmmss') + '.txt')
 $PollMs = 1500
+$GapSeconds = 6     # YMM4 を続けて2つ開くときに空ける時間
 $SameSeconds = 15   # 同じセリフの声が、これだけ後の保存でもまだ無ければ、作れない声とみなす
 
 Add-Type -TypeDefinition @'
@@ -233,6 +235,7 @@ function Find-Exe {
 
 function Open-Ymm($path) {
   if ($env:YA_NOOPEN) { Say "(開く) $path"; return }   # 試すとき用
+  $script:LastOpen = Get-Date
   $exe = Find-Exe
   if ($exe) { Start-Process -FilePath $exe -ArgumentList ('"' + $path + '"') -WorkingDirectory ([IO.Path]::GetDirectoryName($exe)) }
   else { Say "YMM4でこのファイルを開いてください: $path" 'Yellow' }
@@ -294,7 +297,39 @@ function Expand-Zip($zipPath) {
   } finally { $zip.Dispose() }
 }
 
-function New-Job($file) { @{ File = $file; Stamp = (Get-Stamp $file); Done = (Get-Stamp $file); Silent = $null; SilentAt = (Get-Date); Closed = $false } }
+function New-Job($file) { @{ File = $file; Stamp = (Get-Stamp $file); Done = (Get-Stamp $file); Silent = $null; SilentAt = (Get-Date); Opened = $false } }
+
+function Get-Label($job) { [IO.Path]::GetFileName([IO.Path]::GetDirectoryName($job.File)) -replace '_画像入り$', '' }
+
+# 待っている分を覚えておく(黒い画面を閉じて開き直しても、続きからできるように)
+function Save-Jobs { try { [IO.File]::WriteAllLines($WaitMemo, [string[]]@($Jobs | ForEach-Object { $_.File + '|' + $_.Done })) } catch { } }
+
+function Restore-Jobs {
+  if (-not (Test-Path -LiteralPath $WaitMemo)) { return }
+  foreach ($l in Get-Content -LiteralPath $WaitMemo -Encoding UTF8) {
+    $a = $l.Split([char]'|')
+    if ($a.Count -ne 3 -or -not (Test-Path -LiteralPath $a[0])) { continue }
+    $j = New-Job $a[0]; $j.Done = $a[1] + '|' + $a[2]; $j.Stamp = $j.Done
+    [void]$Jobs.Add($j)
+  }
+  if ($Jobs.Count) { Say "前の続きが $($Jobs.Count) 本あります: $(@($Jobs | ForEach-Object { Get-Label $_ }) -join '、')" 'Cyan' }
+}
+
+# 1本ずつ開く。一度に何本も開くと、どの窓で Ctrl+S を押したか分からなくなる
+# (2026年12月24日、3本のうち1本しか保存されず、2本が待ちのまま残った)
+function Open-Next {
+  if ($Jobs.Count -eq 0 -or @($Jobs | Where-Object { $_.Opened }).Count) { return }
+  $job = $Jobs[0]
+  if ((Get-Stamp $job.File) -ne $job.Done) { return }   # 閉じているあいだに保存された分は、開かずに仕上げる
+  $wait = $GapSeconds - ((Get-Date) - $script:LastOpen).TotalSeconds
+  if ($wait -gt 0) { Start-Sleep -Milliseconds ([int]($wait * 1000)) }
+  $job.Opened = $true
+  Open-Ymm $job.File
+  Say "★【$(Get-Label $job)】を開きました。声ができたら、その窓で Ctrl+S を押してください。" 'Cyan'
+  if ($Jobs.Count -gt 1) { Say "  あと $($Jobs.Count - 1) 本あります。これが終わったら、次を自動で開きます。" 'Cyan' }
+  Say "  開かないときは、これをダブルクリックしてください: $($job.File)"
+  Ring
+}
 
 # 間をそろえたファイルを作って開く。まだ声がそろっていなければ $false
 function Complete-Job($job, $force) {
@@ -307,7 +342,7 @@ function Complete-Job($job, $force) {
     $again = ($job.Silent -eq $key) -and (((Get-Date) - $job.SilentAt).TotalSeconds -ge $SameSeconds) -and ($r.Silent.Count -le $r.Voices / 2)
     if (-not $again) {
       if ($job.Silent -ne $key) { $job.Silent = $key; $job.SilentAt = Get-Date }
-      Say "声がまだできていないセリフが $($r.Silent.Count) 個あります。少し($SameSeconds 秒くらい)待ってから、もう一度 Ctrl+S を押してください。" 'Yellow'
+      Say "【$(Get-Label $job)】声がまだできていないセリフが $($r.Silent.Count) 個あります。少し($SameSeconds 秒くらい)待ってから、もう一度 Ctrl+S を押してください。" 'Yellow'
       foreach ($t in @($r.Silent | Select-Object -First 5)) { Say "  ・$t" }
       Ring
       return $false
@@ -317,7 +352,7 @@ function Complete-Job($job, $force) {
   $stem = [IO.Path]::GetFileName($dir) -replace '_画像入り$', ''
   $out = Get-FreeName $dir ($stem + '_完成')
   [IO.File]::WriteAllText($out, $r.Output, (New-Object Text.UTF8Encoding($true)))
-  Say "間をそろえました($($r.Voices)セリフのうち $($r.Changed) 個の長さを直した)" 'Green'
+  Say "【$stem】間をそろえました($($r.Voices)セリフのうち $($r.Changed) 個の長さを直した)" 'Green'
   if ($r.Silent.Count -gt 0) {
     Say "次の $($r.Silent.Count) 個は声が作れないので、長さを変えていません。この文字を Claude に送ってください:" 'Yellow'
     foreach ($t in $r.Silent) { Say "  ・$t" 'Yellow' }
@@ -338,7 +373,8 @@ function Step-Jobs {
       $r = Complete-Job $job $false
       if ($null -eq $r) { continue }
       $job.Done = $now
-      if ($r) { [void]$Jobs.Remove($job) }
+      if ($r) { [void]$Jobs.Remove($job); if ($Jobs.Count -eq 0) { Say '全部終わりました。' 'Green' } }
+      Save-Jobs
     } catch {
       $job.Done = $now
       Say "うまくいきませんでした: $($_.Exception.Message)" 'Red'
@@ -354,10 +390,7 @@ function Start-Zip($path) {
   $file = Expand-Zip $path
   foreach ($j in @($Jobs)) { if ($j.File -eq $file) { [void]$Jobs.Remove($j) } }
   [void]$Jobs.Add((New-Job $file))
-  Open-Ymm $file
-  Say '★ YMM4で声ができたら、Ctrl+S を押してください(あなたがするのはこれだけです)。' 'Cyan'
-  Say '  YMM4が開かないときは、今開いているYMM4を閉じてから、上の「展開しました」の場所の open_in_ymm4.ymmp をダブルクリックしてください。'
-  Ring
+  Save-Jobs
 }
 
 function Get-Key($f) { '{0}|{1}|{2}' -f $f.Name, $f.Length, $f.LastWriteTimeUtc.Ticks }
@@ -379,6 +412,7 @@ function Start-All {
   try { [YA]::NoQuickEdit() } catch { }
   $script:Downloads = Get-Downloads
   $script:Jobs = New-Object Collections.ArrayList
+  $script:LastOpen = [DateTime]::MinValue
   $script:Known = @{}
   # 前に終わったZIPは開き直さない。初めてのときは、30分より前にダウンロードしたZIPを終わったことにする
   if (Test-Path -LiteralPath $Seen) { foreach ($l in Get-Content -LiteralPath $Seen -Encoding UTF8) { $Known[$l] = $true } }
@@ -393,6 +427,7 @@ function Start-All {
   Write-Host '   3. YMM4が開いて声ができたら、Ctrl+S を押す'
   Write-Host '  終わるときは、この画面を閉じてください。'
   Write-Host ''
+  Restore-Jobs
   if ($env:DROP) {
     try {
       if ($env:DROP -like '*.zip') { $f = Get-Item -LiteralPath $env:DROP; $Known[(Get-Key $f)] = $true; Start-Zip $f.FullName }
@@ -403,7 +438,7 @@ function Start-All {
   Say "見張っています: $Downloads"
   $end = if ($env:YA_SECONDS) { (Get-Date).AddSeconds([double]$env:YA_SECONDS) } else { [DateTime]::MaxValue }
   while ((Get-Date) -lt $end) {
-    try { Step-Zips; Step-Jobs } catch { Say "見張りでつまずきました(続けます): $($_.Exception.Message)" 'Yellow' }
+    try { Step-Zips; Step-Jobs; Open-Next } catch { Say "見張りでつまずきました(続けます): $($_.Exception.Message)" 'Yellow' }
     Start-Sleep -Milliseconds $PollMs
   }
 }
