@@ -27,7 +27,7 @@
 83: フランキー堺 ドラマー 若い頃 シックス・レモンズ=Frankie Sakai jazz drummer Six Lemons @ドラム
 88: 東京銀行協会ビル 東京銀行集会所 古写真=Tokyo Bankers Club building Marunouchi old photo @銀行家
 97: 日劇 日本劇場 昭和20年代 白黒写真=Nichigeki theater Yurakucho 1950 photograph @日劇
-102: フランキー堺 谷さゆり 夫婦=Frankie Sakai wife Sayuri Tani|谷さゆり 位置=66,80 @谷さゆり
+102: フランキー堺 谷さゆり 夫婦=Frankie Sakai wife Sayuri Tani|谷さゆり 位置=64,40 @谷さゆり
 106: フランキー堺 昭和28年 青春ジャズ娘=Frankie Sakai 1953 Seishun Jazz Musume @-
 ## 冗談音楽
 113: スパイク・ジョーンズ シティ・スリッカーズ 音楽家=Spike Jones and his City Slickers|スパイク・ジョーンズ @スパイク・ジョーンズ
@@ -45,13 +45,13 @@
 168: 幕末太陽傳 映画 ポスター=Bakumatsu Taiyoden poster 1957 @幕末太陽傳
 171: 石原裕次郎 1957年=Yujiro Ishihara 1957|石原裕次郎 @石原裕次郎 + 小林旭 若い頃 日活=Akira Kobayashi actor young Nikkatsu|小林旭 @小林旭
 176: 幕末太陽傳 居残り佐平次 フランキー堺=Bakumatsu Taiyoden Frankie Sakai Saheiji @佐平次
-180: フランキー堺 佐平次 羽織=Frankie Sakai Saheiji haori Sun in the Last Days of the Shogunate @佐平次/羽織
+180: フランキー堺 佐平次 幕末太陽傳=Frankie Sakai Saheiji Sun in the Last Days of the Shogunate @佐平次/羽織
 184: 幕末太陽傳 小沢昭一 貸本屋金造=Shoichi Ozawa Bakumatsu Taiyoden|小沢昭一 @小沢昭一
-188: 川島雄三 フランキー堺 撮影 幕末太陽傳=Yuzo Kawashima directing on set|川島雄三 位置=38,75 @川島
+188: 川島雄三 フランキー堺 撮影 幕末太陽傳=Yuzo Kawashima directing on set|川島雄三 位置=38,40 @川島
 190: 品川 昭和30年代 国道 白黒写真=Shinagawa Tokyo 1950s street cars photograph @街
 196: フランキー堺 ブルーリボン賞 1957 主演男優賞=Frankie Sakai 1958 Blue Ribbon award @-
 ## 私は貝になりたい
-204: フランキー堺 谷さゆり 息子 東京新聞=Frankie Sakai family 1950s|谷さゆり 位置=34,57 @わが輩ははなばな氏
+204: フランキー堺 谷さゆり 息子 東京新聞=Frankie Sakai family 1950s|谷さゆり 位置=37,50 @わが輩ははなばな氏
 212: 私は貝になりたい 1958 テレビ フランキー堺=I Want to Be a Shellfish 1958 TV Frankie Sakai @私は貝になりたい/1958年
 217: 私は貝になりたい フランキー堺 床屋 清水豊松=Watashi wa kai ni naritai Frankie Sakai barber @床屋
 219: 私は貝になりたい フランキー堺 兵隊=Frankie Sakai soldier Watashi wa kai ni naritai @兵隊
