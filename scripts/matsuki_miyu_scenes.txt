@@ -1,0 +1,92 @@
+# 松来未祐 区切り表(行番号は matsuki_miyu.txt の空行を除いた行)
+# 人物の生涯解説なので写真だけ(図解なし)。1つの話のまとまりに1枚。主人公の写真には名前を付けない。
+# 病院をいくつ回っても分からなかった所は、実在の病院を悪く見せないよう病院の写真を使わず、松来のその頃の写真にする。
+# 396行から亡くなる所までは写真1枚のまま。台本で名前を言わない人(両親・兄・占い師)の写真は出さない。
+
+## オープニング
+1: バームクーヘン 引き出物=baumkuchen wedding gift @結婚の知らせ
+5: アフレコ スタジオ マイク=anime voice recording studio microphone @-
+20: 松来未祐 声優 写真=Miyu Matsuki voice actress portrait @松来未祐
+
+## 第1章
+21: 呉港 昭和 カラー写真=Kure port Showa color photo @呉市
+26: アニメージュ 1980年代 表紙=Animage magazine cover 1980s @アニメ雑誌
+30: きまぐれオレンジロード 1巻 表紙=Kimagure Orange Road volume 1 cover @きまぐれオレンジ + シティーハンター 1巻 表紙 北条司=City Hunter volume 1 cover Tsukasa Hojo @シティーハンター
+34: 国語 教科書 小学校 昭和=Japanese elementary school textbook 1980s @教科書
+39: ルパン三世 カリオストロの城 ポスター=The Castle of Cagliostro 1979 movie poster @映画
+41: 島本須美 声優=Sumi Shimamoto voice actress|島本須美 @島本須美
+47: 松来未祐 若い頃=Miyu Matsuki young @-
+51: 広島女学院 中学高等学校 校舎=Hiroshima Jogakuin high school building @広島女学院
+56: ラジカセ 1990年代=1990s radio cassette player @ラジオ
+61: 松来未祐 高校時代 ラジオ=Miyu Matsuki high school photo radio @広島エフエム
+
+## 第2章
+70: 松来未祐 デビュー当時=Miyu Matsuki early career @-
+73: 慶應義塾大学 湘南藤沢キャンパス=Keio University Shonan Fujisawa Campus @大学
+86: きみも声優になれる 神谷明 本 表紙=Akira Kamiya voice actor book cover @お守り
+89: 神谷明 声優=Akira Kamiya voice actor|神谷明 @神谷明
+95: 御神楽少女探偵団 PlayStation パッケージ=Mikagura Shoujo Tanteidan PlayStation cover @御神楽
+98: 松来未祐 あっぷあっぷ=Miyu Matsuki idol unit 2000 @-
+104: 松来未祐 笑顔=Miyu Matsuki smile @-
+116: 七人のナナ DVD 表紙=Seven of Seven anime DVD cover @七人のナナ
+
+## 第3章
+123: 文化放送 四谷 旧社屋=Bunka Hoso old building Yotsuya @文化放送
+125: 櫻井孝宏 声優=Takahiro Sakurai voice actor|櫻井孝宏 @櫻井孝宏 + 鈴村健一 声優=Kenichi Suzumura voice actor|鈴村健一 @鈴村健一
+137: 金田朋子 声優=Tomoko Kaneda voice actress|金田朋子 @金田朋子
+147: SD☆Children ムスメゴコロ オトメゴコロ CD=SD Children Musumegokoro Otomegokoro CD @SD★Children
+156: 松来未祐 ラジオ 収録=Miyu Matsuki radio @-
+162: 超変身コスプレイヤー 1巻 ジャケット=Cosplay Complex Cosprayers anime DVD cover @超変身
+164: 蒼穹のファフナー 羽佐間翔子=Fafner Shoko Hazama @羽佐間翔子
+168: 水沢史絵 声優=Fumie Mizusawa voice actress|水沢史絵 @水沢史絵
+177: 松来未祐 猫 ポン太 チー=Miyu Matsuki cat @子猫
+180: ふたりはプリキュア Splash Star チョッピ=Futari wa Precure Splash Star Choppy @プリキュア
+
+## 第4章
+186: ひだまりスケッチ 吉野屋先生=Hidamari Sketch Yoshinoya sensei @吉野屋先生
+196: さよなら絶望先生 藤吉晴美=Sayonara Zetsubou Sensei Harumi Fujiyoshi @さよなら絶望先生
+200: 松来未祐 ライブ 先生 衣装=Miyu Matsuki live teacher costume @学園祭
+205: たまゆら 八色ちも=Tamayura anime Chimo Yakusa @広島弁/たまゆら
+209: 松来未祐 演じた役 一覧=Miyu Matsuki roles characters @-
+212: 這いよれ ニャル子さん クー子=Nyaruko Crawling with Love Kuuko @ニャル子さん
+219: 後ろから這いより隊G 阿澄佳奈 松来未祐 大坪由佳=Ushiro kara Haiyori-tai G Asumi Matsuki Otsubo @阿澄佳奈
+222: 松来未祐 声優アワード 歌唱賞=Miyu Matsuki Seiyu Awards 2013 @声優アワード
+224: 松来未祐 White Sincerely ジャケット=Miyu Matsuki White Sincerely album cover @アルバム
+237: 松来未祐 バースデーライブ=Miyu Matsuki birthday live @-
+242: 松来未祐 ピース 2013年=Miyu Matsuki peace sign 2013 @-
+247: 阿澄佳奈 声優=Kana Asumi voice actress|阿澄佳奈 @阿澄佳奈
+
+## 第5章
+255: 松来未祐 2013年=Miyu Matsuki 2013 @-
+264: 松来未祐 アルバム White Sincerely 写真=Miyu Matsuki White Sincerely photo @アルバム
+271: 松来未祐 2014年=Miyu Matsuki 2014 @-
+278: 儀武ゆう子 松来未祐 つれゲー=Yuko Gibu Miyu Matsuki|儀武ゆう子 位置=61,47 @儀武ゆう子
+281: 松来未祐 37歳=Miyu Matsuki portrait @-
+293: 声優 アフレコ現場 スタジオ=Japanese voice actors recording booth @声優は
+301: 松来未祐 2015年=Miyu Matsuki 2015 @-
+310: 東京医科歯科大学病院 外観=Tokyo Medical and Dental University Hospital @専門の先生
+
+## 第6章
+316: EBウイルス 電子顕微鏡=Epstein-Barr virus electron micrograph @EBウイルス
+331: 後藤邑子 声優=Yuko Goto voice actress|後藤邑子 @後藤邑子
+345: 松来未祐 かわいい 声優=Miyu Matsuki @-
+349: 有限会社チェリーベル 櫻井孝宏 鈴村健一 松来未祐=Cherry Bell radio Sakurai Suzumura Matsuki @-
+357: 鈴村健一=Kenichi Suzumura|鈴村健一 @鈴村
+363: 荒井daze善正 スノーボーダー=Yoshimasa Arai daze snowboarder|荒井善正 @荒井善正
+373: 日本骨髄バンク ドナー登録=Japan Marrow Donor Program bone marrow donor @骨髄バンク/移植
+379: 松来未祐 猫 チー=Miyu Matsuki cat Chi @-
+
+## 第7章
+388: 松来未祐 38歳 誕生日会 ケーキ=Miyu Matsuki 38th birthday party cake @38歳
+395: 松来未祐 ポートレート=Miyu Matsuki portrait @-
+412: 松来未祐 あなたのハートにはきゅんどきゅん ライブ=Miyu Matsuki live frilly costume @水沢
+
+## 最終章
+416: 松来未祐 キャラクター 代表作=Miyu Matsuki characters @演じた役
+418: チェリーベル 最終回 松来未祐=Cherry Bell radio last @チェリーベル
+421: 松来未祐 両親 病名公表 81プロデュース お知らせ=Miyu Matsuki 81 Produce announcement December 2015 @公表
+425: サンキュー 未祐ちゃん 愛悼イベント 科学技術館=Thank you Miyu-chan event 2016 Science Museum Tokyo @儀武ゆう子
+430: 広島カープ 2016年 優勝 胴上げ=Hiroshima Carp 2016 league championship @広島カープ
+433: 新井文子 医師 CAEBV=Ayako Arai CAEBV doctor|新井文子 @新井文子
+440: CAEBV国際シンポジウム 松来未祐賞=CAEBV international symposium 2026 @松来未祐賞
+443: 松来未祐 声優 笑顔 写真=Miyu Matsuki smiling photo @-

@@ -178,8 +178,10 @@ public static class YA {
   [DllImport("kernel32.dll")] static extern IntPtr GetStdHandle(int n);
   [DllImport("kernel32.dll")] static extern bool GetConsoleMode(IntPtr h, out uint m);
   [DllImport("kernel32.dll")] static extern bool SetConsoleMode(IntPtr h, uint m);
-  // 黒い画面をクリックすると止まってしまう「簡易編集モード」を切る
-  public static void NoQuickEdit() { IntPtr h = GetStdHandle(-10); uint m; if (GetConsoleMode(h, out m)) SetConsoleMode(h, (m & ~0x40u) | 0x80u); }
+  // 黒い画面をクリックすると止まってしまう「簡易編集モード」(0x40)を切る。
+  // 行ごとの入力(0x2)と打った字の表示(0x4)も切る。入っていると、黒い画面で Ctrl+S を押したとき、
+  // Windows が文字の表示を止め、道具ごと止まる(2026年12月25日、ルー・リードで7分止まった)
+  public static void NoQuickEdit() { IntPtr h = GetStdHandle(-10); uint m; if (GetConsoleMode(h, out m)) SetConsoleMode(h, (m & ~0x46u) | 0x80u); }
 }
 '@
 
@@ -234,7 +236,8 @@ function Find-Exe {
 }
 
 function Open-Ymm($path) {
-  if ($env:YA_NOOPEN) { Say "(開く) $path"; return }   # 試すとき用
+  $script:LastFile = $path
+  if ($env:YA_NOOPEN) { $script:LastOpen = Get-Date; Say "(開く) $path"; return }   # 試すとき用
   $script:LastOpen = Get-Date
   $exe = Find-Exe
   if ($exe) { Start-Process -FilePath $exe -ArgumentList ('"' + $path + '"') -WorkingDirectory ([IO.Path]::GetDirectoryName($exe)) }
@@ -299,6 +302,20 @@ function Expand-Zip($zipPath) {
 
 function New-Job($file) { @{ File = $file; Stamp = (Get-Stamp $file); Done = (Get-Stamp $file); Silent = $null; SilentAt = (Get-Date); Opened = $false } }
 
+# 黒い画面で押されたキーを見る
+function Get-Keys {
+  try { while ([Console]::KeyAvailable) { $k = [Console]::ReadKey($true); if ($k.Key -eq 'Enter') { 'Enter' } elseif ([int]$k.KeyChar -eq 19 -or ($k.Key -eq 'S' -and ($k.Modifiers -band [ConsoleModifiers]::Control))) { 'CtrlS' } } } catch { }
+}
+
+function Step-Keys {
+  $keys = @(Get-Keys)
+  if ($keys -contains 'CtrlS') { Say '★ここ(黒い画面)で Ctrl+S を押しても保存されません。YMM4の窓を1回クリックしてから押してください。' 'Yellow' }
+  if ($keys -contains 'Enter' -and $script:LastFile -and ((Get-Date) - $script:LastOpen).TotalSeconds -ge $GapSeconds) {
+    Say "もう一度開きます: $([IO.Path]::GetFileName($script:LastFile))" 'Cyan'
+    Open-Ymm $script:LastFile
+  }
+}
+
 function Get-Label($job) { [IO.Path]::GetFileName([IO.Path]::GetDirectoryName($job.File)) -replace '_画像入り$', '' }
 
 # 待っている分を覚えておく(黒い画面を閉じて開き直しても、続きからできるように)
@@ -327,7 +344,7 @@ function Open-Next {
   Open-Ymm $job.File
   Say "★【$(Get-Label $job)】を開きました。声ができたら、その窓で Ctrl+S を押してください。" 'Cyan'
   if ($Jobs.Count -gt 1) { Say "  あと $($Jobs.Count - 1) 本あります。これが終わったら、次を自動で開きます。" 'Cyan' }
-  Say "  開かないときは、これをダブルクリックしてください: $($job.File)"
+  Say '  開かないときは、この黒い画面で Enter を押してください。'
   Ring
 }
 
@@ -352,13 +369,14 @@ function Complete-Job($job, $force) {
   $stem = [IO.Path]::GetFileName($dir) -replace '_画像入り$', ''
   $out = Get-FreeName $dir ($stem + '_完成')
   [IO.File]::WriteAllText($out, $r.Output, (New-Object Text.UTF8Encoding($true)))
+  Open-Ymm $out   # 画面に文字を出すより先に開く
   Say "【$stem】間をそろえました($($r.Voices)セリフのうち $($r.Changed) 個の長さを直した)" 'Green'
   if ($r.Silent.Count -gt 0) {
     Say "次の $($r.Silent.Count) 個は声が作れないので、長さを変えていません。この文字を Claude に送ってください:" 'Yellow'
     foreach ($t in $r.Silent) { Say "  ・$t" 'Yellow' }
   }
   Say "できあがり: $out" 'Green'
-  Open-Ymm $out
+  Say '  開かないときは、この黒い画面で Enter を押してください。'
   Say '  この「_完成」のほうで編集してください。前の窓(open_in_ymm4)は、保存しないで閉じて大丈夫です。'
   Ring
   $true
@@ -413,6 +431,7 @@ function Start-All {
   $script:Downloads = Get-Downloads
   $script:Jobs = New-Object Collections.ArrayList
   $script:LastOpen = [DateTime]::MinValue
+  $script:LastFile = $null
   $script:Known = @{}
   # 前に終わったZIPは開き直さない。初めてのときは、30分より前にダウンロードしたZIPを終わったことにする
   if (Test-Path -LiteralPath $Seen) { foreach ($l in Get-Content -LiteralPath $Seen -Encoding UTF8) { $Known[$l] = $true } }
@@ -425,6 +444,7 @@ function Start-All {
   Write-Host '   1. YMM4で台本を読み込んで、保存する'
   Write-Host '   2. 画像リストで「YMM4に並べる」→ ZIPをダウンロードする'
   Write-Host '   3. YMM4が開いて声ができたら、Ctrl+S を押す'
+  Write-Host '      (この黒い画面ではなく、YMM4の窓をクリックしてから押す)'
   Write-Host '  終わるときは、この画面を閉じてください。'
   Write-Host ''
   Restore-Jobs
@@ -435,10 +455,11 @@ function Start-All {
       else { Say 'ここに重ねられるのは、画像入りのZIPか .ymmp だけです。' 'Yellow' }
     } catch { Say "うまくいきませんでした: $($_.Exception.Message)" 'Red' }
   }
+  Say '道具の版: 3'
   Say "見張っています: $Downloads"
   $end = if ($env:YA_SECONDS) { (Get-Date).AddSeconds([double]$env:YA_SECONDS) } else { [DateTime]::MaxValue }
   while ((Get-Date) -lt $end) {
-    try { Step-Zips; Step-Jobs; Open-Next } catch { Say "見張りでつまずきました(続けます): $($_.Exception.Message)" 'Yellow' }
+    try { Step-Keys; Step-Zips; Step-Jobs; Open-Next } catch { Say "見張りでつまずきました(続けます): $($_.Exception.Message)" 'Yellow' }
     Start-Sleep -Milliseconds $PollMs
   }
 }

@@ -33,9 +33,10 @@ def hanga(im, dark, light, mid=None, cx=.5, cy=.5, zoom=1.0, contrast=1.25, seed
     return Image.fromarray(np.clip(zara(a, 15, seed), 0, 255).astype(np.uint8)).convert("RGBA")
 
 
-def gin(t, width=1180, size=None, joshi=.62, okuri=.78, tall=1.32, fat=0, aki=24, meishi=()):
+def gin(t, width=1180, size=None, joshi=.62, okuri=.78, tall=1.32, fat=0, aki=24, meishi=(), aka="", aka_iro=(255, 52, 40)):
     """銀色の明朝1行。漢字とカタカナは同じ大きさ。助詞は joshi 倍、送りがななどは okuri 倍に小さくして、漢字の高さの真ん中に置く。
     meishi=("のど",) のように、ひらがなの名詞を書くと、その中の「の」などを助詞とまちがえず、同じ大きさにそろえる。
+    aka="老人" のように書くと、その言葉だけ赤くする(上下2段の thumb_naze で使う)。
     字と字のすき間は、文字の枠ではなく見た目の形で測って同じにする。width か size(漢字の高さ)で大きさを決める"""
     f0, m, x = 400, 160, 160
     runs, boxes = [], []
@@ -57,6 +58,12 @@ def gin(t, width=1180, size=None, joshi=.62, okuri=.78, tall=1.32, fat=0, aki=24
         up = (f0 * .38 - f.size * .38) * .8 if hira else 0
         d.text((x0, base - up), c, font=f, fill=255, anchor="ls", stroke_width=fat, stroke_fill=255)
     a = np.asarray(big.resize(size, Image.LANCZOS), np.float32) / 255
+    red = None
+    if aka:
+        at, rb = t.index(aka), Image.new("L", full, 0)
+        for x0, c, f, hira in runs[at:at + len(aka)]:
+            ImageDraw.Draw(rb).text((x0, base - ((f0 * .38 - f.size * .38) * .8 if hira else 0)), c, font=f, fill=255, anchor="ls", stroke_width=fat + 3, stroke_fill=255)
+        red = np.clip(np.asarray(rb.resize(size, Image.LANCZOS), np.float32) / 255, 0, 1)[..., None]
     # 字の内がわの高さから光の当たり方を出して、ふちを浮き上がらせる
     h = np.asarray(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.8)), np.float32) / 255
     gy, gx = np.gradient(h)
@@ -71,7 +78,10 @@ def gin(t, width=1180, size=None, joshi=.62, okuri=.78, tall=1.32, fat=0, aki=24
         s = edge.filter(ImageFilter.GaussianBlur(blur)).point(lambda p, k_=k_: min(255, int(p * k_)))
         lay = Image.new("RGBA", size, (0, 0, 0, 255)); lay.putalpha(s); out.alpha_composite(lay)
     out.paste((0, 0, 0, 255), (0, 0), edge)
-    out.paste(Image.fromarray(np.dstack([v, v, np.minimum(255, v * 1.015)]).astype(np.uint8)), (0, 0), mask)
+    rgb = np.dstack([v, v, np.minimum(255, v * 1.015)])
+    if red is not None:
+        rgb = rgb * (1 - red) + (v / 255)[..., None] * np.array(aka_iro, np.float32) * red
+    out.paste(Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)), (0, 0), mask)
     return out.crop(out.getchannel("A").getbbox())
 
 
