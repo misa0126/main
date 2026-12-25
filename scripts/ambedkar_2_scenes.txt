@@ -36,9 +36,9 @@
 183: アンベードカル 弁護士 1923年=Ambedkar barrister Gray's Inn 1922 photo @弁護士
 185: 貨物船 1920年代 白黒写真=cargo steamship 1920s photograph @貨物船
 189: コロンボ 人力車 1920年代 白黒写真=Colombo rickshaw 1920s photograph @人力車
-191: アンベードカル 夫妻 ラマバーイ=Ambedkar with wife Ramabai photo|ラマバーイ @ラマバーイ
+191: アンベードカル 夫妻 ラマバーイ=Ambedkar with wife Ramabai photo|ラマバーイ 位置=78,80 @ラマバーイ
 200: アンベードカル 読書=Ambedkar reading book photograph @読んで
-205: アンベードカル 家族 1930年代=Ambedkar family Rajgruha 1934 Ramabai Yashwant|ラマバーイ @家族
+205: アンベードカル 家族 1930年代=Ambedkar family Rajgruha 1934 Ramabai Yashwant|ラマバーイ 位置=52,75 @家族
 209: アンベードカル 1920年代 集会=Ambedkar 1920s Bahishkrit Hitakarini Sabha group photo @会
 214: アンベードカル 1926年=Ambedkar 1920s portrait photograph @1926年
 ## 水と本
@@ -55,7 +55,7 @@
 ## ガンディー
 272: ガンディー 1931年=Mahatma Gandhi 1931 photograph|ガンディー @ガンディー/1931年
 279: アンベードカル 1931年 写真=Ambedkar 1931 portrait @アンベードカル
-284: ガンディー 不可触民 旅 1933年=Gandhi Harijan tour 1933 photograph|ガンディー @ガンディー
+284: ガンディー 不可触民 旅 1933年=Gandhi Harijan tour 1933 photograph|ガンディー 位置=35,55 @ガンディー
 287: アンベードカル 1932年=Ambedkar 1932 photograph @1932年
 291: ガンディー 断食 1932年=Gandhi fast 1932 Yerwada photograph|ガンディー @ガンディー
 296: アンベードカル 演説 1930年代=Ambedkar speech 1930s crowd photograph @街灯
@@ -75,7 +75,7 @@
 349: ネルー 内閣 アンベードカル 1947年=Nehru first cabinet 1947 Ambedkar swearing in|ネルー @ネルー
 352: 憲法 起草委員会 アンベードカル=Drafting Committee Indian Constitution Ambedkar 1947 members photograph @委員
 359: アンベードカル 1940年代 晩年 病気=Ambedkar 1948 photograph Delhi @糖尿病
-362: サヴィタ・アンベードカル 結婚 1948年=Ambedkar Savita wedding 1948|サヴィタ @シャルダー・カビール
+362: サヴィタ・アンベードカル 結婚 1948年=Ambedkar Savita wedding 1948|サヴィタ 位置=78,95 @シャルダー・カビール
 366: インド制憲議会=Constituent Assembly of India 1948 photograph @議会
 371: 憲法草案 プラサード アンベードカル 1949年=Ambedkar presenting Constitution Rajendra Prasad 1949 @憲法
 374: アンベードカル 議会 演説 1949年=Ambedkar speaking Constituent Assembly 1949 @演説
@@ -85,7 +85,7 @@
 ## 最初の1冊へ
 393: ブッダ 像 サールナート=Sarnath Buddha statue Gupta @仏教
 399: アンベードカル 改宗 1956年 ナーグプル=Ambedkar conversion Nagpur 14 October 1956 crowd photograph @ナーグプル
-403: アンベードカル サヴィタ 改宗式 1956年=Ambedkar Savita diksha Nagpur 1956|サヴィタ @サヴィタ
+403: アンベードカル サヴィタ 改宗式 1956年=Ambedkar Savita diksha Nagpur 1956|サヴィタ 位置=78,62 @サヴィタ
 408: アンベードカル 1956年 最後の写真=Ambedkar 1956 last photograph @体
 417: アンベードカル 葬列 1956年 ボンベイ=Ambedkar funeral procession Bombay December 1956 @ボンベイ
 418: ブッダとそのダンマ 表紙=The Buddha and His Dhamma Ambedkar book cover @ブッダとそのダンマ
