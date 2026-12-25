@@ -30,9 +30,11 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import pickle
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
@@ -140,6 +142,18 @@ class FaceMatcher:
         return float(self.rec.match(a, b, self.cv2.FaceRecognizerSF_FR_COSINE))
 
 
+def get_thumbs(session: requests.Session, cands: list[dict]) -> list:
+    """候補の見本画像を8枚ずつ同時に取る(1枚ずつだと時間がかかる)。取れなかったものは None。並びは変えない。"""
+    def one(cand):
+        try:
+            return load_image(session.get(cand["thumb"], timeout=15).content)
+        except Exception:
+            return None
+
+    with ThreadPoolExecutor(8) as pool:
+        return list(pool.map(one, cands))
+
+
 def build_reference(matcher: FaceMatcher, session: requests.Session, name: str, hint: str = "") -> list:
     """名前の検索結果から、たがいに似ている顔のいちばん大きなまとまりを「本人の見本」にする。
 
@@ -156,15 +170,9 @@ def build_reference(matcher: FaceMatcher, session: requests.Session, name: str, 
             pass
         time.sleep(0.8)
     feats, seen = [], set()
-    for cand in cands:
-        if len(feats) >= REF_SEARCH or cand["orig"] in seen:
-            continue
-        seen.add(cand["orig"])
-        try:
-            img = load_image(session.get(cand["thumb"], timeout=15).content)
-        except Exception:
-            img = None
-        if img is None:
+    unique = [c for c in cands if not (c["orig"] in seen or seen.add(c["orig"]))]
+    for img in get_thumbs(session, unique):
+        if img is None or len(feats) >= REF_SEARCH:
             continue
         found = matcher.faces(img)
         if len(found) == 1:  # 何人も写った写真は、どの顔が本人か分からないので見本にしない
@@ -188,7 +196,9 @@ def check(work: Path, table: Path, main_name: str) -> tuple[list[str], bool]:
     matcher = FaceMatcher()
     session = requests.Session()
     session.headers["User-Agent"] = UA
-    refs: dict[str, list] = {}
+    # 「本人の見本」は作業フォルダに残し、選び直したあとの確かめ直しで使い回す
+    cache = work / "顔の見本.pkl"
+    refs: dict[str, list] = pickle.loads(cache.read_bytes()) if cache.exists() else {}
     lines, suspicious = [], False
     for row in rows:
         files = sorted(chosen.glob(f"{row['no']:03d}_*"))
@@ -202,6 +212,7 @@ def check(work: Path, table: Path, main_name: str) -> tuple[list[str], bool]:
         for name in row["names"]:
             if name not in refs:
                 refs[name] = build_reference(matcher, session, name, row["ja"])
+                cache.write_bytes(pickle.dumps({n: v for n, v in refs.items() if v}))
             ref = refs[name]
             if not ref:
                 lines.append(f"{row['no']:03d} {name}: 見本の顔が集まらず確かめられない(画像を見て確かめる)")
@@ -218,11 +229,8 @@ def check(work: Path, table: Path, main_name: str) -> tuple[list[str], bool]:
             lines.append(f"{row['no']:03d} {name}: ★別人の疑い({score:.2f}) {row['ja']}")
             # 同じ番号の候補から、見本に合うものを大きい順に出す(選び直し用)
             good = []
-            for k, cand in enumerate(data.get(str(row["no"]), {}).get("cands", []), start=1):
-                try:
-                    img = load_image(session.get(cand["thumb"], timeout=15).content)
-                except Exception:
-                    img = None
+            own = data.get(str(row["no"]), {}).get("cands", [])
+            for k, (cand, img) in enumerate(zip(own, get_thumbs(session, own)), start=1):
                 if img is None:
                     continue
                 s = best_score(matcher, matcher.faces(img), ref)

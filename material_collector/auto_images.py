@@ -292,14 +292,14 @@ def cmd_fetch(work: Path) -> int:
     session = requests.Session()
     session.headers["User-Agent"] = UA
     missing = []
-    for key, item in sorted(data.items(), key=lambda kv: int(kv[0])):
+    def one(key: str, item: dict) -> None:
         pick, crop, trim = picks.get(key, (None, None, False))
         stem = f"{int(key):03d}_{safe_name(item['ja'])}"
         if any(out.glob(f"{int(key):03d}_*")):
-            continue
+            return
         if not pick or pick == "-":
             missing.append(int(key))
-            continue
+            return
         cand = item["cands"][int(pick) - 1]
         img = None
         for url in (cand["orig"], cand["thumb"]):
@@ -309,7 +309,7 @@ def cmd_fetch(work: Path) -> int:
         if not img:
             missing.append(int(key))
             print(f"{int(key):03d} 保存できませんでした")
-            continue
+            return
         if crop:
             # 本や雑誌の、写真の所だけ切り抜く(文字を入れずに、写真に見えるようにする)
             l, t, r, b = crop
@@ -330,6 +330,11 @@ def cmd_fetch(work: Path) -> int:
         else:
             img.save(out / f"{stem}.jpg", quality=90)
         print(f"{int(key):03d} 保存 {img.size[0]}x{img.size[1]}")
+    # 1枚ずつだと時間がかかるので、5枚まで同時に取る
+    with ThreadPoolExecutor(5) as pool:
+        for job in [pool.submit(one, k, v) for k, v in sorted(data.items(), key=lambda kv: int(kv[0]))]:
+            job.result()
+    missing.sort()
     (work / "見つからなかった番号.txt").write_text("\n".join(map(str, missing)) + "\n", encoding="utf-8")
     print("入れられなかった番号:", ", ".join(map(str, missing)) or "なし")
     return 0
