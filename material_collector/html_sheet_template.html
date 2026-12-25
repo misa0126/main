@@ -1085,6 +1085,12 @@ function zkExpand(seg, list) {
       // 「第〇章」「まとめ」でない印は、タイトルコールの題。大きい文字を叩きつけて「バンッ」と出し、揺らす
       // (ユーザーの希望。2026年12月23日「テキストをバンって表示するようにしてほしい毎回」)
       const bang = !/^\s*(第\s*[0-9０-９一二三四五六七八九十]+\s*章|まとめ|序章|終章|おわりに|エピローグ)/.test(o.text);
+      // 題のカードは、すぐあとの「よろしくお願いします！」のセリフが終わるまで出し続ける(ユーザーの希望。2026年12月25日)
+      if (bang) for (let n = until, k = 0; n <= LINE_U.length && k < 2; k++) {
+        const hit = /よろしく.*お願い/.test(DATA.utterances[LINE_U[n - 1]] || "");
+        do n++; while (n <= LINE_U.length && !isUttStart(n));
+        if (hit) { until = n; break; }
+      }
       out.push({ kind: "幕", at: o.at, ord: 950, until, pos: [50, ZK_PANEL.h / 2], size: "中", src: "幕", trigger: "-", curtain: true, paper: true });
       out.push(Object.assign({}, o, { kind: "文字", text, ord: 951, until, chapter: true, pos: [50, ZK_PANEL.h / 2], size: "特大", align: "center", box: null }, bang ? { bang: true, shake: true } : {}));
       continue;
@@ -2558,6 +2564,16 @@ async function placeIntoYmm4(pickedFile) {
   const L = readLayout();
   const added = [], captions = [], missing = [];
   const font = (voices.find(v => v.Font) || {}).Font || "メイリオ";
+  // タイトルコールの題のカードが出たら、その前の画像・図解はそこで終わりにする(題が消えたあとに戻ってこない)。
+  // カードがふわっと出きるまでの0.3秒だけ下に残す(ユーザーの希望。2026年12月25日「その前に出してる画像はタイトルコールで切り替えて終わりにして」)
+  const titleCuts = [];
+  if (WIDE) for (const seg of layout) for (const o of segOverlays(seg)) if (o.bang && o.at <= seg.end) {
+    const f = frameOf(LINE_U[Math.max(o.at, seg.start) - 1]);
+    // カードのあとも同じ区切りが続くとき(古い区切り表)は、画面が空かないよう残す
+    if (o.until > seg.end) titleCuts.push([f, f + Math.round(0.3 * (video.FPS || 60))]);
+  }
+  const titleCut = (start, end) => { for (const [f, g] of titleCuts) if (start < f && end > g) return g; return end; };
+  for (const p of plan) p.length = titleCut(p.start, p.start + p.length) - p.start;
   for (const p of plan) {
     let blob = pasted.get(p.img.no);
     // 「~行: 写真」の区切りは、写真をぼかして薄めた背景を敷く(写真そのものは図解のカードとして重ねる)
@@ -2691,6 +2707,7 @@ async function placeIntoYmm4(pickedFile) {
       // 衝撃は次の「~行」まで。伏せた文字は「開く=」の行まで(そこから開いた文字に入れかわる)
       if (o.until && o.until <= seg.end) end = Math.min(end, frameOf(LINE_U[o.until - 1]));
       if (o.masked) { const rv = list.find(c => c.revealed && c.rid === o.rid); if (rv && rv.at <= seg.end) end = Math.min(end, frameOf(LINE_U[rv.at - 1])); }
+      if (!o.chapter && !o.paper) end = titleCut(start, end);
       // 「薄く」の行からは、同じ画像を薄くして置き直す(2つのアイテムに分ける)
       const dim = dims.find(c => c.at > at && c.at <= seg.end && zkDims(c, o));
       const dimF = dim ? frameOf(LINE_U[dim.at - 1]) : end;

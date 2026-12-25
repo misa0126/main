@@ -207,9 +207,23 @@ def title_call_note(script_text: str, table_text: str) -> str | None:
         if re.search(r"今回は『.+』.*解説", "".join(rows[i:end])):
             marks = {int(n) for n in re.findall(r"^~(\d+):\s*印「(?!第.+?章)", table_text, re.M)}
             if marks & set(range(i + 1, end + 1)):
+                # 題のカードは「よろしくお願いします」まで出て、そこで前の画像も終わる。次の区切りはその次のセリフから
+                if k + 1 < len(starts) and re.search("よろしく.*お願い", rows[starts[k + 1]]):
+                    after = starts[k + 2] + 1 if k + 2 < len(starts) else len(rows) + 1
+                    firsts = {int(n) for n in re.findall(r"^(\d+):", table_text, re.M)}
+                    if after <= len(rows) and after not in firsts:
+                        return f"⚠ 題のカードは「よろしくお願いします」で終わる。次の区切り(下地)を {after}行目 から始める"
+                    if any(end < n < after for n in firsts):
+                        return f"⚠ 「よろしくお願いします」の行で画像を変えない(題のカードを出し続ける)。次の区切りは {after}行目 から"
                 return None
             return f"⚠ タイトルコール({i + 1}行目)に題がない。「~{i + 1}: 印「(題)」 @-」を書く(文字がバンッと出る)"
     return None
+
+
+def chapter_card_note(table_text: str) -> str | None:
+    """章の始まりの紙のカードが残っていれば知らせる(ユーザーの希望。2026年12月25日「第〇章って間に入ってるの無くす」)"""
+    lines = re.findall(r"^~(\d+):\s*印「(?:第.+?章|まとめ)", table_text, re.M)
+    return f"⚠ 章のカードは使わない。{'・'.join(lines)}行目の「印」を消す" if lines else None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -249,8 +263,11 @@ def main(argv: list[str] | None = None) -> int:
     title = title_call_note(args.script.read_text(encoding="utf-8"), args.table.read_text(encoding="utf-8"))
     if title:
         print(title)
+    chapter = chapter_card_note(args.table.read_text(encoding="utf-8"))
+    if chapter:
+        print(chapter)
     print(f"\n画像{len(images)}枚のうち、直したほうがよさそうな所があるのは{len(flagged)}枚です。")
-    return 1 if flagged or notes or ending or opening or rough or title else 0
+    return 1 if flagged or notes or ending or opening or rough or title or chapter else 0
 
 
 if __name__ == "__main__":
