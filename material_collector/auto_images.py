@@ -29,6 +29,7 @@ import re
 import sys
 import time
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
@@ -151,15 +152,20 @@ def cmd_candidates(table: Path, work: Path) -> int:
         chunk = keys[start:start + SHEET_ROWS]
         sheet = Image.new("RGB", (PER_KEYWORD * (THUMB + 8) + 8, len(chunk) * (THUMB + 70)), "white")
         draw = ImageDraw.Draw(sheet)
+        # 見本の画像は8つずつ同時に取る(1枚ずつだと60番分で5分以上かかった)
+        def get_thumb(url):
+            try:
+                return url, load_image(session.get(url, timeout=15).content)
+            except Exception:
+                return url, None
+        with ThreadPoolExecutor(8) as pool:
+            thumbs = dict(pool.map(get_thumb, {c["thumb"] for k in chunk for c in data[k]["cands"]}))
         for r, key in enumerate(chunk):
             item = data[key]
             y = r * (THUMB + 70)
             draw.text((8, y + 4), f"{int(key):03d} {item['ja']}  ／ 場面: {item['topic']}", fill="black", font=font)
             for c, cand in enumerate(item["cands"]):
-                try:
-                    img = load_image(session.get(cand["thumb"], timeout=15).content)
-                except Exception:
-                    img = None
+                img = thumbs.get(cand["thumb"])
                 x = 8 + c * (THUMB + 8)
                 if img:
                     img.thumbnail((THUMB, THUMB))
