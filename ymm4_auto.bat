@@ -237,10 +237,11 @@ function Find-Exe {
 
 function Open-Ymm($path) {
   $script:LastFile = $path
+  $script:LastProc = $null
   if ($env:YA_NOOPEN) { $script:LastOpen = Get-Date; Say "(開く) $path"; return }   # 試すとき用
   $script:LastOpen = Get-Date
   $exe = Find-Exe
-  if ($exe) { Start-Process -FilePath $exe -ArgumentList ('"' + $path + '"') -WorkingDirectory ([IO.Path]::GetDirectoryName($exe)) }
+  if ($exe) { $script:LastProc = Start-Process -PassThru -FilePath $exe -ArgumentList ('"' + $path + '"') -WorkingDirectory ([IO.Path]::GetDirectoryName($exe)) }
   else { Say "YMM4でこのファイルを開いてください: $path" 'Yellow' }
 }
 
@@ -300,7 +301,43 @@ function Expand-Zip($zipPath) {
   } finally { $zip.Dispose() }
 }
 
-function New-Job($file) { @{ File = $file; Stamp = (Get-Stamp $file); Done = (Get-Stamp $file); Silent = $null; SilentAt = (Get-Date); Opened = $false } }
+function New-Job($file) { @{ File = $file; Stamp = (Get-Stamp $file); Done = (Get-Stamp $file); Silent = $null; SilentAt = (Get-Date); Opened = $false; Procs = @() } }
+
+# 完成ができたら、前の窓(open_in_ymm4)を閉じる(ユーザーの希望。2026年12月25日「完成が出来たら前の窓は勝手に閉じてくれない？」)。
+# 右上の × を押すのと同じ閉じ方だけを使い、無理に終わらせない(保存していない直しがあれば、YMM4 が聞いてくれる)
+function Get-YmmProcs { @(Get-Process -Name 'YukkuriMovieMaker' -ErrorAction SilentlyContinue) }
+
+function Get-OldProcs($job) {
+  $old = @($job.Procs | Where-Object { $_ -and -not $_.HasExited })
+  # 自分で開き直した窓は、題に open_in_ymm4 とある窓が1つだけのときに限って、それとみなす
+  if ($old.Count -eq 0 -and [IO.Path]::GetFileName($job.File) -eq 'open_in_ymm4.ymmp') {
+    $t = @(Get-YmmProcs | Where-Object { $_.MainWindowTitle -like '*open_in_ymm4*' })
+    if ($t.Count -eq 1) { $old = $t }
+  }
+  $old
+}
+
+function Step-Close {
+  foreach ($c in @($Closing)) {
+    $age = ((Get-Date) - $c.At).TotalSeconds
+    if (-not $c.Asked) {
+      # 「_完成」の窓が出るまで待つ。別の窓として開かなかったときは、いっしょに閉じてしまわないよう何もしない
+      try { $c.New.Refresh() } catch { }
+      if ($c.New.HasExited -or $age -gt 300) { [void]$Closing.Remove($c); Say "【$($c.Label)】前の窓(open_in_ymm4)は、自分で閉じてください。" 'Yellow'; continue }
+      if ([Int64]$c.New.MainWindowHandle -eq 0 -or $age -lt $GapSeconds) { continue }
+      foreach ($o in $c.Old) { try { $o.Refresh(); if (-not $o.HasExited) { [void]$o.CloseMainWindow() } } catch { } }
+      $c.Asked = $true; $c.At = Get-Date
+      continue
+    }
+    if (@($c.Old | Where-Object { -not $_.HasExited }).Count -eq 0) {
+      [void]$Closing.Remove($c); Say "【$($c.Label)】前の窓(open_in_ymm4)を閉じました。"
+    } elseif ($age -gt 20) {
+      [void]$Closing.Remove($c)
+      Say "【$($c.Label)】前の窓(open_in_ymm4)がまだ開いています。保存するか聞かれていたら「いいえ」で大丈夫です。" 'Yellow'
+      Ring
+    }
+  }
+}
 
 # 黒い画面で押されたキーを見る
 function Get-Keys {
@@ -313,6 +350,7 @@ function Step-Keys {
   if ($keys -contains 'Enter' -and $script:LastFile -and ((Get-Date) - $script:LastOpen).TotalSeconds -ge $GapSeconds) {
     Say "もう一度開きます: $([IO.Path]::GetFileName($script:LastFile))" 'Cyan'
     Open-Ymm $script:LastFile
+    foreach ($j in @($Jobs)) { if ($j.File -eq $script:LastFile) { $j.Procs += @($script:LastProc) } }
   }
 }
 
@@ -342,6 +380,7 @@ function Open-Next {
   if ($wait -gt 0) { Start-Sleep -Milliseconds ([int]($wait * 1000)) }
   $job.Opened = $true
   Open-Ymm $job.File
+  $job.Procs += @($script:LastProc)
   Say "★【$(Get-Label $job)】を開きました。声ができたら、その窓で Ctrl+S を押してください。" 'Cyan'
   if ($Jobs.Count -gt 1) { Say "  あと $($Jobs.Count - 1) 本あります。これが終わったら、次を自動で開きます。" 'Cyan' }
   Say '  開かないときは、この黒い画面で Enter を押してください。'
@@ -369,7 +408,11 @@ function Complete-Job($job, $force) {
   $stem = [IO.Path]::GetFileName($dir) -replace '_画像入り$', ''
   $out = Get-FreeName $dir ($stem + '_完成')
   [IO.File]::WriteAllText($out, $r.Output, (New-Object Text.UTF8Encoding($true)))
+  $old = @(Get-OldProcs $job)
   Open-Ymm $out   # 画面に文字を出すより先に開く
+  $new = $script:LastProc
+  $auto = $new -and $old.Count -gt 0
+  if ($auto) { [void]$Closing.Add(@{ Label = $stem; Old = $old; New = $new; At = (Get-Date); Asked = $false }) }
   Say "【$stem】間をそろえました($($r.Voices)セリフのうち $($r.Changed) 個の長さを直した)" 'Green'
   if ($r.Silent.Count -gt 0) {
     Say "次の $($r.Silent.Count) 個は声が作れないので、長さを変えていません。この文字を Claude に送ってください:" 'Yellow'
@@ -377,7 +420,7 @@ function Complete-Job($job, $force) {
   }
   Say "できあがり: $out" 'Green'
   Say '  開かないときは、この黒い画面で Enter を押してください。'
-  Say '  この「_完成」のほうで編集してください。前の窓(open_in_ymm4)は、保存しないで閉じて大丈夫です。'
+  Say ('  この「_完成」のほうで編集してください。前の窓(open_in_ymm4)は、' + $(if ($auto) { '「_完成」が開いたら自動で閉じます。' } else { '保存しないで閉じて大丈夫です。' }))
   Ring
   $true
 }
@@ -432,6 +475,8 @@ function Start-All {
   $script:Jobs = New-Object Collections.ArrayList
   $script:LastOpen = [DateTime]::MinValue
   $script:LastFile = $null
+  $script:LastProc = $null
+  $script:Closing = New-Object Collections.ArrayList
   $script:Known = @{}
   # 前に終わったZIPは開き直さない。初めてのときは、30分より前にダウンロードしたZIPを終わったことにする
   if (Test-Path -LiteralPath $Seen) { foreach ($l in Get-Content -LiteralPath $Seen -Encoding UTF8) { $Known[$l] = $true } }
@@ -455,11 +500,11 @@ function Start-All {
       else { Say 'ここに重ねられるのは、画像入りのZIPか .ymmp だけです。' 'Yellow' }
     } catch { Say "うまくいきませんでした: $($_.Exception.Message)" 'Red' }
   }
-  Say '道具の版: 3'
+  Say '道具の版: 4'
   Say "見張っています: $Downloads"
   $end = if ($env:YA_SECONDS) { (Get-Date).AddSeconds([double]$env:YA_SECONDS) } else { [DateTime]::MaxValue }
   while ((Get-Date) -lt $end) {
-    try { Step-Keys; Step-Zips; Step-Jobs; Open-Next } catch { Say "見張りでつまずきました(続けます): $($_.Exception.Message)" 'Yellow' }
+    try { Step-Keys; Step-Zips; Step-Jobs; Step-Close; Open-Next } catch { Say "見張りでつまずきました(続けます): $($_.Exception.Message)" 'Yellow' }
     Start-Sleep -Milliseconds $PollMs
   }
 }
