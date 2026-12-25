@@ -30,7 +30,7 @@ from pathlib import Path
 import re
 
 from .html_sheet import image_groups, parse_scene_table, script_utterances, split_caption_position
-from .wrap_script import ending_note, opening_note, reimu_note
+from .wrap_script import ending_note, opening_note, reimu_note, rough_note
 
 REIMU = "霊夢"
 HEAD = 2  # 出し始めの何セリフ以内に、きっかけの言葉が出てくればよいか
@@ -243,11 +243,14 @@ def main(argv: list[str] | None = None) -> int:
     reimu = reimu_note(args.script.read_text(encoding="utf-8"))
     if reimu:
         print(reimu)
+    rough = rough_note(args.script.read_text(encoding="utf-8"))
+    if rough:
+        print(rough)
     title = title_call_note(args.script.read_text(encoding="utf-8"), args.table.read_text(encoding="utf-8"))
     if title:
         print(title)
     print(f"\n画像{len(images)}枚のうち、直したほうがよさそうな所があるのは{len(flagged)}枚です。")
-    return 1 if flagged or notes or ending or opening or title else 0
+    return 1 if flagged or notes or ending or opening or rough or title else 0
 
 
 if __name__ == "__main__":

@@ -293,6 +293,24 @@ def opening_note(script_text: str) -> str:
     return "\n".join(notes)
 
 
+ROUGH_WORDS = re.compile(r"お前|おまえ|あんた|[あそこど]いつ(?!いで)|てめ[えぇー]|貴様|奴(?!隷)")
+
+
+def rough_note(script_text: str) -> str:
+    """霊夢・魔理沙が「お前」「あいつ」などを使っていたら、知らせる文を返す(ユーザーの希望。2026年12月24日「お前とかあいつ、そいつみたいな言葉遣いやめて」)。
+
+    『』の中は、ほかの人の言葉をそのまま伝える所なので調べない。
+    """
+    notes = []
+    for match in re.finditer(r"^\s*(霊夢|魔理沙)「(.*?)」\s*$", script_text, re.M | re.S):
+        words = ROUGH_WORDS.findall(re.sub(r"『.*?』", "", match.group(2), flags=re.S))
+        if words:
+            line = sum(1 for l in script_text[: match.start(1)].splitlines() if l.strip()) + 1
+            text = match.group(2).replace("\n", "")
+            notes.append(f"★{line}行: 「{'」「'.join(dict.fromkeys(words))}」は使わない(名前で呼ぶか、言葉を省く): {match.group(1)}「{text}」")
+    return "\n".join(notes)
+
+
 REIMU_SHARE = 0.3  # テーマ回の本編(オープニングとまとめの間)の霊夢のセリフの割合の上限
 
 
@@ -343,6 +361,8 @@ def main(argv: list[str] | None = None) -> int:
         print(opening_note(wrapped))
     if reimu_note(wrapped):
         print(reimu_note(wrapped))
+    if rough_note(wrapped):
+        print(rough_note(wrapped))
     return 0
 
 

@@ -213,11 +213,11 @@ def plans():
     q.polygon([(732, 470), (746, 466), (762, 570), (758, 625), (728, 590)], fill=0)   # 前足のすき間
     a.paste(zou, (0, 0), m.filter(ImageFilter.GaussianBlur(2.5)))
     b = saibou(Image.open(sys.argv[3]).convert("L"))
-    c = t.ichigyou(kurabe(Image.open(sys.argv[3]).convert("L")), MOJI, width=1120)
+    c = t.ichigyou(kurabe(Image.open(sys.argv[3]).convert("L")), MOJI, width=1120, meishi=("がん",))
     for w, x in (("遺伝子1組", 350), ("約20組", 800)):                  # 図の答え。上の文字と同じ字で小さく
         n = t.gin(w, size=74)
         c.append((w, n, x - n.width // 2, 590 - n.height // 2, w))
-    return [("案1_昔の版画のゾウ", t.ichigyou(a, MOJI, width=1200)), ("案2_細胞でできたゾウ", t.ichigyou(b, MOJI, width=1200)), ("案3_守る遺伝子の比べ", c)]
+    return [("案1_昔の版画のゾウ", t.ichigyou(a, MOJI, width=1200, meishi=("がん",))), ("案2_細胞でできたゾウ", t.ichigyou(b, MOJI, width=1200, meishi=("がん",))), ("案3_守る遺伝子の比べ", c)]
 
 
 MOJI = "ゾウとがんの謎"
