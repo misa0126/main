@@ -3,6 +3,7 @@
 # ・赤本の場面は、台本で読んでいる本そのもの(『むかしむかしの桃太郎』、白方勝の論文にのった図)を使う
 # ・図解は3枚だけ(自作)。本物の昔の絵 + 読みやすい明朝体
 # ・今のアニメ風の絵、AIで作った絵は使わない
+# ・1886年の英語版『Momotaro』(弘文社)の場面は、Internet Archive の gri_33125012287773 から切り出した(1・3・45・64・65番と図解)
 
 ## 導入
 1: 桃太郎 桃から生まれる 錦絵 明治=Momotaro born from peach woodblock print Meiji @桃太郎がどうやって
@@ -84,7 +85,7 @@
 285: むかしむかしの桃太郎 赤本 きびだんご作り=akahon Momotaro making millet dumplings @きびだんご
 290: きび 畑 穂=proso millet field @きびは
 295: 桃太郎 おじいさん おばあさん 見送り 昔の絵本=Momotaro old couple farewell vintage picture book @2人
-304: 桃 川 流れる 桃太郎 昔の絵=Momotaro old woman river peach ukiyo-e @桃に若返り
+305: 桃 川 流れる 桃太郎 昔の絵=Momotaro old woman river peach ukiyo-e @桃に若返り
 
 ## まとめ
 309: 桃太郎 江戸 明治 絵本 表紙=Momotaro vintage picture book cover @最初の疑問
