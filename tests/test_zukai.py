@@ -20,6 +20,11 @@ TABLE = """## 船
 
 
 class OverlayTest(unittest.TestCase):
+    def test_photo_card(self):
+        from material_collector.auto_images import is_photo_card, numbered_keywords
+        rows = numbered_keywords("## 船\n1: 下地 海=sea @-\n~1: 絵 写真 港=port photo 位置=30,20 高さ=20 @船\n~2: 絵 帆船=ship icon 左 @小さく\n")
+        self.assertEqual([is_photo_card(r) for r in rows], [False, True, False])
+
     def test_parse_kinds_and_options(self):
         o = parse_overlay(3, "矢印 ✕→ 中央 赤 大 @下から")
         self.assertEqual((o["kind"], o["mark"], o["dir"], o["color"], o["size"], o["pos"], o["trigger"]), ("矢印", "✕", "→", "赤", "大", [50, 42], "下から"))

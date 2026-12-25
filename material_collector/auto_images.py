@@ -59,6 +59,11 @@ def is_drawn(row: dict) -> bool:
     return "自作" in row["ja"] or row["en"].strip().startswith("fluent ")
 
 
+def is_photo_card(row: dict) -> bool:
+    """図解の「絵 写真 〇〇」。同じ画面に書き足す小さな写真のカード(背景を透明にしない。白いふちは画像リストが付ける)。"""
+    return bool(row.get("overlay")) and row["ja"].strip().startswith("写真 ")
+
+
 UNDERLAY_MIN_W = 1280  # 図解の下地にする写真の、横の大きさの目安
 
 
@@ -126,6 +131,8 @@ def cmd_candidates(table: Path, work: Path) -> int:
             data[key] = {**row, "cands": []}
             continue
         query = row["ja"].strip()[len(UNDERLAY_PREFIX):].strip() if is_underlay(row["ja"]) else row["ja"]
+        if is_photo_card(row):
+            query = query.strip()[len("写真 "):]
         cands = search_yahoo(session, query)
         if (len(cands) < 4 or is_underlay(row["ja"])) and row["en"]:
             cands += search_yahoo(session, row["en"])
@@ -308,7 +315,9 @@ def cmd_fetch(work: Path) -> int:
             if img.width < UNDERLAY_MIN_W:
                 print(f"{int(key):03d} ★下地の画質が低い({img.width}x{img.height})。横{UNDERLAY_MIN_W}px以上の候補を選び直す")
             img = mute_photo(img)  # 図解の下に敷く写真は、灰色っぽく薄めてざらつきを足す
-        if img.mode != "RGBA" and ("いらすとや" in item["ja"] or item.get("overlay")):
+        if is_photo_card(item):
+            img = img.convert("RGB")
+        elif img.mode != "RGBA" and ("いらすとや" in item["ja"] or item.get("overlay")):
             img = white_to_alpha(img)  # いらすとやは背景を透明にする(ユーザーの希望)
         if img.mode == "RGBA":
             img.save(out / f"{stem}.png")  # 透明な所があるので PNG のまま

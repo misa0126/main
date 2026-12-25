@@ -1725,7 +1725,11 @@ async function ovRender0(o, BW, BH, H) {
     let src = bmp;
     // るーい風: 黒いシルエットは白にして、細い黒いふちを付ける(白い棒人間・白いアイコン。2026年12月18日)
     let tint = o.tint;
-    if (!tint) {
+    // 「絵 写真 〇〇」は小さな写真のカード: 白いふちを付け、暗い白黒写真でも白く塗らない(2026年12月25日)
+    if (!tint && /^写真[ 　]/.test(o.img.ja || "")) {
+      const t = zkCanvas(w, h), tc = t.getContext("2d"), e = Math.max(2, BH * 0.004);
+      tc.fillStyle = "#fff"; tc.fillRect(0, 0, w, h); tc.drawImage(bmp, e, e, w - e * 2, h - e * 2); src = t;
+    } else if (!tint) {
       const pr = zkCanvas(48, 48).getContext("2d"); pr.drawImage(bmp, 0, 0, 48, 48);
       const d = pr.getImageData(0, 0, 48, 48).data; let lum = 0, n = 0, sat = 0;
       for (let q = 0; q < d.length; q += 4) if (d[q + 3] > 128) { const mx = Math.max(d[q], d[q + 1], d[q + 2]), mn = Math.min(d[q], d[q + 1], d[q + 2]); lum += mx; sat += mx - mn; n++; }
