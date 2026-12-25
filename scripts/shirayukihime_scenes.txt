@@ -1,0 +1,96 @@
+# 白雪姫(shirayukihime.txt)の区切りと画像。チャンネル「ゆっくり物語の裏側」No.2
+# ・画像は、ほぼ本物の昔の挿絵(19世紀〜20世紀初めの白雪姫の絵)と、本・場所・人物の写真。人物解説と同じ大きさで出す
+# ・図解は3枚だけ(自作)。本物の昔の絵 + 読みやすい明朝体
+# ・今のアニメ風の絵、AIで作った絵は使わない
+
+## 導入
+1: 白雪姫 毒リンゴ 古い挿絵=Snow White poisoned apple old illustration @毒リンゴ
+6: グリム童話 初版 1812=Kinder- und Hausmärchen 1812 first edition @グリム童話
+10: 白雪姫 ガラスの棺 昔の挿絵=Schneewittchen glass coffin vintage illustration @白雪姫を助ける
+15: グリム童話 古い本 表紙 白雪姫=Sneewittchen antique picture book cover @本を読む人
+
+## 初版の白雪姫
+21: グリム兄弟 肖像=Brothers Grimm portrait Jerichau-Baumann|グリム兄弟 @グリム兄弟
+24: 白雪姫 お后 窓 雪 縫い物=Snow White queen sewing window snow illustration @窓のそば
+29: 白雪姫 赤ちゃん ゆりかご お后 挿絵=Schneewittchen birth cradle queen illustration @女の子が生まれた
+35: 白雪姫 鏡 お后 挿絵=Schneewittchen Spieglein an der Wand illustration @鏡の前
+39: 図 同じ人 自作=figure same woman @-
+44: 白雪姫 狩人 森 挿絵=Snow White huntsman forest vintage illustration @狩人
+53: 白雪姫 七人の小人 家 ベッド 挿絵=Snow White dwarfs find her in bed illustration @小人の家
+58: 白雪姫 物売り ひも お后 変装=Snow White queen peddler laces illustration @物売り
+60: 白雪姫 りんご 窓 お后 老婆=Schneewittchen Apfel Fenster Königin illustration @毒リンゴ
+63: 白雪姫 倒れる 小人 棺=Snow White dead dwarfs mourning illustration @倒れて
+
+## よその国の母親
+68: 白雪姫 お后 魔法の鏡 昔の絵=evil queen magic mirror 19th century illustration @-
+71: 金の木と銀の木 スコットランド 昔話=Gold-Tree and Silver-Tree illustration Celtic Fairy Tales @スコットランド
+73: マス 池 魚 博物画=brown trout antique print @マス
+79: イタリア 宿屋 19世紀 絵画=Italian inn osteria 19th century painting @イタリア
+87: 塔 娘 閉じこめられる 絵画=maiden in tower painting 19th century @塔
+
+## 消えた父親
+96: 白雪姫 王さま お后 挿絵=king and queen fairy tale illustration 19th century @父親
+100: グリム兄弟 手書き原稿 1810=Grimm manuscript 1810 Ölenberg handwriting @消えた父親/手書きの原稿
+102: 手紙 羽根ペン 19世紀 絵画=man writing letter quill 19th century painting @書き写して
+105: エーレンベルク修道院 アルザス=Oelenberg Abbey Alsace @修道院
+107: 白雪姫 金髪 昔の挿絵=Snow White blonde vintage illustration @様子が違っていた
+110: 馬車 王妃 森 絵画 19世紀=royal carriage forest painting 19th century @馬車
+111: 赤いバラ 森 植物画 ルドゥーテ=red wild roses painting @赤いバラ
+115: 森 ひとり 少女 絵画 19世紀=lost girl alone in forest painting 19th century @ふり返ったら
+118: 白雪姫 ガラスの棺 森 小人=Snow White glass coffin dwarfs forest painting @ガラスの棺
+121: 王 悲しむ 絵画 娘=grieving king father painting daughter @王は
+130: 白雪姫 王子 結婚 挿絵=Snow White prince wedding illustration @結婚する
+134: 図 助けた人 自作=figure who saved her @父親が
+138: グリム兄弟 語りを聞く 絵画=Brothers Grimm listening to storyteller painting Katzenstein @いろいろな人
+140: 白雪姫 王子 棺 ながめる 挿絵=prince gazing at glass coffin Schneewittchen illustration @この王子が
+143: 白雪姫 棺 運ぶ 家来 挿絵=servants carry glass coffin Schneewittchen illustration @かついで
+148: 白雪姫 目を覚ます 棺 王子 挿絵=Schneewittchen erwacht Sarg Prinz illustration @目を覚ました
+150: 白雪姫 1937 ディズニー ポスター=Snow White and the Seven Dwarfs 1937 poster @ディズニー/王子のキス
+
+## 本がしかられた
+154: グリム童話 第2版 1819=Kinder- und Hausmärchen 1819 Titelblatt @1819年
+160: グリム兄弟 ダゲレオタイプ=Brothers Grimm daguerreotype 1847|グリム兄弟 @学者
+164: ドイツ クリスマス 19世紀 家族 絵画=German Christmas 19th century family painting @クリスマス
+168: ラプンツェル 塔 古い挿絵=Rapunzel tower vintage illustration @ラプンツェル
+172: 飢え 母と子 絵画 19世紀=hungry mother children 19th century painting @お腹をすかせた母親
+176: ヴィルヘルム・グリム 肖像=Wilhelm Grimm portrait|ヴィルヘルム・グリム @ヴィルヘルム
+180: 白雪姫 お后 食べる 肝臓 挿絵=Schneewittchen Königin isst Lunge Leber illustration @肝臓
+186: 白雪姫 焼けた靴 踊る お后=Snow White queen red hot iron shoes dance illustration @鉄の靴
+191: 母親 読み聞かせ 子ども 絵画 19世紀=mother reading to child bedtime 19th century painting @寝る前/想像
+197: ドイツ ビーダーマイヤー 家族 絵画=Biedermeier family interior painting @豊かな家
+201: ジャック・ザイプス=Jack Zipes portrait|ジャック・ザイプス @ザイプス
+203: グリム兄弟の家 シュタイナウ=Brüder Grimm Haus Steinau @父親を亡くして
+204: グリム兄弟 若い頃 肖像画=young Jacob and Wilhelm Grimm drawing 1810s|グリム兄弟 @母親も
+
+## どう書きかえたか
+208: グリム 自筆 書きこみ 本 初版=Grimm Handexemplar handschriftliche Notizen Kinder- und Hausmärchen @書きかえた
+212: 図 足した2つの文 自作=figure two sentences @1つ目
+219: 白雪姫 結婚式 お后 招かれる=Snow White wedding stepmother illustration @結婚式
+221: 白雪姫 毒リンゴ 作る お后 挿絵=queen making poisoned apple vintage illustration @毒リンゴ/ほとんど変わらない
+226: グリム 注釈 本 1822=Grimm Anmerkungen Kinder- und Hausmärchen 1822 @うしろの解説
+232: 犬 絵画 19世紀 長椅子=dog painting 19th century sleeping @犬
+240: グリム童話 小さい版 1825 ルートヴィヒ・グリム 銅版画=Kleine Ausgabe 1825 Ludwig Emil Grimm engraving @1825年
+244: 子ども 本を読む ベッド 絵画 19世紀=children reading fairy tale book 19th century painting @枕もと
+248: ヘンゼルとグレーテル 古い挿絵 お菓子の家=Hansel and Gretel vintage illustration @ヘンゼル
+253: ヘンゼルとグレーテル 森 父 母 挿絵=Hansel and Gretel parents forest illustration @食べる物/森へ
+
+## 継母が悪者に
+258: 白雪姫 お后 肖像 挿絵 昔=evil stepmother queen vintage illustration @その席
+262: 19世紀 家族 母の死 絵画=deathbed mother children 19th century painting @お産
+266: シンデレラ 継母 姉 古い挿絵=Cinderella stepmother stepsisters vintage illustration @シンデレラ
+268: 19世紀 家族 食卓 絵画 ドイツ=19th century family meal painting German @他人の子
+270: ウォルト・ディズニー 白雪姫 1937=Walt Disney Snow White 1937 photo|ウォルト・ディズニー @ディズニー
+273: 白雪姫 1937 公開 劇場 カーセイサークル=Carthay Circle Theatre Snow White premiere 1937 @大ヒット
+
+## 残った場面
+277: 白雪姫 お后 窓 黒檀 血 雪 昔の絵=Schneewittchen Königin am Fenster Schnee Ebenholz illustration @雪の日の場面/1つだけ
+285: 白雪姫 昔の絵 肖像=Snow White portrait vintage painting illustration @白雪姫の美しさ
+289: 鏡を見る女 絵画=woman looking in mirror painting 19th century @鏡の言葉
+297: 母と娘 絵画 19世紀=mother and daughter painting 19th century @子どもが育つ
+304: 白雪姫 結婚式 宴 挿絵=Schneewittchen Hochzeit illustration @結婚式
+
+## まとめ
+312: 白雪姫 小人 昔の絵本=Schneewittchen seven dwarfs vintage picture book @最初の疑問
+316: グリム兄弟 像 ハーナウ=Brothers Grimm monument Hanau|グリム兄弟 @グリム兄弟
+317: 白雪姫 古い絵本 窓 冬=Snow White winter window antique book illustration @母と娘
+320: 魔法の鏡 アンティーク 手鏡=antique ornate mirror 18th century @鏡
