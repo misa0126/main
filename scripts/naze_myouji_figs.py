@@ -218,7 +218,7 @@ T3 = lambda s, w: (lambda t: (f"-3 9 {w+6} 66", t[1]))(tag(s, w, Y, 28))
 S1 = "-2 -4 54 110"
 os_.FIG.clear()
 os_.FIG.update({
-    "tag": tag("苗字"), "tag_empty": tag("", 150), "tag_moston": tag("モストン"), "tag_tegara": tag("手柄"), "tag_tekitou": tag("適藤"), "tag_cross": cross(), "tag_cut": cut(),
+    "tag": tag("苗字"), "tag_uchu": tag("宇宙霊夢"), "tag_empty": tag("", 150), "tag_moston": tag("モストン"), "tag_tegara": tag("手柄"), "tag_tekitou": tag("適藤"), "tag_cross": cross(), "tag_cut": cut(),
     "tag_s": T3("○○", 130), "tag_m": T3("○○○○○○○", 270), "tag_l": T3("○○○○○○○○○○○○○", 440),
     "family": row([guy("#4F7FB0"), lady("#C65B6E"), g(4, 14, guy("#6E9A55"), .86), g(4, 22, lady("#E0A24A"), .78)], 58),
     "dad": one(guy("#4F7FB0"), S1), "mom": one(lady("#C65B6E"), S1), "son": one(guy("#6E9A55", "#E2C274"), S1), "daughter": one(lady("#E0A24A", "#E2C274"), S1), "kid": one(guy("#8E5FA8", "#E2C274"), S1),
