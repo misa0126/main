@@ -53,7 +53,7 @@
 266: 荒木伸吾 アニメーター=Shingo Araki animator|荒木伸吾 @荒木伸吾
 268: オスカル アンドレ ベルサイユのばら アニメ=Oscar Andre Rose of Versailles anime @19話
 273: あしたのジョー2 DVD 表紙=Ashita no Joe 2 1980 anime @帰ってくる
-282: 出崎統 杉野昭夫=Osamu Dezaki Akio Sugino|杉野昭夫 @杉野
+282: 出崎統 杉野昭夫=Osamu Dezaki Akio Sugino|杉野昭夫 位置=80,45 @杉野
 288: 善福寺 善福寺公園 昭和=Zenpukuji park Suginami Tokyo @善福次郎
 294: ちばてつや 漫画家=Tetsuya Chiba manga artist|ちばてつや @ちばてつや
 297: あしたのジョー 真っ白な灰 ラストシーン=Ashita no Joe ending white ash @結末
@@ -82,9 +82,9 @@
 418: 出崎統 インタビュー=Osamu Dezaki interview @出崎
 426: 源氏物語千年紀 Genji アニメ=Genji Monogatari Sennenki anime @源氏物語千年紀
 434: 出崎統 晩年=Osamu Dezaki 2009 @病気
-441: トヨタ スープラ=Toyota Supra 1990s @2011年1月
-446: 出崎統 アニメ監督 写真=Osamu Dezaki portrait @2011年4月17日
-449: 出崎統 矢吹丈 イラスト=Dezaki Joe Yabuki illustration Chiba blog @ちばてつや
+441: 出崎統 喫茶店=Osamu Dezaki cafe @2011年1月
+446: 出崎統 インタビュー 番組=Osamu Dezaki TV interview @2011年4月17日
+449: ちばてつや ポートレート=Tetsuya Chiba portrait|ちばてつや @ちばてつや
 ## その後
 452: 出崎統 貸本漫画 原稿=Osamu Dezaki rental manga original @貸本漫画
 457: 出崎統 止め絵 ハーモニー=Dezaki postcard memory freeze frame @止め絵
