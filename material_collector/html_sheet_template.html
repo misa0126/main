@@ -1289,7 +1289,7 @@ function zkGraph(o, BW, BH, k) {
   const w = BW * (o.w || 40) / 100, h = BH * (o.h || 24) / 100, lw = Math.max(3, 9 * k), pad = lw * 4;
   const c = zkCanvas(w + pad * 2, h + pad * 2), ctx = c.getContext("2d");
   const v = o.values || [0, 1], lo = Math.min(...v), hi = Math.max(...v), span = hi - lo || 1;
-  const P = v.map((y, i) => [pad + w * i / (v.length - 1), pad + h - (y - lo) / span * h]);
+  const P = v.map((y, i) => [pad + w * i / (v.length - 1), pad + h - (hi === lo ? 0.24 : (y - lo) / span) * h]);  // ずっと同じ値の線は、軸に隠れないよう少し上に引く
   ctx.lineCap = "round"; ctx.lineJoin = "round";
   if (o.axis) {
     ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.7)"; ctx.shadowBlur = lw; ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = lw * 0.8;
