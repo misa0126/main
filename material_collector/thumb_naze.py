@@ -3,8 +3,10 @@
   e()     絵を切り取り、上下の文字の後ろを暗くする(box=左,上,横幅の割合。絵の外まで書いてよい。外は絵のぼかしでうまる。soto=外の明るさ。紙の色が明るい浮世絵は1にすると境目が消える。真ん中の高さ20〜78%に顔や主役が来るようにする)
 ユーザーの希望(同じ日、試しの10枚を見て「めっちゃいいやん 霊夢と魔理沙はなしで 文字は横枠いっぱいで 字数が少ないものは横枠いっぱいにしない方がバランスいいか」)。
   joge()  上下2段。横枠いっぱい。字数が少ない段は高さの上限で止めて真ん中に置く。aka= の1語だけ赤
-ユーザーの希望(同じ日「文字に隠れて絵が良く見えないからいい感じに見えるようにできる？」): 文字は横幅そのままで縦をうすくし、上下の端に寄せる。
+ユーザーの希望(同じ日「文字に隠れて絵が良く見えないからいい感じに見えるようにできる？」): 文字は上下の端に寄せる。
 絵は引いて、主役の顔と体が文字の間(縦20〜78%)に全部入るようにする。暗くするのは文字のすぐ後ろだけ。
+次の見本で「文字つぶれてよがんでみえる 絵もできれば横いっぱいほしいけどよがむよね」: 字は縦につぶさない。絵は伸ばさず、box の横幅を1以下にして左右いっぱいに敷く。
+縦長で合わない絵は、横長の絵(三枚続の錦絵など)に替える。上は文字の後ろなので、絵の外へ少しはみ出してよい。
 実例: scripts/monogatari_thumb_1_10.py"""
 from __future__ import annotations
 
@@ -14,7 +16,7 @@ from PIL import Image, ImageEnhance, ImageFilter
 from . import thumb_ichigyou as t, thumb_kata as k
 
 W, H = k.W, k.H
-TATE = .92        # 字の縦の倍率。横幅を変えずに、絵の見える所を広げる
+TATE = 1.1         # 字の縦の倍率。.92 につぶしたら「文字つぶれてよがんでみえる」と言われたので、1より小さくしない
 
 
 def e(path, box=(0, 0, 1), color=1.1, light=1.0, contrast=1.08, yami=.5, seed=3, boke=75, soto=.72):
@@ -47,7 +49,7 @@ def e(path, box=(0, 0, 1), color=1.1, light=1.0, contrast=1.08, yami=.5, seed=3,
 
 def dan(moji, y, saidai, aka="", meishi=(), haba=1224):
     """1段。横枠いっぱい(haba)にする。ただし漢字の高さは saidai まで。字数が少なくて届かない段は、
-    いっぱいまで広げずに真ん中に置く(あと少しで届くときだけ、横に1.12倍まで伸ばす)"""
+    いっぱいまで広げずに真ん中に置く(あと少しで届くときだけ、縦横いっしょに1.12倍まで大きくする)"""
     def ink(im):
         a = np.asarray(im)
         m = (a[..., 3] > 200) & (a[..., 0] > 120)
@@ -59,11 +61,11 @@ def dan(moji, y, saidai, aka="", meishi=(), haba=1224):
     im = t.gin(moji, size=size, **kw)
     x0, x1, _, _ = ink(im)
     q = haba / (x1 - x0)
-    if q <= 1.12:
-        im = im.resize((round(im.width * q), im.height), Image.LANCZOS)
+    if q <= 1.12:                          # 縦横いっしょに大きくする(横だけ伸ばすと字がつぶれて見える)
+        im = t.gin(moji, size=size * q, **kw)
     x0, x1, y0, y1 = ink(im)
     return "文字_" + moji, im, round(W / 2 - (x0 + x1) / 2), round(y - (y0 + y1) / 2), moji
 
 
 def joge(bg, ue, shita, aka="", meishi=()):
-    return [("背景", bg, 0, 0, ""), dan(ue, 74, 146, aka if aka in ue else "", meishi), dan(shita, 636, 172, aka if aka in shita else "", meishi)]
+    return [("背景", bg, 0, 0, ""), dan(ue, 80, 134, aka if aka in ue else "", meishi), dan(shita, 630, 158, aka if aka in shita else "", meishi)]
