@@ -1,0 +1,105 @@
+# フランク・ミラー その2 の区切り表(書き直した台本用)
+# 1つの話のまとまりに画像1枚。人の写真は同じ写真を3回まで。主人公に名前テロップは付けない
+# 映画の場面写真は使わず、ポスターと本人・監督の写真にする。いらすとやは使わない
+
+## オープニング
+1: バットマン 1960年代 コミック 表紙=Batman 1960s comic book cover @ヒーロー
+9: ダークナイト・リターンズ 表紙 老いたバットマン=Dark Knight Returns old Batman cover art Frank Miller @バットマン/55歳
+19: フランク・ミラー 漫画家 ポートレート=Frank Miller comics artist portrait @フランク・ミラー
+
+## 紙の上の少年
+21: モントピリア バーモント州 古い写真=Montpelier Vermont 1960s downtown photo @バーモント州
+26: 1960年代 アメリカ 台所 白黒写真=1960s American kitchen black and white photograph @台所
+32: バーモント州 冬 雪 1960年代 白黒写真=Vermont winter 1960s snow town photograph @バーモント/少年
+37: ボーイスカウト たき火 1960年代 写真=Boy Scouts campfire 1960s photograph @ボーイスカウト
+40: ECコミック 1950年代 表紙=EC Comics Weird Science 1950s cover @1950年代
+46: スタン・リー 1970年代=Stan Lee 1970s Marvel office|スタン・リー @スタン・リー
+51: フランク・ミラー 若い頃 デアデビルを読む=young Frank Miller 1970s photo @ミラー
+
+## おまえはだめだ
+56: ニューヨーク 1976年 街=New York City 1976 street photograph @1976年
+62: ニール・アダムス バットマン 表紙=Neal Adams Batman cover 1970s @電話帳/バットマン
+69: ニール・アダムス 漫画家 1970年代=Neal Adams comic artist 1970s|ニール・アダムス @アダムス
+72: ガソリンスタンド アメリカ 1970年代=1970s American gas station photograph @ガソリン
+75: フランク・ミラー 若い頃=Frank Miller young artist early 1980s @ミラー/泣いて
+80: ニール・アダムス 仕事机=Neal Adams drawing at desk Continuity studio|ニール・アダムス 位置=80,75 @アダムス
+86: ミニカー 1970年代 アメリカ車 おもちゃ=vintage toy car 1970s die-cast @おもちゃの車/車の絵
+92: ニューヨーク 1970年代 荒れた街=New York 1970s gritty street photograph @ニューヨーク/口は悪い
+95: トワイライトゾーン ゴールドキー コミック 1978=Twilight Zone Gold Key comic 84 1978 cover @漫画
+106: フランク・ミラー ニール・アダムス=Frank Miller Neal Adams together|ニール・アダムス 位置=83,75 @師匠
+
+## タイツの男
+109: 探偵 コートの男 1950年代 犯罪漫画 表紙=1950s crime comic book cover detective trench coat @コートの男/本人が描き
+116: デアデビル 158号 表紙=Daredevil 158 cover Frank Miller 1979 @デアデビル
+119: ヘルズ・キッチン ニューヨーク 1970年代=Hell's Kitchen New York 1970s street @ヘルズ・キッチン
+121: デアデビル 159号 表紙=Daredevil 159 cover Frank Miller @1979年
+127: デアデビル 168号 エレクトラ 表紙=Daredevil 168 cover Elektra first appearance @エレクトラ
+130: ニューヨーク 給水塔 屋上 1980年代=New York rooftop water towers 1980s photograph @給水塔
+135: エレクトラ フランク・ミラー 表紙=Elektra Frank Miller cover art @エレクトラ
+137: ジム・シューター マーベル編集長=Jim Shooter Marvel editor in chief 1980s|ジム・シューター @ジム・シューター
+142: デアデビル 181号 表紙=Daredevil 181 cover Elektra Bullseye @エレクトラ
+146: フランク・ミラー 1983年=Frank Miller 1983 comics @ミラー
+
+## 海の向こうの侍
+150: 子連れ狼 漫画 表紙 小島剛夕=Lone Wolf and Cub manga cover Goseki Kojima @海の向こう/日本の漫画
+163: ローニン フランク・ミラー 表紙=Ronin Frank Miller DC Comics 1 cover 1983 @ローニン
+171: ローニン 第6号 表紙 フランク・ミラー=Ronin 6 1984 Frank Miller DC cover @売れ行き
+178: フランク・ミラー 1980年代=Frank Miller 1980s comic artist photo @ミラー
+179: ミュータント・タートルズ 第1号 1984 表紙=Teenage Mutant Ninja Turtles 1 1984 Mirage cover @タートルズ
+
+## 怒りのバットマン
+183: ニューヨーク 地下鉄 1980年代 落書き 夜=New York subway 1980s graffiti dark photograph @ニューヨーク/紙の外
+190: バットマン 第1号 1940 表紙=Batman 1 1940 comic cover @ヒーロー/バットマン
+195: バットマン 1966年 テレビ アダム・ウェスト=Batman 1966 TV series Adam West poster @どん底
+199: フランク・ミラー 1986年=Frank Miller 1986 @怒り/自分の年
+203: ダークナイト・リターンズ 第1号 表紙=Batman The Dark Knight Returns 1 1986 cover @バットマン
+209: ダークナイト・リターンズ 16コマ ページ=Dark Knight Returns interior page 16 panel grid @16のコマ
+213: ダークナイト・リターンズ 第4号 表紙=Dark Knight Falls 4 1986 cover @バットマン
+217: ダークナイト・リターンズ 第2号 表紙=Dark Knight Returns 2 Dark Knight Triumphant 1986 cover @4冊
+219: アラン・ムーア 1986年=Alan Moore writer 1980s portrait|アラン・ムーア @アラン・ムーア
+223: バットマン イヤーワン 表紙=Batman Year One cover 404 @イヤーワン
+226: 子連れ狼 英語版 フランク・ミラー 表紙=Lone Wolf and Cub First Comics 1 1987 Frank Miller cover @子連れ狼
+
+## 罪の街
+231: ロボコップ2 映画 ポスター=RoboCop 2 1990 movie poster @ハリウッド/ロボコップ2
+237: ロボコップ3 映画 ポスター=RoboCop 3 1993 movie poster @ロボコップ3
+238: フランク・ミラー 1990年代=Frank Miller 1990s comic artist @紙
+247: シン・シティ 漫画 表紙=Sin City The Hard Goodbye Frank Miller comic cover @シン・シティ
+249: シン・シティ 漫画 マーヴ 雨=Sin City comic Marv rain black and white panel @雨
+251: フランク・ミラー 帽子=Frank Miller wearing fedora hat @帽子
+254: シン・シティ 漫画 日本語版 表紙=Sin City A Dame to Kill For comic cover @文字が多い/シン・シティ
+257: 300 フランク・ミラー 漫画 表紙=300 Frank Miller graphic novel cover @1998年
+
+## 監督が2人いる
+267: ロバート・ロドリゲス 監督=Robert Rodriguez director portrait|ロバート・ロドリゲス @映画の世界/ロバート・ロドリゲス
+275: フランク・ミラー ロバート・ロドリゲス=Frank Miller Robert Rodriguez together 2005|ロバート・ロドリゲス 位置=37,85 @-
+289: フランク・ミラー ロバート・ロドリゲス シン・シティ 撮影=Frank Miller Robert Rodriguez Sin City set directing|ロバート・ロドリゲス 位置=23,85 @撮影
+293: シン・シティ 映画 ポスター 2005=Sin City 2005 movie poster @シン・シティ
+296: 300 スリーハンドレッド 映画 ポスター=300 2006 movie poster @300
+299: ザ・スピリット 映画 ポスター=The Spirit 2008 movie poster @ザ・スピリット
+302: フランク・ミラー ザ・スピリット 監督 2008=Frank Miller directing The Spirit 2008 @評判
+
+## 怒りと酒
+306: フランク・ミラー 2005年=Frank Miller 2005 premiere @家でも/支え
+310: 2001年9月11日 ニューヨーク 煙 スカイライン=September 11 2001 lower Manhattan smoke skyline @2001年9月11日
+313: フランク・ミラー 2011年=Frank Miller 2011 comics @ミラー
+315: ホーリー・テラー 表紙 フランク・ミラー=Holy Terror Frank Miller cover 2011 @ホーリー・テラー
+320: フランク・ミラー 2014年=Frank Miller 2014 Comic-Con @酒/体
+328: ニール・アダムス 2010年代=Neal Adams 2014 comic con|ニール・アダムス @アダムス
+336: フランク・ミラー 2016年=Frank Miller 2016 DC Comics @ミラー/相棒
+
+## 直してみせた
+342: フランク・ミラー アイズナー賞 2015=Frank Miller 2015 Comic-Con panel @2015年
+345: クセルクセス フランク・ミラー 表紙=Xerxes Fall of the House of Darius Frank Miller cover @2018年
+347: ニール・アダムス 2018年=Neal Adams 2018 comic con|ニール・アダムス @アダムス
+351: フランク・ミラー 2018年=Frank Miller 2018 interview portrait @ミラー
+353: ニール・アダムス 晩年=Neal Adams 2019 portrait|ニール・アダムス @アダムス
+355: ダークナイト・リターンズ 原画 オークション=Dark Knight Returns 1 original cover art Heritage Auctions 2.4 million @原画
+360: フランク・ミラー 東京コミコン 2025=Frank Miller Tokyo Comic Con 2025 @東京コミコン
+368: フランク・ミラー 自伝 Push the Wall 表紙=Push the Wall Frank Miller memoir book cover @自伝
+
+## つづく
+372: フランク・ミラー シンガポール コミコン 2026=Frank Miller Singapore Comic Con 2026 @シンガポール
+380: フランク・ミラー 晩年=Frank Miller 2020s portrait hat @フランク・ミラー
+388: フランク・ミラー 笑顔=Frank Miller smiling comic artist @ミラー
+393: ダークナイト・リターンズ 雷 シルエット=Dark Knight Returns lightning silhouette art @だめだ/バットマン
