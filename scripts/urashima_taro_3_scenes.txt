@@ -1,0 +1,85 @@
+# 浦島太郎(謎解き版。urashima_taro_3.txt)の区切りと画像。チャンネル「ゆっくり物語の裏側」
+# ・画像は、ほぼ本物の昔の絵(絵巻・錦絵・挿絵)と写真。人物解説と同じ大きさで出す
+# ・図解は3枚だけ(87・186・294行)。本物の昔の絵 + 読みやすい明朝体。作りものの紙・記号の絵は使わない(ユーザーの希望)
+# ・今のアニメ風の絵、AIで作った絵は使わない
+
+## 導入
+1: 浦島太郎 錦絵=Urashima Taro ukiyo-e @浦島太郎
+6: 蒔絵 手箱 国宝=maki-e tebako lacquer box @箱の中身
+18: 浦島太郎 月岡芳年=Yoshitoshi Urashima Taro @浦島太郎
+
+## 事件の整理
+21: 浦島太郎 昔の絵本 亀 いじめる=Urashima Taro old picture book turtle @事件
+25: 竜宮城 錦絵 浦島=Ryugu-jo palace ukiyo-e @竜宮城
+28: 浦島太郎 玉手箱 開ける 煙 老人 浮世絵=Urashima opening box old man print @箱を開けたら
+34: 乙姫 玉手箱 浮世絵=Otohime ukiyo-e @乙姫
+45: 玉手箱 江戸時代 蒔絵 箱=Edo lacquer box @玉手箱
+
+## 証言1 風土記
+50: 丹後国風土記 浦嶋子 写本=Tango Fudoki manuscript @1300年前の本/丹後国風土記
+52: 日本書紀 写本=Nihon Shoki manuscript @歴史の本
+55: 浦嶋神社 伊根町=Urashima Shrine Ine @神社
+56: 浦島太郎 釣り 舟 絵=Urashima fishing boat painting @海に出た
+57: 亀 浮世絵 広重 北斎=ukiyo-e turtle Hokusai @光る亀
+61: 乙姫 浦島 海 舟 日本画=Urashima princess sea painting @絶世の美女/亀がいない
+75: 蓬莱山 日本画 江戸時代=Mount Horai painting @海の向こうの島
+83: すばる プレアデス星団=Pleiades star cluster @すばる
+87: 図 亀と美女と乙姫 自作=figure one person @乙姫
+94: 竜宮 宴 絵巻 浦島=Urashima emaki palace banquet @両親/ごちそう
+100: 浦島太郎 乙姫 明治 絵=Urashima and Otohime Meiji illustration @妻が
+110: 乙姫 玉手箱 渡す 絵巻=Otohime gives box scroll @箱を渡して
+
+## 箱の中身その1
+119: 櫛 化粧道具 手箱 平安 国宝=Heian comb box toiletries national treasure @箱の種類/化粧道具
+130: 浦島太郎 村に帰る 絵=Urashima returns village illustration @村に帰る
+144: 浦島 玉手箱 海辺 絵=Urashima with box on the beach @箱だけ
+150: 歌川国芳 浦島太郎 玉手箱=Kuniyoshi Urashima box smoke @中から
+
+## 証言2 万葉集
+166: 万葉集 写本 元暦校本=Man'yoshu manuscript @万葉集
+173: 浦島太郎 白い煙 白髪 絵 明治=Urashima turns old illustration @白い雲
+186: 図 二つの話 自作=figure two stories @老人になる話
+
+## 証言3 御伽草子
+191: 御伽草子 渋川版 浦島太郎=Otogizoshi Urashima @絵入り/御伽草子
+193: 浦島太郎 亀 海に放す 絵巻=Urashima releases turtle scroll @海に逃がして
+199: 浦島太郎 奈良絵本 舟=Urashima Nara ehon boat @小舟
+202: 四季花鳥図屏風=four seasons folding screen birds flowers @4つの戸
+208: 浦島太郎 別れ 乙姫 絵=Urashima parting princess @里に帰る
+219: 浦島太郎 絵巻=Urashima Taro scroll @箱を渡して
+222: 浦島太郎 紫の雲 玉手箱=Urashima purple cloud box @紫の雲
+226: 蒔絵手箱 鎌倉時代=Kamakura lacquer tebako @箱の中身
+237: 玉手箱 蒔絵 ふたを開けた箱=open lacquer box @玉手箱
+249: 鶴 日本画 飛ぶ=flying crane Japanese painting @鶴
+251: 鶴亀図 掛軸=crane and turtle hanging scroll @鶴は千年
+255: 浦島明神縁起絵巻=Urashima Myojin engi emaki @夫婦の神さま
+
+## 江戸の浦島
+261: 月岡芳年 浦嶋太郎玉手箱 錦絵=Yoshitoshi Urashima Taro tamatebako @江戸時代
+263: 箱入娘面屋人魚 黄表紙=Hakoiri Musume Menya Ningyo @鯉の女
+269: 山東京伝 肖像=Santo Kyoden portrait|山東京伝 @山東京伝
+270: 箱入娘面屋人魚 山東京伝 人魚 平次=Santo Kyoden mermaid kibyoshi @人魚の夫
+
+## 切り取ったのはだれか
+277: 日本昔噺 巌谷小波 浦島太郎=Nihon Mukashibanashi Urashima book @子ども向けの本
+279: 尋常小学読本 国定教科書 ウラシマ太郎=Japanese elementary textbook 1910 Urashima @教科書
+280: 明治時代 小学校 授業 古写真=Meiji elementary school classroom old photo @日本中の子ども
+286: 乙姫 竜宮 ちりめん本 浦島=Fisher Boy Urashima crepe paper book @乙姫
+287: 浦島太郎 亀に乗る 古い絵=Urashima riding turtle antique print @乗り物
+291: 浦島太郎 老人 昔の絵本=old picture book Urashima old man @白髪
+294: 図 残った部分 自作=figure what was cut @残った部分
+300: 尋常小学唱歌 浦島太郎 楽譜=Urashima Taro song Monbusho shoka @歌まで
+
+## 太宰治の答え
+303: 太宰治 作家 写真=Osamu Dazai writer photo|太宰治 @作家/太宰治
+305: お伽草紙 太宰治 筑摩書房 初版=Otogizoshi Dazai first edition @太宰
+309: 日本 海岸 古写真 明治 漁村=Meiji fishing village old photo @家も
+313: 太宰治 銀座 ルパン=Osamu Dazai bar Lupin|太宰治 @太宰
+320: 防空壕 昭和20年 写真=Japan air raid shelter 1945 @戦争の終わりごろ/防空壕
+322: 東京大空襲 焼け野原=Tokyo air raid ruins 1945 @焼けていた
+324: 浦島太郎と亀 摺物 老人=Urashima old man surimono @幸せな老人
+
+## 判決
+328: 乙姫 日本画 竜宮=Otohime dragon palace painting @判決
+332: 浦島太郎 乙姫 夫婦 錦絵=Urashima and dragon princess print @浦島
+340: 浦島太郎 古い絵本 表紙=Urashima Taro antique book cover @-
