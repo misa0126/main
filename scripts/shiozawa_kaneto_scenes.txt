@@ -1,0 +1,82 @@
+# 塩沢兼人 区切り表(行番号は shiozawa_kaneto.txt の空行を除いた行)
+# 人物の生涯解説なので写真だけ(図解なし)。1つの話のまとまりに1枚。主人公の写真には名前を付けない。
+# 本人の写真はネットに少ないので、役の話はその役の絵、作品の話はポスター・DVDの表紙にする。同じ写真は3回まで。
+# 台本で名前を言わない人(ならはしみき・矢島晶子・竹宮惠子など)の写真は使わない。
+
+## オープニング
+1: 留守番電話 昭和 電話機=vintage answering machine telephone 1980s @留守番電話
+7: ぶりぶりざえもん=Buriburizaemon Crayon Shin-chan @ブタ
+18: 塩沢兼人 声優=Kaneto Shiozawa voice actor @塩沢兼人
+
+## 第1章
+19: 東京 昭和29年 白黒写真=Tokyo 1954 black and white street @東京
+31: 劇団ひまわり 昭和=Gekidan Himawari child theater 1950s @劇団
+48: 塩沢兼人 若い頃=Kaneto Shiozawa young @-
+62: 塩沢兼人 白黒写真=Kaneto Shiozawa black and white photo @-
+74: 日本大学芸術学部 江古田 昭和 古写真=Nihon University College of Art Ekoda 1970s @日本大学
+
+## 第2章
+84: 棒になった男 安部公房 舞台=Kobo Abe The Man Who Turned into a Stick play @棒になった男
+99: 六本木交差点 昭和 アマンド=Roppongi crossing night 1970s @六本木
+103: 紀伊國屋書店 新宿本店 昭和 写真=Kinokuniya bookstore Shinjuku 1970s @新宿
+109: 東京アナウンス学院 校舎=Tokyo Announce Gakuin building @声優の学校
+116: 洋画 吹き替え 収録 スタジオ 昭和=Japanese dubbing recording studio 1970s @吹き替え
+126: 笑点 昭和 1970年代=Shoten TV show 1970s @笑点
+131: 塩沢兼人 1970年代=Kaneto Shiozawa 1970s @-
+135: 新藤兼人 映画監督=Kaneto Shindo film director|新藤兼人 @新藤兼人
+138: 機動戦士ガンダム 1979 ポスター=Mobile Suit Gundam 1979 poster @アニメ
+
+## 第3章
+146: マ・クベ ガンダム=M'Quve Mobile Suit Gundam @マ・クベ
+159: マ・クベ 機動戦士ガンダム 場面=M'Quve Gundam scene @-
+168: マ・クベ 壺 あれはいいものだ=M'Quve vase Gundam @死ぬ場面
+177: 塩沢兼人 1980年=Kaneto Shiozawa 1980 @25歳
+182: 火の鳥2772 愛のコスモゾーン ポスター=Phoenix 2772 movie poster @火の鳥2772
+186: 火の鳥2772 ゴドー=Phoenix 2772 Godo @-
+198: 塩沢兼人 アフレコ=Kaneto Shiozawa recording @-
+
+## 第4章
+202: 戦国魔神ゴーショーグン DVD ジャケット=GoShogun DVD cover @ゴーショーグン
+204: レオナルド・メディチ・ブンドル=Leonardo Medici Bundle GoShogun @美しい
+209: 小山茉美 声優=Mami Koyama voice actress|小山茉美 @小山茉美
+213: ブンドル ゴーショーグン バラ=Bundle GoShogun rose @-
+220: ブラスター・キッド 銀河旋風ブライガー=Blaster Kid Braiger @ブライガー
+225: 塩沢兼人 1982年=Kaneto Shiozawa 1982 @結婚
+230: 森功至 声優=Katsuji Mori voice actor|森功至 @森功至
+242: 塩沢兼人 舞台=Kaneto Shiozawa stage @舞台
+249: 徳利 おちょこ 居酒屋 昭和=tokkuri sake izakaya Showa @飲み
+261: 柴田秀勝 声優=Hidekatsu Shibata voice actor|柴田秀勝 @柴田秀勝
+
+## 第5章
+266: 鈴置洋孝 声優=Hirotaka Suzuoki voice actor|鈴置洋孝 @鈴置洋孝 + 神谷明 声優=Akira Kamiya voice actor|神谷明 @神谷明
+269: レイ 北斗の拳=Rei Fist of the North Star @レイ
+280: 塩沢兼人 写真=Kaneto Shiozawa photo @-
+285: 物星大 ハイスクール奇面組=Dai Monohoshi High School Kimengumi @奇面組
+288: 塩沢兼人 インタビュー=Kaneto Shiozawa interview @-
+296: 銀河英雄伝説 わが征くは星の大海 ポスター=Legend of the Galactic Heroes My Conquest is the Sea of Stars poster @銀河英雄伝説
+300: オーベルシュタイン 銀河英雄伝説 OVA=Paul von Oberstein Legend of the Galactic Heroes OVA @参謀
+311: R・田中一郎 究極超人あ〜る=R Tanaka Ichiro Kyukyoku Choujin R @アンドロイド
+
+## 第6章
+324: ぶりぶりざえもん 救いのヒーロー=Buriburizaemon hero @ブタ
+332: ぶりぶりざえもんの冒険 DVD=Buriburizaemon adventure DVD @この役
+342: 白鳥任三郎 名探偵コナン=Ninzaburo Shiratori Detective Conan @白鳥刑事
+343: サイボーグ忍者 メタルギアソリッド=Cyborg Ninja Metal Gear Solid 1998 @メタルギアソリッド
+346: 小島秀夫 1998年=Hideo Kojima 1990s|小島秀夫 @小島秀夫
+351: 塩沢兼人 1990年代=Kaneto Shiozawa 1990s @-
+360: 緑川光 声優=Hikaru Midorikawa voice actor|緑川光 @緑川光
+361: 塩沢兼人 イベント=Kaneto Shiozawa event talk show @-
+373: 柴田秀勝 スキューバダイビング=Hidekatsu Shibata scuba diving|柴田秀勝 @柴田秀勝
+
+## 第7章
+383: 塩沢兼人 晩年=Kaneto Shiozawa late years @-
+395: 宝仙寺 中野=Hosenji temple Nakano Tokyo @葬儀
+396: 柴田秀勝 若い頃=Hidekatsu Shibata portrait|柴田秀勝 @柴田秀勝
+
+## 最終章
+402: 白鳥刑事 コナン 初期=Shiratori Detective Conan early @コナン
+406: ムトウユージ 監督=Yuji Muto anime director|ムトウユージ @ムトウユージ
+411: ぶりぶりざえもん ほぼこんぷりーと DVD=Buriburizaemon DVD Hobo Complete @ぶりぶりざえもん
+414: 神谷浩史 声優=Hiroshi Kamiya voice actor|神谷浩史 @神谷浩史
+418: 森功至 近影=Katsuji Mori recent|森功至 @森功至
+422: 塩沢兼人 青二プロ=Kaneto Shiozawa Aoni Production @-
