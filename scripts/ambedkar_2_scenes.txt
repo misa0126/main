@@ -1,0 +1,94 @@
+# アンベードカル その2(書き直し) 区切り表(行番号は ambedkar_2.txt の空行を除いた行)
+# 1つの話のまとまりに画像1枚。写真・本の表紙だけ(図解・いらすとやは使わない)。主人公だけの写真には |名前 を付けない。
+# 台本で名前を言っていない人の写真は出さない。同じ写真は3回まで。
+# ボケを止める山場(息子の死、ラマバーイの死、最後の夜)は、写真を続ける。
+## オープニング
+1: アンベードカル 書斎 蔵書=Ambedkar library books Rajgruha @本
+7: アンベードカル 1950年 肖像=B. R. Ambedkar portrait 1950 black and white photograph=बाबासाहेब आंबेडकर @この男
+## 生い立ち
+21: マフー 軍の町 古写真=Mhow cantonment old photograph @マフー
+27: 英印軍 インド兵 1890年代 白黒写真=British Indian Army Mahar sepoys 1890s photograph @軍の学校
+30: 不可触民 1900年ごろ 白黒写真=untouchables India 1900s photograph @不可触民
+38: インド 学校 1900年ごろ 白黒写真=Indian village school children 1900s photograph @学校
+47: インド 鉄道 駅 1900年ごろ 白黒写真=Indian railway station platform 1900s photograph @夏休み/汽車
+56: インド 牛車 1900年ごろ 白黒写真=bullock cart India 1900s photograph @牛車
+68: サーターラー 学校 アンベードカルの母校=Pratapsingh High School Satara Ambedkar @学校
+## 読めない本
+78: ボンベイ 1900年代 古写真=Bombay street 1900s old photograph @ボンベイ
+84: サンスクリット語 写本=Sanskrit manuscript palm leaf Rigveda @サンスクリット語
+91: アンベードカル 学生時代=young B. R. Ambedkar student photo @アンベードカル
+94: ケルスカル=Krishnaji Arjun Keluskar|ケルスカル @ケルスカル
+99: ケルスカル ブッダの伝記 表紙=Gautama Buddhache Charitra Keluskar Marathi book cover @ブッダの伝記
+103: サヤージーラーオ3世 バローダ=Sayajirao Gaekwad III Maharaja of Baroda photograph|サヤージーラーオ @王様
+106: ラマバーイ アンベードカル=Ramabai Ambedkar photograph|ラマバーイ @ラマバーイ/結婚
+## 留学
+112: コロンビア大学 1913年 白黒写真=Columbia University Low Library 1910s photograph @コロンビア大学
+117: ニューヨーク 1913年 そり 白黒写真=New York Central Park sledding 1910s photograph @そり
+122: アンベードカル コロンビア大学 1915年=Ambedkar Columbia University 1915 photo @-
+129: ロンドン 1916年 白黒写真=London street 1916 photograph @ロンドン
+132: ドイツ 潜水艦 1917年 白黒写真=German U-boat 1917 sinking steamer photograph @船
+138: バローダ 古写真 町=Baroda city old photograph 1910s @バローダ
+143: パールシー 白黒写真 1900年代=Parsi men Bombay 1900s photograph @パールシー
+157: バローダ 公園 古写真=Kamati Baug Baroda public park Sayaji Baug old photograph @公園
+161: アンベードカル 教授 シドナム大学=Ambedkar professor Sydenham College 1918 photo @ボンベイ/大学
+171: 大英博物館 図書室 古写真=British Museum Reading Room old photograph @図書館
+175: ルピーの問題 アンベードカル 表紙=The Problem of the Rupee Ambedkar book cover @ルピーの問題
+183: アンベードカル 弁護士 1923年=Ambedkar barrister Gray's Inn 1922 photo @弁護士
+185: 貨物船 1920年代 白黒写真=cargo steamship 1920s photograph @貨物船
+189: コロンボ 人力車 1920年代 白黒写真=Colombo rickshaw 1920s photograph @人力車
+191: アンベードカル 夫妻 ラマバーイ=Ambedkar with wife Ramabai photo|ラマバーイ @ラマバーイ
+200: アンベードカル 読書=Ambedkar reading book photograph @読んで
+205: アンベードカル 家族 1930年代=Ambedkar family Rajgruha 1934 Ramabai Yashwant|ラマバーイ @家族
+209: アンベードカル 1920年代 集会=Ambedkar 1920s Bahishkrit Hitakarini Sabha group photo @会
+214: アンベードカル 1926年=Ambedkar 1920s portrait photograph @1926年
+## 水と本
+221: マハード チャオダール貯水池=Chavdar Tale Mahad tank @マハード
+227: マハード サティヤーグラハ 1927年=Mahad Satyagraha 1927 Ambedkar @数千人
+233: インド 牛 1920年代 白黒写真=sacred cow India street 1920s photograph @壺
+238: マヌ法典 本=Manusmriti Laws of Manu old book title page @マヌ法典/考え
+242: マヌ法典 焼却 1927年=Manusmriti burning 1927 Mahad painting @火をつけた/1927年
+251: インド 馬車 トンガ 白黒写真 1920年代=tonga horse carriage India 1920s photograph @馬車
+258: カーララーム寺院 ナーシク=Kalaram Temple Nashik @ナーシク
+262: アンベードカル 1930年=Ambedkar 1930 photograph @アンベードカル/きりがない
+264: 英印円卓会議 1930年 ロンドン=Round Table Conference 1930 London photograph @会議
+270: アンベードカル 円卓会議 1931年=Ambedkar at Round Table Conference London 1931 @会議
+## ガンディー
+272: ガンディー 1931年=Mahatma Gandhi 1931 photograph|ガンディー @ガンディー/1931年
+279: アンベードカル 1931年 写真=Ambedkar 1931 portrait @アンベードカル
+284: ガンディー 不可触民 旅 1933年=Gandhi Harijan tour 1933 photograph|ガンディー @ガンディー
+287: アンベードカル 1932年=Ambedkar 1932 photograph @1932年
+291: ガンディー 断食 1932年=Gandhi fast 1932 Yerwada photograph|ガンディー @ガンディー
+296: アンベードカル 演説 1930年代=Ambedkar speech 1930s crowd photograph @街灯
+300: ヤラヴァダ刑務所=Yerwada Central Jail Pune @刑務所
+303: プーナ協定 1932年 アンベードカル=Poona Pact 1932 Yerwada jail Ambedkar group photograph @約束
+## 本の家と妻
+310: ラージグリハ アンベードカル 家=Rajgruha Dadar Ambedkar house @家
+314: ラマバーイ 肖像=Ramabai Ambedkar portrait|ラマバーイ @ラマバーイ
+321: パンダルプール 寺院=Pandharpur Vithoba temple old photograph @パンダルプール
+325: ラマバーイ アンベードカル 晩年=Ramabai Ambedkar 1930s photo|ラマバーイ @ラマバーイ
+328: パキスタン論 アンベードカル 表紙=Thoughts on Pakistan Ambedkar 1940 book cover @本
+331: アンベードカル イェオラ 1935年=Ambedkar 1935 Yeola conversion conference photograph @1935年/10月
+339: アンベードカル 机 本=Ambedkar at desk writing books photograph @本
+342: 独立労働党 アンベードカル 1937年=Ambedkar Independent Labour Party 1937 photograph @政治
+## 憲法
+347: インド独立 1947年8月15日=Indian independence day 15 August 1947 Delhi crowd photograph @1947年
+349: ネルー 内閣 アンベードカル 1947年=Nehru first cabinet 1947 Ambedkar swearing in|ネルー @ネルー
+352: 憲法 起草委員会 アンベードカル=Drafting Committee Indian Constitution Ambedkar 1947 members photograph @委員
+359: アンベードカル 1940年代 晩年 病気=Ambedkar 1948 photograph Delhi @糖尿病
+362: サヴィタ・アンベードカル 結婚 1948年=Ambedkar Savita wedding 1948|サヴィタ @シャルダー・カビール
+366: インド制憲議会=Constituent Assembly of India 1948 photograph @議会
+371: 憲法草案 プラサード アンベードカル 1949年=Ambedkar presenting Constitution Rajendra Prasad 1949 @憲法
+374: アンベードカル 議会 演説 1949年=Ambedkar speaking Constituent Assembly 1949 @演説
+380: インド 女性 1950年代 白黒写真=Indian women 1950s photograph Hindu Code Bill @女の人
+384: アンベードカル 1951年 辞任=Ambedkar 1951 photograph law minister @1951年
+388: アンベードカル バイオリン=Ambedkar playing violin photograph @バイオリン
+## 最初の1冊へ
+393: ブッダ 像 サールナート=Sarnath Buddha statue Gupta @仏教
+399: アンベードカル 改宗 1956年 ナーグプル=Ambedkar conversion Nagpur 14 October 1956 crowd photograph @ナーグプル
+403: アンベードカル サヴィタ 改宗式 1956年=Ambedkar Savita diksha Nagpur 1956|サヴィタ @サヴィタ
+408: アンベードカル 1956年 最後の写真=Ambedkar 1956 last photograph @体
+417: アンベードカル 葬列 1956年 ボンベイ=Ambedkar funeral procession Bombay December 1956 @ボンベイ
+418: ブッダとそのダンマ 表紙=The Buddha and His Dhamma Ambedkar book cover @ブッダとそのダンマ
+420: アンベードカル 1950年代 肖像=Ambedkar 1950s portrait law minister @アンベードカル
+422: 高野山大学 アンベードカル像=Koyasan University Ambedkar statue @高野山大学
+424: アンベードカル 笑顔=Ambedkar smiling photograph @-
