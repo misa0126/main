@@ -1,0 +1,83 @@
+# かぐや姫(kaguyahime.txt)の区切りと画像。チャンネル「ゆっくり物語の裏側」No.5
+# ・画像は、本物の昔の絵(竹取物語絵巻、浮世絵、ちりめん本、昔の挿絵)が中心。人物解説と同じ大きさで出す
+# ・図解は3枚だけ(自作)。本物の昔の絵 + 読みやすい明朝体
+# ・今のアニメ風の絵、AIで作った絵は使わない
+
+## 導入
+1: かぐや姫 月へ帰る 浮世絵 月岡芳年 月百姿=Yoshitoshi Moon Kaguya hime taketori @かぐや姫が最後に
+8: 竹取物語絵巻 かぐや姫 昇天 江戸時代=Taketori Monogatari emaki ascension @月で罪/実は本に
+20: 竹取物語 かぐや姫 月を見る 絵巻=Kaguya hime gazing moon emaki @地上にいられる
+
+## 竹の中から
+25: 竹取物語 古写本 江戸 版本=Taketori Monogatari old manuscript book @竹取物語
+28: 竹取物語絵巻 竹取の翁 光る竹 発見=Taketori emaki old man bamboo shining @-
+32: 竹取物語 翁 嫗 幼い かぐや姫 籠 絵=Kaguya hime baby basket old couple emaki @かごに入れて
+37: 竹取の翁 かぐや姫 竹 絵画 明治=bamboo cutter Kaguya painting Meiji @黄金/竹を切る
+
+## 5人の求婚者
+47: 竹取物語 のぞき見 垣間見 求婚 絵巻=Taketori suitors peeping emaki @のぞき/うわさ
+50: 竹取物語 五人の貴公子 求婚 絵=Kaguya hime five suitors illustration @5人が残った
+64: 竹取物語 石作皇子 仏の御石の鉢 絵巻=Taketori stone begging bowl Buddha suitor emaki @仏の鉢
+68: 竹取物語 くらもちの皇子 蓬莱の玉の枝 絵巻=Taketori jeweled branch Horai prince emaki @2人目の皇子
+76: 竹取物語 玉の枝 工匠 職人 絵巻=Taketori craftsmen jewelled branch payment emaki @6人の男
+79: 竹取物語 火鼠の皮衣 燃やす 絵巻=Taketori fire rat robe burning emaki @毛皮
+80: 竹取物語 大伴御行 龍 嵐 船 絵巻=Taketori dragon storm ship Otomo emaki @龍の首
+92: かぐや姫 尾形月耕 浮世絵=Kaguya hime ukiyo-e Ogata Gekko @冷たい人
+93: 竹取物語 石上 燕の子安貝 かご 絵巻=Taketori swallow cowrie basket Isonokami emaki @5人目
+101: 燕 浮世絵 花鳥画 広重=swallow Hiroshige kacho-e @-
+
+## 帝
+111: 竹取物語 帝 かぐや姫 行幸 絵巻=Taketori emperor visits Kaguya emaki @いちばん偉い人/帝
+116: 竹取物語 翁 帝の使い 内侍 絵=Taketori old man imperial messenger emaki @おじいさんのほうに
+127: 帝 かぐや姫 袖 とらえる 竹取物語 絵=emperor grabs Kaguya sleeve illustration @狩り
+134: 平安 貴族 手紙 文 絵巻 恋文=Heian court letter writing emaki painting @歌を贈る
+
+## 月を見て泣く
+141: かぐや姫 月をながめて泣く 絵 明治 大正=Kaguya hime weeping moon painting @月を見て
+151: 月宮殿 天人 浮世絵 絵画=moon palace celestial ukiyo-e @父も母も
+156: 満月 秋草 武蔵野図 屏風=full moon autumn grasses Musashino screen @月に向かって
+164: 竹取物語 ちりめん本 Princess Splendor 挿絵=Princess Splendor wood-cutter's daughter crepe paper book @-
+
+## 迎えの夜
+175: 竹取物語 翁 嫗 嘆く 絵巻=Taketori old couple grieving emaki @おじいさんは
+177: 竹取物語 兵士 屋根 弓 守る 絵巻=Taketori soldiers roof bows emaki @2千人の兵士
+186: 竹取物語 天人 雲 迎え 飛ぶ車 絵巻=Taketori celestial beings cloud descend emaki @真夜中
+193: 竹取物語 月の王 天人 翁 絵=Taketori moon king celestial envoy illustration @月の王
+198: 図 黄金と姫 自作=figure gold and princess @金持ち
+205: 竹取の翁 おじいさん かぐや姫 泣く 挿絵=old bamboo cutter Kaguya weeping illustration @必死に言い返した
+212: 来迎図 雲 天人 仏画=raigo celestial beings clouds Buddhist painting @-
+
+## 罪の中身
+217: かぐや姫 絵画 日本画 十二単=Kaguya hime nihonga painting @千年以上
+221: 平安 男女 恋 源氏物語絵巻=Heian lovers Genji monogatari emaki @恋の罪
+225: かぐや姫の物語 高畑勲 ポスター=The Tale of the Princess Kaguya poster @地上へのあこがれ
+232: 仙人 中国 絵画 仙境=Chinese immortals painting paradise @平安時代の物知り/中国
+234: 壺公 費長房 つぼ 仙人 絵=Hu Gong immortal gourd jar Fei Changfang illustration @薬を売っている
+242: 李白 絵画 肖像=Li Bai portrait painting|李白 @李白
+245: 図 月にない物 自作=figure moon and earth @天へ帰る
+
+## 羽衣
+259: 竹取物語 かぐや姫 別れ 翁 泣く 絵巻=Taketori farewell Kaguya old man emaki @別れの時
+264: かぐや姫 手紙を書く 絵=Kaguya hime writing letter illustration @手紙を書いた
+269: 羽衣 天女 絵画=hagoromo celestial maiden robe painting @天人が/羽衣
+281: 平安 女性 文を書く 硯 絵=Heian lady writing letter painting @もう1通
+290: かぐや姫 昇天 日本画 天人=Kaguya hime ascension Japanese painting @羽衣を着せかけた
+
+## 残された人
+295: かぐや姫 月へ 飛ぶ車 雲 挿絵 昔の絵本=Kaguya hime flying carriage moon old picture book @失った大事な物
+299: 竹取物語 翁 嫗 病 ふせる 絵巻=Taketori old couple sick in bed emaki @血の涙
+301: 竹取物語 帝 不死の薬 手紙 絵巻=Taketori emperor elixir letter emaki @不死の薬
+306: 竹取物語 富士山 不死の薬 燃やす 絵巻=Taketori Mount Fuji burning elixir emaki @天にいちばん近い山
+313: 十五夜 月見 浮世絵=moon viewing ukiyo-e @月の人は
+317: 富士山 煙 噴煙 絵巻 古い絵=Mount Fuji smoke old painting scroll @富士の山
+321: 富士山 葛飾北斎 凱風快晴 山下白雨=Hokusai Mount Fuji ukiyo-e @煙は今も/煙を上げる
+
+## 昭和の教科書
+326: 小学国語読本 サクラ読本 かぐやひめ=Shogaku kokugo tokuhon Kaguyahime textbook 1930s @教科書
+339: かぐや姫 講談社の絵本 昭和 表紙=Kaguya hime Kodansha ehon 1930s cover @絵本
+341: 図 別れの言葉 自作=figure farewell words @忘れないと言って
+
+## まとめ
+343: 月岡芳年 竹取 かぐや姫 月百姿 翁=Yoshitoshi One Hundred Aspects of the Moon bamboo cutter @最初の疑問
+350: 名月 浮世絵 満月 広重=full moon Hiroshige ukiyo-e @-
+357: 月見団子 お供え 昔の絵=tsukimi dango offering old illustration @罪をつくった
