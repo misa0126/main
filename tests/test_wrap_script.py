@@ -1,6 +1,6 @@
 import unittest
 
-from material_collector.wrap_script import reimu_note, renumber, split_serif, wrap_body, wrap_script
+from material_collector.wrap_script import ending_note, reimu_note, renumber, split_serif, wrap_body, wrap_script
 
 
 class ReimuNoteTest(unittest.TestCase):
@@ -15,6 +15,22 @@ class ReimuNoteTest(unittest.TestCase):
 
     def test_few_is_fine(self):
         self.assertEqual(reimu_note(self.HEAD + ("魔理沙「あ」\n" * 7 + "霊夢「い」\n") * 8), "")
+
+
+class EndingNoteTest(unittest.TestCase):
+    PERSON = "魔理沙「それじゃあ、今回は大山康晴の生涯を詳しく見ていくぜ！」\n魔理沙「まとめだぜ」\n"
+    THEME = "魔理沙「今回は『なぜ』について解説していくぜ！」\n"
+
+    def test_person_ends_with_reimu(self):
+        self.assertEqual(ending_note(self.PERSON + "霊夢「いちばんぜいたくなほめ言葉だわ」\n"), "")
+        self.assertIn("魔理沙のセリフで終わっている", ending_note(self.PERSON))
+
+    def test_person_vow(self):
+        self.assertIn("宣言", ending_note(self.PERSON + "霊夢「私も今日から、\n毎日歌うわ！」\n"))
+
+    def test_theme_ends_with_marisa(self):
+        self.assertIn("霊夢のセリフで終わっている", ending_note(self.THEME + "霊夢「寝るわ」\n"))
+        self.assertEqual(ending_note(self.THEME + "霊夢「私も明日から寝るわ」\n魔理沙「寝坊だぜ」\n"), "")
 
 
 class WrapBodyTest(unittest.TestCase):
