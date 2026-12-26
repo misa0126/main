@@ -2,7 +2,7 @@
 ユーザーの希望(2026年12月23日「短いから一行でもいいし、るーいとかデルタのゆっくり科学みたいなセンスのいい背景で」)。
   hanga()  昔の版画を2色にして、ざらつきを足す(デルタ)
   gin()    銀色で、ふちが浮き上がった明朝
-実例: scripts/naze_osu_3_thumb.py"""
+1行の実例: scripts/naze_osu_3_thumb.py、2行(ue=)と背景の実例: scripts/thumb_delta_mihon.py"""
 from __future__ import annotations
 
 
@@ -85,13 +85,33 @@ def gin(t, width=1180, size=None, joshi=.62, okuri=.78, tall=1.32, fat=0, aki=24
     return out.crop(out.getchannel("A").getbbox())
 
 
-def ichigyou(bg, moji, y=None, width=1220, faces=176, **kw):
+def ink(im):
+    """影ではなく、白い字の形の左・右・上・下"""
+    a = np.asarray(im)
+    m = (a[..., 3] > 200) & (a[..., 0] > 120)
+    ys, xs = np.where(m.any(1))[0], np.where(m.any(0))[0]
+    return xs[0], xs[-1] + 1, ys[0], ys[-1] + 1
+
+
+def hako(t, wmax, hmax, **kw):
+    """白い字が wmax×hmax に入る、いちばん大きい gin()"""
+    x0, x1, y0, y1 = ink(gin(t, size=200, **kw))
+    return gin(t, size=200 * min(wmax / (x1 - x0), hmax / (y1 - y0)), **kw)
+
+
+def ichigyou(bg, moji, y=None, width=1220, faces=176, ue="", **kw):
+    """moji = 題材の名前。ue = その上の小さい行(書くと2行になる。大きさと位置は、2026年12月26日にユーザーが決めた形)"""
     ps = [("背景", bg, 0, 0, "")]
-    im = gin(moji, width, **kw)
-    a = np.asarray(im)                                         # 影ではなく、白い字の形で真ん中を測る
-    ink = (a[..., 3] > 200) & (a[..., 0] > 120)
-    ys, xs = np.where(ink.any(1))[0], np.where(ink.any(0))[0]
+    if ue:
+        nigyou = dict(tall=1.12, joshi=.72, aki=30)
+        im = hako(ue, 1200, 148, okuri=.84, **nigyou)
+        x0, x1, y0, _ = ink(im)
+        ps.append(("小さい文字", im, round(W / 2 - (x0 + x1) / 2), 34 - y0, ue))
+        im, y = hako(moji, 1060, 270, okuri=.86, **nigyou, **kw), 368 if y is None else y
+    else:
+        im = gin(moji, width, **kw)
+    x0, x1, y0, y1 = ink(im)
     y = H / 2 if y is None else y                              # 書かなければ、画面のちょうど真ん中
-    ps.append(("文字", im, round(W / 2 - (xs[0] + xs[-1] + 1) / 2), round(y - (ys[0] + ys[-1] + 1) / 2), moji))
+    ps.append(("文字", im, round(W / 2 - (x0 + x1) / 2), round(y - (y0 + y1) / 2), moji))
     re_, ma = tr.face("reimu", "ふつう", faces), tr.face("marisa", "ふつう", faces)
     return ps + [("霊夢", re_, 12, H - re_.height - 10, ""), ("魔理沙", ma, W - ma.width - 12, H - ma.height - 10, "")]
