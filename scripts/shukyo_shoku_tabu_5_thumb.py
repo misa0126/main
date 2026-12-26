@@ -14,4 +14,4 @@ def eden(hz=1.0,hx=225,hy=428,nz=.31,nx=575,ny=352):
     return nose(a,np.clip(koku(c,1.8,1.05)*np.array((1.02,.96,.7)),0,255),m,.8,(120,110,20),12)      # 蛇は肉の前を通す
 MOJI=[('禁じられた食べ物',('禁じられた','食べ物'))]      # ユーザーが決めた文字。前の案: 食べてはならない/禁断の肉・同じ肉なのに/食べたら罪・神が決めた/食の掟
 if __name__=='__main__':
-    e=fin(eden());kata.build([(n,t.ichigyou(e.copy(),m)) for n,m in MOJI],O,'tabuC')
+    e=fin(eden());kata.build([(n,t.ichigyou(e.copy(),m)) for n,m in MOJI],O,'kinjirareta')
