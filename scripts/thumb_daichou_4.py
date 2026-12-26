@@ -81,12 +81,12 @@ def osu():
         for j in range(3): f.paste(s,(i*(w+12)-40+(j%2)*122+200,j*(h+12)-24+200))
     g=np.asarray(f.rotate(-5,Image.BICUBIC,center=(W/2+200,H/2+200)).crop((200,200,W+200,H+200)),float)
     a=iro(nobasu(sharp(g,.5),.03,.92,1.1),(8,2,20),(52,20,104),(112,66,184),(186,150,232))*kurasa(.75)*.8
-    K=dict(z=1.47,cx=167,cy=0,x=640,y=10,kaku=3)
+    K=dict(z=1.47,cx=167,cy=0,x=640,y=186,kaku=3)
     c=put(o,**K);m=nd.gaussian_filter((put(Image.new('L',o.size,255),**K)>128).astype(float),.8)
     G=c.mean(-1,keepdims=True);c=np.clip((G+(c-G)*1.25)*np.array((1.,.86,.62))*1.02,0,255)
     return nose(a,c,m,.9,(255,120,50),22)
 if __name__=='__main__':
-    P=[('No1_オス',t.ichigyou(fin(osu()),'オス',shita='子を産まない性別')),
+    P=[('No1_オス',t.ichigyou(fin(osu()),'オス',ue='子を産まない性別',y=560)),
        ('No2_胎児の謎',t.ichigyou(fin(taiji(2.35,640,376)),'胎児の謎',shita='母の中にいる他人')),
        ('No3_友達のパラドックス',t.ichigyou(fin(tomodachi()),'友達のパラドックス')),
        ('No4_ミツバチ',t.ichigyou(fin(hachi()),('命と引きかえの一刺し','ミツバチ'))),
