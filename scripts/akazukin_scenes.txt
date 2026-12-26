@@ -1,0 +1,88 @@
+# 赤ずきん(akazukin.txt)の区切りと画像。チャンネル「ゆっくり物語の裏側」No.4
+# ・画像は、本物の昔の絵(ドレの版画、19世紀〜20世紀初めの挿絵、当時の肖像画)。人物解説と同じ大きさで出す
+# ・図解は3枚だけ(自作)。本物の昔の絵 + 読みやすい明朝体
+# ・今のアニメ風の絵、AIで作った絵は使わない。服をぬぐ場面・ベッドの場面は、ドレの版画など昔の挿絵だけにする
+
+## 導入
+1: 赤ずきん 昔の絵本 挿絵 猟師=Little Red Riding Hood vintage illustration 1900 @赤ずきんが最後に
+4: 赤ずきん ドレ 森 オオカミ=Gustave Dore Little Red Riding Hood wolf forest engraving @いちばん古い本
+15: 赤ずきん オオカミ 油絵 19世紀=Little Red Riding Hood painting 19th century wolf @オオカミの正体/だれに聞かせる
+
+## ペローの赤ずきんを読む
+21: ペロー童話集 1697 扉絵 がちょうおばさん=Perrault Contes de ma mere l'Oye 1697 frontispiece @1697年
+22: シャルル・ペロー 肖像画=Charles Perrault portrait painting|シャルル・ペロー @シャルル・ペロー
+25: 赤ずきん 肖像 絵画 女の子=Little Red Riding Hood girl portrait painting 19th century @かわいい女の子
+29: 赤ずきん 母親 かご お使い 挿絵=Little Red Riding Hood mother basket vintage illustration @母親
+36: 赤ずきん オオカミ 森 出会う ウォルター・クレイン=Walter Crane Little Red Riding Hood wolf @森に入ると
+45: 赤ずきん 花をつむ 挿絵=Little Red Riding Hood picking flowers vintage illustration @チョウ/木の実
+47: ドレ 赤ずきん おばあさん オオカミ ベッド=Gustave Dore wolf grandmother bed Red Riding Hood @おばあさんを食べて
+50: 赤ずきん おばあさんの家 戸 たたく 挿絵=Little Red Riding Hood knocking door cottage vintage illustration @戸をたたくと
+57: ドレ 赤ずきん ベッド オオカミ=Gustave Dore Red Riding Hood in bed with wolf @ベッドの中
+
+## 同じ本のほかの話
+66: 木こり 森 絵画 17世紀 18世紀=woodcutters forest painting 18th century @-
+71: ペロー童話集 ドレ 扉絵 おばあさん 読み聞かせ=Gustave Dore Perrault fairy tales frontispiece grandmother reading @同じ本
+73: シンデレラ ドレ 版画=Gustave Dore Cinderella engraving @シンデレラ
+77: 長靴をはいた猫 ドレ 版画=Gustave Dore Puss in Boots engraving @長靴をはいた猫
+79: 青ひげ ドレ 版画=Gustave Dore Bluebeard engraving @青ひげ
+
+## 本物のオオカミ
+86: オオカミ 森 絵画 19世紀=wolf painting 19th century forest @-
+90: ジェヴォーダンの獣 版画=Beast of Gevaudan 18th century engraving @オオカミが本当に
+95: 羊飼い 子ども 羊 オオカミ 絵画=shepherd girl sheep painting 19th century French @羊や牛
+98: ペロー 1695 手書き原稿 赤ずきん 挿絵=Perrault 1695 manuscript Contes de ma mere l'Oye Little Red Riding Hood gouache @手書きの原稿
+
+## 教訓
+108: ペロー 赤ずきん 1697 本 ページ 教訓=Perrault Le Petit Chaperon rouge 1697 page moralite @短い詩
+117: 紳士 貴婦人 17世紀 絵画 求愛=17th century French gallant courtship painting lady gentleman @優しいオオカミ/ひとくちに
+126: 赤ずきん オオカミ アーサー・ラッカム=Arthur Rackham Little Red Riding Hood wolf @優しいオオカミ/最後の1行
+
+## 本をささげた相手
+132: エリザベート・シャルロット・ドルレアン ロレーヌ公妃 肖像=Elisabeth Charlotte d'Orleans Duchess of Lorraine portrait|エリザベート・シャルロット @姪
+135: アブラハム・ボス 版画 寝室 貴婦人=Abraham Bosse engraving bedroom ladies visit @寝室
+140: 17世紀 フランス サロン 文学 絵画=17th century French literary salon Moliere reading painting @貴婦人
+147: 赤ずきん オオカミ 話しかける 挿絵 ドレ以外=Le Petit Chaperon rouge compere loup illustration ancienne @コンペール
+152: ベルサイユ宮殿 ルイ14世 宮廷 絵画=Louis XIV court Versailles painting ladies @-
+
+## なぜ助けなかったか
+155: 赤ずきん オオカミ 19世紀 版画 エピナール=Epinal print Le Petit Chaperon rouge @オオカミの正体
+167: 赤ずきん 森 ひとり 女の子 絵画=Little Red Riding Hood alone forest painting @かわいそうなこの子
+
+## 村の話
+178: フランス 農村 夜 暖炉 語り 絵画=French peasants evening fireside storytelling painting 19th century @-
+181: ニヴェルネ 農村 絵画 古写真=Nivernais France village 19th century peasant girl @村で
+185: 人狼 版画 16世紀=werewolf woodcut Cranach @人オオカミ
+195: 農家 寝台 フランス 19世紀 絵画 室内=French peasant cottage interior bed 19th century painting @ベッド
+209: スモモの木 絵画=plum tree painting orchard 19th century @毛糸
+217: 三枚のお札 山姥 浮世絵=yamauba ukiyo-e @三枚のお札
+219: フランス 民話 農民 語り 版画=French veillee peasants spinning engraving @村の話
+227: 図 村の娘と宮廷の娘 自作=figure two listeners @村の娘
+
+## 1800年の劇
+231: 猟師 18世紀 ドイツ 絵画=18th century German hunter painting forest @1800年
+233: ルートヴィヒ・ティーク 肖像=Ludwig Tieck portrait|ルートヴィヒ・ティーク @ティーク
+236: 番犬 農家 絵画 19世紀=farmyard guard dog painting 19th century @番犬/身の上話
+243: オオカミ つがい 絵画 版画=pair of wolves 19th century engraving @メスオオカミ
+247: オオカミ 冬 雪 夜 絵画=wolf snow night painting 19th century @鎖/オオカミだと
+252: 猟師 鉄砲 オオカミ 版画=hunter shooting wolf 19th century engraving @猟師が
+
+## グリムの赤ずきん
+263: グリム兄弟 肖像=Brothers Grimm portrait painting Jerichau-Baumann|グリム兄弟 @グリム兄弟
+265: 赤ずきん 猟師 眠るオオカミ 挿絵=Little Red Riding Hood hunter sleeping wolf illustration @いびき
+271: 赤ずきん 猟師 助ける おばあさん 挿絵=Rotkappchen Jager Grossmutter alte Illustration @ハサミ
+277: マリー・ハッセンプフルーク 肖像 グリム=Hassenpflug sisters Grimm portrait @-
+281: オオカミと7匹の子ヤギ 挿絵 オフターディンガー=wolf and seven young kids Offterdinger illustration @石をつめる
+285: 図 母親の注意 自作=figure mother's warning @母親が言わなかった
+289: 赤ずきん 花 オオカミ オフターディンガー=Rotkappchen Offterdinger flowers wolf illustration @花をつみに
+294: 母親 子ども 読み聞かせ 19世紀 絵画=mother reading to child 19th century painting @子どもに読んで
+
+## 2匹目のオオカミ
+303: グリム童話 赤ずきん 初版 本=Kinder und Hausmarchen 1812 title page @グリムの本にも
+306: 赤ずきん オオカミ ジェシー・ウィルコックス・スミス=Jessie Willcox Smith Little Red Riding Hood @2匹目
+311: 赤ずきん おばあさん 話す 挿絵=Little Red Riding Hood grandmother hugging vintage illustration @おばあさんの家へ
+315: オオカミ 戸 おばあさんの家 挿絵=Little Red Riding Hood wolf at grandmother door Epinal illustration @戸をたたいた
+328: 赤ずきん 笑う 女の子 昔の絵 はがき=Little Red Riding Hood vintage postcard girl smiling @うれしそう
+
+## まとめ
+337: 図 3つの結末 自作=figure three endings @まとめるぜ
+348: 赤ずきん 昔の絵本 表紙=Little Red Riding Hood antique picture book cover @赤ずきんの絵本
