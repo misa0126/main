@@ -12,6 +12,6 @@ def eden(hz=1.0,hx=225,hy=428,nz=.31,nx=575,ny=352):
     c,m=kiri('hebi',.3,.7,z=hz/2,cx=200,cy=840,x=hx,y=hy)
     m=np.maximum(m,nd.binary_fill_holes(nd.binary_closing(m>.4,iterations=6)).astype(float)*(np.mgrid[0:720,0:1280][1]<hx+90))      # 目と口の白い所
     return nose(a,np.clip(koku(c,1.8,1.05)*np.array((1.02,.96,.7)),0,255),m,.8,(120,110,20),12)      # 蛇は肉の前を通す
-MOJI=[('1_禁断の肉',('食べてはならない','禁断の肉')),('2_食べたら罪',('同じ肉なのに','食べたら罪')),('3_食の掟',('神が決めた','食の掟'))]
+MOJI=[('禁じられた食べ物',('禁じられた','食べ物'))]      # ユーザーが決めた文字。前の案: 食べてはならない/禁断の肉・同じ肉なのに/食べたら罪・神が決めた/食の掟
 if __name__=='__main__':
     e=fin(eden());kata.build([(n,t.ichigyou(e.copy(),m)) for n,m in MOJI],O,'tabuC')
