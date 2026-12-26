@@ -53,3 +53,7 @@ m=nd.binary_dilation(m,iterations=4)&(Y<sen)&(X<186)
 m=nd.gaussian_filter(m.astype(float),1.1)[...,None]
 s=np.roll(a,(-175,118),(0,1))*.9
 a=a*(1-m)+s*m;im=Image.fromarray(a.clip(0,255).astype(np.uint8));im.save("buta2.png")
+# 豚の形だけの影(scripts/thumb_kata4_mihon.py の「放射」で使う)
+_,k=put("d1_4.png",cut("d1_4.png"),1.95,388,275,640,408);k=k[...,0]*255
+k[(X>1146)&(Y>190)]=0;k[(X>112)&(X<186)&(Y<sen)]=0
+Image.fromarray(k.clip(0,255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1)).save("kage.png")
