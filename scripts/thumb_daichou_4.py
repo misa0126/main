@@ -1,7 +1,9 @@
-"""台本ができている4本(台帳No.2・3・4・191)のサムネ。文字は台帳のサムネ案のまま、背景は今の型(本物の昔の絵を組み合わせて、答えをたとえる)。
+"""台本ができている5本(台帳No.1〜4・191)のサムネ。文字は台帳のサムネ案のまま、背景は今の型(本物の昔の絵を組み合わせて、答えをたとえる)。
 PYTHONPATH=. python scripts/thumb_daichou_4.py <出力> <素材>
 素材: leo2=ダ・ヴィンチの胎児の素描 boilly=ボワイーの35人の顔 islandia=オルテリウスのアイスランド地図(1590年) comb=昔の蜂の巣の版画
       bee=ステルーティのハチの版画(1625年) egil=写本のエギル(「スカラグリームの息子」が名前の人) taiji・aka=胎児と赤い帽子の人(どれも rembg の切り抜き)
+      fuda=18世紀ごろのフランスの絵札4枚(右上が王、右下が女王)
+オス = 同じ女王の札が並ぶ中に、赤い王の札が1枚(メスだけのコピーの中へ、もう1人分の手札を持ってくる)
 胎児の謎 = 青い母の体の中で、1人だけ色のちがう子 / 友達のパラドックス = 大勢の顔から1人に糸が集まる
 ミツバチ = 巣を背に、針を向けて横たわるハチ / 苗字のない国 = アイスランドの古地図の前に立つ、苗字のない男"""
 import os,sys
@@ -71,8 +73,21 @@ def myouji(z,y):
     c,m=kiri('egil',.35,.8,z=z,cx=560,cy=150,x=640,y=y)
     G=c.mean(-1,keepdims=True);c=np.clip((G+(c-G)*1.35-14)*1.08,0,255)
     return nose(a,c,m,.85,(255,190,90),20)
+# オス: 紫の女王の札がずらりと並ぶ中に、赤と金の王の札が1枚
+def osu():
+    im=op('fuda').convert('RGB');o,q=im.crop((368,36,702,570)),im.crop((368,698,699,1225))
+    w,h=232,369;f=Image.new('L',(W+400,H+400),0);s=q.convert('L').resize((w,h),Image.LANCZOS)
+    for i in range(-1,8):
+        for j in range(3): f.paste(s,(i*(w+12)-40+(j%2)*122+200,j*(h+12)-24+200))
+    g=np.asarray(f.rotate(-5,Image.BICUBIC,center=(W/2+200,H/2+200)).crop((200,200,W+200,H+200)),float)
+    a=iro(nobasu(sharp(g,.5),.03,.92,1.1),(8,2,20),(52,20,104),(112,66,184),(186,150,232))*kurasa(.75)*.8
+    K=dict(z=1.47,cx=167,cy=0,x=640,y=10,kaku=3)
+    c=put(o,**K);m=nd.gaussian_filter((put(Image.new('L',o.size,255),**K)>128).astype(float),.8)
+    G=c.mean(-1,keepdims=True);c=np.clip((G+(c-G)*1.25)*np.array((1.,.86,.62))*1.02,0,255)
+    return nose(a,c,m,.9,(255,120,50),22)
 if __name__=='__main__':
-    P=[('No2_胎児の謎',t.ichigyou(fin(taiji(2.35,640,376)),'胎児の謎',shita='母の中にいる他人')),
+    P=[('No1_オス',t.ichigyou(fin(osu()),'オス',shita='子を産まない性別')),
+       ('No2_胎児の謎',t.ichigyou(fin(taiji(2.35,640,376)),'胎児の謎',shita='母の中にいる他人')),
        ('No3_友達のパラドックス',t.ichigyou(fin(tomodachi()),'友達のパラドックス')),
        ('No4_ミツバチ',t.ichigyou(fin(hachi()),('命と引きかえの一刺し','ミツバチ'))),
        ('No191_苗字のない国',t.ichigyou(fin(myouji(.62,110)),'苗字のない国',shita='親子で名前が違う'))]
