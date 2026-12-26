@@ -44,13 +44,21 @@ fu=nd.gaussian_filter(M[...,0],14)[...,None]*(1-M);a=a*(1-.75*fu)
 a=a*(1-M)+hotoke*M
 # 中身が人の群れの豚
 m=np.asarray(Image.open(T+'kage.png').convert('L'),float)/255
-m=m*np.clip((1147-9*((Y-300)/110)**2-X)/2+(Y<195)*999+(Y>470)*999,0,1);m=m[...,None]   # おしりを丸く
-if not os.path.exists(O+'/mure.png'):
-    import torch
-    from diffusers import AutoPipelineForText2Image
-    AutoPipelineForText2Image.from_pretrained('stabilityai/sd-turbo',torch_dtype=torch.float32,variant='fp16')('black silhouette marching crowd holding poles and torches, bottom of image, plain empty orange background above, stencil',num_inference_steps=3,guidance_scale=0.,width=768,height=432,generator=torch.Generator().manual_seed(3)).images[0].save(O+'/mure.png')
-c=Image.open(O+'/mure.png').convert('L').resize((W,H),Image.LANCZOS);c=np.clip((np.asarray(c,float)/255-.3)*3,0,1)[...,None]
-naka=np.array((226,34,30.))*c+np.array((16,2,4.))*(1-c)
+m=m*np.clip((1147-9*((Y-300)/110)**2-X)/2+(Y<195)*999+(Y>470)*999,0,1)   # おしりを丸く
+m=np.asarray(Image.fromarray((m*255).astype(np.uint8)).transform((W,H),Image.AFFINE,(1,0,-45,0,1/1.08,-22/1.08),Image.BICUBIC),float)[...,None]/255   # 頭とおなかを、大きい字と霊夢の間に出す
+# 人の群れ = 頭と肩の影を、奥から手前へ何列も重ねる(顔は描かない)
+from PIL import ImageDraw
+S_=2;g=Image.new('RGB',(W*S_,H*S_),(16,2,4));d=ImageDraw.Draw(g)
+for r in range(13):
+    y=50+r*56
+    for n in range(-1,20):
+        x=n*70+(r%2)*35+rng.uniform(-6,6);h=y+rng.uniform(-7,7);q_=rng.uniform(.92,1.08);v=rng.choice([.5,.72,1.,1.]);iro_=tuple(int(c*v) for c in(228,34,30))
+        for e,cc in((5,(16,2,4)),(0,iro_)):
+            E_=lambda x0,y0,x1,y1,**k:d.ellipse([int(p*S_) for p in(x0-e,y0-e,x1+e,y1+e)],fill=cc)
+            d.rounded_rectangle([int(p*S_) for p in(x-31*q_-e,h+20*q_-e,x+31*q_+e,h+110)],int(22*S_),fill=cc)
+            d.rectangle([int(p*S_) for p in(x-7*q_-e,h+8,x+7*q_+e,h+30)],fill=cc)
+            E_(x-15*q_,h-22*q_,x+15*q_,h+16*q_)
+naka=np.asarray(g.resize((W,H),Image.LANCZOS),float)*(.7+.6*mura[...,None])
 fuchi=nd.gaussian_filter(m[...,0],16)[...,None]*(1-m)
 soto=np.array((52,54,60.))*(.35+.9*mura[...,None])+np.array((255,190,170.))*fuchi*.9
 q=soto*(1-m)+naka*m

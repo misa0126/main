@@ -99,15 +99,16 @@ def hako(t, wmax, hmax, **kw):
     return gin(t, size=200 * min(wmax / (x1 - x0), hmax / (y1 - y0)), **kw)
 
 
-def ichigyou(bg, moji, y=None, width=1220, faces=176, ue="", **kw):
-    """moji = 題材の名前。ue = その上の小さい行(書くと2行になる。大きさと位置は、2026年12月26日にユーザーが決めた形)"""
+def ichigyou(bg, moji, y=None, width=1220, faces=214, ue="", **kw):
+    """moji = 題材の名前。ue = その上の小さい行(書くと2行になる。大きさと位置は、2026年12月26日にユーザーが決めた形。
+    同じ日、デルタの一覧に混ぜて見て「違いを全部直して」で、大きい字を横いっぱい近くまで・霊夢と魔理沙を一回り大きくした)"""
     ps = [("背景", bg, 0, 0, "")]
     if ue:
         nigyou = dict(tall=1.12, aki=30)
         im = hako(ue, 1200, 148, joshi=.72, okuri=.84, **nigyou)
         x0, x1, y0, _ = ink(im)
         ps.append(("小さい文字", im, round(W / 2 - (x0 + x1) / 2), 34 - y0, ue))
-        im, y = hako(moji, 1060, 270, **{**nigyou, 'okuri': .86, 'joshi': .58, **kw}), 368 if y is None else y
+        im, y = hako(moji, 1200, 286, **{**nigyou, 'okuri': .86, 'joshi': .58, **kw}), 360 if y is None else y
     else:
         im = gin(moji, width, **kw)
     x0, x1, y0, y1 = ink(im)
