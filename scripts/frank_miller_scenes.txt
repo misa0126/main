@@ -1,0 +1,74 @@
+# フランク・ミラー 区切り表(行番号は frank_miller.txt の空行を除いた行)
+# 1つの話のまとまりに画像1枚。人物の回なので写真・漫画の表紙・ポスターだけ(図解・自作の図・いらすとやは使わない)。
+# ボケを止める山場(強盗、酒で命を落としかける、最後の3日間)は、画像1枚のまま続ける。
+# 主人公ミラーだけの写真には |名前 を付けない。台本で名前を言わない人(編集者・女優・ダークホースの社長など)の写真は出さない。
+## オープニング
+1: ガソリンスタンド アメリカ 1970年代=1970s American gas station photograph @ガソリンスタンド/絵
+19: フランク・ミラー 漫画家 ポートレート=Frank Miller comics artist portrait @フランク・ミラー
+## 子ども時代
+20: モントピリア バーモント州 古い写真=Montpelier Vermont 1960s downtown photo @メリーランド州/バーモント州
+29: バーモント州 冬 雪 1960年代 白黒写真=Vermont winter 1960s snow town photograph @-
+42: ECコミック 1950年代 表紙=EC Comics Tales of the Incredible Weird Science cover @古い漫画
+53: スタン・リー 1970年代=Stan Lee 1970s Marvel office|スタン・リー @マーベル
+59: フランク・ミラー 若い頃 デアデビルを読む=young Frank Miller reading Daredevil 1970s photo @ミラー
+66: ニューヨーク 1976年 街=New York City 1976 street photograph @1976年
+## 師匠
+74: ニール・アダムス 漫画家 1970年代=Neal Adams comic artist 1970s|ニール・アダムス @電話帳/ニール・アダムス
+97: ニール・アダムス 仕事机=Neal Adams drawing at desk Continuity studio|ニール・アダムス @絵をけなされた
+114: トワイライトゾーン ゴールドキー コミック 1978=Twilight Zone Gold Key comic 84 1978 cover @25ドル
+116: フランク・ミラー ニール・アダムス=Frank Miller Neal Adams together|ニール・アダムス 位置=78,62 @師匠
+## デアデビル
+122: フランク・ミラー 1981年=Frank Miller 1981 Marvel artist @ミラー
+127: デアデビル 158号 表紙=Daredevil 158 cover Frank Miller 1979 @デアデビル
+131: ヘルズ・キッチン ニューヨーク 1970年代=Hell's Kitchen New York 1970s street @ヘルズ・キッチン
+136: デアデビル 159号 表紙=Daredevil 159 cover Frank Miller @1979年
+144: デアデビル 168号 エレクトラ 表紙=Daredevil 168 cover Elektra first appearance @エレクトラ
+158: ジム・シューター マーベル編集長=Jim Shooter Marvel editor in chief 1980s|ジム・シューター @ジム・シューター
+165: デアデビル 181号 表紙=Daredevil 181 cover Elektra Bullseye @エレクトラ
+174: フランク・ミラー 1983年=Frank Miller 1983 comics @1983年
+## 子連れ狼とローニン
+178: 子連れ狼 漫画 表紙 小島剛夕=Lone Wolf and Cub manga cover Goseki Kojima @1冊の本
+192: ローニン フランク・ミラー 表紙=Ronin Frank Miller DC Comics 1 cover 1983 @ローニン
+212: ミュータント・タートルズ 第1号 1984 表紙=Teenage Mutant Ninja Turtles 1 1984 Mirage cover @若い漫画家/タートルズ
+## 強盗とバットマン
+216: ニューヨーク 地下鉄 1980年代 落書き 夜=New York subway 1980s graffiti dark photograph @ニューヨーク
+235: バットマン 1966年 テレビ アダム・ウェスト=Batman 1966 TV series Adam West poster @どん底/テレビ番組
+240: フランク・ミラー 1986年=Frank Miller 1986 @ミラー
+246: ダークナイト・リターンズ 第1号 表紙=Batman The Dark Knight Returns 1 1986 cover @バットマン
+253: ダークナイト・リターンズ 16コマ ページ=Dark Knight Returns interior page 16 panel grid @16のコマ
+262: ダークナイト・リターンズ 第2号 表紙=Dark Knight Returns 2 Dark Knight Triumphant 1986 cover @売れ行き
+264: アラン・ムーア 1986年=Alan Moore writer 1980s portrait|アラン・ムーア @ウォッチメン/アラン・ムーア
+269: バットマン イヤーワン 表紙=Batman Year One cover 404 @イヤーワン
+274: 子連れ狼 英語版 フランク・ミラー 表紙=Lone Wolf and Cub First Comics 1 1987 Frank Miller cover @お礼
+## ハリウッドとシン・シティ
+281: ロボコップ2 映画 ポスター=RoboCop 2 1990 movie poster @ハリウッド/ロボコップ2
+292: フランク・ミラー 1990年代=Frank Miller 1990s comic artist @思い出した
+300: シン・シティ 漫画 表紙=Sin City The Hard Goodbye Frank Miller comic cover @シン・シティ
+303: シン・シティ 漫画 マーヴ 雨=Sin City comic Marv rain black and white panel @雨
+305: フランク・ミラー 帽子=Frank Miller wearing fedora hat @帽子
+308: シン・シティ 漫画 日本語版 表紙=Sin City A Dame to Kill For comic cover @48ページ
+312: 300 フランク・ミラー 漫画 表紙=300 Frank Miller graphic novel cover @1998年
+## 映画
+323: ロバート・ロドリゲス 監督=Robert Rodriguez director portrait|ロバート・ロドリゲス @びっくりするような男/ロバート・ロドリゲス
+342: フランク・ミラー ロバート・ロドリゲス シン・シティ 撮影=Frank Miller Robert Rodriguez Sin City set|ロバート・ロドリゲス 位置=33,65 @ロドリゲス
+353: シン・シティ 映画 ポスター 2005=Sin City 2005 movie poster @シン・シティ
+358: 300 スリーハンドレッド 映画 ポスター=300 2006 movie poster @300
+361: フランク・ミラー ザ・スピリット 監督 2008=Frank Miller directing The Spirit 2008 @監督
+363: ザ・スピリット 映画 ポスター=The Spirit 2008 movie poster @ザ・スピリット
+## 怒りと酒
+370: フランク・ミラー 2005年=Frank Miller 2005 premiere @ミラー
+375: 2001年9月11日 ニューヨーク 煙 スカイライン=September 11 2001 lower Manhattan smoke skyline @2001年9月11日
+382: ホーリー・テラー 表紙 フランク・ミラー=Holy Terror Frank Miller cover 2011 @ホーリー・テラー
+390: フランク・ミラー 2014年=Frank Miller 2014 Comic-Con @ミラー
+## 復活
+418: フランク・ミラー 2016年=Frank Miller 2016 DC Comics @ミラー
+421: クセルクセス フランク・ミラー 表紙=Xerxes Fall of the House of Darius Frank Miller cover @作品
+424: ニール・アダムス 2018年=Neal Adams 2018 comic con|ニール・アダムス @新聞/フランク
+428: フランク・ミラー 2018年=Frank Miller 2018 interview portrait @ミラー
+433: ニール・アダムス 晩年=Neal Adams 2019 portrait|ニール・アダムス @アダムス
+435: ダークナイト・リターンズ 原画 オークション=Dark Knight Returns 1 original cover art Heritage Auctions 2.4 million @原画
+439: フランク・ミラー 東京コミコン 2025=Frank Miller Tokyo Comic Con 2025 @東京コミコン
+443: フランク・ミラー 自伝 Push the Wall 表紙=Push the Wall Frank Miller memoir book cover @本
+448: フランク・ミラー シンガポール コミコン 2026=Frank Miller Singapore Comic Con 2026 @シンガポール
+467: フランク・ミラー 笑顔=Frank Miller smiling comic artist @ミラー
+472: バットマン ダークナイト・リターンズ 雷 シルエット=Dark Knight Returns lightning silhouette art @バットマン

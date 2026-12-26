@@ -99,6 +99,19 @@ class TitleCallTest(unittest.TestCase):
         self.assertIsNone(title_call_note(self.SCRIPT, "1: 下地 空=sky @-\n~2: 印「なぜ〇〇なのか？」 @-\n"))
         self.assertIsNone(title_call_note(self.SCRIPT, "1: 人物=person @-\n"))
 
+    def test_title_until_greeting(self):
+        from material_collector.check_scenes import title_call_note
+        script = "霊夢「なぜ？」\n魔理沙「今回は『なぜ空は青いのか？』について解説していくぜ！」\n霊夢「よろしくお願いします！」\n魔理沙「まずは光だ」\n魔理沙「光は波だ」\n"
+        table = "1: 下地 空=sky @-\n~2: 印「なぜ空は青いのか？」 @-\n"
+        self.assertIsNone(title_call_note(script, table + "4: 下地 光=light @光\n"))
+        self.assertIn("4行目", title_call_note(script, table + "5: 下地 光=light @光\n"))
+        self.assertIn("4行目", title_call_note(script, table + "3: 下地 光=light @光\n4: 下地 波=wave @光\n"))
+
+    def test_chapter_card(self):
+        from material_collector.check_scenes import chapter_card_note
+        self.assertIn("4・9行目", chapter_card_note("~4: 印「第1章 はじめ」 @-\n~9: 印「まとめ」 @-\n"))
+        self.assertIsNone(chapter_card_note("~2: 印「なぜ〇〇なのか？」 @-\n"))
+
 
 if __name__ == "__main__":
     unittest.main()

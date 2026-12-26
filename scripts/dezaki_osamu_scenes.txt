@@ -1,0 +1,92 @@
+# 出崎統 区切り表(行番号は dezaki_osamu.txt の空行を除いた行)
+# 1つの話のまとまりに画像1枚。人物の回なので写真・表紙・ポスターとアニメの絵だけ(図解・自作の図・いらすとやは使わない)。
+# 名前を言っていない人(手塚の会社の社長、降りた脚本家など)の写真は出さない。
+# 主人公・出崎統だけの写真には |名前 を付けない。同じ写真は3回まで。
+## オープニング
+1: あしたのジョー 矢吹丈 止め絵=Ashita no Joe Joe Yabuki @絵/アニメ
+19: 出崎統 監督=Osamu Dezaki director @出崎統
+## 生い立ち
+20: 目黒 昭和初期 古写真=Meguro Tokyo 1930s photograph @目黒区
+26: 相馬 中村 昭和 古写真=Soma Fukushima old photograph @相馬
+30: 渋谷 昭和20年代 白黒写真=Shibuya Tokyo 1950s black and white @渋谷
+31: 手塚治虫 若い頃 漫画=young Osamu Tezuka drawing 1950s|手塚治虫 @手塚治虫/夢中
+34: 映画館 昭和20年代 白黒写真=Japanese movie theater 1950s black and white @映画
+38: カサブランカ 映画 ポスター=Casablanca 1942 poster @カサブランカ
+43: 北園高校 旧校舎=Kitazono High School Tokyo old building @北園高校
+47: 貸本漫画 街 セントラル文庫 表紙=kashihon manga Machi cover @漫画
+48: 貸本屋 昭和30年代 白黒写真=Japanese rental bookstore 1950s @貸本屋
+58: 街頭テレビ 昭和30年代 白黒写真=Japan 1950s crowd watching television @テレビ
+## 虫プロダクション
+62: 東芝 工場 昭和30年代 白黒写真=Toshiba factory 1960s Japan @次の職場
+71: 虫プロダクション 富士見台 スタジオ 1960年代=Mushi Production studio 1960s @虫プロダクション
+80: 杉井ギサブロー アニメ監督=Gisaburo Sugii director|杉井ギサブロー @ファン/杉井ギサブロー
+84: 鉄腕アトム 1963 アニメ=Astro Boy 1963 anime @入社
+87: 手塚治虫 虫プロ 仕事 1960年代=Osamu Tezuka Mushi Production 1960s animation|手塚治虫 @手塚
+103: ビッグX アニメ 1964=Big X 1964 anime @怖いもの知らず/アルバイト
+109: 悟空の大冒険 アニメ 1967=Goku no Daiboken 1967 anime @自分たちの会社
+116: 杉野昭夫 アニメーター=Akio Sugino animator|杉野昭夫 @1969年/杉野昭夫
+## あしたのジョー
+127: あしたのジョー 漫画 1巻 表紙=Ashita no Joe manga volume 1 cover @雑誌/あしたのジョー
+129: 丸山正雄 プロデューサー=Masao Maruyama producer Madhouse|丸山正雄 @丸山正雄
+142: あしたのジョー アニメ 1970 DVD=Ashita no Joe 1970 TV anime @1970年
+149: 出崎統 若い頃=young Osamu Dezaki @出崎
+156: 矢吹丈 アニメ 目 アップ=Joe Yabuki anime face close up @目の表情
+164: 力石徹 アニメ=Toru Rikiishi Ashita no Joe anime @大ヒット
+167: 富野由悠季 監督=Yoshiyuki Tomino director|富野由悠季 @演出家/富野由悠季
+174: カーロス・リベラ あしたのジョー アニメ=Carlos Rivera Ashita no Joe anime @ジョー
+## マッドハウス
+181: 阿佐ヶ谷 昭和40年代 古写真=Asagaya Tokyo 1970s photograph @新しい会社
+189: エースをねらえ! アニメ 1973 DVD=Aim for the Ace 1973 anime @エースをねらえ
+196: 宗方仁 エースをねらえ アニメ=Jin Munakata Aim for the Ace anime @宗方コーチ
+205: 岡ひろみ エースをねらえ アニメ 1973=Hiromi Oka Aim for the Ace 1973 @視聴率
+209: エースをねらえ! 漫画 表紙 山本鈴美香=Aim for the Ace manga cover @逆転
+214: イージー・ライダー ポスター=Easy Rider 1969 poster @イージー・ライダー
+223: アニメ 撮影台 セル画=animation rostrum camera cel multiplane @研究
+226: ガンバの冒険 DVD=Gamba no Boken 1975 anime @ガンバの冒険/震え上がらせた
+229: ノロイ ガンバの冒険=Noroi Gamba no Boken white weasel @ノロイ
+234: ガンバの冒険 7匹 仲間 アニメ=Gamba and seven friends anime @視聴率
+238: 宝島 アニメ 1978 シルバー=Treasure Island 1978 anime Silver Dezaki @宝島
+244: 劇場版 エースをねらえ! ポスター 1979=Aim for the Ace 1979 movie poster @劇場映画
+254: 押井守 監督=Mamoru Oshii director|押井守 @押井守
+## ジョーとの再会
+258: ベルサイユのばら アニメ DVD=Rose of Versailles anime 1979 @途中といえば
+266: 荒木伸吾 アニメーター=Shingo Araki animator|荒木伸吾 @荒木伸吾
+268: オスカル アンドレ ベルサイユのばら アニメ=Oscar Andre Rose of Versailles anime @19話
+273: あしたのジョー2 DVD 表紙=Ashita no Joe 2 1980 anime @帰ってくる
+282: 出崎統 杉野昭夫=Osamu Dezaki Akio Sugino|杉野昭夫 位置=80,45 @杉野
+288: 善福寺 善福寺公園 昭和=Zenpukuji park Suginami Tokyo @善福次郎
+294: ちばてつや 漫画家=Tetsuya Chiba manga artist|ちばてつや @ちばてつや
+297: あしたのジョー 真っ白な灰 ラストシーン=Ashita no Joe ending white ash @結末
+308: スペースアドベンチャー コブラ 映画 ポスター=Space Adventure Cobra 1982 poster @コブラ
+311: 宮崎駿 1980年代=Hayao Miyazaki 1980s|宮崎駿 @宮崎駿
+320: ゴルゴ13 劇場版 1983 ポスター=Golgo 13 The Professional 1983 poster @ゴルゴ13
+330: 出崎統 絵コンテ=Osamu Dezaki storyboard @絵コンテ
+## アメリカと手塚の遺作
+335: ロサンゼルス 1980年代=Los Angeles 1980s skyline @大きな仕事
+338: マイティ・オーボッツ=Mighty Orbots 1984 @マイティ・オーボッツ
+342: リトル・ニモ 映画 ポスター 1989=Little Nemo Adventures in Slumberland poster @アメリカ/ニモ
+347: ルパン三世 バイバイ・リバティー危機一発=Lupin III Bye Bye Liberty Crisis @1989年
+349: おにいさまへ アニメ=Dear Brother Oniisama e anime 1991 @おにいさまへ
+350: 池田理代子 漫画家=Riyoko Ikeda manga artist|池田理代子 @池田理代子
+357: 手塚治虫 晩年=Osamu Tezuka 1980s portrait|手塚治虫 @手塚治虫
+359: 手塚治虫の旧約聖書物語=In the Beginning The Bible Stories Tezuka @旧約聖書物語
+364: ブラック・ジャック OVA 出崎統=Black Jack OVA 1993 Dezaki @ブラック・ジャック
+372: ブラック・ジャック 劇場版 1996 ポスター=Black Jack The Movie 1996 poster @映画版
+374: 出崎統 仕事=Osamu Dezaki working anime director @現場
+391: 白鯨 メルヴィル 挿絵=Moby Dick Rockwell Kent illustration @白鯨/企画
+393: 白鯨伝説 アニメ=Hakugei Legend of the Moby Dick anime @白鯨伝説
+## 最後の絵コンテ
+400: 劇場版 とっとこハム太郎 ポスター=Hamtaro movie poster 2001 @ハム太郎/依頼
+410: 劇場版 AIR ポスター=AIR movie 2005 anime poster Dezaki @AIR + 劇場版 CLANNAD ポスター=Clannad movie 2007 poster @CLANNAD
+413: 雪の女王 アニメ 2005 出崎統=The Snow Queen 2005 anime @雪の女王
+418: 出崎統 インタビュー=Osamu Dezaki interview @出崎
+426: 源氏物語千年紀 Genji アニメ=Genji Monogatari Sennenki anime @源氏物語千年紀
+434: 出崎統 晩年=Osamu Dezaki 2009 @病気
+441: 出崎統 喫茶店=Osamu Dezaki cafe @2011年1月
+446: 出崎統 インタビュー 番組=Osamu Dezaki TV interview @2011年4月17日
+449: ちばてつや ポートレート=Tetsuya Chiba portrait|ちばてつや @ちばてつや
+## その後
+452: 出崎統 貸本漫画 原稿=Osamu Dezaki rental manga original @貸本漫画
+457: 出崎統 止め絵 ハーモニー=Dezaki postcard memory freeze frame @止め絵
+460: 出崎統 特集上映 名古屋 アニメーション映画祭=ANIAFF Nagoya animation film festival Dezaki @2026年
+463: 出崎統 アニメーション監督=Osamu Dezaki anime director @永遠の少年/出崎

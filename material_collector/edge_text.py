@@ -53,7 +53,7 @@ def skip_numbers(work: Path) -> set[int]:
     cands = work / "candidates.json"
     if cands.exists():
         import json
-        out |= {int(k) for k, v in json.loads(cands.read_text(encoding="utf-8")).items() if v.get("overlay")}
+        out |= {int(k) for k, v in json.loads(cands.read_text(encoding="utf-8")).items() if v.get("overlay") and not v["ja"].startswith("写真 ")}
     return out
 
 

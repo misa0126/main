@@ -1,0 +1,94 @@
+# 桃太郎(momotaro.txt)の区切りと画像。チャンネル「ゆっくり物語の裏側」No.3
+# ・画像は、ほぼ本物の昔の絵(赤本・錦絵・ちりめん本・明治の絵本)と、本・場所・人物の写真。人物解説と同じ大きさで出す
+# ・赤本の場面は、台本で読んでいる本そのもの(『むかしむかしの桃太郎』、白方勝の論文にのった図)を使う
+# ・図解は3枚だけ(自作)。本物の昔の絵 + 読みやすい明朝体
+# ・今のアニメ風の絵、AIで作った絵は使わない
+# ・1886年の英語版『Momotaro』(弘文社)の場面は、Internet Archive の gri_33125012287773 から切り出した(1・3・45・64・65番と図解)
+
+## 導入
+1: 桃太郎 桃から生まれる 錦絵 明治=Momotaro born from peach woodblock print Meiji @桃太郎がどうやって
+4: 桃太郎 江戸 絵本 国芳=Momotaro Edo picture book Kuniyoshi @江戸の古い絵本
+11: 鬼ヶ島 鬼 錦絵 桃太郎=Momotaro oni island ukiyo-e @鬼が悪いこと
+15: 桃太郎 錦絵 芳年=Momotaro Yoshitoshi woodblock print @1つの話
+
+## 江戸の赤本
+21: 江戸 絵草紙屋 浮世絵=Edo ezoshi print shop ukiyo-e @江戸の町/絵本
+24: 赤本 江戸 絵本 表紙=akahon Edo children book cover @1723年
+26: むかしむかしの桃太郎 赤本 柴刈り 洗濯=akahon Momotaro old man old woman river @別の赤本
+37: 高砂 尉と姥 浮世絵=Takasago Jo and Uba ukiyo-e @仲のいい夫婦
+44: 桃 浮世絵 花鳥画 江戸=peach Japanese woodblock print Edo @-
+50: むかしむかしの桃太郎 赤本 お産の場面=akahon Momotaro birth scene @おばあさん本人
+58: 鼠の嫁入り 赤本 絵本=Nezumi no yomeiri mouse wedding Edo book @嫁入り
+63: 桃太郎昔語 産湯 江戸 浮世絵=Edo ukiyo-e newborn bath midwife @産婆
+70: 桃太郎宝蔵入 広重 絵本=Momotaro Takara no kurairi Hiroshige @江戸の絵本
+
+## 桃の力
+73: 西王母 桃 浮世絵=Queen Mother of the West peach ukiyo-e @西王母
+74: イザナギ 黄泉 桃 投げる 絵=Izanagi Yomi peaches painting @イザナギ
+77: 桃太郎 若武者 浮世絵=Momotaro young warrior ukiyo-e @鬼より強い子
+
+## 大人の笑い話
+80: 十返舎一九 肖像=Jippensha Ikku portrait|十返舎一九 @十返舎一九/若返り
+82: 東海道中膝栗毛 浮世絵 弥次喜多=Tokaidochu Hizakurige Yaji Kita ukiyo-e @東海道中膝栗毛
+83: 江戸 夫婦 浮世絵 男女=Edo couple ukiyo-e @若返ったおじいさん
+87: 江戸 長屋 近所 浮世絵=Edo neighbors street ukiyo-e @近所の人
+92: 岩井半四郎 女形 浮世絵=Iwai Hanshiro onnagata ukiyo-e @若返った妻
+95: 歌舞伎 役者絵 坂東三津五郎=kabuki actor print Bando Mitsugoro @歌舞伎
+97: カボチャ 浮世絵 江戸 野菜=pumpkin Japanese woodblock print Edo @パロディー/カボチャ
+101: 桃太郎後日噺 黄表紙=Momotaro gojitsubanashi kibyoshi @1777年
+
+## 明治の教科書
+109: 尋常小学読本 明治 教科書 桃太郎=Jinjo shogaku tokuhon Meiji textbook @教科書/明治20年
+116: 明治 小学校 授業 錦絵=Meiji elementary school classroom woodblock print @学校
+122: 曲亭馬琴 肖像=Kyokutei Bakin portrait|曲亭馬琴 @作家/曲亭馬琴
+124: 燕石雑志 馬琴=Enseki zasshi Bakin book @-
+130: 図 2つの桃太郎 自作=figure two Momotaro @-
+134: 式亭三馬 肖像=Shikitei Sanba portrait|式亭三馬 @作家/式亭三馬
+139: 桃太郎 桃が割れる 老夫婦 錦絵=Momotaro peach splits old couple woodblock @先に桃太郎が
+
+## 語りの桃太郎
+146: いろり 農家 古写真=irori hearth Japanese farmhouse old photo @-
+151: 語り部 昔話 いろり 子ども 古写真=Japanese folktale storyteller hearth children old photo @語り
+156: 東北 川 農村 古写真 昭和=Tohoku village river old photograph @東北
+159: 桃の花 花見 浮世絵=peach blossom viewing ukiyo-e @花見
+161: 地獄 鬼 絵巻=hell scroll demons Japanese emaki @地獄
+163: 女木島 鬼ヶ島 香川=Megijima Onigashima Kagawa @香川
+166: 山仕事 柴刈り 古写真 明治=woodcutter mountain Japan Meiji old photo @山あい
+173: 小池藤五郎 島津久基 桃太郎 論争 本=folklore study Momotaro book cover 桃太郎の誕生 @学者
+178: 明治 子ども 教科書 読む 古写真=Meiji school children reading old photo @教科書
+183: 岡山 新庄村 古写真=Shinjo village Okayama @岡山
+192: 図 選ばれた1つ 自作=figure one chosen @教科書は
+
+## 鬼ヶ島へ
+195: 桃太郎 鬼 ちりめん本=Momotaro Hasegawa crepe paper book oni @-
+198: むかしむかしの桃太郎 赤本 力持ち=akahon Momotaro lifting stone @赤本
+204: 桃太郎 鬼ヶ島 船出 錦絵=Momotaro sailing to Onigashima print @鬼ヶ島/桃太郎は
+207: むかしむかしの桃太郎 赤本 猿 雉 犬=akahon Momotaro monkey pheasant dog @お供の動物
+220: むかしむかしの桃太郎 赤本 門破り=akahon Momotaro gate attack @鬼ヶ島に着く
+222: むかしむかしの桃太郎 赤本 宝=akahon Momotaro treasure oni surrender @宝
+226: 打ち出の小槌 浮世絵 大黒=uchide no kozuchi mallet Daikoku ukiyo-e @打ち出の小槌
+232: 福沢諭吉 肖像 写真=Yukichi Fukuzawa portrait photo|福沢諭吉 @-
+239: 桃太郎 宝 凱旋 錦絵 車=Momotaro treasure cart return print @宝物
+
+## 鬼が悪者になる
+242: 巌谷小波 肖像 写真=Iwaya Sazanami portrait photo|巌谷小波 @巌谷小波/鬼はいつから
+244: 日本昔噺 桃太郎 博文館 1894=Nihon mukashibanashi Momotaro 1894 Hakubunkan @第1巻
+248: 日清戦争 錦絵=First Sino-Japanese War woodblock print @戦争
+251: 明治 小学校 体操 古写真=Meiji school boys drill old photograph @道徳の教科書
+255: 尋常小学唱歌 桃太郎 楽譜=Jinjo shogaku shoka Momotaro song @歌
+264: 芥川龍之介 肖像=Ryunosuke Akutagawa portrait|芥川龍之介 @芥川龍之介
+269: 戦前 桃太郎 ポスター 絵本 日の丸=prewar Momotaro illustration rising sun @-
+270: 桃太郎 海の神兵 1945 ポスター=Momotaro Sacred Sailors 1945 poster @アニメ
+
+## もう1度、赤本へ
+275: むかしむかしの桃太郎 赤本 父と母 出立=akahon Momotaro parents farewell @赤本
+285: むかしむかしの桃太郎 赤本 きびだんご作り=akahon Momotaro making millet dumplings @きびだんご
+290: きび 畑 穂=proso millet field @きびは
+295: 桃太郎 おじいさん おばあさん 見送り 昔の絵本=Momotaro old couple farewell vintage picture book @2人
+305: 桃 川 流れる 桃太郎 昔の絵=Momotaro old woman river peach ukiyo-e @桃に若返り
+
+## まとめ
+309: 桃太郎 江戸 明治 絵本 表紙=Momotaro vintage picture book cover @最初の疑問
+313: 図 残った物と消えた物 自作=figure what remained @-
+317: 祖母 孫 昔話 古写真=Japanese grandmother telling story children old photo @昔話
+323: 桃 果物 籠 静物=basket of peaches still life painting @効き目

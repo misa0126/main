@@ -1,0 +1,100 @@
+# フレッド・アステア その2(書き直し) 区切り表(行番号は fred_astaire_2.txt の空行を除いた行)
+# 1つの話のまとまりに画像1枚。写真・ポスター・本の表紙だけ(図解・自作の図・いらすとやは使わない)。
+# 役の話は本人の役の姿、作品そのものの話はポスター。主人公だけの写真には |名前 を付けない。
+# 台本で名前を言っていない人(カリオカの女優・皇太子・代わりの女優)の写真は出さない。
+# ボケを止める山場(フィリスの病気と死、最期)は、写真を続ける。
+## オープニング
+1: 黒電話 1980年代=1980s rotary telephone photograph @電話
+5: マイケル・ジャクソン 1983年=Michael Jackson 1983 portrait|マイケル・ジャクソン @マイケル・ジャクソン
+12: フレッド・アステア トップ・ハット 燕尾服=Fred Astaire top hat white tie tails portrait @天井
+## 生い立ち
+20: オマハ 1900年代 古写真=Omaha Nebraska 1900 street photograph @オマハ
+25: フレッド・アステア アデール 子供時代=Fred and Adele Astaire children|アデール・アステア 位置=75,95 @アデール
+30: ニューヨーク 1905年 古写真=New York City 1905 street photograph @ニューヨーク/お母さん
+40: フレッド・アステア 子役 1906年 姉=Fred Adele Astaire 1906 child vaudeville act wedding cake|アデール・アステア 位置=75,78 @初舞台
+49: オーフィウム劇場 1900年代 古写真=Orpheum Theatre 1908 vaudeville photograph @大きな劇場
+55: フレッド・アステア アデール 10代=Fred Adele Astaire teenagers 1910s vaudeville|アデール・アステア 位置=68,65 @背
+## 犬に負けた時代
+59: フレッド・アステア 少年 1911年=young Fred Astaire boy 1911 @1911年
+63: 犬の芸 サーカス 1910年代 白黒写真=vaudeville trained dogs act 1910s photograph @犬
+65: ヴォードヴィル 劇場 1910年代 白黒写真=vaudeville theater 1910s interior stage photograph @劇場
+70: フレッド・アステア アデール 1915年 タンゴ=Fred and Adele Astaire 1915 dancing|アデール・アステア 位置=28,48 @負けっぱなし
+75: ティン・パン・アレー 1910年代 古写真=Tin Pan Alley 28th Street 1910s sheet music photograph @楽譜
+77: ジョージ・ガーシュウィン 若い頃 ピアノ=George Gershwin young piano portrait|ジョージ・ガーシュウィン @ガーシュウィン
+80: ブロードウェイ 1917年 古写真=Broadway Times Square 1917 photograph @広告/ブロードウェイ
+## 姉がスター
+83: アデール・アステア 1920年代=Adele Astaire portrait 1920s|アデール・アステア @アデール
+88: フレッド・アステア アデール 1919年 舞台=Fred Adele Astaire Apple Blossoms 1919|アデール・アステア 位置=35,52 @アデール/弟
+96: フレッド・アステア アデール ロンドン 1923年 屋上=Fred Adele Astaire London Savoy roof 1923|アデール・アステア 位置=85,45 @ロンドン
+101: レディ・ビー・グッド アステア 1924=Lady Be Good 1924 Fred Adele Astaire|アデール・アステア 位置=42,50 @ガーシュウィン/レディ・ビー・グッド
+108: フレッド・アステア 1920年代 若い頃=Fred Astaire 1920s young portrait @本人
+## 姉との別れ
+110: アデール・アステア チャールズ・キャベンディッシュ 結婚=Adele Astaire Lord Charles Cavendish wedding 1932|アデール・アステア 位置=36,55 @アデール
+118: フレッド・アステア アデール バンド・ワゴン 1931=Fred Adele Astaire The Band Wagon 1931 stage|アデール・アステア 位置=67,58 @コンビ
+121: フレッド・アステア フィリス・ポッター=Fred Astaire Phyllis Potter 1930s|フィリス・ポッター 位置=66,55 @好きな人
+130: フレッド・アステア 陽気な離婚 1932 舞台=Gay Divorce 1932 Fred Astaire stage Broadway @陽気な離婚
+138: フレッド・アステア 夜も昼も 舞台=Fred Astaire Gay Divorce Night and Day stage dance 1932 @夜も昼も
+## ハリウッド
+143: ハリウッド 1930年代 古写真=Hollywood 1930s street photograph Hollywoodland @場所/ハリウッド
+145: フレッド・アステア 1933年=Fred Astaire 1933 portrait RKO @カメラテスト
+151: デヴィッド・O・セルズニック=David O. Selznick 1930s producer portrait|デヴィッド・セルズニック @セルズニック
+155: フレッド・アステア フィリス 結婚 1933=Fred Astaire Phyllis wedding 1933 couple|フィリス・ポッター 位置=38,62 @結婚
+160: 空中レヴュー時代 ポスター=Flying Down to Rio 1933 movie poster @空中レヴュー時代
+163: カリオカ アステア ロジャース 空中レヴュー時代=Fred Astaire Ginger Rogers Carioca Flying Down to Rio|ジンジャー・ロジャース 位置=35,55 @カリオカ
+167: フレッド・アステア 1934年 ポートレート=Fred Astaire 1934 publicity portrait @フレッド
+174: コンチネンタル 映画 ポスター アステア=The Gay Divorcee 1934 movie poster @コンチネンタル
+175: 世界恐慌 失業者 行列 白黒写真=Great Depression breadline unemployed 1930s photograph @世界恐慌
+177: RKO 撮影所 1930年代=RKO Radio Pictures studio 1930s Hollywood @RKO
+## 完璧主義
+179: フレッド・アステア 踊り 全身 1930年代=Fred Astaire dancing full body 1930s solo leap @映画の撮り方
+185: ハーミーズ・パン フレッド・アステア 稽古=Hermes Pan Fred Astaire rehearsal|ハーミーズ・パン 位置=75,62 @稽古/パン
+192: トップ・ハット 羽根のドレス アステア ロジャース=Cheek to Cheek feather dress Top Hat Astaire Rogers|ジンジャー・ロジャース 位置=46,60 @トップ・ハット
+199: ジンジャー・ロジャース 1935年 ポートレート=Ginger Rogers 1935 portrait|ジンジャー・ロジャース @ジンジャー
+201: トップ・ハット 映画 ポスター 1935=Top Hat 1935 movie poster @頬寄せて
+205: 有頂天時代 アステア ロジャース ネヴァー・ゴナ・ダンス=Never Gonna Dance Swing Time Astaire Rogers|ジンジャー・ロジャース 位置=28,55 @有頂天時代
+209: フレッド・アステア 稽古 1930年代=Fred Astaire rehearsing 1936 candid @自信
+216: フレッド・アステア ジンジャー・ロジャース 踊らん哉=Fred Astaire Ginger Rogers Shall We Dance 1937|ジンジャー・ロジャース 位置=40,50 @ジンジャー
+220: カッスル夫妻 アステア ロジャース 1939=The Story of Vernon and Irene Castle Astaire Rogers 1939|ジンジャー・ロジャース 位置=66,55 @9本
+224: ジンジャー・ロジャース アカデミー賞 1941=Ginger Rogers Oscar 1941 Kitty Foyle Academy Award|ジンジャー・ロジャース @ジンジャー
+## 1度目の引退
+225: スイング・ホテル アステア クロスビー=Holiday Inn 1942 Fred Astaire Bing Crosby|ビング・クロスビー 位置=28,62 @会社/ビング・クロスビー
+227: スイング・ホテル 映画 ポスター=Holiday Inn 1942 movie poster @ホワイト・クリスマス
+233: フレッド・アステア リッツで踊ろう ブルー・スカイ=Fred Astaire Puttin' on the Ritz Blue Skies 1946 @引退
+239: フレッド・アステア 競走馬 トリプリケート=Fred Astaire racehorse Triplicate 1946 @競馬場
+246: フレッド・アステア ダンススタジオ 1947=Fred Astaire Dance Studio 1947 opening @ダンス教室
+251: ジーン・ケリー 1940年代=Gene Kelly 1940s portrait|ジーン・ケリー @ジーン・ケリー
+255: イースター・パレード 映画 ポスター=Easter Parade 1948 movie poster @イースター・パレード
+258: ブロードウェイのバークレー夫妻 アステア ロジャース=The Barkleys of Broadway Astaire Rogers 1949|ジンジャー・ロジャース 位置=41,52 @ジンジャー
+262: フレッド・アステア アカデミー名誉賞 1950 ジンジャー・ロジャース=Fred Astaire Ginger Rogers 1950 honorary Oscar|ジンジャー・ロジャース 位置=30,80 @アカデミー名誉賞
+## 天井で踊る
+265: フレッド・アステア 天井 恋愛準決勝戦=Fred Astaire ceiling dance Royal Wedding 1951 @天井/飛んだ
+270: フレッド・アステア 回る部屋 撮影 恋愛準決勝戦=Royal Wedding 1951 Fred Astaire dancing on wall @部屋
+277: フレッド・アステア ベル・オブ・ニューヨーク=Fred Astaire The Belle of New York I Wanna Be a Dancin' Man 1952 @足の正確さ
+282: バンド・ワゴン 映画 ポスター 1953=The Band Wagon 1953 movie poster @バンド・ワゴン
+## フィリスの死
+285: フレッド・アステア フィリス 家族=Fred Astaire Phyllis children family 1940s|フィリス・ポッター 位置=80,72 @フィリス
+292: フレッド・アステア 1950年代 白黒 ポートレート=Fred Astaire 1954 portrait black and white @フレッド
+296: 足ながおじさん アステア レスリー・キャロン=Daddy Long Legs 1955 Fred Astaire Leslie Caron|レスリー・キャロン 位置=38,62 @レスリー・キャロン
+## 日本とテレビ
+302: 銀座 昭和32年 白黒写真=Ginza Tokyo 1957 photograph @日本
+307: 淀川長治 映画評論家 若い頃=Nagaharu Yodogawa film critic|淀川長治 @淀川長治
+309: 立川談志 若い頃 落語家=Danshi Tatekawa young rakugo|立川談志 @立川談志
+311: フレッド・アステア 絹の靴下 1957=Fred Astaire Silk Stockings 1957 Ritz Roll and Rock @ミュージカル映画
+315: 今宵アステアとともに 1958 テレビ=An Evening with Fred Astaire 1958 NBC television special @テレビ
+319: フレッド・アステア エミー賞 1959=Fred Astaire Emmy Award 1959 @演技賞
+## 年を取っても
+325: フレッド・アステア タワーリング・インフェルノ=Fred Astaire The Towering Inferno 1974 @タワーリング・インフェルノ
+331: フレッド・アステア 1970年代 晩年=Fred Astaire 1970s portrait @暖炉
+335: フレッド・アステア スケートボード=Fred Astaire skateboard 1970s @スケートボード
+342: フレッド・アステア 宇宙空母ギャラクティカ=Fred Astaire Battlestar Galactica 1979 @宇宙
+346: フレッド・アステア ロビン・スミス=Fred Astaire Robyn Smith wife 1980|ロビン・スミス @ロビン
+351: フレッド・アステア アデール 晩年 1970年代=Fred Astaire Adele Astaire 1970s older siblings|アデール・アステア 位置=72,80 @アデール
+## マイケルへの電話
+360: フレッド・アステア 1980年代=Fred Astaire 1980s portrait 1983 @1983年
+362: マイケル・ジャクソン モータウン25 ビリー・ジーン 1983=Michael Jackson Motown 25 Billie Jean 1983|マイケル・ジャクソン @マイケル・ジャクソン
+367: フレッド・アステア ステッキ 帽子=Fred Astaire cane top hat dance @足/何もできない
+369: マイケル・ジャクソン ムーンウォーク 自伝 表紙=Michael Jackson Moonwalk book cover 1988 @マイケル
+372: フレッド・アステア 晩年 白黒 ポートレート=Fred Astaire elderly black and white portrait @1987年
+377: ジョージ・バランシン 振付家=George Balanchine choreographer portrait|ジョージ・バランシン @バランシン
+378: フレッド・アステア 1960年代 ポートレート=Fred Astaire 1960s portrait @遺言
+382: フレッド・アステア ダンス ジャンプ 白黒=Fred Astaire dancing iconic black and white leap @弟

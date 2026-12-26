@@ -60,6 +60,11 @@ def is_drawn(row: dict) -> bool:
     return "自作" in row["ja"] or row["en"].strip().startswith("fluent ")
 
 
+def is_photo_card(row: dict) -> bool:
+    """図解の「絵 写真 〇〇」。同じ画面に書き足す小さな写真のカード(背景を透明にしない。白いふちは画像リストが付ける)。"""
+    return bool(row.get("overlay")) and row["ja"].strip().startswith("写真 ")
+
+
 UNDERLAY_MIN_W = 1280  # 図解の下地にする写真の、横の大きさの目安
 
 
@@ -127,6 +132,8 @@ def cmd_candidates(table: Path, work: Path) -> int:
             data[key] = {**row, "cands": []}
             continue
         query = row["ja"].strip()[len(UNDERLAY_PREFIX):].strip() if is_underlay(row["ja"]) else row["ja"]
+        if is_photo_card(row):
+            query = query.strip()[len("写真 "):]
         cands = search_yahoo(session, query)
         if (len(cands) < 4 or is_underlay(row["ja"])) and row["en"]:
             cands += search_yahoo(session, row["en"])
@@ -255,7 +262,8 @@ def _get_image(session: requests.Session, url: str, page: str, wiki: bool = Fals
         headers = {"User-Agent": "MaterialCollector/1.0 (personal YouTube research; image list for YMM4)"}
     for attempt in range(3):
         try:
-            resp = session.get(url, timeout=30, headers=headers)
+            resp = session.get(url, timeout=(10, 15), headers=headers, stream=True)
+            body = _read_all(resp) if resp.ok else b""
         except Exception:
             resp = None
         if resp is not None and resp.status_code == 429:
@@ -263,8 +271,20 @@ def _get_image(session: requests.Session, url: str, page: str, wiki: bool = Fals
             continue
         if resp is None or not resp.ok:
             return None
-        return load_image(resp.content, keep_alpha=True)
+        return load_image(body, keep_alpha=True)
     return None
+
+
+def _read_all(resp: requests.Response, limit: float = 40.0) -> bytes:
+    """画像の中身を読む。少しずつしか送ってこない所で止まり続けないよう、合計の時間にも上限を付ける。"""
+    end = time.monotonic() + limit
+    parts = []
+    for part in resp.iter_content(65536):
+        parts.append(part)
+        if time.monotonic() > end:
+            resp.close()
+            raise TimeoutError("画像の受け取りに時間がかかりすぎた")
+    return b"".join(parts)
 
 
 def safe_name(text: str) -> str:
@@ -285,14 +305,14 @@ def cmd_fetch(work: Path) -> int:
     session = requests.Session()
     session.headers["User-Agent"] = UA
     missing = []
-    for key, item in sorted(data.items(), key=lambda kv: int(kv[0])):
+    def one(key: str, item: dict) -> None:
         pick, crop, trim = picks.get(key, (None, None, False))
         stem = f"{int(key):03d}_{safe_name(item['ja'])}"
         if any(out.glob(f"{int(key):03d}_*")):
-            continue
+            return
         if not pick or pick == "-":
             missing.append(int(key))
-            continue
+            return
         cand = item["cands"][int(pick) - 1]
         img = None
         for url in (cand["orig"], cand["thumb"]):
@@ -302,7 +322,7 @@ def cmd_fetch(work: Path) -> int:
         if not img:
             missing.append(int(key))
             print(f"{int(key):03d} 保存できませんでした")
-            continue
+            return
         if crop:
             # 本や雑誌の、写真の所だけ切り抜く(文字を入れずに、写真に見えるようにする)
             l, t, r, b = crop
@@ -314,13 +334,20 @@ def cmd_fetch(work: Path) -> int:
             if img.width < UNDERLAY_MIN_W:
                 print(f"{int(key):03d} ★下地の画質が低い({img.width}x{img.height})。横{UNDERLAY_MIN_W}px以上の候補を選び直す")
             img = mute_photo(img)  # 図解の下に敷く写真は、灰色っぽく薄めてざらつきを足す
-        if img.mode != "RGBA" and ("いらすとや" in item["ja"] or item.get("overlay")):
+        if is_photo_card(item):
+            img = img.convert("RGB")
+        elif img.mode != "RGBA" and ("いらすとや" in item["ja"] or item.get("overlay")):
             img = white_to_alpha(img)  # いらすとやは背景を透明にする(ユーザーの希望)
         if img.mode == "RGBA":
             img.save(out / f"{stem}.png")  # 透明な所があるので PNG のまま
         else:
             img.save(out / f"{stem}.jpg", quality=90)
         print(f"{int(key):03d} 保存 {img.size[0]}x{img.size[1]}")
+    # 1枚ずつだと時間がかかるので、5枚まで同時に取る
+    with ThreadPoolExecutor(5) as pool:
+        for job in [pool.submit(one, k, v) for k, v in sorted(data.items(), key=lambda kv: int(kv[0]))]:
+            job.result()
+    missing.sort()
     (work / "見つからなかった番号.txt").write_text("\n".join(map(str, missing)) + "\n", encoding="utf-8")
     print("入れられなかった番号:", ", ".join(map(str, missing)) or "なし")
     return 0

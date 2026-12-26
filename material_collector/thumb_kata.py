@@ -478,10 +478,10 @@ def touching(ps, gap=6):
     return out
 
 
-def build(plans, out, prefix, ymm4=True) -> list:
-    """plans=[(案の名前, parts)]。JPG・YMM4用のZIP・一覧_見本とZIP.jpg を作る"""
+def build(plans, out, prefix, ymm4=True, kyara=True) -> list:
+    """plans=[(案の名前, parts)]。JPG・YMM4用のZIP・一覧_見本とZIP.jpg を作る。kyara=False なら霊夢と魔理沙を足さない"""
     for _name, ps in plans:      # 全部に霊夢と魔理沙を入れる(空いた所を自動で探す)
-        if not any(p[0] == "霊夢" for p in ps):
+        if kyara and not any(p[0] == "霊夢" for p in ps):
             print(_name, *chars(ps))
         for t in touching(ps):
             print("★文字と絵が重なっている:", _name, t)
