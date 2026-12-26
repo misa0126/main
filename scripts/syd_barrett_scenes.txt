@@ -14,7 +14,7 @@
 43: ロジャー・ウォーターズ 若い頃=young Roger Waters 1960s|ロジャー・ウォーターズ @ウォーターズ夫人
 47: シド・バレット 10代=teenage Syd Barrett Cambridge early 1960s @少年時代
 56: シド・バレット 実家 ヒルズロード=183 Hills Road Cambridge Syd Barrett house @広い家
-57: 小泉純一郎 若い頃 白黒写真=young Junichiro Koizumi 1970s|小泉純一郎 位置=49,88 @小泉純一郎
+57: 小泉純一郎 若い頃 白黒写真=young Junichiro Koizumi 1970s|小泉純一郎 位置=49,62 @小泉純一郎
 61: シド・バレット 1962年 ギター=Syd Barrett 1962 guitar Geoff Mott and the Mottoes @思いきったこと
 
 ## 第2章
@@ -50,53 +50,48 @@
 198: シド・バレット 1967年 舞台=Syd Barrett 1967 on stage @限界だったシド
 202: ピンク・フロイド 5人 1968年1月=Pink Floyd five piece January 1968 Gilmour Barrett @5人目
 206: シド・バレット 1968年 ギター=Syd Barrett 1968 guitar @新曲
-215: ピンク・フロイド 1968年 4人=Pink Floyd 1968 four members @4人を乗せた車
-223: デヴィッド・ギルモア 1968年 ライブ=David Gilmour 1968 live|デヴィッド・ギルモア @ギルモア
-226: シド・バレット 1968年=Syd Barrett 1968 @-
+214: ピンク・フロイド 1968年 4人=Pink Floyd 1968 four members @4人を乗せた車
+222: デヴィッド・ギルモア 1968年 ライブ=David Gilmour 1968 live|デヴィッド・ギルモア @ギルモア
+225: シド・バレット 1968年=Syd Barrett 1968 @-
 
 ## 第5章
-238: シド・バレット 1969年 ミック・ロック=Syd Barrett 1969 Mick Rock photo @1969年
-251: イビサ島 1960年代=Ibiza 1960s photograph @スペインの島
-255: ギルモア ウォーターズ 1969年=David Gilmour Roger Waters 1969 @ウォーターズ
-259: 帽子が笑う 不気味に ジャケット シド・バレット=Syd Barrett The Madcap Laughs album cover @帽子が笑う
-261: シド・バレット 部屋 床 しま模様=Syd Barrett Mick Rock striped floor Wetherby Mansions @ミック・ロック
-269: シド・バレット 1970年 ライブ オリンピア=Syd Barrett 1970 live Olympia Extravaganza @大きな会場
-276: その名はバレット ジャケット=Syd Barrett Barrett album cover 1970 insects @その名はバレット
-280: シド・バレット スターズ 1972年=Syd Barrett Stars 1972 Twink Jack Monck @スターズ
-284: シド・バレット 1971年=Syd Barrett 1971 Rolling Stone Mick Rock garden @音楽新聞
-293: ケンブリッジ 1970年代 街並み=Cambridge England 1970s street photograph @地元
-300: シド・バレット 1970年代=Syd Barrett 1970s @1974年
+237: シド・バレット 1969年 ミック・ロック=Syd Barrett 1969 Mick Rock photo @1969年
+250: イビサ島 1960年代=Ibiza 1960s photograph @スペインの島
+254: ギルモア ウォーターズ 1969年=David Gilmour Roger Waters 1969 @ウォーターズ
+258: 帽子が笑う 不気味に ジャケット シド・バレット=Syd Barrett The Madcap Laughs album cover @帽子が笑う
+260: シド・バレット 部屋 床 しま模様=Syd Barrett Mick Rock striped floor Wetherby Mansions @ミック・ロック
+268: シド・バレット 1970年 ライブ オリンピア=Syd Barrett 1970 live Olympia Extravaganza @大きな会場
+275: その名はバレット ジャケット=Syd Barrett Barrett album cover 1970 insects @その名はバレット
+279: シド・バレット スターズ 1972年=Syd Barrett Stars 1972 Twink Jack Monck @スターズ
+283: シド・バレット 1971年=Syd Barrett 1971 Rolling Stone Mick Rock garden @音楽新聞
+292: ケンブリッジ 1970年代 街並み=Cambridge England 1970s street photograph @地元
+299: シド・バレット 1970年代=Syd Barrett 1970s @1974年
 
 ## 第6章
-306: ピンク・フロイド 1973年=Pink Floyd 1973 band @残された4人
-307: 狂気 ピンク・フロイド ジャケット=Pink Floyd The Dark Side of the Moon album cover @狂気
-314: 炎 あなたがここにいてほしい ジャケット=Pink Floyd Wish You Were Here album cover @次のアルバム
-320: ピンク・フロイド 1975年 スタジオ=Pink Floyd 1975 Abbey Road studio Wish You Were Here session @アビイ・ロード
-326: シド・バレット 1975年 スタジオ=Syd Barrett 1975 Abbey Road shaved head @シド
-330: ロジャー・ウォーターズ 1975年=Roger Waters 1975|ロジャー・ウォーターズ @ウォーターズ
-332: シド・バレット 1975年6月5日=Syd Barrett June 5 1975 Wish You Were Here session photo @曲を聞いたシド
-340: ピンク・フロイド 1975年 ライブ=Pink Floyd 1975 Knebworth @4人
+305: ピンク・フロイド 1973年=Pink Floyd 1973 band @残された4人
+306: 狂気 ピンク・フロイド ジャケット=Pink Floyd The Dark Side of the Moon album cover @狂気
+313: 炎 あなたがここにいてほしい ジャケット=Pink Floyd Wish You Were Here album cover @次のアルバム
+319: ピンク・フロイド 1975年 スタジオ=Pink Floyd 1975 Abbey Road studio Wish You Were Here session @アビイ・ロード
+325: シド・バレット 1975年 スタジオ=Syd Barrett 1975 Abbey Road shaved head @シド
+338: ピンク・フロイド 1975年 ライブ=Pink Floyd 1975 Knebworth @4人
 
 ## 第7章
-345: チェルシー・クロイスターズ ロンドン=Chelsea Cloisters Sloane Avenue London @ロンドンの高い部屋
-346: シド・バレット ケンブリッジ 母の家=Syd Barrett house St Margaret's Square Cambridge @ケンブリッジ
-355: ロジャー・バレット 晩年 シド・バレット=Roger Syd Barrett later years Cambridge @ロジャー
-364: シド・バレット 1980年代 新聞=Syd Barrett 1980s newspaper recluse photo @世間
-366: ローズマリー シド・バレット 妹=Rosemary Breen Syd Barrett sister|ローズマリー 位置=18,90 @ローズマリー
-367: シド・バレット 自転車 ケンブリッジ=Syd Barrett bicycle Cambridge 2000s @自転車
-378: シド・バレット 絵画=Syd Barrett painting artwork flowers @絵
-390: Madcap ティム・ウィリス 伝記 表紙=Madcap Tim Willis Syd Barrett biography book cover @伝記
-394: デヴィッド・ギルモア 1990年代=David Gilmour 1994|デヴィッド・ギルモア @印税
-398: シド・バレット ストーリー DVD ピンク・フロイド=The Pink Floyd and Syd Barrett Story DVD cover @番組
-401: サイケデリック・レネゲイズ ミック・ロック 写真集=Psychedelic Renegades Mick Rock Syd Barrett book cover @写真集
-403: ロバート・セイル デパート ケンブリッジ=Robert Sayle department store Cambridge @デパート
+343: チェルシー・クロイスターズ ロンドン=Chelsea Cloisters Sloane Avenue London @ロンドンの高い部屋
+344: シド・バレット ケンブリッジ 母の家=Syd Barrett house St Margaret's Square Cambridge @ケンブリッジ
+353: ロジャー・バレット 晩年 シド・バレット=Roger Syd Barrett later years Cambridge @ロジャー
+362: シド・バレット 1980年代 新聞=Syd Barrett 1980s newspaper recluse photo @世間
+364: ローズマリー シド・バレット 妹=Rosemary Breen Syd Barrett sister|ローズマリー 位置=18,90 @ローズマリー
+365: シド・バレット 自転車 ケンブリッジ=Syd Barrett bicycle Cambridge 2000s @自転車
+376: シド・バレット 絵画=Syd Barrett painting artwork flowers @絵
+388: Madcap ティム・ウィリス 伝記 表紙=Madcap Tim Willis Syd Barrett biography book cover @伝記
+392: デヴィッド・ギルモア 1990年代=David Gilmour 1994|デヴィッド・ギルモア @印税
+396: シド・バレット ストーリー DVD ピンク・フロイド=The Pink Floyd and Syd Barrett Story DVD cover @番組
+399: サイケデリック・レネゲイズ ミック・ロック 写真集=Psychedelic Renegades Mick Rock Syd Barrett book cover @写真集
+401: ロバート・セイル デパート ケンブリッジ=Robert Sayle department store Cambridge @デパート
 
 ## 最終章
-411: シド・バレット 白黒写真=Syd Barrett black and white photo 1960s @亡くなった
-418: シド・バレット 遺品 オークション 2006年=Syd Barrett auction Cheffins 2006 belongings @競売
-420: シド・バレット 家 セント・マーガレッツ・スクエア=6 St Margaret's Square Cambridge Syd Barrett house for sale @家のほう
-425: デヴィッド・ギルモア 2006年=David Gilmour 2006|デヴィッド・ギルモア 位置=59,92 @友達もいる
-431: シド・バレット 追悼公演 2007年 バービカン=Madcap's Last Laugh Barbican 2007 Gilmour Wright Mason @追悼の公演
-436: シド・バレット 独りぼっちの狂気 ポスター=Have You Got It Yet Syd Barrett documentary poster @映画
-438: シド・バレット ピンク・フロイド 1967年=Syd Barrett 1967 psychedelic colour photo @音楽の表舞台
-442: シド・バレット 笑顔=Syd Barrett smiling @ロジャー
+409: シド・バレット 白黒写真=Syd Barrett black and white photo 1960s @亡くなった
+411: シド・バレット 家 セント・マーガレッツ・スクエア=6 St Margaret's Square Cambridge Syd Barrett house for sale @残された家
+416: デヴィッド・ギルモア 2006年=David Gilmour 2006|デヴィッド・ギルモア 位置=59,92 @友達もいる
+422: シド・バレット ピンク・フロイド 1967年=Syd Barrett 1967 psychedelic colour photo @音楽の表舞台
+426: シド・バレット 笑顔=Syd Barrett smiling @ロジャー
