@@ -39,10 +39,12 @@ z=1.10;g=put(mo,z,465,0,640,0);w=mo.width*z/2
 usiro=put(mo.crop((0,0,930,520)).filter(ImageFilter.GaussianBlur(26)).resize((1500,900)),1,750,450)
 f=nd.gaussian_filter(np.clip((w-abs(X-640))/150,0,1),6);g=g*f+usiro*.8*(1-f)
 C=iro(nobasu(g,.05,.9,1.05),(4,8,14),(16,62,74),(210,150,60),(255,236,180))*kurasa(.55,1.05)
-# 4 上に小さく、真ん中に大きく: 神の怒りの空の下の、赤い豚(目と鼻が「ー」の上のすき間に出る)
-pg=op('buta.png').crop((0,0,565,482));pa=pg.getchannel('A').point(lambda v:min(255,int(v*2.4)))
-a4=dict(z=3.0,cx=512,cy=255,x=1120,y=262)
-m=np.clip((nd.gaussian_filter(put(pa,**a4),2.2)/255-.5)*4+.5,0,1)[...,None]*~((X>1175)&(Y<222))[...,None]   # 後ろの子豚は消す
+# 4 真ん中に大きく1行(いちばん気になる言葉だけを大きく): 神の怒りの空の下の、赤い豚
+pg=op('buta.png').crop((0,0,565,482));pg.paste((0,0,0,0),(528,0,565,243))   # 後ろの子豚は消す
+pg=pg.rotate(11,Image.BICUBIC,center=(512,255))   # 顔を上げて、字の上に出す
+pa=pg.getchannel('A').point(lambda v:min(255,int(v*2.4)))
+a4=dict(z=2.75,cx=512,cy=255,x=1085,y=128)
+m=np.clip((nd.gaussian_filter(put(pa,**a4),2.2)/255-.5)*4+.5,0,1)[...,None]
 b=put(pg.convert('RGB').convert('L'),**a4);b=b+1.6*(b-nd.gaussian_filter(b,3))+.5*(b-nd.gaussian_filter(b,14))
 naka=iro(nobasu(b,.1,.86,.85),(18,0,4),(150,8,16),(244,48,32),(255,214,170))
 sora=nobasu(put(mo.crop((0,0,930,600)),1.42,465,262,flip=True),.05,1.)
@@ -50,4 +52,4 @@ soto=iro(sora,(6,8,12),(44,52,62),(120,130,138),(196,200,200))*kurasa(.7)*.8
 m0=m[...,0];fu=(nd.gaussian_filter(m0,13)*1.0+nd.gaussian_filter(m0,3)*.5)[...,None]*(1-m)
 D=soto*(1-m)*(1-.3*fu)+fu*np.array((255,120,80.))*.6+naka*m
 kata.build([('1_上下に大きく',t.ichigyou(fin(A,9),('キリスト教の','聖人ブッダ'))),('2_真ん中にどん',t.ichigyou(fin(B),'聖人ブッダ')),
-            ('3_大きく_下に小さく',t.ichigyou(fin(C),'食のタブー',shita='神が禁じた肉')),('4_上に小さく_大きく',t.ichigyou(fin(D),'食のタブー',ue='神が禁じた肉'))],O,'kata7')
+            ('3_大きく_下に小さく',t.ichigyou(fin(C),'食のタブー',shita='神が禁じた肉')),('4_神が禁じた肉',t.ichigyou(fin(D),'神が禁じた肉'))],O,'kata7')
