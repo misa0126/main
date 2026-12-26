@@ -22,7 +22,7 @@ vg=(1-.6*np.clip(np.hypot((X-640)/800,(Y-360)/500)-.35,0,1))[...,None]
 # 魔女: AIの絵のまま
 m1=fin(op('majo')*1.02)
 # ゾウ: 後ろを、がん細胞の模様に
-e=op('zou'); mk_=blur((e[...,0]-e[...,2]>4).astype(float),1.2)
+e=op('zou'); mk_=(e[...,0]-e[...,2]>4).astype(float); mk_[330:400,1090:1230]*=e[330:400,1090:1230].min(-1)<165; mk_=blur(mk_,1.2)  # 牙は白いので、後ろとまちがえないようにする
 rr=np.random.default_rng(8);pts=np.stack([rr.uniform(-60,1340,150),rr.uniform(-60,780,150)],1)
 dd,_=cKDTree(pts).query(np.stack([X+22*np.sin(Y/37.),Y+22*np.cos(X/41.)],-1).reshape(-1,2),k=2)
 d1=dd[:,0].reshape(H,W);d2=dd[:,1].reshape(H,W);ed=np.clip((d2-d1)/26,0,1)[...,None];nu=np.clip((19-d1)/7,0,1)[...,None]
