@@ -541,7 +541,9 @@ def cmd_icon_colors(table: Path, work: Path) -> int:
     folder = work / "選んだ画像"
     backup = work / "絵の色前"
     files = {int(p.name[:3]): p for p in folder.glob("[0-9][0-9][0-9]_*") if p.name[:3].isdigit()}
-    flat = {r["no"] for r in numbered_keywords(table.read_text(encoding="utf-8")) if is_drawn(r)}
+    rows = numbered_keywords(table.read_text(encoding="utf-8"))
+    flat = {r["no"] for r in rows if is_drawn(r)}
+    photo = {r["no"] for r in rows if r["ja"].startswith("写真 ")}  # 写真のカード(overlay に検索ワードは入らないので、番号で見る。白黒写真が反転した)
     no, fixed = 0, 0
     for seg in parse_scene_table(table.read_text(encoding="utf-8")):
         nos = []
@@ -554,7 +556,7 @@ def cmd_icon_colors(table: Path, work: Path) -> int:
             base = Image.open(files[base_no])
             base.load()
         for n, ov in nos:
-            if not ov or n not in files or ov.get("words", "").startswith("写真 "):  # 写真のカードは色を変えない
+            if not ov or n not in files or n in photo:  # 写真のカードは色を変えない
                 continue
             path = files[n]
             backup.mkdir(parents=True, exist_ok=True)
