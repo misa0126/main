@@ -262,7 +262,8 @@ def _get_image(session: requests.Session, url: str, page: str, wiki: bool = Fals
         headers = {"User-Agent": "MaterialCollector/1.0 (personal YouTube research; image list for YMM4)"}
     for attempt in range(3):
         try:
-            resp = session.get(url, timeout=30, headers=headers)
+            resp = session.get(url, timeout=(10, 15), headers=headers, stream=True)
+            body = _read_all(resp) if resp.ok else b""
         except Exception:
             resp = None
         if resp is not None and resp.status_code == 429:
@@ -270,8 +271,20 @@ def _get_image(session: requests.Session, url: str, page: str, wiki: bool = Fals
             continue
         if resp is None or not resp.ok:
             return None
-        return load_image(resp.content, keep_alpha=True)
+        return load_image(body, keep_alpha=True)
     return None
+
+
+def _read_all(resp: requests.Response, limit: float = 40.0) -> bytes:
+    """画像の中身を読む。少しずつしか送ってこない所で止まり続けないよう、合計の時間にも上限を付ける。"""
+    end = time.monotonic() + limit
+    parts = []
+    for part in resp.iter_content(65536):
+        parts.append(part)
+        if time.monotonic() > end:
+            resp.close()
+            raise TimeoutError("画像の受け取りに時間がかかりすぎた")
+    return b"".join(parts)
 
 
 def safe_name(text: str) -> str:
