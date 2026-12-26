@@ -268,12 +268,36 @@ def _is_reading_table(path: Path, text: str) -> bool:
     return bool(data) and not any("=" in l for l in data)
 
 
+PERSON_OPENING = re.compile(r"生涯.{0,12}見ていく", re.S)  # 人物の生涯解説の「〜の生涯を詳しく見ていくぜ」
+COPY_VOW = re.compile(
+    r"(私|わたし)(も|、|は)?.{0,6}(今日|明日|今夜|これ)から"
+    r"|(今日|明日|今夜|これ)から.{0,3}(私|わたし)"
+    r"|(私|わたし)も.*(する|みる|くる|行く|ことにする|なる|ちゃう)(わ|わね|ね)?[！!]?$",
+    re.S,
+)
+
+
 def ending_note(script_text: str) -> str:
-    """最後が霊夢のセリフのまま終わっていたら、知らせる文を返す(ユーザーの希望。2026年12月22日「毎回台本魔理沙の返しで終わってほしい」)。"""
-    speakers = re.findall(r"^\s*(霊夢|魔理沙)「", script_text, re.M)
-    if speakers and speakers[-1] == "霊夢":
-        return "★台本が霊夢のセリフで終わっている。霊夢のボケのあとに、魔理沙の短い返しを1行足す"
-    return ""
+    """台本の終わり方が決まりとちがっていたら、知らせる文を返す。
+
+    テーマ回は魔理沙の返しで終わる(ユーザーの希望。2026年12月22日)。人物の生涯解説は霊夢の感想・意見で終わり、
+    「私も今日から〜」のような宣言にしない(ユーザーの希望。2026年12月26日)。
+    """
+    spoken = re.findall(r"^\s*(霊夢|魔理沙)「(.*?)」\s*$", script_text, re.M | re.S)
+    if not spoken:
+        return ""
+    last = spoken[-1][0]
+    if not PERSON_OPENING.search(script_text):
+        if last == "霊夢":
+            return "★台本が霊夢のセリフで終わっている。霊夢のボケのあとに、魔理沙の短い返しを1行足す"
+        return ""
+    notes = []
+    if last == "魔理沙":
+        notes.append("★人物の生涯解説が魔理沙のセリフで終わっている。魔理沙のまとめのあと、霊夢の感想・意見で終わる(返しは足さない)")
+    for who, text in spoken[-4:]:
+        if who == "霊夢" and COPY_VOW.search(text.replace("\n", "")):
+            notes.append(f"★「私も今日から〜」のような宣言で終わらない。その人の話にしか合わない感想にする: 霊夢「{text}」")
+    return "\n".join(notes)
 
 
 def opening_note(script_text: str) -> str:
