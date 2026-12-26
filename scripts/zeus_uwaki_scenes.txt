@@ -1,0 +1,94 @@
+# ゼウスの浮気(zeus_uwaki.txt)の区切りと画像。チャンネル「ゆっくり物語の裏側」No.6
+# ・画像は、本物の昔の絵・壺絵・彫刻・遺跡。人物解説と同じ大きさで出す
+# ・図解は3枚だけ(自作)。本物の昔の絵 + 読みやすい明朝体
+# ・裸の目立つ絵(ダナエ・レダなど)、血の出る絵(子を食うサトゥルヌス)は使わない。今のアニメ風の絵・AIの絵も使わない
+
+## 導入
+1: ゼウス 玉座 絵画=Jupiter enthroned painting 18th century @ゼウス
+5: ゼウスとヘラ 絵画 イデ山 ジェームズ・バリー=James Barry Jupiter and Juno on Mount Ida painting @ヘラ
+
+## 7人を並べた口説き文句
+22: ホメロス 絵画=Homer painting Rembrandt OR Bouguereau blind poet @イリアス
+23: トロイア戦争 絵画=Trojan War painting battle old master @トロイア
+26: ヘラ 美の女神の帯を借りる 絵画=Juno borrowing the girdle of Venus painting @色じかけ
+30: イデ山のゼウスとヘラ 絵画 コワペル=Jupiter and Juno on Mount Ida Coypel painting @のぼせ上がって
+35: 図 口説き文句の7人 自作=figure seven names @名前すら
+
+## 7人の女神
+48: ゼウス オリュンポス 神々 天井画=Olympus gods ceiling painting Jupiter @最初から順に
+49: クロノス サトゥルヌス 像=Cronus Saturn ancient relief veiled @クロノス
+53: レア クロノス 石 浮き彫り=Rhea giving stone to Cronus relief @石
+60: メティス ゼウス 壺絵=Zeus Metis ancient Greek vase @メティス
+66: アテナの誕生 壺絵=birth of Athena vase Zeus head @アテナ
+69: テミス 掟の女神 像=Themis Rhamnous statue @掟
+71: ムーサ 9人 絵画 アポロン=Apollo and the nine Muses painting @音楽/美しさ
+74: 神々の会議 ラファエロ=Raphael Council of the Gods Farnesina @新しく来た社長
+78: ヘラ 絵画 孔雀 女王=Juno with peacock painting @7人目
+
+## 人間の娘たち
+82: ゼウス 鷲 雷 絵画=Jupiter eagle thunderbolt painting @-
+86: エウロペ 白い牛 壺絵=Europa bull ancient Greek vase @エウロペ
+89: アルクメネ ゼウス 壺絵 はしご=Zeus Alcmene ladder phlyax vase Hermes @アルクメネ
+95: ゼウスとテティス アングル=Ingres Jupiter and Thetis @テティス
+99: アキレウス 壺絵=Achilles amphora Vatican vase @アキレウス
+101: 図 子どもの名前と地名 自作=figure children and place names @子どもの名前
+112: アイギナ島 神殿 絵画=Aegina temple painting 19th century @アイギナ
+115: アイギナ島 アリ 人間 版画 ミュルミドン=Myrmidons ants into men engraving Ovid Aeacus @アリ
+118: 古代ギリシャ 町 アテネ 絵画=ancient Athens painting Leo von Klenze @町の側
+124: 図 名乗ると浮気が1回増える 自作=figure one more mother @母親も1人
+133: 名婦列伝 パピルス ヘシオドス=Hesiod Catalogue of Women papyrus @名婦列伝
+141: 古代ギリシャ 貴族 馬 壺絵=ancient Greek vase horsemen aristocrats @貴族
+144: レト アポロン アルテミス 絵画=Latona with Apollo and Diana painting children @母親の名簿
+
+## ヘラ
+147: ヘラ 壺絵 玉座=Hera ancient Greek vase painting kylix @だまって
+153: 古代ギリシャ 婚礼 車 壺絵=ancient Greek wedding procession cart vase Amasis @花嫁
+160: プラタイア キタイロン山=Plataea Mount Cithaeron engraving 19th century @プラタイア
+164: オリンピア ゼウス神殿 復元図=Olympia Temple of Zeus reconstruction old illustration @オリンピア
+168: オリンピア ヘラ神殿 遺跡=Temple of Hera Olympia ruins @ヘラだ
+170: 聖火 採火式 ヘラ神殿=Olympic flame lighting ceremony Temple of Hera Olympia @聖火
+171: ヘラ 像 古代 頭部=Hera head ancient statue Ludovisi @自分の土地
+173: ドドナ 遺跡 劇場=Dodona sanctuary theatre @ドドナ
+177: ディオネ ゼウス 硬貨 エペイロス=Epirus coin Zeus Dodonaios and Dione @ディオネ
+180: アフロディテ 像 古代=Aphrodite Venus head ancient sculpture @アフロディテ
+187: ゼウスとヘラ セリヌンテ 浮き彫り=Zeus and Hera metope Selinunte Temple E @妻の席
+
+## 娘たちの側
+192: カリスト 熊 絵画=Callisto turned into a bear engraving @カリスト
+193: イオ 牛 アルゴス 絵画=Io cow Argus Mercury painting @イオ
+195: ダナエ 青銅の塔 バーン=ジョーンズ=Burne-Jones Danae and the Brazen Tower @ダナエ
+197: ダナエ 金の雨 壺絵=Danae golden rain ancient Greek vase Louvre @金色の雨
+201: ダナエ 箱 海 赤ん坊 絵画=Danae and Perseus chest sea painting Waterhouse @箱に入れて
+215: ペルセウス 絵画 バーン=ジョーンズ=Burne-Jones Perseus cycle @メドゥーサ
+217: アポロドロス ギリシア神話 古い本=Apollodorus Bibliotheca old book title page @同じ古代の本
+220: フェニキア 船 浮き彫り=Phoenician ship relief ancient @船長/イオにも
+224: セメレ ゼウス 絵画=Jupiter and Semele painting @セメレ
+
+## 疑う人たち
+231: エジプト 神殿 デイヴィッド・ロバーツ=David Roberts Karnak temple lithograph @エジプト
+235: 古代エジプト 神官 像=ancient Egyptian priest wooden statue row @木像
+240: ホメロス礼賛 アングル=Ingres Apotheosis of Homer @-
+246: パルテノン 馬 牛 浮き彫り=Parthenon frieze horsemen cattle @牛や馬
+
+## アレクサンドロス大王
+254: マケドニア ペラ モザイク 獅子狩り=Pella lion hunt mosaic @マケドニア
+255: アレクサンドロス大王 モザイク=Alexander Mosaic Naples portrait detail|アレクサンドロス大王 @アレクサンドロス大王
+257: ヘラクレス像 ファルネーゼ=Farnese Hercules statue @ヘラクレス
+260: フィリッポス2世 像=Philip II of Macedon bust|フィリッポス王 @フィリッポス
+261: オリュンピアス ヘビ メダル=Olympias snake medallion contorniate @ヘビ
+267: シワ・オアシス アモン神殿=Siwa oasis temple of the oracle Amun @砂漠
+271: アレクサンドロス大王 角 銀貨=Lysimachus tetradrachm Alexander horn of Ammon @のちのお金
+274: オリュンピアス 肖像 メダル 金=Olympias mother of Alexander Aboukir medallion|オリュンピアス @オリュンピアス
+
+## 浮気だけが残った
+287: 古代ギリシャ 遺跡 廃墟 絵画=ancient Greek ruins painting 19th century @-
+289: オウィディウス 肖像=Ovid portrait Signorelli|オウィディウス @オウィディウス
+291: エウロペの略奪 絵画 レンブラント=Rembrandt Abduction of Europa @白い牛
+
+## まとめ
+297: オリンピアのゼウス像 復元図=Statue of Zeus at Olympia old illustration Quatremere de Quincy @最初の謎
+305: 古代ギリシャ 神殿 祈り 行列 絵画=ancient Greek procession temple sacrifice painting 19th century @だれもが
+309: 木星 ガリレオ衛星=Jupiter and Galilean moons Io Europa Ganymede Callisto family portrait NASA @木星
+313: ジュノー 探査機 木星=Juno spacecraft Jupiter NASA @探査機
+316: ユノ 女神 絵画 雲=Juno goddess painting clouds chariot peacocks @ヘラのこと
+318: ユノ ユピテル イオ 雲 絵画 ラストマン=Pieter Lastman Juno discovering Jupiter with Io @雲にかくれた
