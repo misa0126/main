@@ -19,7 +19,7 @@ def kaeru(p):
     ink = np.clip((138 - g) / 40, 0, 1)
     n, lab, st, _ = cv2.connectedComponentsWithStats((ink > .02).astype(np.uint8))
     for i in range(1, n):  # 紙のしみを消す
-        if st[i, 4] < 700 or ink[lab == i].max() < .6:
+        if (st[i, 4] < 700 or ink[lab == i].max() < .6) and not (st[i, 0] < 300 and 300 < st[i, 1] < 520 and ink[lab == i].max() > .6):
             ink[lab == i] = 0
     # 線のすき間をふさいで、外側から届かない所を体の中とみなす
     k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))
