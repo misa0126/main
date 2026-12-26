@@ -535,7 +535,7 @@ def readable_icon(icon, base, pos, size: str, flat: bool = False):
 def cmd_icon_colors(table: Path, work: Path) -> int:
     from PIL import Image
 
-    from .auto_images import is_drawn, numbered_keywords
+    from .auto_images import is_drawn, is_photo_card, numbered_keywords
     from .html_sheet import parse_scene_table
 
     folder = work / "選んだ画像"
@@ -543,7 +543,7 @@ def cmd_icon_colors(table: Path, work: Path) -> int:
     files = {int(p.name[:3]): p for p in folder.glob("[0-9][0-9][0-9]_*") if p.name[:3].isdigit()}
     rows = numbered_keywords(table.read_text(encoding="utf-8"))
     flat = {r["no"] for r in rows if is_drawn(r)}
-    photo = {r["no"] for r in rows if r["ja"].startswith("写真 ")}  # 写真のカード(overlay に検索ワードは入らないので、番号で見る。白黒写真が反転した)
+    photos = {r["no"] for r in rows if is_photo_card(r)}  # 写真のカードは色を変えない(2026年12月26日、ライオンの写真の色が反転していた)
     no, fixed = 0, 0
     for seg in parse_scene_table(table.read_text(encoding="utf-8")):
         nos = []
@@ -556,7 +556,7 @@ def cmd_icon_colors(table: Path, work: Path) -> int:
             base = Image.open(files[base_no])
             base.load()
         for n, ov in nos:
-            if not ov or n not in files or n in photo:  # 写真のカードは色を変えない
+            if not ov or n not in files or n in photos:
                 continue
             path = files[n]
             backup.mkdir(parents=True, exist_ok=True)
