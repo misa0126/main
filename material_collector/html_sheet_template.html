@@ -320,7 +320,7 @@ const ALL_LINES = DATA.segments.flatMap(s => s.lines);
 const LINE_U = DATA.lineU || ALL_LINES.map((_, i) => i);
 const isUttStart = n => n === 1 || LINE_U[n - 1] !== LINE_U[n - 2];
 const originalLayout = () => DATA.segments.map(s => ({ topic: s.topic, start: s.start, shapes: JSON.parse(JSON.stringify(s.shapes || [])),
-  images: s.images.map(i => ({ no: i.no, ja: i.ja, en: i.en, native: i.native, caption: i.caption, capPos: i.capPos, trigger: i.trigger, with: i.with, at: i.at, ov: i.ov })) }));
+  images: s.images.map(i => ({ no: i.no, ja: i.ja, en: i.en, native: i.native, caption: i.caption, capSeen: i.capSeen, capPos: i.capPos, trigger: i.trigger, with: i.with, at: i.at, ov: i.ov })) }));
 let layout = null;
 try {
   const saved = JSON.parse(localStorage.getItem(EDIT_KEY) || "null");
@@ -396,7 +396,7 @@ function wordsBox(img) {
   return el("div", { class: "words editwords" }, ja, en);
 }
 function captionBox(img) {
-  const input = el("input", { type: "text", placeholder: "人の写真なら名前を入れる", "aria-label": `${disp(img.no)}番の名前テロップ` });
+  const input = el("input", { type: "text", placeholder: img.capSeen ? `${img.capSeen}(前に出したので名前なし)` : "人の写真なら名前を入れる", "aria-label": `${disp(img.no)}番の名前テロップ` });
   input.value = captionOf(img);
   input.addEventListener("change", () => {
     capEdits[img.no] = input.value.trim();
@@ -499,7 +499,8 @@ function sceneTableText() {
       let w = img.ja || img.en || "(未入力)";
       if (img.en && img.en !== img.ja) w += "=" + img.en;
       if (img.native) w += (img.en && img.en !== img.ja ? "" : "=" + (img.ja || "")) + "=" + img.native;
-      const cap = captionOf(img);
+      // 2回目からの写真で名前を出さない番号も、区切り表には「|名前」を残す(顔の照合に使うため)
+      const cap = img.capSeen && !(img.no in capEdits) ? img.capSeen : captionOf(img);
       if (cap) w += "|" + cap + (img.capPos ? ` 位置=${img.capPos[0]},${img.capPos[1]}` : "");
       return img.trigger ? w + " @" + img.trigger : w;
     });
