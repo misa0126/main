@@ -99,19 +99,35 @@ def hako(t, wmax, hmax, **kw):
     return gin(t, size=200 * min(wmax / (x1 - x0), hmax / (y1 - y0)), **kw)
 
 
-def ichigyou(bg, moji, y=None, width=1220, faces=176, ue="", **kw):
-    """moji = 題材の名前。ue = その上の小さい行(書くと2行になる。大きさと位置は、2026年12月26日にユーザーが決めた形)"""
-    ps = [("背景", bg, 0, 0, "")]
-    if ue:
-        nigyou = dict(tall=1.12, aki=30)
-        im = hako(ue, 1200, 148, joshi=.72, okuri=.84, **nigyou)
-        x0, x1, y0, _ = ink(im)
-        ps.append(("小さい文字", im, round(W / 2 - (x0 + x1) / 2), 34 - y0, ue))
-        im, y = hako(moji, 1060, 270, **{**nigyou, 'okuri': .86, 'joshi': .58, **kw}), 368 if y is None else y
-    else:
-        im = gin(moji, width, **kw)
-    x0, x1, y0, y1 = ink(im)
-    y = H / 2 if y is None else y                              # 書かなければ、画面のちょうど真ん中
-    ps.append(("文字", im, round(W / 2 - (x0 + x1) / 2), round(y - (y0 + y1) / 2), moji))
+def ichigyou(bg, moji, y=None, width=1220, faces=214, ue="", shita="", **kw):
+    """moji = 題材の名前。文字の置き方は4つ。話と絵に合わせて選び、前の回と変える(ユーザーの希望。2026年12月26日「文字配置も色々だよね」):
+      真ん中に大きく1行        ichigyou(bg, "聖人ブッダ")
+      上に小さく、真ん中に大きく  ichigyou(bg, "食のタブー", ue="神が禁じた肉")
+      真ん中に大きく、下に小さく  ichigyou(bg, "食のタブー", shita="神が禁じた肉")
+      上と下の両方に大きく       ichigyou(bg, ("キリスト教の", "聖人ブッダ"))   絵の主役は真ん中のすき間(縦33〜65%)に置く
+    大きい字は横いっぱい近くまで、霊夢と魔理沙は一回り大きく(同じ日、デルタの一覧に混ぜて見て「違いを全部直して」)"""
+    ps, two = [("背景", bg, 0, 0, "")], dict(tall=1.12, aki=30)
+    big, small = {**two, "okuri": .86, "joshi": .58, **kw}, dict(joshi=.72, okuri=.84, **two)
+
+    def put(name, im, t, cy=None, top=None, bottom=None):
+        x0, x1, y0, y1 = ink(im)
+        yy = top - y0 if top is not None else bottom - y1 if bottom is not None else cy - (y0 + y1) / 2
+        ps.append((name, im, round(W / 2 - (x0 + x1) / 2), round(yy), t))
+
     re_, ma = tr.face("reimu", "ふつう", faces), tr.face("marisa", "ふつう", faces)
-    return ps + [("霊夢", re_, 12, H - re_.height - 10, ""), ("魔理沙", ma, W - ma.width - 12, H - ma.height - 10, "")]
+    fy = H - 10
+    if isinstance(moji, (tuple, list)):
+        put("上の文字", hako(moji[0], 1210, 186, **big), moji[0], top=32)
+        im = hako(moji[1], 1210, 214, **big)
+        put("文字", im, moji[1], bottom=H - 30)
+        a, b = ink(im)[2:]
+        fy = H - 30 - (b - a) - 14                             # 2人は下の字のすぐ上の両はし
+    elif ue:
+        put("小さい文字", hako(ue, 1200, 148, **small), ue, top=34)
+        put("文字", hako(moji, 1200, 286, **big), moji, cy=360 if y is None else y)
+    elif shita:
+        put("文字", hako(moji, 1200, 286, **big), moji, cy=332 if y is None else y)
+        put("小さい文字", hako(shita, W - 2 * (max(re_.width, ma.width) + 34), 124, **small), shita, cy=596)
+    else:
+        put("文字", gin(moji, width, **kw), moji, cy=H / 2 if y is None else y)
+    return ps + [("霊夢", re_, 12, fy - re_.height, ""), ("魔理沙", ma, W - ma.width - 12, fy - ma.height, "")]

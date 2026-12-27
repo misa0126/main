@@ -40,6 +40,39 @@ def split_caption_position(caption: str) -> tuple[str, list[float] | None]:
     x, y = (max(0.0, min(100.0, float(v))) for v in match.groups())
     return caption[:match.start()].strip(), [x, y]
 
+
+
+# 区切り表にこのメモの行があると、名前のテロップを毎回出す(人物の生涯解説ではない、写真だけの回のため)
+CAPTION_EVERY_TIME = re.compile(r"(?m)^\s*#\s*名前テロップ\s*[:：]\s*毎回")
+
+
+def caption_names(caption: str) -> list[str]:
+    """名前のテロップを人ごとに分ける(「小林誠と益川敏英」「山田康雄・納谷悟朗」→ 2人。「ジーン・ケリー」は1人)。"""
+    names = []
+    for chunk in re.split(r"[、，,＆&]|(?<=[ァ-ヶー一-龥々])と(?=[ァ-ヶ一-龥])", caption):
+        parts = [p.strip() for p in chunk.split("・") if p.strip()]
+        names += [chunk.strip()] if any(re.fullmatch(r"[ァ-ヴー]+", p) for p in parts) else parts
+    return [n for n in names if n]
+
+
+def captions_first_time_only(images: list[dict]) -> None:
+    """名前のテロップを、その人の写真が初めて出る所だけに残す(ユーザーの希望。2026年12月27日
+    「人物解説の時名前を入れるようにしてるけど初めの１回だけでいい」)。
+
+    消した名前は capSeen に残す(画面で「区切り表をコピー」したときに、区切り表の「|名前」がなくならないように)。
+    """
+    seen: set[str] = set()
+    for img in images:
+        keys = {n: re.sub(r"\s+", "", n) for n in caption_names(img["caption"])}
+        if not keys:
+            continue
+        new = [n for n, key in keys.items() if key not in seen]
+        seen.update(keys.values())
+        if len(new) < len(keys):
+            img["capSeen"] = img["caption"]
+            img["caption"] = "、".join(new)
+
+
 def script_utterances(script_text: str) -> tuple[list[str], list[int]]:
     """台本をセリフ単位にまとめる。
 
@@ -325,6 +358,10 @@ def build_sheet(
                 images[-1]["trigger"] = "/".join(trigger) or "-"
         segment["images"] = images
 
+    wide = any(seg.get("shapes") or any("ov" in img for img in seg["images"]) for seg in segments)
+    if not wide and not CAPTION_EVERY_TIME.search(table_text):
+        captions_first_time_only([img for seg in segments for img in seg["images"]])
+
     # YMM4のセリフと台本のセリフを、本文で突き合わせるための一覧
     # 貼った画像やチェックはブラウザに保存する(page_ids を参照)
     page_id = page_ids(title, script_text, table_text)[0]
@@ -351,7 +388,7 @@ def build_sheet(
                 raise ValueError(f"読みの直し表の {start} 行目はセリフの途中です。セリフの1行目の番号で書いてください。")
             readings[str(u)] = reading
         data["readings"] = readings
-    if any(seg.get("shapes") or any("ov" in img for img in seg["images"]) for seg in segments):
+    if wide:
         # 図解の文字の字体(Noto Sans JP Black)。使う文字だけを抜き出して入れる
         data["zkFont"] = font_subset(overlay_text(table_text))
         # 人物の生涯解説ではない回なので、画像の枠を横79%に広げる(2026-12-09)
