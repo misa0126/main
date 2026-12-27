@@ -13,7 +13,7 @@
 45: ニューヨーク 1905年 白黒写真=New York City 1905 street photograph @オマハを出たい/ニューヨーク
 53: ヴォードヴィル 劇場 1900年代=vaudeville theater 1900s photograph @ヴォードヴィル/舞台
 60: アステア姉弟 ウエディングケーキ 花嫁 花婿=Fred Adele Astaire child vaudeville act bride groom top hat|アデール・アステア 位置=70,62 @花嫁と花婿
-76: アステア姉弟 少年時代=Fred and Adele Astaire 1910s young vaudeville|アデール・アステア 位置=48,96 @姉の身長
+76: アステア姉弟 少年時代=Fred and Adele Astaire 1910s young vaudeville|アデール・アステア 位置=42,33 @姉の身長
 87: アステア姉弟 1911年 ヴォードヴィル=Fred Adele Astaire vaudeville 1914|アデール・アステア 位置=74,62 @忘れていた
 98: ジョージ・ガーシュウィン 若い頃=young George Gershwin piano|ジョージ・ガーシュウィン @1人の若者/楽譜の会社
 107: ヴォードヴィル 芸人 ストライキ 1910年代=White Rats actors strike 1917 New York theatre @ストライキ
@@ -64,11 +64,11 @@
 ## 第5章
 383: 踊らん哉 1937 アステア ロジャース=Shall We Dance 1937 Astaire Rogers @もうからなく
 387: フレッド・アステア 1938年=Fred Astaire 1938 portrait @-
-393: 恋愛手帖 ジンジャー・ロジャース アカデミー賞=Ginger Rogers Oscar Kitty Foyle 1941|ジンジャー・ロジャース 位置=40,84 @演技で認められたい
+393: 恋愛手帖 ジンジャー・ロジャース アカデミー賞=Ginger Rogers Oscar Kitty Foyle 1941|ジンジャー・ロジャース 位置=36,86 @演技で認められたい
 400: エレノア・パウエル アステア=Eleanor Powell Fred Astaire Broadway Melody of 1940|エレノア・パウエル 位置=33,32 @いろいろな相手
 403: リタ・ヘイワース アステア=Rita Hayworth Fred Astaire You Were Never Lovelier|リタ・ヘイワース 位置=42,62 @リタ・ヘイワース
 405: スイング・ホテル 爆竹 アステア=Holiday Inn Fred Astaire firecracker dance @スイング・ホテル
-409: ビング・クロスビー アステア=Bing Crosby Fred Astaire Holiday Inn 1942|ビング・クロスビー 位置=28,48 @ビング・クロスビー
+409: ビング・クロスビー アステア=Bing Crosby Fred Astaire Holiday Inn 1942|ビング・クロスビー 位置=32,48 @ビング・クロスビー
 413: ブルー・スカイ 1946 ポスター=Blue Skies 1946 movie poster Astaire Crosby @ブルー・スカイ
 420: 踊るリッツの夜 アステア=Puttin on the Ritz Fred Astaire Blue Skies 1946 @踊るリッツの夜
 426: ハリウッドパーク競馬場 1940年代=Hollywood Park racetrack 1940s race @大勝負
