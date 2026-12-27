@@ -1,0 +1,100 @@
+# イザナギとイザナミ(izanagi.txt)の区切りと画像。チャンネル「本当は知らない物語」No.11
+# ・画像は、本物の昔の絵(青木繁・小林永濯・浮世絵・写本・西洋の油絵)と、ゆかりの場所の写真。人物解説と同じ大きさで出す
+# ・図解は3枚だけ(自作)。本物の昔の絵 + 読みやすい明朝体
+# ・今のアニメ風の絵、AIで作った絵は使わない。遺体をそのまま描いた絵も使わない
+
+## 導入
+1: 天瓊を以て滄海を探るの図 小林永濯=Kobayashi Eitaku Izanagi Izanami Searching the Seas with the Tenkei @イザナギとイザナミ
+4: 青木繁 黄泉比良坂=Aoki Shigeru Yomotsu Hirasaka painting @全力で逃げ出した
+10: 日本書紀 写本 巻第一 神代=Nihon Shoki manuscript scroll age of gods @別の本
+13: 黄泉比良坂 岩 島根 東出雲=Yomotsu Hirasaka rocks Shimane @大きな岩/別れ方
+
+## 国を生んだ夫婦
+18: 古事記 真福寺本 写本=Kojiki Shinpukuji manuscript @古事記
+20: 古事記絵伝 イザナギ イザナミ 天の沼矛=Kojiki eden Izanagi Izanami spear @海の上/長い矛
+24: 日本 古地図 行基図=Gyoki map Japan old map @淡路島/夫婦になり
+28: 火 炎 日本画 速水御舟 炎舞=Hayami Gyoshu Enbu flames painting @火の神
+32: 泣沢女神 哭沢神社 畝尾都多本神社=Nakisawame shrine Unebi @泣いた/泣沢女
+38: 比婆山 御陵 イザナミ 墓=Mount Hiba Izanami mausoleum @比婆の山
+40: 十拳剣 古墳時代 鉄剣 大刀=Kofun period iron sword Tokyo National Museum @長い剣
+
+## 黄泉の国
+46: 横穴式石室 入口 古墳 内部=Kofun stone burial chamber entrance passage @地の底
+48: イザナギ イザナミ 日本画 明治=Izanagi and Izanami Meiji painting hanging scroll @御殿に着くと
+58: 本居宣長 古事記伝 版本=Kojiki-den Motoori Norinaga book @国文学者
+61: 竈形土器 ミニチュア 古墳 副葬品=miniature kamado pottery kofun grave goods @食べ物を食べて/妻の答え
+69: 古事記絵伝 黄泉国訪問 國學院=Kojiki eden Yomi visit Kokugakuin @イザナミはこう続ける
+76: 古墳 石室 羨道 暗い=dark stone passage tomb kofun interior @戸の前で
+
+## 見てしまった
+80: 櫛 縄文 古墳時代 竪櫛 出土=ancient Japanese comb excavated lacquer tategushi @櫛に手をのばした
+83: 雷神 俵屋宗達 風神雷神図=Tawaraya Sotatsu thunder god Raijin @8つの雷/妻がいた
+87: 古事記 版本 寛永 神代=Kojiki Kanei printed edition page @古事記には
+89: 古事記絵伝 イザナミ 御殿=Izanami Kojiki eden Kokugakuin @妻の声
+
+## ギリシャの似た話
+95: オルフェウス エウリュディケ コロー=Corot Orpheus Leading Eurydice from the Underworld @ギリシャ/オルペウス
+100: オルフェウス エウリュディケ 振り返る 油絵=Orpheus and Eurydice painting turning back Kratzenstein @振り返ってしまう
+104: オルフェウス エウリュディケ ワッツ=George Frederic Watts Orpheus and Eurydice @大きな違い
+
+## 追いかけっこ
+107: 百鬼夜行 河鍋暁斎=Kawanabe Kyosai Hyakki yagyo @追いかけっこ
+109: 山葡萄 植物画 本草図譜=wild grape botanical illustration Japanese Honzo zufu @髪かざり
+114: 筍 日本画 浮世絵=bamboo shoots Japanese painting ukiyo-e @櫛の歯
+118: 滝 川 浮世絵 北斎=Hokusai waterfall river ukiyo-e @おしっこ
+121: 北野天神縁起絵巻 雷神=Kitano Tenjin Engi thunder god @1500
+123: 桃の実 日本画 桃図=peach painting Japanese hanging scroll @桃の木
+127: 纒向遺跡 桃の種=Makimuku ruins peach pits @纒向遺跡
+130: 桃 枝 浮世絵 花鳥画=peach branch fruit Edo painting @桃に礼
+132: 黄泉比良坂 坂道 東出雲町=Yomotsu Hirasaka slope path Izumo @坂の下から/まだ終わらない
+
+## 岩の前の別れ
+136: 黄泉比良坂 千引の岩=Chibiki no Iwa boulder Yomotsu Hirasaka @大きな岩で
+142: 図 岩をはさんだ2人の言葉 自作=figure words at the boulder @イザナミだった
+150: 出産 産屋 絵巻 中世=childbirth scene Japanese medieval handscroll @1500人が生まれる
+158: イザナギ イザナミ 天の浮橋 バークコレクション=God Izanagi and Goddess Izanami Burke Collection @-
+
+## 殯
+165: 日本書紀 版本 神代巻=Nihon Shoki printed edition @日本書紀
+171: 高松塚古墳 壁画 西壁女子群像=Takamatsuzuka tomb mural women @とむらい
+176: 天武天皇 持統天皇陵 野口王墓=Emperor Temmu mausoleum Noguchi Ono tomb Asuka @天武天皇
+178: 石枕 古墳時代 立花=Kofun period stone pillow @亡くなった
+182: 図 殯の時間 自作=figure mogari @少しずつ変わって
+188: 夜 月 日本画 森 闇=moonlit night Japanese painting forest Meiji @殯の場所
+192: ろうそく 明かり 闇 浮世絵 小林清親=Kobayashi Kiyochika night lantern print @火をともすと
+197: 小林永濯 イザナギ イザナミ 部分=Kobayashi Eitaku Izanagi Izanami detail @帰ろう
+203: 源氏物語絵巻 御法=Genji Monogatari Emaki Minori scroll @悲哀の仕事
+
+## 別の本の最後の言葉
+210: 日本書紀 卜部兼方 写本 国宝=Nihon Shoki Urabe Kanekata manuscript Kyoto National Museum @別の本だ
+214: 天照大神 芳年 大日本名将鑑=Yoshitoshi Amaterasu @天照大神
+216: 日本書紀 一書 写本 神代上=Nihon Shoki Kamiyo manuscript text @ある本では
+219: 尾形月耕 イザナギ イザナミ=Ogata Gekko Izanagi Izanami @こっちのイザナギ
+228: 揖夜神社=Iya Shrine Shimane @坂で/恥ずかしく
+234: 図 2つの本の言葉 自作=figure two books words @最後の言葉/番人
+245: 菊理媛 白山比咩神社=Kukurihime Shirayama Hime Shrine @菊理媛/女神
+252: 白山 山 古い絵 曼荼羅=Hakusan mandala painting @申し上げる
+255: 白山比咩神社 表参道 鳥居=Shirayama-Hime shrine approach torii @縁結び
+
+## 体は洗えても
+259: 古事記絵伝 イザナギ みそぎ=Kojiki eden Izanagi misogi @川の水で/立ち直った
+263: 手水舎 神社=temizuya shrine water @手を洗う
+264: 天の岩戸 浮世絵 天照大神 春斎年昌=Shunsai Toshimasa Amaterasu cave ukiyo-e @天照大神/顔を洗った
+271: スサノオ 国芳 浮世絵=Susanoo Kuniyoshi ukiyo-e @スサノオ
+275: 海 荒波 スサノオ 日本画=stormy sea waves Japanese painting Meiji @お母さん
+278: 素戔嗚尊 芳年=Yoshitoshi Susanoo print @激しく怒った
+283: 黄泉比良坂 巨石 二つ=Yomotsu Hirasaka two stones @あの岩
+
+## 今も残る場所
+290: 花の窟神社 御神体 岩=Hana no Iwaya shrine rock Kumano @お墓
+294: 花の窟神社 お綱かけ神事=Hana no Iwaya rope festival otsunakake @花でこの神
+299: 黄泉比良坂 伊賦夜坂 石碑=Yomotsu Hirasaka Ifuyazaka monument @あの坂
+302: 黄泉比良坂 天国への手紙 ポスト=Yomotsu Hirasaka letters to heaven post box @ポスト
+307: 黄泉比良坂 手紙 たき上げ=Yomotsu Hirasaka letters burning ritual @火にくべて
+
+## まとめ
+313: 伊弉諾神宮=Izanagi Shrine Awaji @最初の疑問
+319: 青木繁 自画像 黄泉比良坂 下絵=Aoki Shigeru Yomotsu Hirasaka study @見てしまった
+325: 黄泉比良坂 注連縄 石柱=Yomotsu Hirasaka shimenawa pillars @岩だった
+327: 夫婦岩 二見浦 浮世絵=Meoto Iwa Futami ukiyo-e @愛しい
+332: 天の浮橋 国生み 錦絵 芳年 広重=Izanagi Izanami Hiroshige kuniumi woodblock @言い訳
