@@ -79,7 +79,7 @@
 163: 魚津 徳島商 延長18回 スコアボード=Uozu Tokushima 18 innings scoreboard 1958 @曲がる球/三振の山
 
 ## 1試合25奪三振
-170: 板東英二 延長18回 引き分け 甲子園 1958=Eiji Bando 18 innings draw Koshien 1958 @25個
+170: 板東英二 延長18回 引き分け 甲子園 1958=Eiji Bando 18 innings draw Koshien 1958|村椿輝雄 位置=32,85 @25個
 
 ## 翌日の再試合と準決勝
 172: 魚津 再試合 1958 甲子園=Uozu replay game 1958 Koshien @やり直しの試合
@@ -151,7 +151,7 @@
 308: 東京大学医学部附属病院 昭和 古写真=University of Tokyo Hospital old photo @ひじ
 
 ## 水原茂とコーチの話
-318: 水原茂 中日 監督 写真=Shigeru Mizuhara Chunichi manager photo|水原茂 @水原茂
+318: 水原茂 中日 監督 写真=Shigeru Mizuhara Chunichi manager photo|水原茂 位置=50,75 @水原茂
 
 ## 29歳で引退
 323: 板東英二 引退 1969 写真=Eiji Bando retirement 1969 photo @ユニフォームを脱ぐ
@@ -168,8 +168,11 @@
 ## 1974年の中日優勝
 343: 中日ドラゴンズ 1974 優勝 写真=Chunichi Dragons 1974 Central League champion photo @優勝
 
-## 巨人戦の中継でクビ
-348: 長嶋茂雄 監督 巨人 1979 写真=Shigeo Nagashima Giants manager 1979 photo @-
+## 巨人戦の中継で苦情が殺到
+348: 板東英二 野球中継 解説者 中日=Eiji Bando baseball commentator Chunichi photo @その口
+
+## 長嶋監督のサインを読んでクビ
+355: 長嶋茂雄 監督 巨人 1979 写真=Shigeo Nagashima Giants manager 1979 photo|長嶋茂雄 @長嶋茂雄
 
 ## 大阪で司会の仕事
 361: THE ビッグ 朝日放送 板東英二=The Big Asahi Broadcasting bingo show Eiji Bando @大阪のテレビ局
@@ -205,7 +208,7 @@
 416: 板東英二 司会者 1990年代 写真=Eiji Bando TV host 1990s photo @しゃべり続けて
 
 ## 『世界・ふしぎ発見！』と黒柳徹子
-427: 世界ふしぎ発見 板東英二 黒柳徹子=Sekai Fushigi Hakken Eiji Bando Tetsuko Kuroyanagi|黒柳徹子 @ふしぎ発見
+427: 世界ふしぎ発見 板東英二 黒柳徹子=Sekai Fushigi Hakken Eiji Bando Tetsuko Kuroyanagi|黒柳徹子 位置=80,70 @ふしぎ発見
 
 ## ゆで卵
 430: 板東英二 ゆで卵=Eiji Bando boiled egg @ゆで卵
@@ -223,13 +226,13 @@
 454: 板東英二 徳島商業 ユニフォーム 2008 甲子園=Eiji Bando Tokushima uniform 2008 Koshien @高校野球
 
 ## 50年ぶりの村椿輝雄
-459: 村椿輝雄 板東英二 2008 甲子園 キャッチボール=Teruo Muratsubaki Eiji Bando 2008 Koshien|村椿輝雄 @村椿輝雄/2008年
+459: 村椿輝雄 板東英二 2008 甲子園 キャッチボール=Teruo Muratsubaki Eiji Bando 2008 Koshien|村椿輝雄 位置=80,58 @村椿輝雄/2008年
 
 ## 申告漏れ
 464: 名古屋国税局 庁舎 写真=Nagoya Regional Taxation Bureau building photo @ひっくり返る/個人事務所
 
 ## 番組から消される
-475: 板東英二 世界ふしぎ発見 解答者=Eiji Bando Sekai Fushigi Hakken panelist @番組
+475: 板東英二 世界ふしぎ発見 解答者=Eiji Bando Sekai Fushigi Hakken panelist|黒柳徹子 位置=80,85 @番組
 
 ## 涙の会見
 479: 板東英二 謝罪会見 2013 植毛=Eiji Bando apology press conference 2013 @会見
