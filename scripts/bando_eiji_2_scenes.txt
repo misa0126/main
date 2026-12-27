@@ -15,8 +15,11 @@
 ## つかみ：仮病で休んだプロ野球選手
 1: 名古屋 栄 繁華街 昭和30年代 白黒写真=Nagoya Sakae downtown 1960s black and white photo @副業/お守り
 
-## 甲子園の怪物・板東英二
-8: 板東英二 徳島商業 甲子園 1958 投球=Eiji Bando Koshien 1958 pitching @甲子園
+## 甲子園の怪物
+8: 甲子園球場 昭和 外観 白黒写真=Koshien Stadium exterior old photo @甲子園
+
+## 板東英二の紹介
+13: 板東英二 徳島商業 甲子園 1958 投球=Eiji Bando Koshien 1958 pitching @板東英二
 
 ## 誕生日を裁判所で変えた
 17: 板東英二 若い頃 写真=young Eiji Bando photo @誕生日
