@@ -1,0 +1,109 @@
+# かちかち山(kachikachiyama.txt)の区切りと画像。チャンネル「ゆっくり物語の裏側」No.7
+# ・画像は、本物の昔の絵本・錦絵・図譜と、語りの土地・人物の写真・本の書影。人物解説と同じ大きさで出す
+# ・話の筋は、国立国会図書館デジタルコレクションの4冊を順に使う:
+#   『むぢなの敵討』(江戸前期 pid 2541118)、『かちかち山仇討』(明治12年 882960)、
+#   『かちかち山』宮田伊助(明治14年 1167998)、『かちかち山』堤吉兵衛(明治19年 1919546)
+# ・図解は3枚だけ(自作)。本物の昔の絵 + 読みやすい明朝体
+# ・血や、台所の下の骨が目立つ絵は使わない。今のアニメ風の絵・AIの絵も使わない
+
+## 導入
+1: かちかち山 泥の船 明治の絵本=Kachi-kachi Yama Meiji picture book boat @かちかち山
+6: 狸の化けた婆 汁をすすめる 明治の絵本=tanuki serving soup Meiji book @汁にして
+11: むぢなの敵討 江戸の赤本 表紙=Mujina no katakiuchi akahon cover @いちばん古い本
+13: 月岡芳年 かちかち山 兎と狸=Yoshitoshi Kachi-kachi Yama rabbit tanuki @うさぎ
+
+## むじなの敵討
+21: むぢなの敵討 江戸の赤本 本文=Mujina no katakiuchi akahon first page @いちばん古い本
+26: むぢなの敵討 畑で団子を食べる=Mujina no katakiuchi old man eating dumplings @畑で
+34: むぢなの敵討 団子を落としたおじいさん=Mujina no katakiuchi old man dropping dumpling @穴を掘り
+38: むぢなの敵討 狸が捕まる=Mujina no katakiuchi catching tanuki @古狸
+45: つるされた狸 明治の絵本=hanging tanuki Meiji picture book @江戸時代の絵本/つるされた
+49: 狸 図譜 江戸時代 博物図=tanuki Edo natural history illustration @畑を荒らす
+51: むぢなの敵討 粟をつくおばあさん=Mujina no katakiuchi pounding millet @天井
+59: むぢなの敵討 粟を拾うおばあさん=Mujina no katakiuchi picking up millet @わざと粟
+62: むぢなの敵討 汁を食べるおじいさん=Mujina no katakiuchi eating soup @おじいさん
+71: 飛び出す狸 かちかち山仇討 明治=tanuki leaping out Meiji book @かまどの後ろ
+75: 狸の化けた婆とおじいさん 明治14年=tanuki in disguise serving dinner 1881 @狸を汁に/おじいさんは
+
+## 語りの昔話
+82: 鈴木サツ 全昔話集 本 表紙=Suzuki Satsu folktale collection book cover @鈴木サツ
+88: 津軽 農家 囲炉裏 昭和 白黒写真=Tsugaru farmhouse irori old photo @津軽
+92: 囲炉裏 おばあさん 孫 昔話 白黒写真=grandmother telling stories irori Japan old photo @おばあさん
+
+## うさぎの敵討ち
+98: 泣くおじいさんとうさぎ 明治19年=rabbit consoling old man Meiji book @後ろの半分/うさぎが
+101: かちかち山 柴を背負う狸 浮世絵=Kachi-kachi Yama tanuki carrying firewood woodblock @草刈り
+110: うさぎが火打ち石を打つ 明治19年=rabbit striking flint Meiji book @かちかちと
+115: 背中にやけどの狸 薬 明治14年=burned tanuki medicine 1881 book @背中を焼かれた
+121: 泥の船が沈む 明治14年=mud boat sinking 1881 book @船だ/土で
+
+## 別々だった2つの話
+128: 杵をかまえる狸 明治14年=tanuki with pestle 1881 book @ずる賢い
+130: 柳田国男 民俗学者 写真=Kunio Yanagita portrait|柳田国男 @柳田国男
+132: 遠野 曲り家 茅葺き 古写真=Tono magariya farmhouse old photo @全国
+134: 逃げる狸とおじいさん 明治19年=tanuki running away Meiji book @おしまい/おじいさん
+140: 鳥獣人物戯画 兎=Choju-jinbutsu-giga rabbits @うさぎと狸
+145: 熊 図譜 江戸時代 絵=bear Edo period illustration @熊
+147: 兎 掛け軸 江戸時代 絵=rabbit hanging scroll Edo painting @続きのある/うさぎは
+154: 野うさぎ しっぽ 後ろ姿 写真=hare tail rear view photo @しっぽ
+157: 因幡の白兎 ワニ 絵=White Hare of Inaba old illustration @いたずら者/正義
+160: 図 2つの話が1つに 自作=figure two stories joined @この2つ
+
+## 敵討ちでくっついた
+166: 曽我兄弟 仇討ち 浮世絵=Soga brothers revenge ukiyo-e @敵討ち
+170: 仇討ち 錦絵 江戸時代 助太刀=katakiuchi vendetta ukiyo-e duel @かたきを討つ
+171: 瓦版売り 読売 江戸時代 絵=kawaraban yomiuri seller Edo @刷った紙
+175: やけどの狸と支度するうさぎ 明治12年=tanuki in bed and rabbit 1879 book @仕返し/重くなる
+182: 絵草紙屋 江戸 浮世絵=ezoshiya print shop Edo ukiyo-e @江戸の絵本
+185: 芝居小屋 江戸 浮世絵 客席=kabuki theater interior ukiyo-e @お芝居
+186: 兎大手柄 赤本 かちかち山 江戸=Usagi no otegara akahon @兎大手柄/かちかち
+
+## 狸の息子の敵討ち
+193: 親敵討腹鞁 黄表紙 喜三二 春町=Oya no kataki utaya hara tsuzumi kibyoshi @1777年
+196: 猟師 鉄砲 江戸時代 浮世絵=Edo hunter matchlock ukiyo-e @猟師
+197: 蒲焼 うなぎ屋 江戸 浮世絵=eel restaurant Edo ukiyo-e @料理屋
+200: 江戸時代 医者 病人 脈をとる 絵=Edo period doctor patient illustration @病気
+204: 猩々狸 兎 敵討ち 黄表紙 親敵討腹鼓=kibyoshi rabbit tanuki revenge @狸の息子
+206: 鵜 鷺 絵 江戸時代 図譜=cormorant and heron Edo illustration @2羽の鳥
+
+## 消されていく
+211: 明治 東京 文明開化 錦絵=Meiji Tokyo civilization woodblock Ginza @明治
+213: 巌谷小波 児童文学者 写真=Sazanami Iwaya portrait|巌谷小波 @巌谷小波
+216: 小学国語読本 サクラ読本 昭和=Sakura tokuhon Showa textbook @教科書
+222: 昭和初期 小学校 教室 白黒写真=1930s Japanese elementary school classroom @先生
+226: 講談社の絵本 かちかち山 昭和13年=Kodansha picture book Kachikachiyama 1938 @絵本
+230: かちかち山 絵本 昭和20年代 昭和30年代 表紙=Kachikachiyama picture book 1950s cover @1951年
+233: 浜田広介 童話作家 写真=Hirosuke Hamada portrait|浜田広介 @浜田広介
+237: かちかちやま 平田昭吾 ポプラ社 アニメ絵本 表紙=Kachikachiyama Hirata Shogo Poplar cover @1985年
+
+## 太宰治と裁判
+241: 太宰治 肖像 写真=Osamu Dazai portrait|太宰治 @太宰治
+242: 防空壕 戦時中 家族 白黒写真=Japanese family air raid shelter 1944 @防空壕
+248: 太宰治 自宅 三鷹 写真=Osamu Dazai Mitaka home photo|太宰治 @太宰は
+256: 図 罪だけ軽く罰はそのまま 自作=figure crime lighter punishment same @罪だけ
+259: お伽草紙 太宰治 書影 筑摩書房 昭和20年=Otogizoshi Dazai 1945 book cover @書き直した
+265: 太宰治 惚れたが悪いか 文学碑 河口湖=Dazai monument Kawaguchiko Kachikachiyama @惚れたが悪いか/沈んで
+270: 模擬裁判 小学校 法廷 児童=mock trial Japanese courtroom children @裁判
+
+## 痛みが増えた
+277: 背中が燃える狸 明治14年=tanuki back on fire 1881 book @背中の火/消したせいで
+281: 小澤俊夫 昔話研究者 写真=Toshio Ozawa folktale scholar portrait|小澤俊夫 @小澤俊夫
+285: かちかち山 絵本 昭和 たぬき 泣く やけど=Kachikachiyama Showa picture book tanuki burned @だれも死なない/いたいよ
+
+## 狸の言い分
+292: 日本昔噺 かちかち山 巌谷小波 博文館 明治=Nihon mukashibanashi Kachikachiyama Hakubunkan @狸が捕まる
+294: かちかちやま 松谷みよ子 瀬川康男 ポプラ社=Kachikachiyama Matsutani Miyoko Segawa Yasuo cover @1967年
+297: 豆まき 畑 種まき 農家 昭和 白黒写真=Japanese farmer sowing beans old photo @豆をまく
+302: むぢなの敵討 しばられる狸=Mujina no katakiuchi tanuki tied @350年前
+304: 山の畑 焼畑 山村 昭和 白黒写真=mountain field slash and burn Japan old photo @山の畑/小澤俊夫
+308: むぢなの敵討 団子を食べるおじいさん=Mujina no katakiuchi old man close up @おじいさん
+310: 野生 狸 写真=wild tanuki raccoon dog photo @狸のほう
+313: 図 話の芯が変わっていった 自作=figure how the story changed @正しいうさぎ
+315: 囲炉裏 鍋 食事 農家 昭和 白黒写真=Japanese farm family meal irori old photo @食べること
+
+## まとめ
+319: 松谷みよ子 児童文学作家 写真=Miyoko Matsutani portrait|松谷みよ子 @松谷みよ子
+322: かちかちやま おざわとしお 赤羽末吉 福音館書店=Kachikachiyama Ozawa Toshio Akaba Suekichi cover @小澤俊夫
+324: 尾形月耕 かちかち山=Ogata Gekko Kachi-kachi Yama @最初の謎/かちかち山
+334: 狸 掛け軸 絵 江戸時代 月夜=tanuki painting Edo hanging scroll moon @狸が/その下
+338: きつねうどん 写真=kitsune udon @きつねうどん

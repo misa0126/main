@@ -358,6 +358,26 @@ def reimu_note(script_text: str) -> str:
     )
 
 
+PERSON_MIN_AVERAGE = 29  # 人物の生涯解説の、魔理沙の1セリフの平均字数の下限(目安は30〜34字)
+PERSON_MIN_BODY = 11000  # 人物の生涯解説の、「」の中だけの字数の下限
+
+
+def person_length_note(script_text: str) -> str:
+    """人物の生涯解説の説明が薄くなっていたら、知らせる文を返す(ユーザーの希望。2026年12月26日「ノックの書き方に戻す」)。"""
+    if not PERSON_OPENING.search(script_text):
+        return ""
+    spoken = [(who, len(body)) for who, body in _serifs(script_text)]
+    marisa = [n for who, n in spoken if who == "魔理沙"]
+    notes = []
+    average = sum(marisa) / len(marisa) if marisa else 0
+    if average < PERSON_MIN_AVERAGE:
+        notes.append(f"★魔理沙の1セリフが短い(平均{average:.1f}字。目安は30〜34字)。背景・理由・その後を文に入れる(手本は横山ノック・板東英二)")
+    body = sum(n for _, n in spoken)
+    if body < PERSON_MIN_BODY:
+        notes.append(f"★本文が少ない({body}字。目安は{PERSON_MIN_BODY}字以上)。くり返しや感想ではなく、エピソードか背景の説明を足す")
+    return "\n".join(notes)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="台本の長いセリフを「」の中で改行し、区切り表・読みの表の行番号を付け直す")
     parser.add_argument("script")
@@ -385,6 +405,8 @@ def main(argv: list[str] | None = None) -> int:
         print(opening_note(wrapped))
     if reimu_note(wrapped):
         print(reimu_note(wrapped))
+    if person_length_note(wrapped):
+        print(person_length_note(wrapped))
     if rough_note(wrapped):
         print(rough_note(wrapped))
     return 0

@@ -1,0 +1,95 @@
+# ハーメルンの笛吹き男(hameln.txt)の区切りと画像。チャンネル「ゆっくり物語の裏側」No.8
+# ・画像は、本物の昔の絵(グリーナウェイの挿絵、19世紀の油絵・絵はがき、1592年の写し絵、昔の写本や版画)と町の写真。人物解説と同じ大きさで出す
+# ・図解は3枚だけ(自作)。本物の昔の絵 + 読みやすい明朝体
+# ・今のアニメ風の絵、AIで作った絵、再現の行事(野外劇)の写真は使わない
+
+## 導入
+1: ハーメルンの笛吹き男 挿絵 グリーナウェイ 子どもたち=Kate Greenaway Pied Piper of Hamelin children illustration @ハーメルンの笛吹き男
+5: ハーメルンの笛吹き男 1592 水彩画 最古の絵=Pied Piper Hamelin 1592 Moersperg watercolor @いちばん古い記録
+15: ハーメルンの笛吹き男 油絵 カウルバッハ=Kaulbach Pied Piper of Hamelin painting Rattenfanger @残された町/書きかえ
+
+## グリムの話を読む
+21: ドイツ伝説集 グリム 1816 本=Deutsche Sagen Bruder Grimm 1816 title page @みんなが知っている形/グリム兄弟が
+24: 笛吹き男 派手な上着 挿絵 絵はがき=Rattenfanger von Hameln Herrfurth Postkarte @ふしぎな男
+28: 笛吹き男 ネズミ 挿絵 アーサー・ラッカム=Arthur Rackham Pied Piper rats illustration @ネズミがはい出して
+33: 笛吹き男 市長 お金 払わない 挿絵 グリーナウェイ=Kate Greenaway Pied Piper mayor council guilders illustration @言い訳
+36: 笛吹き男 狩人 赤い帽子 絵=Rattenfanger von Hameln Jager roter Hut Gemalde @狩人の姿
+38: 笛吹き男 子どもたち 通り 油絵 19世紀=Pied Piper children street painting 19th century @男の子と女の子/笛が鳴ると
+43: 笛吹き男 山 洞穴 子どもたち 挿絵=Pied Piper mountain cave children vintage illustration @山の中
+45: 笛吹き男 残された子 足の悪い男の子 挿絵=Pied Piper lame boy left behind illustration @2人だけ
+54: 笛吹き男 子どもたち 行列 丘 絵=Pied Piper leading children hill painting @130人
+57: グリム兄弟 肖像=Brothers Grimm portrait Jerichau-Baumann|グリム兄弟 @グリム兄弟
+
+## 町に残る跡
+60: ハーメルン 町 古写真 絵はがき=Hameln old postcard Weser town 1900 @町へ行って
+63: ブンゲローゼン通り ハーメルン=Bungelosenstrasse Hameln street @ブンゲローゼン通り
+68: 花嫁の行列 音楽 昔の絵 ドイツ=wedding procession musicians village painting 17th century @花嫁の行列
+71: ハーメルン 門の石 1556 碑文=Hameln Neues Tor Stein 1556 Rattenfanger Inschrift museum @町の門だった石
+
+## いちばん古い文章
+78: 中世の写本 ラテン語 15世紀=medieval Latin manuscript page 15th century chronicle @いちばん古い文章
+85: ハーメルン 橋 門 銅版画 メーリアン=Hameln Merian engraving 1654 city view Weser bridge @橋をわたって
+90: 笛吹き 中世 写本 挿絵 若者=medieval piper musician manuscript illumination shawm @銀の笛
+102: 中世 母親 嘆く 絵画=grieving mothers medieval painting @母親たち
+
+## 悪魔とネズミ
+104: 悪魔 笛 バグパイプ 木版画 16世紀=devil playing bagpipe woodcut 16th century @正体
+111: ツィンメルン年代記 写本=Zimmerische Chronik Handschrift @ツィンメルン年代記/1565年
+116: ネズミ 昔の版画 博物学 ゲスナー=rat woodcut Gessner Historia animalium @ネズミが本当に
+119: 図 笛吹き男の正体 自作=figure piper identities @子どもを連れていく
+122: ハーメルン 結婚式の家 マルクト教会 古写真=Hameln Marktkirche Hochzeitshaus old photograph @1592年
+127: 笛吹き男 教会の窓 ステンドグラス 写し=Rattenfanger Hameln Marktkirche Glasfenster @教会の窓
+133: ロルシュ 修道院 王の門 古い絵=Lorsch abbey gatehouse old engraving @ほかの町
+138: イナゴ コオロギ 大群 版画 中世=locust plague old engraving crop @コオロギ
+142: ネズミ捕り 商売 版画 17世紀=rat catcher engraving 17th century Visscher @3年目はネズミ
+147: 笛吹き男 ネズミ 川 挿絵 グリーナウェイ=Kate Greenaway Pied Piper rats river illustration @くっついた
+
+## いろいろな説
+157: エーリヒ ハーメルン 1654 本 Exodus Hamelensis=Samuel Erich Exodus Hamelensis 1654 @学者
+161: 黒死病 絵画 ブリューゲル 死の勝利 中世=Black Death medieval illustration Tournai burial @黒死病
+166: 少年十字軍 ドレ 版画=Children's Crusade Gustave Dore @少年十字軍
+172: 踊り 病 ブリューゲル 版画 聖ヨハネの踊り=dancing mania Hondius Brueghel engraving 1642 @踊り始めた/ふしぎな説
+179: エアフルト 町 古い版画=Erfurt old city view engraving Schedel 1493 @-
+184: 夏至 祭り 踊り 農民 絵画 ブリューゲル=peasant dance midsummer painting Brueghel @夏の大きな祭り
+190: 山崩れ 絵画 18世紀 19世紀=landslide avalanche painting Loutherbourg @山がくずれた
+193: 図 説と年 自作=figure theories years @1260年
+195: 笛吹き男 子どもたち 門 出ていく 絵=Rattenfanger von Hameln Kinder Tor Auszug Gemalde @東の門
+
+## 子どもとはだれか
+198: 笛吹き男の家 ハーメルン 古写真=Rattenfangerhaus Hameln historic photograph @疑って/笛吹き男の家
+204: 江戸っ子 浮世絵 祭り=ukiyo-e Edo festival people Kuniyoshi @江戸っ子
+209: 中世 ドイツ 町 若者 絵 市場=medieval German town market painting young people @町の子
+215: 市長の娘 中世 ドイツ 若い女性 肖像 クラーナハ=Cranach portrait young woman German Renaissance @大人の娘
+223: 中世 若者たち 写本 マネッセ=Codex Manesse young men travelling @若者たち
+
+## 東の土地
+227: 中世 農民 畑 写本 耕す=medieval peasants ploughing manuscript @若者
+234: 中世 開拓 森を切る 農民 写本=medieval peasants clearing forest manuscript @東のほう
+242: ローゼンタール 村 古い絵はがき=Rosenthal Dorf alte Ansichtskarte Brandenburg @村の名前
+247: ザクセンシュピーゲル 請負人 村づくり=Sachsenspiegel Lokator Rodung Dorfgrundung @仕事にする人/請負人
+253: 笛吹き男 若者 美しい 油絵=Rattenfanger von Hameln Kirchbach Gemalde @その服
+257: 図 古い文章の男と請負人 自作=figure piper and recruiter @いちばん有力
+262: ロバート・ブラウニング 肖像=Robert Browning portrait painting|ブラウニング @ブラウニング
+264: 笛吹き男 楽しい国 グリーナウェイ 花 踊る子ども=Kate Greenaway Pied Piper garden blossom children dancing @楽しい国
+
+## 行き先
+271: トランシルヴァニア 昔の地図=Transylvania old map 16th century Honterus Siebenburgen @トランシルヴァニア
+274: トランシルヴァニア ドイツ人の町 古い絵 シギショアラ=Transylvanian Saxon town Sighisoara old photograph @ルーマニア
+278: ウッカーマルク 古い地図=Uckermark old map 18th century @1997年/ウドルフ
+283: ハーメルシュプリンゲ 泉 ハーメル川=Hamelspringe Quelle Hamel Bad Munder @ハーメルシュプリンゲ
+285: ハンメルシュプリング 村 教会=Hammelspring Templin Dorfkirche @ハンメルシュプリング
+296: 中世 農民 旅 荷車 移住 絵画=medieval settlers wagon journey painting eastward @東へ移った/決まりというわけ
+
+## 残された町
+305: ハーメルン 旧市街 版画 静か=Hameln Altstadt alte Ansicht Stich @町に残った
+308: 中世 市場 にぎわい 絵画=medieval market crowd painting Netherlandish @市場
+312: 冬の道 旅人 絵画 荒野=lonely traveller road painting Friedrich @道の途中
+316: 窓辺 待つ 女性 絵画 ドイツ=woman waiting at window painting 19th century German @待つ
+321: 笛吹き男 ネズミ 絵 19世紀 ドイツ=Rattenfanger von Hameln Ratten Holzstich 19. Jahrhundert @ネズミの話
+325: 笛吹き男 空っぽの町 親たち 嘆く 挿絵=Pied Piper parents grieving empty town illustration @あの子たち
+329: ハーメルン オスター通り 古写真=Hameln Osterstrasse alte Ansichtskarte @東の門/通り
+
+## まとめ
+332: 笛吹き男 行列 19世紀 挿絵 ドイツ=Rattenfanger von Hameln Kinderzug Illustration @130人/ネズミも
+337: 中世 村 農民 収穫 絵=medieval village harvest peasants painting @新しい土地
+342: ハンメルシュプリング 風景 ウッカーマルク=Uckermark landscape village meadow @ハンメルシュプリング

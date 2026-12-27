@@ -171,6 +171,16 @@ class ReimuSentenceSplitTest(unittest.TestCase):
         # 『』の中のほかの人の言葉と、「奴隷」「ドイツ」は知らせない
         self.assertEqual(rough_note("魔理沙「父は『お前は\n歌えない』と言った」\n魔理沙「奴隷もドイツにいた」\n"), "")
 
+    def test_person_length_note(self):
+        from material_collector.wrap_script import person_length_note
+        call = "魔理沙「それじゃあ、今回は横山ノックの生涯を詳しく見ていくぜ！」\n"
+        short = person_length_note(call + "魔理沙「生まれは神戸だ」\n" * 50)
+        self.assertIn("1セリフが短い", short)
+        self.assertIn("本文が少ない", short)
+        self.assertEqual(person_length_note(call + f"魔理沙「{'あ' * 32}」\n" * 350), "")
+        # テーマ回は調べない
+        self.assertEqual(person_length_note("魔理沙「短い」\n"), "")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -88,5 +88,4 @@
 ## その後
 452: 出崎統 貸本漫画 原稿=Osamu Dezaki rental manga original @貸本漫画
 457: 出崎統 止め絵 ハーモニー=Dezaki postcard memory freeze frame @止め絵
-460: 出崎統 特集上映 名古屋 アニメーション映画祭=ANIAFF Nagoya animation film festival Dezaki @2026年
-463: 出崎統 アニメーション監督=Osamu Dezaki anime director @永遠の少年/出崎
+461: 出崎統 アニメーション監督=Osamu Dezaki anime director @少年

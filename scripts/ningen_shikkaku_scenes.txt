@@ -1,0 +1,118 @@
+# 『人間失格』(ningen_shikkaku.txt)の区切りと画像。チャンネル「本当は知らない物語【ゆっくり解説】」No.9
+# ・太宰治の写真(同じ写真は3回まで)、昭和初めの東京・鎌倉・青森の写真、同じころの日本の画家の絵(自画像・カフェ・版画)、本の書影
+# ・人物解説と同じ大きさで出す。図解は3枚だけ(自作)。本物の写真・絵 + 読みやすい明朝体
+# ・実写映画の場面、漫画・アニメの絵、AIで作った絵、いらすとやは使わない(重い話のため)
+
+## 導入
+1: 太宰治 頬杖 バー ルパン=Osamu Dazai bar Lupin portrait @太宰治
+4: 昭和初期 自動車 円タク 白黒写真=1930s Tokyo taxi old photograph @失格/友だち
+9: 人間失格 初版 筑摩書房 昭和23年 書影=Ningen Shikkaku 1948 first edition Chikuma @小説のいちばん最後
+17: 自画像 村山槐多=Murayama Kaita self portrait @人に好かれる顔
+20: 太宰治 肖像 写真=Osamu Dazai portrait photograph @人間失格の主人公
+
+## 見当がつかない
+23: 人間失格 原稿 太宰治 自筆=Ningen Shikkaku manuscript Dazai handwriting @3冊のノート
+31: 斜陽館 津島家 古写真=Shayokan Tsushima residence Kanagi old photo @東北の
+32: 跨線橋 駅 大正 古写真=old railway station footbridge Japan Taisho photo @線路をまたぐ橋
+36: 大正時代 家族 食事 お膳 白黒写真=Taisho era Japanese family meal photograph @おなかがすく
+44: 牛 牧場 昭和 白黒写真=grazing cow pasture old black and white photo @牛/怒っている人
+49: 萬鉄五郎 自画像=Yorozu Tetsugoro self portrait @資格/大事なこと
+
+## 道化とシシマイ
+59: 道化師 絵画 ルオー=Rouault clown painting @笑わせる/人間がこわい子
+66: 大正時代 子ども 着物 廊下 縁側 写真=Taisho era Japanese boy yukata veranda photograph @真夏
+73: 太宰治 父 津島源右衛門 家族写真=Tsushima family photograph Dazai childhood @おみやげ
+80: 獅子舞 獅子頭 おもちゃ 郷土玩具=shishimai lion head toy Japanese folk toy @お獅子
+83: 大正時代 手帳 古い 鉛筆=antique Japanese pocket notebook pencil @手帳/布団の中
+92: 獅子舞 正月 昭和初期 白黒写真=shishimai New Year 1930s Japan photograph @帰ってきたお父さん
+96: 太宰治 少年時代 写真=young Osamu Dazai childhood photograph @一言も本当の事/いちばんこわい所
+
+## ワザ。ワザ
+102: 太宰治 青森中学 学生時代=Osamu Dazai Aomori middle school student @中学生
+105: 鉄棒 体操 学生 大正 昭和 白黒写真=students horizontal bar gymnastics old Japan photo @鉄棒
+114: 旧制中学 教室 生徒 古写真=prewar Japanese middle school classroom photograph @竹一
+120: 雨 縁側 日本家屋 川瀬巴水 版画=Kawase Hasui rain woodblock print house @雨の日/友だちになろう
+123: ゴッホ 自画像 1889=Van Gogh self portrait 1889 @お化けの絵
+130: 自画像 松本竣介=Matsumoto Shunsuke self portrait @自分の顔
+138: 押し入れ 古い日本家屋 和室=old Japanese house oshiire closet @押し入れ
+
+## 堀木とお酒
+145: 旧制高校 寮 学生 昭和初期 マント 写真=prewar Japan higher school students dormitory photograph @東京の高等学校/役人
+148: 昭和初期 画塾 デッサン 画学生 古写真=1920s Japanese art students studio photograph @画学生
+154: 市電 銀座 昭和初期 白黒写真=Tokyo streetcar Ginza 1930 photograph @電車の車掌
+158: カフェ 酒場 絵画 長谷川利行=Hasegawa Toshiyuki cafe painting @お酒
+
+## ツネ子
+162: 銀座 カフェ 昭和初期 女給 白黒写真=Ginza cafe waitress 1930 photograph @銀座の大きなカフェ/道化も酒の力も
+169: 織田一磨 銀座 夜 版画=Oda Kazuma Ginza night lithograph @だまって飲んだ
+174: 朝 裏町 東京 昭和初期 版画 藤森静雄=Tokyo early 1930s woodblock morning street @朝になると/綿で怪我
+181: 本郷 下宿 昭和初期 古写真=Hongo boarding house old photograph Tokyo @下宿
+185: 鎌倉 腰越 小動岬 海 古写真=Koshigoe Koyurugi cape Kamakura old photograph @鎌倉の海
+192: 昭和初期 警察署 建物 白黒写真 横浜=1930s Japanese police station building photo @警察
+198: 裁判所 検事局 横浜 昭和初期 古写真=Yokohama district court old photograph @検事/道化のくせ
+
+## 世間とはだれか
+209: 大久保 新宿 昭和初期 町並み 白黒写真=1930s Tokyo Okubo street shop photograph @父の知り合い
+218: 松本竣介 画家の像=Matsumoto Shunsuke Portrait of a Painter 1941 @画家です
+223: 昭和初期 アパート 高円寺 東京 白黒写真=1930s Tokyo apartment house photograph @シヅ子/逃げ出した
+226: 昭和初期 子ども 漫画 雑誌 のらくろ 少年倶楽部 表紙=1930s Japanese children's magazine cover @子ども向けの漫画
+229: 昭和初期 女の子 着物 おかっぱ 白黒写真=1930s Japanese little girl kimono photograph @シゲ子
+235: 群衆 銀座 昭和初期 白黒写真=crowd Ginza 1930s photograph @お説教/世間
+249: 質屋 のれん 昭和 白黒写真=prewar Japanese pawnshop photograph @お金に換えて/酒の量
+252: 川瀬巴水 夜 窓 灯り 版画=Kawase Hasui night lit window print @足音/アパートに戻った
+257: 白兎 日本画 絵=white rabbit Japanese painting shin-hanga Ohara Koson @白いウサギ
+261: 松本竣介 立てる像 街 絵画=Matsumoto Shunsuke standing figure cityscape @ドアを閉めた
+
+## 信頼の天才
+271: 京橋 バー 昭和初期 夜 白黒写真=Kyobashi Tokyo 1930s night bar photograph @京橋
+275: たばこ屋 昭和初期 看板娘 白黒写真=prewar Japanese tobacco shop girl photograph @たばこ屋
+289: 竹久夢二 若い女性 絵=Takehisa Yumeji young woman painting @裏を1つも読まない/人の言葉の裏
+292: 浅草 映画館 昭和初期 白黒写真=Asakusa cinema street 1930s photograph @映画
+298: 築地 隅田川 昭和初期 夜 版画=Sumida river Tsukiji night 1930s woodblock @ある夏の夜
+312: 川瀬巴水 暗い 夜 蔵 版画=Kawase Hasui night warehouses Shinagawa print @神に問う
+
+## 人間、失格
+323: 川瀬巴水 雪 夜 寺島村 版画=Kawase Hasui snow night Terajima print @大雪の夜
+324: 昭和初期 薬局 薬屋 白黒写真=prewar Japanese pharmacy interior photograph @薬屋
+328: 手紙 便箋 毛筆 昭和初期 封筒=old Japanese letter envelope 1930s @手紙
+333: 太宰治 船橋 時代 写真=Osamu Dazai Funabashi 1935 photograph @今夜でもう終わり
+338: 昭和初期 自動車 郊外 道 森 白黒写真=1930s Japan car country road forest photograph @車に乗り/その笑顔
+347: 精神科病院 廊下 鉄格子 昭和 古写真=old psychiatric hospital corridor 1930s photograph @病棟
+351: 太宰治 横顔 暗い 写真=Osamu Dazai profile dark photograph @失格
+356: 図 人の笑顔 入場券 自作=figure smile as ticket @最初から追って
+363: 靉光 眼のある風景 自画像 帽子をかむる=Ai-Mitsu self portrait with hat @悪いことをした
+370: 津軽 雪 海辺 家 古写真=Tsugaru seaside old house photograph winter @お父さんが亡くなった
+377: 昭和初期 薬 瓶 箱 レトロ 売薬=vintage Japanese medicine box 1930s @眠り薬
+383: 津軽 海 荒波 風景 白黒写真=Tsugaru sea coast black and white photograph @ノートはこう終わる
+
+## 太宰と葉蔵
+390: 斜陽館 外観 金木=Shayokan Dazai Osamu memorial house Kanagi @太宰の人生/青森
+392: 太宰治 東大 学生 昭和5年 写真=Osamu Dazai 1930 Tokyo university student photograph @21歳
+395: 東京武蔵野病院 板橋 昭和初期=Tokyo Musashino hospital Itabashi 1930s @精神科の病院/おなかの手術
+399: 太宰治 二十世紀旗手 新潮文庫 表紙=Dazai Osamu Nijusseiki kishu cover @次の年
+402: 太宰治 昭和15年 写真=Osamu Dazai 1940 photograph @予告
+407: 図 葉蔵と太宰のちがい 自作=figure Yozo and Dazai differences @違う所/そのまま書いた
+415: 太宰治 御坂峠 天下茶屋 昭和13年=Dazai Misaka pass Tenkachaya 1938 @どん底
+422: 太宰治 石原美知子 結婚写真=Osamu Dazai wedding Michiko 1939 @再婚
+424: 太宰治 三鷹 書斎 写真=Osamu Dazai Mitaka study photograph @太宰そのもの
+
+## 下書きとあとがき
+428: 起雲閣 熱海 太宰治=Kiunkaku Atami Dazai @1948年の春
+433: 人間失格 草稿 太宰治 推敲=Ningen Shikkaku draft Dazai manuscript corrections @157枚
+440: 展望 昭和23年 人間失格 雑誌 表紙=Tenbo magazine 1948 Ningen Shikkaku @あとがきまで
+441: 船橋 昭和20年代 駅前 白黒写真=Funabashi station postwar 1940s photograph @千葉の喫茶店
+444: 古い ノート 3冊 大学ノート 昭和=old Japanese notebooks 1930s @3冊のノート
+447: 図 1枚目と2枚目の自画像 自作=figure two self portraits @押し入れの絵
+
+## 神様みたいないい子
+458: 小早川清 近代時世粧 ほろ酔ひ=Kobayakawa Kiyoshi tipsy modern girl print @もう駄目ね
+462: 人間失格 太宰治 新潮文庫 表紙=Ningen Shikkaku Shincho bunko cover @最後の1行
+470: 能面 小面 横顔=Noh mask ko-omote @もう1つの読み方
+480: 太宰治 笑顔 写真=Osamu Dazai smiling photograph @人に喜んで/私もそう
+
+## まとめ
+484: 太宰治 三鷹 跨線橋=Osamu Dazai Mitaka footbridge photograph @最初の問い
+493: 銀座 人混み 昭和20年代 白黒写真=Tokyo crowd 1948 photograph @世間/堀木に
+498: 桜桃忌 禅林寺 太宰治 墓=Dazai Osamu grave Zenrinji Mitaka @新潮文庫
+502: 太宰治 笑顔 ジャケット 写真=Osamu Dazai smile jacket photograph @話せる相手
+509: 獅子頭 張り子 三春 郷土玩具=papier-mache lion head Japanese folk toy @シシマイ
