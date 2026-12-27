@@ -1,0 +1,311 @@
+# 沖雅也の解説台本(oki_masaya.txt)の区切りと画像(2026年12月27日)
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
+#   ・開始行は、台本の空行を除いた行番号(「」の中で改行した続きの行も1行と数える)
+# 決め方:
+#   ・1つの話のまとまりに画像1枚。横に並べるのは、同じセリフで名前を並べて言う所だけ
+#   ・本人が俳優なので、役の話は役の姿の写真、作品そのものの話はポスターにする
+#   ・最期の話の所は、場所の写真を出さず、本人の静かな写真だけにする
+#   ・同じ写真は3回まで。いらすとやは使わない
+# 人の写真には「|名前」を付けている。主人公の沖雅也には付けない
+
+## つかみ：輪に入らない男
+1: 昭和 宴会 白黒写真=1970s Japan party banquet photo @集まり
+
+## 沖雅也
+15: 沖雅也 写真=Masaya Oki actor photo @沖雅也
+
+## 別府に生まれる
+19: 別府温泉 昭和20年代 古写真=Beppu Oita 1950s old photo @別府
+
+## 医者の家系と秀才の父
+21: 九州帝国大学 古写真=Kyushu Imperial University old photo @九州帝国大学
+
+## ガソリンスタンド
+26: 昭和30年代 ガソリンスタンド 白黒写真=1950s Japan gas station photo @ガソリンスタンド
+
+## 戦争で変わった父
+36: 復員兵 昭和20年 白黒写真=Japanese soldiers returning home 1945 photo @厳しかった/戦争
+
+## 川へ突き落とされる
+41: 日田 三隈川 昭和 古写真=Hita Oita Mikuma river old photo @川
+
+## 保険の作文で大臣賞
+47: 簡易保険 ポスター 昭和30年代=Japan postal life insurance vintage poster @簡易保険
+
+## 大分市の中学生
+50: 大分市 昭和30年代 白黒写真=Oita city 1960s old photo @大分市
+
+## 両親の離婚
+61: 沖雅也 少年時代 写真=young Masaya Oki photo @-
+
+## 15歳の家出
+69: 夜行列車 昭和40年代 東京駅 白黒写真=1960s Japan night train Tokyo station photo @飛び出した
+
+## 『人を動かす』
+76: 人を動かす カーネギー 創元社 旧版 書影=How to Win Friends and Influence People book cover @人を動かす
+
+## ホテルニューオータニ
+80: ホテルニューオータニ 1964年 写真=Hotel New Otani Tokyo 1964 photo @東京に着いた
+
+## ラーメン屋に住み込み
+86: 昭和40年代 ラーメン屋 白黒写真=1960s Tokyo ramen shop photo @ラーメン屋
+
+## 池袋のバー
+93: 池袋 昭和40年代 白黒写真=Ikebukuro Tokyo 1960s photo @池袋
+
+## 古賀誠一
+105: 古賀誠一 オスカープロモーション 社長=Seiichi Koga Oscar Promotion|古賀誠一 @古賀誠一
+
+## 日景忠男
+107: 日景忠男 写真=Tadao Hikage photo|日景忠男 @日景忠男
+
+## モデルになる
+109: 沖雅也 若い頃 モデル=young Masaya Oki model photo @-
+
+## 日活へ
+118: 日活撮影所 昭和30年代 写真=Nikkatsu studio 1950s photo @日活
+
+## 沖雅也の誕生
+125: 沖雅也 日活 デビュー=Masaya Oki Nikkatsu debut @-
+
+## デビュー作『純潔』
+127: ある少女の告白 純潔 日活 映画 ポスター=Aru shojo no kokuhaku Junketsu 1968 Nikkatsu poster @ある少女の告白
+
+## 19歳だと言い張る
+132: 沖雅也 日活時代 写真=Masaya Oki 1969 photo @-
+
+## お披露目会で卒業証書
+137: 大分 昭和40年代 写真=Oita city late 1960s photo @大分のホテル
+
+## エランドール賞
+142: 沖雅也 1969年 日活 青春映画=Masaya Oki 1969 Nikkatsu film @-
+
+## 先輩の渡哲也
+145: 渡哲也 日活 若い頃=young Tetsuya Watari Nikkatsu|渡哲也 @渡哲也
+
+## 雲の上の石原裕次郎
+146: 石原裕次郎 男の世界 1971年=Yujiro Ishihara Otoko no sekai 1971|石原裕次郎 位置=54,55 @石原裕次郎
+
+## やくざ映画の時代
+151: 流血の抗争 日活 1971 映画 ポスター=Ryuketsu no koso 1971 Nikkatsu poster @日活
+
+## 『八月の濡れた砂』
+154: 八月の濡れた砂 映画 ポスター=Wet Sand in August 1971 poster @主役
+
+## 変わっていく日活
+164: 日活 映画館 昭和46年 写真=Nikkatsu movie theater 1970s photo @日活
+
+## 『クラスメート』の不良
+169: 沖雅也 クラスメート 火曜日の女 武原英子=Masaya Oki Classmate 1971 TV drama @-
+
+## 『さぼてんとマシュマロ』
+181: さぼてんとマシュマロ 吉沢京子 沖雅也=Saboten to Mashumaro Kyoko Yoshizawa Masaya Oki|吉沢京子 位置=36,96 @さぼてんとマシュマロ
+
+## カラーテレビの時代
+191: カラーテレビ 昭和40年代 家庭 写真=1970s Japan color television family photo @カラーテレビ
+
+## 歌手デビュー
+194: 沖雅也 哀しみをこえて レコード ジャケット=Masaya Oki Kanashimi wo koete record @アイドル雑誌
+
+## 大分でコンサート
+200: 大分文化会館 写真=Oita Bunka Kaikan hall photo @大分
+
+## 趣味は盆栽
+210: 沖雅也 盆栽=Masaya Oki bonsai @-
+
+## 国風盆栽展で2位
+218: 国風盆栽展 五葉松=Kokufu bonsai exhibition pine @国風盆栽展
+
+## 欲しかったのは当たり役
+223: 沖雅也 1973年 写真=Masaya Oki 1973 photo @-
+
+## 『必殺仕置人』
+226: 必殺仕置人 DVD ジャケット=Hissatsu Shiokinin DVD cover @必殺仕置人
+
+## 棺桶の錠
+233: 必殺仕置人 棺桶の錠 沖雅也=Hissatsu Shiokinin Masaya Oki Jo @棺桶
+
+## 中村主水
+236: 中村主水 藤田まこと 必殺仕置人=Makoto Fujita Nakamura Mondo|藤田まこと @主水
+
+## 京都の撮影所で浮く
+240: 京都 松竹撮影所 太秦 昭和 写真=Shochiku Kyoto studio Uzumasa photo @京都の撮影所
+
+## 山﨑努との出会い
+246: 山崎努 念仏の鉄 必殺仕置人=Tsutomu Yamazaki Hissatsu Shiokinin|山﨑努 位置=21,67 @山﨑努
+
+## 芝居で勝負する俳優へ
+251: 沖雅也 1974年 俳優 写真=Masaya Oki 1974 photo @-
+
+## NHK『三四郎』
+255: 三四郎 夏目漱石 初版 表紙=Sanshiro Natsume Soseki first edition cover @三四郎
+
+## 『ふりむくな鶴吉』
+257: ふりむくな鶴吉 沖雅也=Furimukuna Tsurukichi Masaya Oki @ふりむくな鶴吉
+
+## 西田敏行に手を引かれて
+264: 西田敏行 若い頃 1970年代=young Toshiyuki Nishida 1970s|西田敏行 @西田敏行
+
+## 父のいる大分へ
+269: 大分駅 昭和50年 写真=Oita station 1970s photo @大分
+
+## 公園ではしゃぐ
+275: 沖雅也 公園 遊具=Masaya Oki at the park @公園
+
+## 父の死
+277: 沖雅也 1975年 写真=Masaya Oki 1975 photo @-
+
+## 小田原の墓
+291: 小田原 酒匂川 昭和 写真=Odawara Sakawa river photo @小田原
+
+## 日景の養子に
+296: 日景忠男 沖雅也=Tadao Hikage Masaya Oki|日景忠男 @日景忠男
+
+## 『必殺仕置屋稼業』の市松
+307: 必殺仕置屋稼業 市松 沖雅也=Hissatsu Shiokiya Kagyo Ichimatsu Masaya Oki @必殺仕置屋稼業
+
+## 影を生かした蔵原監督
+315: 沖雅也 市松 影のある顔=Masaya Oki Ichimatsu shadow @影/蔵原惟繕
+
+## 市松の大当たり
+320: 沖雅也 市松 竹串 必殺=Masaya Oki Ichimatsu Hissatsu @市松
+
+## 松に付けた名前
+325: 黒松 盆栽 名品=black pine bonsai masterpiece @盆栽
+
+## 岡田晋吉
+329: 岡田晋吉 プロデューサー 日本テレビ=Hirokichi Okada producer|岡田晋吉 @岡田晋吉
+
+## 『太陽にほえろ！』
+330: 太陽にほえろ 石原裕次郎 ボス=Taiyo ni Hoero Yujiro Ishihara boss|石原裕次郎 @太陽にほえろ
+
+## スターになった新人刑事たち
+332: 萩原健一 マカロニ 太陽にほえろ=Kenichi Hagiwara Taiyo ni Hoero|萩原健一 @萩原健一 + 松田優作 ジーパン 太陽にほえろ=Yusaku Matsuda Taiyo ni Hoero|松田優作 @松田優作 + 勝野洋 テキサス 太陽にほえろ=Hiroshi Katsuno Taiyo ni Hoero|勝野洋 @勝野洋
+
+## 岡田の悩み
+335: 太陽にほえろ レコード ジャケット=Taiyo ni Hoero soundtrack LP cover @-
+
+## スコッチ刑事
+343: 沖雅也 スコッチ刑事=Masaya Oki Scotch detective @-
+
+## 1人でいたスコッチ
+350: 沖雅也 太陽にほえろ スコッチ 三つぞろい=Masaya Oki Taiyo ni Hoero Scotch suit @スコッチ
+
+## 小野寺昭の証言
+352: 小野寺昭 殿下 太陽にほえろ=Akira Onodera Taiyo ni Hoero|小野寺昭 @小野寺昭
+
+## 俺もやりたいんだけど
+359: 麻雀牌 昭和 レトロ=vintage mahjong tiles @麻雀
+
+## 視聴率40.3%
+367: スコッチ刑事登場 沖雅也 1976=Masaya Oki Scotch 1976 @-
+
+## 冷たさの裏の理由
+373: スコッチ刑事 沖雅也 拳銃=Masaya Oki Scotch detective gun @-
+
+## 素顔はジーンズ
+381: 沖雅也 私服 素顔=Masaya Oki casual photo @-
+
+## 正月のパリ
+390: パリ 1970年代 写真=Paris 1970s street photo @パリ
+
+## 屋根裏部屋の脚本家
+394: パリ 屋根裏部屋 アパート=Paris attic apartment roof photo @屋根裏部屋
+
+## 『俺たちは天使だ！』
+399: 俺たちは天使だ DVD ジャケット=Oretachi wa tenshi da DVD cover @俺たちは天使だ
+
+## キャップこと麻生雅人
+401: 俺たちは天使だ 沖雅也 麻生雅人=Masaya Oki Oretachi wa tenshi da CAP @麻生雅人
+
+## もとは沖田総司の時代劇
+405: 沖雅也 時代劇 侍=Masaya Oki samurai period drama @時代劇
+
+## 裏番組は大河ドラマ
+407: 草燃える NHK 大河ドラマ 1979=Kusa moeru NHK taiga drama 1979 @大河ドラマ
+
+## アドリブだらけの仲間
+413: 渡辺篤史 若い頃 俳優=young Atsushi Watanabe actor|渡辺篤史 @渡辺篤史 + 柴田恭兵 若い頃=young Kyohei Shibata|柴田恭兵 @柴田恭兵 + 神田正輝 若い頃=young Masaki Kanda|神田正輝 @神田正輝
+
+## ドジなお兄さん
+415: 沖雅也 キャップ 俺たちは天使だ 笑顔=Masaya Oki CAP smile @-
+
+## 本来の自分が出ている役
+421: 沖雅也 俺たちは天使だ 1979=Masaya Oki 1979 photo @キャップ
+
+## 『3年B組金八先生』
+426: 3年B組金八先生 1979 第1シリーズ=Kinpachi sensei 1979 @金八先生
+
+## スコッチの復帰
+430: 沖雅也 スコッチ 1980=Masaya Oki Scotch 1980 @スコッチ
+
+## 週に8本のドラマ
+441: 江戸の朝焼け 沖雅也=Edo no asayake Masaya Oki @-
+
+## 『戦場のメリークリスマス』
+449: 戦場のメリークリスマス 坂本龍一 ヨノイ=Ryuichi Sakamoto Merry Christmas Mr Lawrence|坂本龍一 @坂本龍一
+
+## 東名高速の事故
+454: 東名高速道路 昭和50年代 写真=Tomei Expressway 1970s photo @車
+
+## 躁うつ病
+457: 沖雅也 1981年=Masaya Oki 1981 photo @-
+
+## 早すぎる復帰
+464: 国際放映 撮影所 昭和 写真=Japan TV drama film studio 1980 photo @撮影現場
+
+## スコッチを降りる
+473: 沖雅也 太陽にほえろ 1981 スコッチ=Masaya Oki Taiyo ni Hoero 1981 @-
+
+## スコッチの最期
+483: スコッチよ静かに眠れ 沖雅也=Masaya Oki Scotch last episode @スコッチ刑事
+
+## 新歌舞伎座の座長公演
+484: 大阪 新歌舞伎座 難波 写真=Osaka Shin-Kabukiza Namba photo @新歌舞伎座
+
+## 30歳の再出発
+489: 沖雅也 1982年=Masaya Oki 1982 photo @-
+
+## つかこうへい
+492: つかこうへい 劇作家 若い頃=Kohei Tsuka playwright|つかこうへい @つかこうへい
+
+## テレビ版『蒲田行進曲』
+503: 沖雅也 蒲田行進曲 銀四郎=Masaya Oki Kamata koshinkyoku 1983 @蒲田行進曲
+
+## 映画の銀四郎
+506: 風間杜夫 蒲田行進曲 銀四郎=Morio Kazama Fall Guy 1982|風間杜夫 @風間杜夫
+
+## 汗だくの収録
+510: 沖雅也 1983年 蒲田行進曲=Masaya Oki 1983 photo @-
+
+## 1983年6月28日
+513: 沖雅也 白黒 肖像=Masaya Oki black and white portrait @-
+
+## 涅槃という言葉
+519: 涅槃図=nirvana painting nehanzu @涅槃
+
+## おやじとは誰か
+526: 日景忠男 記者会見=Tadao Hikage press conference|日景忠男 @日景
+
+## もう1つの遺書
+528: 沖雅也 横顔 写真=Masaya Oki profile photo @-
+
+## 選んだ写真はキャップ
+532: 沖雅也 俺たちは天使だ 写真=Masaya Oki Oretachi wa tenshi da photo @俺たちは天使だ
+
+## 葬儀
+537: つかこうへい 1983年=Kohei Tsuka 1983|つかこうへい @つか
+
+## 最終回の石原裕次郎
+542: 石原裕次郎 1986年 太陽にほえろ 最終回=Yujiro Ishihara 1986|石原裕次郎 位置=37,40 @石原裕次郎/太陽にほえろ
+
+## 日景の本
+550: 真相 沖雅也 日景忠男 本=Shinso Masaya Oki Tadao Hikage book @本を出し
+
+## 西麻布のお墓
+552: 長谷寺 西麻布=Chokokuji temple Nishi-Azabu Tokyo @西麻布
+
+## 役の中に残した素顔
+557: 沖雅也 俳優 ポートレート=Masaya Oki portrait @沖雅也
