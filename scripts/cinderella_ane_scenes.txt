@@ -1,0 +1,100 @@
+# 名前テロップ: 毎回
+# シンデレラの姉(cinderella_ane.txt)の区切りと画像。チャンネル「本当は知らない物語」No.10
+# ・画像は、本物の昔の絵(19世紀〜20世紀初めの挿絵、油絵、版画、当時の肖像画と本)。人物解説と同じ大きさで出す
+# ・図解は3枚だけ(自作)。本物の昔の絵 + 読みやすい明朝体
+# ・今のアニメ風の絵、AIで作った絵、映画の場面は使わない。足を切る場面は、傷を見せる絵を使わない
+
+## 導入
+1: シンデレラ 靴をはく姉 挿絵 昔の絵本=stepsister trying slipper Cinderella vintage illustration @意地悪な姉たち
+6: 灰かぶり グリム 姉 靴 ナイフ 挿絵=Aschenputtel stepsister cutting toe illustration Grimm @自分の足を切り落として
+12: 灰かぶり 王子 馬 姉を乗せる 挿絵=Aschenputtel prince horse false bride doves illustration @王子のほう
+17: シンデレラ ガラスの靴 リチャード・レッドグレーヴ 油絵=Richard Redgrave Cinderella about to try on the glass slipper painting @靴で花嫁
+
+## ペローのシンデレラ
+23: シンデレラ カボチャの馬車 挿絵 昔の絵本=Cinderella pumpkin coach fairy godmother vintage illustration @みんなが知っているシンデレラ/カボチャ
+25: シャルル・ペロー 肖像画=Charles Perrault portrait painting|シャルル・ペロー @シャルル・ペロー
+28: シンデレラ ドレ 靴 版画=Gustave Dore Cinderella trying slipper engraving @ペローの姉
+32: 18世紀 コルセット しめる 風刺画=tight lacing caricature 18th century print stays @舞踏会へ行く前/食事
+38: シンデレラ 姉の支度 髪 絵画=Cinderella helping stepsisters dress for the ball painting @舞踏会は
+42: シンデレラ 靴がぴったり 挿絵 19世紀=Cinderella slipper fits illustration 19th century @ぴったり合った
+45: シンデレラ 姉を許す 挿絵=Cinderella forgives her sisters illustration @許します
+
+## グリムの灰かぶり
+52: グリム兄弟 肖像画=Brothers Grimm portrait Jerichau-Baumann painting|グリム兄弟 @グリム兄弟
+53: グリム童話 1812 初版 扉=Kinder- und Hausmarchen 1812 title page Grimm @1812年
+57: 灰かぶり ハシバミの木 母の墓 挿絵=Aschenputtel hazel tree mother's grave illustration @魔法使い
+62: 灰かぶり 木 鳥 ドレス 挿絵=Aschenputtel white bird tree golden dress illustration @白い鳥
+64: 灰かぶり 豆 鳩 台所 挿絵=Aschenputtel lentils doves kitchen illustration @-
+75: シンデレラ 王子と踊る 挿絵 昔=Cinderella dancing with prince vintage illustration Elenore Abbott @お祭りは3日
+78: シンデレラ 逃げる 走る 挿絵=Cinderella running away vintage illustration Arthur Rackham @走って逃げて
+82: 鳩小屋 昔の絵 農家=dovecote old painting farmyard pigeons @鳩小屋/斧
+89: シンデレラ 階段 靴を落とす 挿絵=Cinderella staircase loses slipper vintage illustration @3日目に作戦/階段
+95: シンデレラ 靴を持つ 王子 挿絵=prince holding slipper Cinderella illustration vintage @靴を持って
+
+## 部屋の中の母と娘
+100: 灰かぶり 2人の姉 美しい 挿絵=two proud stepsisters Cinderella illustration vintage dresses @姉たちは
+108: 灰かぶり 姉 靴をはく 母親 挿絵=Aschenputtel stepmother stepsister golden shoe illustration @上の姉が
+111: 昔のナイフ 静物画 17世紀=17th century still life knife painting @ナイフ
+118: 図 金の靴とナイフ 自作=figure shoe @親指
+122: 灰かぶり 王子 馬 墓 鳩 挿絵=Aschenputtel prince riding hazel tree two doves Ubbelohde @馬に乗せて
+129: 灰かぶり 靴 血 姉 挿絵=Aschenputtel blood in the shoe stepsister illustration @下の姉
+139: 白い鳩 2羽 古い絵 木の枝=two white doves branch old painting @鳩が鳴き
+
+## 王子が顔を見る
+141: 灰かぶり 父親 台所 シンデレラ 絵画=Cinderella in the kitchen painting 19th century father @父親/ほかに娘
+151: シンデレラ ミレー ジョン・エヴァレット 絵画=John Everett Millais Cinderella painting @シンデレラは手と顔
+152: 灰かぶり 金の靴 ぴったり 挿絵=Aschenputtel golden slipper fits prince illustration @金の靴に
+155: シンデレラ 王子 見つめる 絵画=Cinderella and the prince painting 19th century @本当の花嫁
+161: 図 靴だけを見る 自作=figure only shoe @いちばん大事な所
+
+## 靴さえはければ
+169: スコットランド 昔の風景画 羊 村=Scottish highlands village painting 19th century @スコットランド/足を切る場面
+171: ラシン・コーティ 挿絵=Rashin Coatie illustration Scottish fairy tale @こっちの王子
+176: 花嫁の行列 馬 教会 絵画 19世紀=bridal procession on horseback to church painting 19th century @教会へ向かう
+180: ノルウェー 昔話 カーリ 木の衣 キッテルセン=Kari Trestakk illustration Theodor Kittelsen @ノルウェー
+184: ヤーコプ・グリム 肖像=Jacob Grimm portrait|ヤーコプ・グリム @ヤーコプ
+185: 中世 結婚 写本 花嫁 指輪=medieval betrothal manuscript illumination marriage @婚約の印
+190: シンデレラ 靴をためす 行列 女性たち 挿絵=many ladies trying on glass slipper Cinderella illustration @-
+
+## 話を伝えたおばあさん
+192: 糸をつむぐ おばあさん 絵画 19世紀 ドイツ=old woman spinning painting 19th century German @だれが/この話を教えた
+194: マールブルク 古い版画 町=Marburg Lahn old engraving town view @マールブルク
+196: マールブルク ザンクト・ヨスト 礼拝堂 施設=Marburg St. Jost Kapelle Siechenhaus @施設
+200: ロッテ・グリム 肖像 妹=Lotte Grimm portrait Ludwig Emil Grimm|ロッテ・グリム @ロッテ
+203: ヴィルヘルム・グリム 肖像=Wilhelm Grimm portrait|ヴィルヘルム・グリム @ヴィルヘルム
+208: おばあさん 昔話 子どもたち 絵画 19世紀=grandmother telling stories to children painting 19th century @子どもたちに話して
+214: 古い名簿 手書き 18世紀 帳簿=18th century handwritten register ledger church book @名簿/名前が分かった
+221: 貧しい女性 絵画 19世紀 窓辺=poor old woman painting 19th century @暮らしが苦しい/落ちても
+
+## 最初の本の母と姉
+226: グリム童話 1812 灰かぶり ページ=Aschenputtel 1812 Kinder und Hausmarchen page @1812年
+228: 母と娘 ささやく 絵画 19世紀=mother whispering to daughter painting 18th 19th century @こっそり
+233: 灰かぶり 継母 肖像 挿絵=Cinderella stepmother vintage illustration portrait @この母親は
+237: 結婚の契約 絵画 18世紀 グルーズ=marriage contract painting 18th century Greuze village bride @当時の女の人/とつぐ
+242: シンデレラ 姉 話しかける 台所 挿絵=stepsister speaking to Cinderella by the hearth vintage illustration @下の姉の意外な顔
+245: お城 夜 窓の明かり 舞踏会 絵画=palace ball at night lit windows painting 19th century @窓から
+249: 窓辺 若い女性 悲しむ 絵画 19世紀=sad young woman painting 19th century German @下の姉も
+
+## 消された優しさ
+254: グリム童話 1819 第2版 本=Kinder- und Hausmarchen 1819 zweite Auflage frontispiece Bruderchen und Schwesterchen @1819年
+258: シンデレラ 結婚式 行列 挿絵=Cinderella wedding procession vintage illustration @結婚式
+260: 灰かぶり 鳩 肩 結婚式 挿絵=Aschenputtel doves shoulders wedding illustration @鳩が
+267: 図 消えた物と足された物 自作=figure removed added @最初の本では
+271: 灰かぶり 本 ドイツ 古い絵本 表紙=Aschenputtel altes Bilderbuch cover 1900 @-
+
+## 中国の葉限
+277: 唐 女性 絵画 宮廷=Tang dynasty court ladies painting @大昔の中国
+279: 酉陽雑俎 古い本=Youyang zazu old book page 酉陽雜俎 @酉陽雑俎
+280: 葉限 魚 挿絵=Ye Xian fish Chinese Cinderella illustration @魚の骨
+283: 中国 刺しゅう 小さな靴 古い=antique Chinese embroidered small shoes museum @靴を手に入れた
+290: 中国 山水画 石 村=Chinese landscape painting mountains village Song dynasty @飛んできた石
+293: 中国 南 石の墓 古い 祠=old stone tomb southern China shrine photograph @石の穴
+
+## まとめ
+300: 灰かぶり 挿絵 アーサー・ラッカム 影絵=Arthur Rackham Cinderella silhouette illustration @最初の問い
+305: ガラスの靴 クッション 挿絵 シンデレラ=glass slipper on cushion Cinderella illustration herald @靴の大きさ
+307: 足の悪い 杖 女性 絵画 19世紀=woman seated chair melancholy painting 19th century @-
+312: シンデレラ 逃げる 夜 お城 挿絵=Cinderella fleeing the ball midnight illustration vintage @3日間/走ってた
+317: シンデレラ 姉 靴 がっかり 挿絵=disappointed stepsisters Cinderella illustration vintage @姉たちは
+321: 昔の靴 18世紀 女性 絹 博物館=18th century woman's silk shoes museum @合わない靴
+326: 母と娘 お茶 絵画 19世紀=mother and daughters tea painting 19th century @惜しかった

@@ -304,8 +304,26 @@ def suit():
     return f'<path d="M40 6L8 24L0 100L18 104L26 60V134H114V60L122 104L140 100L132 24L100 6Z" fill="#2B2A5E" {W}/><path d="M50 6L70 62L90 6Q70 16 50 6Z" fill="#fff"/><path d="M64 14H76L73 24L78 54L70 64L62 54L67 24Z" fill="#1C1B45"/><path d="M50 6L40 34L52 38L70 66M90 6L100 34L88 38L70 66V132" stroke="#7E828F" stroke-width="3" fill="none"/>'
 
 
+def bricks(w=100, h=180):
+    s = "".join(f'<rect x="{c*46-(r%2)*23}" y="{r*30}" width="44" height="28" fill="#C46A4A" stroke="#F3D9C8" stroke-width="2.5"/>' for r in range(h // 30) for c in range(w // 46 + 2))
+    return f'<svg x="0" y="0" width="{w}" height="{h}">{s}</svg>'
+
+
+def row(n):
+    """客席の1段だけ(満席)"""
+    return "".join(g(i * 104, 0, bench(2)) for i in range(n))
+
+
+# 新しい形(その2)で足した絵: 壁を押す手・粒を撃つ前の金の膜・バツ・客席の1段ずつ・満席の札
+push = g(132, 0, bricks()) + g(4, 56, hand())
+foil0 = "".join(circ(150 + c * 26, 20 + 30 * r + (c % 2) * 15, 12, GOLD, 'stroke="#fff" stroke-width="1.5"') for c in range(3) for r in range(6))
+batsu = "".join(f'<path d="M8 8L52 52M52 8L8 52" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/>' for c, w in ((INK, 18), (RD, 12)))
+plate = f'<rect x="4" y="4" width="152" height="72" rx="6" fill="#FFFDF2" stroke="{RD}" stroke-width="6"/><text x="80" y="58" font-family="Noto Sans CJK JP" font-weight="900" font-size="52" text-anchor="middle" fill="#E8303A">満席</text>'
+
 grid = lambda f, n, dx, dy, per: "".join(g((i % per) * dx, i // per * dy, f) for i in range(n))
 FIG = {
+    "push": ("-30 -4 268 188", push), "foil0": ("66 0 220 190", foil0), "batsu": ("-4 -4 68 68", batsu), "plate": ("0 0 160 80", plate),
+    "row1": ("-2 2 104 64", row(1)), "row2": ("-2 2 416 64", row(4)), "row3": ("-2 2 936 64", row(9)),
     "solar": ("-74 -74 148 148", atom(solar=True)), "cloud": ("-64 -64 128 128", atom(3)), "foil": ("10 0 345 190", foil()), "foil_back": ("10 0 345 190", foil(True)),
     "dome": ("0 4 400 134", stadium()), "dome_full": ("0 4 400 134", stadium(True)), "cube": ("4 8 132 140", cube()), "cube_p": ("4 8 132 140", cube(True)),
     "fog": ("0 0 240 180", fog()), "fog_gap": ("0 0 240 180", fog(True) + g(120, 28, circ(0, 0, 17, "#fff", f'stroke="{INK}" stroke-width="2"') + f'<path d="M0 17V80M0 34L-20 60M0 34L20 60M0 80L-17 130M0 80L17 130" stroke="{INK}" stroke-width="15" stroke-linecap="round"/><path d="M0 17V80M0 34L-20 60M0 34L20 60M0 80L-17 130M0 80L17 130" stroke="#fff" stroke-width="11" stroke-linecap="round"/>')),

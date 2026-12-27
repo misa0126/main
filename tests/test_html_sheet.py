@@ -93,6 +93,22 @@ class SceneTableTest(unittest.TestCase):
         self.assertEqual((first["ja"], first["en"], first["caption"]), ("升田幸三 若い頃", "young Kozo Masuda", "升田幸三"))
         self.assertEqual(second["caption"], "")
 
+    def _captions(self, table):
+        html = build_sheet(SCRIPT, table, "テスト")
+        data = json.loads(re.search(r"const DATA = (\{.*?\});\n", html).group(1))
+        return [(i["caption"], i.get("capSeen")) for s in data["segments"] for i in s["images"]]
+
+    def test_caption_only_the_first_time(self):
+        table = "## a\n1: a=a|ジーン・ケリー, b=b|ジーン・ケリー 位置=30,40, c=c|小林誠と益川敏英, d=d|益川敏英と南部陽一郎, e=e\n"
+        self.assertEqual(self._captions(table), [
+            ("ジーン・ケリー", None), ("", "ジーン・ケリー"), ("小林誠と益川敏英", None),
+            ("南部陽一郎", "益川敏英と南部陽一郎"), ("", None)])
+
+    def test_caption_every_time_when_noted_or_zukai(self):
+        table = "## a\n1: a=a|升田幸三, b=b|升田幸三\n"
+        self.assertEqual(self._captions("# 名前テロップ: 毎回\n" + table)[1], ("升田幸三", None))
+        self.assertEqual(self._captions(table + "~1: 文字「あ」 位置=50,30\n")[1], ("升田幸三", None))
+
     def test_native_language_and_numbering_across_segments(self):
         html = build_sheet(SCRIPT, "## a\n1: ピアフ=Edith Piaf=Édith Piaf, パリ=Paris\n3: 長崎\n", "テスト")
         data = json.loads(re.search(r"const DATA = (\{.*?\});\n", html).group(1))
