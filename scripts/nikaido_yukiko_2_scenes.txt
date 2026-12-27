@@ -1,0 +1,311 @@
+# 二階堂有希子 その2(nikaido_yukiko_2.txt)の区切りと画像(2026年12月27日)
+# 決め方:
+#   ・1つの話のまとまりに画像1枚。並べるのは、同じセリフで2つの作品・人を並べて言う所だけ
+#   ・声の仕事の話はその役(峰不二子・アンナ)か相手の俳優、作品の話はポスター、暮らしの話は本人・夫婦・八ヶ岳の写真
+#   ・本人の写真は少ないので、番号ごとに出演作の写真を探す。同じ写真は3回まで
+#   ・1セリフだけの人(市原悦子)は画像を足さない。いらすとやは使わない
+#   ・真吾の死・認知症の所は、画像の切り替えを少なくする
+# 人の写真には「|名前」を付けている。主人公の二階堂有希子には付けない
+
+## つかみ：子どもの頃のアニメ
+1: 昭和40年代 茶の間 テレビ 家族 白黒写真=1960s Japanese family watching television black and white photo @アニメ
+
+## つかみ：峰不二子
+16: 峰不二子 ルパン三世 1971 第1シリーズ=Fujiko Mine Lupin III 1971 first series @峰不二子
+
+## 主人公の紹介
+21: 二階堂有希子 女優 写真=Yukiko Nikaido actress photo @二階堂有希子
+
+## 淀橋区に生まれる
+22: 淀橋区 新宿 戦前 古写真=Shinjuku Yodobashi prewar old photo @淀橋区
+
+## 焼け跡からの復興
+26: 新宿 焼け跡 終戦直後 白黒写真=Shinjuku 1945 ruins black and white photo @戦争/焼け跡
+
+## 東京女学館
+28: 東京女学館 旧校舎 古写真=Tokyo Jogakkan old school building photo @東京女学館
+
+## 俳優座養成所
+32: 俳優座 劇場 昭和 白黒写真=Haiyuza theater Roppongi old photo @芝居の世界/俳優座
+
+## 岩崎加根子の後継ぎ
+42: 岩崎加根子 若い頃 女優=young Kaneko Iwasaki actress|岩崎加根子 @岩崎加根子
+
+## 柳生博と出会う
+47: 柳生博 若い頃 俳優=young Hiroshi Yagyu actor|柳生博 位置=59,70 @柳生博
+
+## 映画デビュー
+57: ハイ・ティーン 1959 松竹 映画 ポスター=High Teen 1959 Japanese film poster @ハイ・ティーン/仕事をつかんで + 霧ある情事 1959 映画 ポスター=Kiri aru joji 1959 film poster @霧ある情事/仕事をつかんで
+
+## 映画の全盛期
+61: 映画館 昭和30年代 行列 白黒写真=1950s Japan movie theater crowd photo @映画会社/映画館
+
+## 1960年の映画
+72: 海底の挑戦者 1960 東映 ポスター=Kaitei no Chosensha 1960 Toei poster @海底の挑戦者 + ぽんこつ 1960 映画 ポスター=Ponkotsu 1960 Toei film poster @ぽんこつ
+
+## 魚河岸の女石松
+74: 魚河岸の女石松 1961 東映 ポスター=Uogashi no Onna Ishimatsu Toei poster @魚河岸の女石松
+
+## 純情な娘役
+77: 二階堂有希子 若い頃 女優 白黒写真=young Yukiko Nikaido actress black and white photo @有希子
+
+## テレビの時代へ
+81: テレビ 昭和30年代 電器店 白黒写真=1950s Japan television shop black and white photo @黄金時代/テレビ
+
+## 新選組始末記
+85: 新選組始末記 1961 TBS 中村竹弥=Shinsengumi Shimatsuki 1961 TBS drama @テレビの方/新選組始末記
+
+## 特別機動捜査隊
+88: 特別機動捜査隊 1961 NET ドラマ=Tokubetsu Kido Sosatai 1960s TV drama @特別機動捜査隊
+
+## 昼の連続ドラマ
+90: 二階堂有希子 テレビドラマ 1960年代 写真=Yukiko Nikaido 1960s TV drama photo @連続ドラマ
+
+## ルート66
+97: ルート66 ドラマ 1960 マーティン・ミルナー=Route 66 TV series 1960 Corvette @ルート66
+
+## 映りの粗いテレビ
+101: 昭和30年代 白黒テレビ 受像機=1950s Japanese television set vintage @テレビは始まったばかり
+
+## 吹き替えの現場
+108: 吹き替え アテレコ 録音スタジオ 昭和 白黒写真=1960s Japanese dubbing recording studio photo @声だけの専門
+
+## 苦しいと思わなかった
+114: 二階堂有希子 声優 写真=Yukiko Nikaido voice actress photo @有希子
+
+## グレース・ケリー
+124: グレース・ケリー 泥棒成金=Grace Kelly To Catch a Thief portrait|グレース・ケリー @女優の顔ぶれ/グレース・ケリー
+
+## ティッピ・ヘドレン
+127: ティッピ・ヘドレン 鳥 1963=Tippi Hedren The Birds 1963|ティッピ・ヘドレン @ティッピ・ヘドレン
+
+## オードリー・ヘプバーン
+128: オードリー・ヘプバーン 戦争と平和=Audrey Hepburn War and Peace 1956|オードリー・ヘプバーン @オードリー・ヘプバーン
+
+## ドクトル・ジバゴ
+129: ドクトル・ジバゴ 1965 ポスター=Doctor Zhivago 1965 poster @ドクトル・ジバゴ
+
+## 熱心なファンレター
+133: 二階堂有希子 美人 女優 写真=Yukiko Nikaido beautiful actress photo @ファンレター
+
+## 柳生博と結婚
+139: 柳生博 二階堂有希子 夫婦 写真=Hiroshi Yagyu Yukiko Nikaido couple photo|柳生博 位置=39,92 @結婚
+
+## 仲人は大島渚夫妻
+141: 大島渚 小山明子 夫婦 若い頃=Nagisa Oshima Akiko Koyama couple|大島渚・小山明子 位置=42,96 @大島渚
+
+## 食べられない夫
+145: 柳生博 俳優 1960年代 白黒写真=Hiroshi Yagyu 1960s actor photo|柳生博 @柳生
+
+## シェラ・デ・コブレの幽霊
+154: シェラ・デ・コブレの幽霊=The Ghost of Sierra de Cobre 1964 @1967年/シェラ・デ・コブレの幽霊
+
+## 探偵！ナイトスクープ
+163: 探偵ナイトスクープ シェラデコブレの幽霊=Tantei Knight Scoop @ナイトスクープ
+
+## 長男の誕生とノート
+168: 柳生博 家族 真吾 子供時代=Hiroshi Yagyu family son Shingo childhood|柳生博 位置=59,70 @真吾
+
+## 声の仕事を中心に
+175: 二階堂有希子 1960年代 女優 写真=Yukiko Nikaido 1960s actress photo @有希子
+
+## 忍風カムイ外伝
+179: 忍風カムイ外伝 スガル アニメ 1969=Ninpu Kamui Gaiden 1969 anime Sugaru @女優として/忍風カムイ外伝
+
+## 髪結い八重ちゃん
+182: 髪結い八重ちゃん 1970 TBS 二階堂有希子=Kamiyui Yaechan 1970 TBS drama Yukiko Nikaido @髪結い八重ちゃん
+
+## 美しきチャレンジャー
+186: 美しきチャレンジャー 1971 新藤恵美=Utsukushiki Challenger 1971 bowling drama @美しきチャレンジャー
+
+## ルパン三世が始まる
+193: ルパン三世 1971 第1シリーズ タイトル=Lupin III 1971 first series title @ルパン三世/アニメ
+
+## 見本のフィルム
+201: ルパン三世 パイロットフィルム 1969=Lupin III pilot film 1969 @見本のフィルム/1969年
+
+## 増山江威子
+205: 増山江威子 声優 写真=Eiko Masuyama voice actress|増山江威子 @増山江威子
+
+## おおすみ正秋の話
+209: おおすみ正秋 アニメ演出家=Masaaki Osumi anime director|おおすみ正秋 @おおすみ正秋
+
+## 増山の話
+211: 増山江威子 若い頃 写真=young Eiko Masuyama|増山江威子 @増山
+
+## 有希子に声がかかる
+214: 二階堂有希子 女優 ポートレート=Yukiko Nikaido actress portrait @有希子
+
+## 不二子という女
+217: 峰不二子 旧ルパン 銃 第1シリーズ=Fujiko Mine first series Lupin 1971 gun @不二子
+
+## 推してくれた先輩
+223: 小林清志 声優 若い頃=Kiyoshi Kobayashi voice actor|小林清志 @先輩 + 大塚周夫 声優=Chikao Otsuka voice actor|大塚周夫 @先輩
+
+## 山田康雄と納谷悟朗
+226: 山田康雄 声優=Yasuo Yamada voice actor|山田康雄 位置=42,92 @山田康雄 + 納谷悟朗 声優=Goro Naya voice actor|納谷悟朗 @納谷悟朗
+
+## 1本のマイク
+229: ルパン三世 アフレコ 収録 山田康雄 昭和=Lupin III recording session 1970s voice cast|山田康雄 @当時の録音/緊張
+
+## 不二子だけは自然に
+236: 峰不二子 1st 旧ルパン アニメ=Fujiko Mine 1971 Lupin anime @不二子
+
+## 視聴率の苦戦
+243: ルパン三世 第1シリーズ DVD=Lupin III first series 1971 DVD cover @番組/視聴率
+
+## 巨人の星
+245: 巨人の星 1968 アニメ=Kyojin no Hoshi 1968 anime @巨人の星
+
+## 大人向けのアニメ
+249: ルパン三世 旧ルパン 次元 峰不二子 1971=Lupin III 1971 Lupin Jigen Fujiko @大人向け
+
+## 呼び出されたおおすみ
+256: 大隅正秋 演出家 写真=Masaaki Osumi director photo|おおすみ正秋 @おおすみ
+
+## 高畑勲と宮崎駿
+262: 高畑勲 若い頃=young Isao Takahata|高畑勲 @高畑勲 + 宮崎駿 若い頃=young Hayao Miyazaki|宮崎駿 @宮崎駿
+
+## 怒鳴られた宮崎
+267: 宮崎駿 1970年代 写真=Hayao Miyazaki 1970s photo|宮崎駿 @宮崎
+
+## 変わっていく不二子
+273: 峰不二子 第1シリーズ 後半 ショートカット=Fujiko Mine 1971 short hair later episodes @後半
+
+## エメラルドの秘密
+279: ルパン三世 エメラルドの秘密 第14話=Lupin III episode 14 Secret of the Emerald @エメラルドの秘密
+
+## 半年で打ち切り
+287: ルパン三世 1971 最終回 黄金の大勝負=Lupin III 1971 final episode 23 @視聴率/打ち切り
+
+## 次男の誕生と引退
+291: 二階堂有希子 笑顔 女優 写真=Yukiko Nikaido smile actress photo @有希子/次男
+
+## 母をたずねて三千里
+301: 母をたずねて三千里 1976 アニメ=3000 Leagues in Search of Mother 1976 anime @母をたずねて三千里
+
+## お母さんのアンナ
+305: 母をたずねて三千里 アンナ マルコの母=Marco mother Anna Haha wo Tazunete Sanzenri @アンナ
+
+## またあの2人
+308: 高畑勲 監督 写真=Isao Takahata director|高畑勲 @高畑勲 + 宮崎駿 監督 写真=Hayao Miyazaki director|宮崎駿 @宮崎駿
+
+## 母と子の再会
+313: 母をたずねて三千里 マルコ 母 再会=Marco reunites with mother Sanzenri @アンナ
+
+## 女刑事ペパー
+318: 女刑事ペパー アンジー・ディキンソン=Police Woman Angie Dickinson 1974 @女刑事ペパー
+
+## 山東昭子
+322: 山東昭子 女優 若い頃=young Akiko Santo actress|山東昭子 @山東昭子
+
+## 新しいルパン三世
+326: ルパン三世 第2シリーズ 1977 赤ジャケット=Lupin III part 2 1977 red jacket @1977年/ルパン三世
+
+## 増山が不二子に
+328: 増山江威子 峰不二子 声優=Eiko Masuyama Fujiko Mine voice|増山江威子 @増山江威子
+
+## 答えは再放送
+342: ルパン三世 緑ジャケット 第1シリーズ=Lupin III green jacket first series 1971 @再放送
+
+## 時代が追いついた
+351: おおすみ正秋 演出家 ルパン三世=Masaaki Osumi Lupin III director|おおすみ正秋 @おおすみ
+
+## 柳生博のブレイク
+356: 柳生博 いちばん星 野口雨情 1977=Hiroshi Yagyu 1977 NHK Ichibanboshi|柳生博 位置=20,60 @柳生
+
+## 帰れない父
+362: 柳生博 1970年代 俳優=Hiroshi Yagyu 1970s actor|柳生博 @家族/柳生
+
+## ノートを開く
+373: 柳生博 真吾 親子=Hiroshi Yagyu and son Shingo|柳生博 位置=75,60 @ノート
+
+## 八ヶ岳の山荘
+380: 八ヶ岳 南麓 大泉 風景=Yatsugatake southern foot Oizumi landscape @八ヶ岳
+
+## 暗い人工の林
+383: カラマツ 人工林 暗い 林=dark larch plantation forest Japan @人工の林
+
+## 1万本を植える
+387: 柳生博 八ヶ岳 森 作業=Hiroshi Yagyu Yatsugatake forest work|柳生博 @1万本
+
+## 森で育つ兄弟
+392: 柳生真吾 森 チェーンソー=Shingo Yagyu forest|柳生真吾 位置=56,62 @真吾
+
+## 初日の出
+394: 八ヶ岳 富士山 初日の出=Mount Fuji sunrise from Yatsugatake winter @初日の出
+
+## 広葉樹の森を取り戻す
+398: 八ヶ岳倶楽部 森 枕木の道 雑木林=Yatsugatake Club forest path @土地/森
+
+## 八ヶ岳倶楽部の開業
+408: 八ヶ岳倶楽部 外観=Yatsugatake Club Hokuto exterior @八ヶ岳倶楽部
+
+## 初代社長
+409: 二階堂有希子 八ヶ岳倶楽部 社長=Yukiko Nikaido Yatsugatake Club @社長
+
+## フルーツティー
+419: 八ヶ岳倶楽部 フルーツティー=Yatsugatake Club fruit tea @フルーツティー
+
+## 甘くない経営
+426: 八ヶ岳倶楽部 レストラン 店内=Yatsugatake Club restaurant interior @店の経営
+
+## 休学した宗助
+432: 柳生宗助 八ヶ岳倶楽部=Sosuke Yagyu Yatsugatake Club|柳生宗助 @宗助
+
+## 年間10万人の店
+438: 八ヶ岳倶楽部 テラス 客=Yatsugatake Club terrace visitors @店
+
+## 趣味の園芸
+440: 柳生真吾 園芸家 趣味の園芸=Shingo Yagyu gardener|柳生真吾 @趣味の園芸/真吾
+
+## 不二子に会いに来るファン
+446: 峰不二子 初代 二階堂有希子 ルパン三世=Fujiko Mine original 1971 Yukiko Nikaido @峰不二子
+
+## 工藤有希子
+451: 工藤有希子 名探偵コナン=Yukiko Kudo Detective Conan @有希子の名前/工藤有希子
+
+## 穏やかな日々と真吾の病気
+457: 柳生真吾 八ヶ岳 写真=Shingo Yagyu Yatsugatake photo|柳生真吾 @-
+
+## 有希子の異変
+461: 二階堂有希子 晩年 写真=Yukiko Nikaido later years photo @有希子
+
+## カンボジアの旅
+462: カンボジア アンコールワット=Cambodia Angkor Wat @カンボジア
+
+## 真吾の死
+469: 柳生真吾 園芸家 ポートレート=Shingo Yagyu portrait|柳生真吾 @真吾
+
+## 残された森
+474: 八ヶ岳倶楽部 雑木林 新緑=Yatsugatake Club woodland fresh green @森
+
+## 柳生博が公表する
+478: 柳生博 晩年 テレビ=Hiroshi Yagyu later years TV|柳生博 @柳生
+
+## 最後のインタビュー
+482: ルパン三世 DVDコレクション 講談社 1stシリーズ=Lupin III DVD Collection Kodansha @話を残して/DVD
+
+## 初代で幸せだった
+489: 二階堂有希子 写真=Yukiko Nikaido photo @有希子/初代
+
+## 柳生博の死
+492: 柳生博 日本野鳥の会 会長=Hiroshi Yagyu Wild Bird Society of Japan|柳生博 @柳生博
+
+## 認められた森
+493: 八ヶ岳倶楽部 森 自然共生サイト=Yatsugatake Club forest nature @森
+
+## 有希子の旅立ち
+495: 二階堂有希子 女優 白黒 ポートレート=Yukiko Nikaido actress black and white portrait @有希子
+
+## 5人がそろう
+496: ルパン三世 第1シリーズ ルパン 次元 五ェ門 銭形=Lupin III 1971 Lupin Jigen Goemon Zenigata @ルパン
+
+## 息づく心
+499: 八ヶ岳倶楽部 ギャラリー 花=Yatsugatake Club gallery flowers @-
+
+## 今も続く紅茶
+501: 八ヶ岳倶楽部 フルーツティー 7種類=Yatsugatake Club fruit tea seven fruits @紅茶
+
+## 声だけが残った
+503: 二階堂有希子 若い頃 美人=young Yukiko Nikaido @-
