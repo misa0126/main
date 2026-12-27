@@ -1,0 +1,118 @@
+# ブルーノ・ワルター 区切り表(行番号は bruno_walter.txt の空行を除いた行)
+# 人物の生涯解説なので写真だけ(図解・自作の図・いらすとやなし)。1つの話のまとまりに1枚。主人公の写真には名前を付けない。
+# 同じ写真は3回まで。台本で名前を言わない人(夫のネッパッハ、役人、録音の担当者)の写真は使わない。
+# ボケなしの所(マーラーの最期、グレーテルの死、エルザの死)は、なるべく写真を動かさない。
+# 5・6・22・83番は自伝『主題と変奏』の口絵を切り抜いて使った。ロッテとグレーテルは使える写真が見つからなかった。
+
+## オープニング
+1: オーケストラ 指揮台 20世紀初め 白黒写真=orchestra concert hall early 1900s vintage photograph @-
+13: シチリア タオルミーナ 古写真=Taormina Sicily Greek theatre 1900 vintage photograph @シチリア
+21: ブルーノ・ワルター 指揮者 ポートレート=Bruno Walter conductor portrait @ブルーノ・ワルター
+
+## 第1章
+22: ベルリン アレクサンダー広場 19世紀 古写真=Berlin Alexanderplatz 1880s old photograph @ベルリン
+31: ブルーノ・ワルター 4歳 家族写真 1880年=Bruno Walter family 1880 childhood @3人きょうだい
+49: ブルーノ・ワルター デビュー当時 1886年=Bruno Walter 1886 child pianist debut @8歳/9歳
+50: ベルリン フィルハーモニー 旧ホール 楽団 古写真=old Berlin Philharmonic orchestra 1890s hall photograph @ベルリン・フィル
+60: ハンス・フォン・ビューロー=Hans von Bulow conductor portrait|ハンス・フォン・ビューロー @ビューロー
+72: リヒャルト・ワーグナー 肖像 写真=Richard Wagner portrait photograph|リヒャルト・ワーグナー @ワーグナー
+78: ベルリン ウンター・デン・リンデン 1890年代 古写真=Berlin Unter den Linden 1890s photochrom @劇場
+84: バイロイト祝祭劇場 1890年代 古写真=Bayreuth Festspielhaus 1890s 1900 old photograph @バイロイト
+
+## 第2章
+89: ケルン歌劇場 旧劇場 古写真=Cologne opera theater Glockengasse old photograph 1890s @ケルン
+98: ハンブルク市立劇場 1890年代 古写真=Hamburg Stadttheater Dammtorstrasse 1890s old photograph @ハンブルク
+99: グスタフ・マーラー 1892年 ハンブルク=Gustav Mahler 1892 Hamburg portrait photograph|グスタフ・マーラー @マーラー
+116: ハンブルク 1890年代 街並み 古写真=Hamburg street 1890s photochrom @町はずれ
+123: グスタフ・マーラー 1896年=Gustav Mahler 1896 portrait photograph|グスタフ・マーラー @マーラー
+125: ブレスラウ 1900年 古写真=Breslau 1900 old photograph market square @ブレスラウ
+131: ブルーノ・ワルター 若い頃=young Bruno Walter 1890s @ワルター
+141: ニュルンベルクのマイスタージンガー 騎士ワルター 古写真=Walther von Stolzing Die Meistersinger old photograph costume 1890s tenor @騎士ワルター
+146: ブレスラウ市立劇場 古写真=Breslau Stadttheater opera old postcard 1900 @ブレスラウ
+153: リガ 1900年 古写真 港=Riga 1900 old photograph harbour Daugava @リガ
+156: ブルーノ・ワルター 妻 エルザ 1900年=Elsa Korneck Bruno Walter wife 1900|エルザ @エルザ
+162: リガ 1900年 古写真 町=Riga 1900 photochrom old town river @リガ
+
+## 第3章
+166: ウィーン宮廷歌劇場 1900年 古写真=Vienna Court Opera Hofoper 1900 photograph @ウィーン
+170: ブルーノ・ワルター ウィーン 1901年=Bruno Walter Vienna 1900s young conductor @新人
+175: グスタフ・マーラー ウィーン 1900年代=Gustav Mahler 1907 Vienna Hofoper portrait photograph|グスタフ・マーラー @マーラー
+181: ブルーノ・ワルター 1912年 サイン入り=Bruno Walter 1912 signed portrait @ワルター
+197: ウィーン宮廷歌劇場 絵 19世紀=Vienna Court Opera painting 19th century @仮面舞踏会
+202: ウィーン プラーター 1900年 古写真=Vienna Prater Hauptallee 1900 photochrom carriages @公園
+205: ブルーノ・ワルター 指揮 1910年代=Bruno Walter 1910s conductor photograph @右腕
+214: ジークムント・フロイト 1906年=Sigmund Freud 1906 1909 portrait photograph|ジークムント・フロイト @フロイト
+218: シチリア ギリシャ神殿 アグリジェント 古写真=Agrigento Girgenti temple Concordia 1900 old photograph @シチリア
+228: メッシーナ 1900年 地震前 古写真=Messina before 1908 earthquake harbour old photograph @メッシーナ
+234: フロイト 診察室 カウチ ウィーン=Freud consulting room couch Berggasse 19 1938 photograph @フロイト
+241: ブルーノ・ワルター 指揮 白黒写真=Bruno Walter conducting black and white @ワルター
+
+## 第4章
+250: グスタフ・マーラー ニューヨーク 1909年=Gustav Mahler New York 1909 portrait|グスタフ・マーラー @限界
+256: マーラー 千人の交響曲 ミュンヘン 1910年 リハーサル=Mahler Eighth Symphony Munich 1910 rehearsal premiere photograph @交響曲第8番
+263: マーラー 大地の歌 楽譜 自筆=Mahler Das Lied von der Erde manuscript score title page @楽譜
+270: グスタフ・マーラー 1911年 最後の写真=Gustav Mahler last photograph 1911 ship|グスタフ・マーラー @1911年
+274: マーラーの墓 グリンツィング=Gustav Mahler grave Grinzing cemetery Vienna @亡くなった
+279: マーラー 交響曲第9番 自筆譜=Mahler Symphony No. 9 manuscript score @交響曲第9番
+285: ブルーノ・ワルター 1912年=Bruno Walter 1911 1912 portrait photograph @ワルター
+291: ミュンヘン 宮廷歌劇場 1910年代 古写真=Munich Nationaltheater Hoftheater 1910 old photograph @ミュンヘン
+298: 第一次世界大戦 ドイツ 食料 行列 白黒写真=Germany World War I food queue women children 1917 photograph @第一次世界大戦
+300: ブルーノ・ワルター ミュンヘン 1910年代=Bruno Walter Munich 1910s @ワルター
+301: トーマス・マン 1910年代=Thomas Mann 1910s 1920s portrait photograph|トーマス・マン @トーマス・マン
+302: ミュンヘン 1920年代 ナチス 集会 白黒写真=Munich early 1920s Nazi party rally photograph @ユダヤ人/ナチス
+
+## 第5章
+311: ブルーノ・ワルター ニューヨーク 1923年=Bruno Walter 1923 America New York photograph @1922年
+315: ワルター トスカニーニ クライバー クレンペラー フルトヴェングラー 1929年=Bruno Walter Furtwangler Berlin 1929|フルトヴェングラー 位置=90,31 @フルトヴェングラー
+317: ブルーノ・ワルター リハーサル=Bruno Walter rehearsal orchestra @怒鳴らない
+329: ヒトラー 演説 1932年 群衆 白黒写真=Hitler speech crowd 1932 rally photograph @怒鳴り声
+339: ドイツ 1933年 街 鉤十字の旗=German street 1933 swastika flags photograph @旗
+341: ライプツィヒ ゲヴァントハウス 旧ホール 古写真=Leipzig Neues Gewandhaus old concert hall 1930s photograph @ライプツィヒ
+347: ベルリン フィルハーモニー 客席 1930年代 古写真=old Berlin Philharmonie interior 1930s orchestra photograph @ベルリン・フィル
+356: リヒャルト・シュトラウス 1930年代=Richard Strauss 1930s portrait photograph|リヒャルト・シュトラウス @シュトラウス
+365: アムステルダム中央駅 1930年代 古写真=Amsterdam Centraal station 1930s photograph crowd @アムステルダム
+369: ブルーノ・ワルター ウィーン 1930年代=Bruno Walter Vienna 1930s @オーストリア
+371: ザルツブルク音楽祭 1930年代 ワルター=Salzburg Festival 1930s Bruno Walter Festspielhaus @ザルツブルク
+375: エツィオ・ピンツァ ドン・ジョヴァンニ=Ezio Pinza Don Giovanni|エツィオ・ピンツァ @ピンツァ
+382: ウィーン国立歌劇場 1930年代 古写真=Vienna State Opera 1930s photograph @歌劇場
+
+## 第6章
+397: ブルーノ・ワルター 1937年=Bruno Walter 1936 1937 1938 portrait @-
+402: ワルター マーラー 交響曲第9番 1938年 レコード=Bruno Walter Vienna Philharmonic Mahler Ninth 1938 HMV record album @1938年
+405: アルノルト・ロゼ ヴァイオリン=Arnold Rosé violinist concertmaster Vienna portrait|ロゼ @ロゼ
+410: ウィーン 併合 1938年 3月 ドイツ軍=Vienna Anschluss March 1938 German troops photograph @ドイツの軍隊
+412: ブルーノ・ワルター 指揮 1930年代=Bruno Walter conducting 1930s @ワルター
+420: プラハ 1930年代 古写真=Prague 1930s street photograph @プラハ
+423: ルガーノ 1930年代 古写真=Lugano lake 1930s old photograph postcard @ルガーノ
+427: オーストリア 旅券 1938年=Austrian passport 1930s Reisepass Österreich @旅券
+435: チューリヒ 駅前 バーンホフ通り 1930年代 古写真=Zurich Bahnhofstrasse 1930s photograph @チューリヒ
+442: ルツェルン 音楽祭 1938年 1939年=Lucerne Festival 1938 1939 Kunsthaus Toscanini concert photograph @ルツェルン
+446: チューリヒ 1930年代 古写真=Zurich 1930s old photograph Limmat @-
+453: エツィオ・ピンツァ 1930年代=Ezio Pinza 1930s portrait|エツィオ・ピンツァ @ピンツァ
+455: アルトゥーロ・トスカニーニ 1930年代=Arturo Toscanini 1930s portrait photograph|トスカニーニ @トスカニーニ
+461: ブルーノ・ワルター 晩年 横顔=Bruno Walter profile portrait 1940s @-
+462: 聖アボンディオ墓地 ジェンティリーノ=Sant'Abbondio cemetery Gentilino Montagnola church cypress @墓地
+
+## 第7章
+465: 第二次世界大戦 開戦 1939年 9月 白黒写真=September 1939 outbreak of World War II Poland invasion photograph @第二次世界大戦
+467: ニューヨーク港 客船 1939年 自由の女神=ocean liner arriving New York harbor 1939 photograph @船
+469: ビバリーヒルズ 1940年代 古写真=Beverly Hills 1940s street palm trees photograph @ビバリーヒルズ
+470: トーマス・マン ブルーノ・ワルター=Thomas Mann Bruno Walter together photograph|トーマス・マン 位置=47,50 @マン
+472: アルマ・マーラー 1940年代=Alma Mahler Werfel 1940s portrait|アルマ・マーラー @アルマ
+474: ブルーノ・ワルター カーネギーホール 1940年代=Bruno Walter New York Philharmonic Carnegie Hall 1940s @ニューヨーク・フィル
+478: レナード・バーンスタイン 1943年=Leonard Bernstein 1943 1944 conductor|バーンスタイン @バーンスタイン
+487: ブルーノ・ワルター 妻 エルザ=Bruno Walter and wife Elsa Korneck|エルザ @エルザ
+493: ブルーノ・ワルター 1946年=Bruno Walter 1946 1947 photograph @1946年
+498: ブルーノ・ワルター 1947年 ニューヨーク・フィル=Bruno Walter 1947 1948 New York Philharmonic @ニューヨーク・フィル
+504: カスリーン・フェリア=Kathleen Ferrier portrait|カスリーン・フェリア @フェリア
+507: ブルーノ・ワルター ベルリン 1950年=Bruno Walter Berlin 1950 Berlin Philharmonic @1950年
+516: 大地の歌 ワルター フェリア 1952年 レコード ジャケット=Walter Ferrier Patzak Das Lied von der Erde Decca LP cover @大地の歌
+518: カスリーン・フェリア ブルーノ・ワルター=Kathleen Ferrier Bruno Walter together|カスリーン・フェリア 位置=42,43 @フェリア
+525: ブルーノ・ワルター 晩年=Bruno Walter 1957 old age portrait @1957年
+533: ブルーノ・ワルター コロンビア交響楽団 録音=Bruno Walter Columbia Symphony Orchestra recording session American Legion Hall @楽団
+538: ワルター ベートーヴェン 交響曲全集 LP ジャケット=Bruno Walter Beethoven nine symphonies Columbia LP cover @ベートーヴェン
+545: ブルーノ・ワルター 1960年=Bruno Walter 1960 conducting @1960年
+548: ハンス・プフィッツナー=Hans Pfitzner composer portrait|プフィッツナー @プフィッツナー
+555: ブルーノ・ワルター 肖像 晩年 写真=Bruno Walter late portrait 1961 @-
+557: ブルーノ・ワルターの墓=Bruno Walter grave Gentilino Sant'Abbondio tombstone @お墓
+562: ブルーノ・ワルター 指揮者 笑顔=Bruno Walter smiling conductor @ワルター
