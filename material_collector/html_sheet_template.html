@@ -1725,7 +1725,8 @@ async function ovRender0(o, BW, BH, H) {
     // 高さ=: 自作の図など、大きさを画面の高さの%で決める(横は画面の6割まで)
     const [fh, fw] = o.h ? [o.h / 100, 0.6] : ZK_PIC[o.size] || ZK_PIC["中"];
     const s = Math.min(BH * fh / bmp.height, BW * fw / bmp.width), w = bmp.width * s, h = bmp.height * s;
-    const pad = (o.glow || o.sparkle ? 0.22 : 0.13) * Math.max(w, h);
+    // 横長の大きな図(実験の画面など)は、まわりの余白のせいで下へ押されないように、ふちと余白を画面の大きさで止める(2026年12月27日)
+    const pad = o.glow || o.sparkle ? 0.22 * Math.max(w, h) : Math.min(0.13 * Math.max(w, h), Math.max(BH * 0.045, 0.13 * Math.min(w, h)));
     const c = zkCanvas(w + pad * 2, h + pad * 2), ctx = c.getContext("2d");
     // 色=: 絵の形はそのままで、色だけ塗りかえる(黒いシルエットを紫に、など)
     let src = bmp;
@@ -1757,7 +1758,7 @@ async function ovRender0(o, BW, BH, H) {
       ctx.restore();
     } else {
       // るーい風: 絵のまわりに細い黒いふちと、うすい影(白いふち・白い光は付けない。2026年12月18日)
-      const r = Math.max(2, Math.max(w, h) * 0.018);
+      const r = Math.max(2, Math.min(Math.max(w, h) * 0.018, pad * 0.18));
       const sil = zkCanvas(c.width, c.height), sc = sil.getContext("2d");
       for (let i = 0; i < 20; i++) { const a2 = i / 20 * Math.PI * 2; sc.drawImage(src, pad + Math.cos(a2) * r, pad + Math.sin(a2) * r, w, h); }
       sc.globalCompositeOperation = "source-in"; sc.fillStyle = "#16161A"; sc.fillRect(0, 0, sil.width, sil.height);
