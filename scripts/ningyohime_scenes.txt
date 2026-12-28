@@ -1,0 +1,108 @@
+# 名前テロップ: 毎回
+# 人魚姫(ningyohime.txt)の区切りと画像。チャンネル「本当は知らない物語」No.13
+# ・画像は、本物の昔の絵(ペーデルセン、デュラック、ラッカム、ロビンソン、クラーク、ビリービンなどの挿絵、19世紀の油絵、当時の肖像画)と、場所の写真。人物解説と同じ大きさで出す
+# ・図解は3枚だけ(自作)。本物の昔の絵 + 読みやすい明朝体
+# ・ディズニーの絵、今のアニメ風の絵、AIで作った絵は使わない
+
+## 導入
+1: ラッカム 人魚 挿絵=Arthur Rackham mermaid illustration @人魚姫
+9: 人魚姫 姉たち 船 挿絵 ストラットン=Helen Stratton Little Mermaid sisters ship @姉たち
+12: 人魚姫 泡 デュラック=Edmund Dulac Little Mermaid foam @泡になって
+17: 人魚姫 サンゴ ジェニー・ハーバー=Jennie Harbour mermaid coral @-
+
+## 海の底の城
+20: 人魚の王 城 デュラック=Edmund Dulac Little Mermaid mer-king palace @城
+22: 人魚の姉妹 波 タラント=Margaret Tarrant mermaid sisters @6人
+25: 人魚姫 石像 花壇 ビリービン=Ivan Bilibin Little Mermaid statue garden @花壇
+28: 人魚姫 石像 ペーデルセン=Vilhelm Pedersen Den lille Havfrue statue @大理石の像
+33: 人魚 おばあさま 話 挿絵=Little Mermaid grandmother vintage illustration @おばあさま
+40: 人魚 海の上 船 絵画=mermaid and ship painting 19th century @海の上に
+42: 氷山 絵画 19世紀=iceberg painting 19th century @氷の山
+47: 人魚姫 ロビンソン 挿絵=W. Heath Robinson Little Mermaid @見上げていた
+52: 人魚姫 おばあさま 牡蠣 タラント=Margaret Tarrant Little Mermaid grandmother @15歳
+
+## 嵐の夜
+58: 人魚姫 船 ビリービン=Ivan Bilibin Little Mermaid ship @大きな船
+60: 人魚姫 王子を見る アームフィールド=Maxwell Armfield Little Mermaid prince @王子の誕生日
+64: 嵐の船 難破 油絵 19世紀=shipwreck storm painting 19th century @嵐
+65: 人魚姫 嵐 泳ぐ アップルトン=Honor Appleton Little Mermaid storm @王子が沈んで
+74: 人魚姫 王子を助ける デュラック=Edmund Dulac Little Mermaid saved the prince @一晩中
+76: 人魚姫 王子 浜辺 フレーリヒ=Lorenz Frolich Little Mermaid prince @若い娘たち
+83: 人魚姫 王子の城 タラント=Margaret Tarrant Little Mermaid prince balcony @城を探し当てる
+
+## おばあさまの答え
+88: 人魚 おばあさま テグネル=Hans Tegner Little Mermaid grandmother @おばあさま
+92: 図 人魚の命と人間の命 自作=figure lifespan @海の泡
+98: 人魚姫 石像を抱く クラマー=Rie Cramer Little Mermaid @悲しそうに
+107: 結婚式 教会 絵画 19世紀=wedding painting 19th century church @人間のだれか/結婚式
+111: 人魚姫 ウォーカー 挿絵=Dugald Stewart Walker Little Mermaid @しっぽ/おばあさま
+
+## 海の魔女
+116: 人魚姫 魔女の森 ストラットン=Helen Stratton Little Mermaid polyps forest @海の魔女
+124: 海の魔女 人魚姫 ビリービン=Ivan Bilibin Little Mermaid sea witch @魔女
+130: 海の魔女 ハリー・クラーク=Harry Clarke Little Mermaid sea witch @薬/声
+137: 人魚姫 階段 王子 デュラック=Edmund Dulac Little Mermaid prince steps @階段
+
+## 王子のそばで
+141: 人魚姫 踊る ハリー・クラーク=Harry Clarke Little Mermaid dancing @踊った
+146: 王子 馬 昔の絵本=prince riding horse vintage fairy tale illustration @馬
+149: 人魚姫 王子 ペーデルセン=Vilhelm Pedersen Den lille Havfrue prince @-
+154: 人魚姫 アン・アンダーソン=Anne Anderson Little Mermaid @私がいちばん好き
+161: 古い神殿 海辺 絵画=ancient temple by the sea painting @神殿
+165: 港 船 出発 クロード・ロラン=Claude Lorrain seaport embarkation painting @隣の国
+169: 王子 王女 ウォルター・クレイン=Walter Crane prince princess illustration @姫
+177: 花嫁 結婚式 レイトン 絵画=Edmund Blair Leighton Call to Arms wedding @手にキス/花嫁の長いすそ
+
+## 最後の夜
+179: 帆船 月夜 アイヴァゾフスキー=Aivazovsky sailing ship moonlight @船が海に
+185: 人魚姫の姉たち 髪 アン・アンダーソン=Anne Anderson Little Mermaid sisters ship @5人の姉
+189: 古い短剣 メトロポリタン美術館=medieval dagger Metropolitan Museum @ナイフ
+196: 眠る王子 のぞく 昔の挿絵=vintage fairy tale illustration looking at sleeping prince @テント
+204: 赤い波 アイヴァゾフスキー 第九の波=Aivazovsky ninth wave @ナイフを遠く
+206: 人魚姫 さようなら アップルトン=Honor Appleton Little Mermaid farewell @飛びこんだ
+
+## もう1人の水の精
+209: ウンディーネ ウォーターハウス 絵画=John William Waterhouse Undine @水の精
+214: ウンディーネ 騎士 絵画=Undine Huldbrand knight painting @別の女
+216: ウンディーネ 戸口 ラッカム=Arthur Rackham Undine doorway @井戸
+224: ウンディーネ 油絵 19世紀=Undine painting 19th century @ウンディーネの魂
+226: アンデルセン 肖像画 1836=Hans Christian Andersen portrait 1836 Jensen|アンデルセン @アンデルセン
+233: 人魚 波 ニールセン 挿絵=Kay Nielsen Little Mermaid waves @人魚姫
+242: 人魚姫 町を見る フレーリヒ=Lorenz Frolich mermaid watching town @心から愛せる相手
+
+## 泡の続き
+246: 人魚姫 空へのぼる ロビンソン=W. Heath Robinson Little Mermaid daughters of the air @泡の続き/太陽
+252: 人魚姫 空気の娘たち ペーデルセン=Vilhelm Pedersen daughters of the air @空気の娘たち
+262: 図 2つの300年 自作=figure two 300 years @泡で終わる300年
+265: 人魚姫 船 泡 フレーリヒ=Lorenz Frolich Little Mermaid foam ship @船の上
+272: アンデルセン 人魚姫 手書き原稿=Andersen Den lille Havfrue manuscript @題
+277: アンデルセン 写真 白黒=Hans Christian Andersen photograph|アンデルセン @同じ手紙
+
+## 声を失った作者
+280: オーデンセ アンデルセンの家 古い写真=Odense Andersen house old photograph @アンデルセンも/靴職人
+282: コペンハーゲン 王立劇場 古い絵=old Royal Theatre Copenhagen @王立劇場
+286: エドヴァルド・コリン 肖像=Edvard Collin portrait|エドヴァルド・コリン @エドヴァルド
+287: 羽ペン 手紙 静物画=quill pen letter still life painting @手紙
+297: アンデルセン 若い頃 素描=young Hans Christian Andersen drawing|アンデルセン @アンデルセン
+301: モーセ 約束の地 山 絵画=Moses views the promised land @モーセ
+304: アンデルセン 手紙 手書き=Andersen handwritten letter @この手紙/呼び方
+311: コリン夫婦 マーストラン 絵画=Marstrand Edvard and Henriette Collin|コリン夫婦 @花嫁
+314: 図 手紙と人魚姫 自作=figure letter @花嫁の額
+317: アンデルセン 横顔 写真=Hans Christian Andersen portrait photo 1860s|アンデルセン @本人が
+323: 人魚姫 海の上と下 ハリー・クラーク=Harry Clarke Little Mermaid @選ばれなかった
+
+## 読んだ人たち
+326: 童話集 1837 扉=Eventyr fortalte for Born 1837 title page @1837年
+327: 読書する女性 絵画 19世紀=woman reading painting 19th century @5回も読んで
+333: トラヴァース 作家 写真=P. L. Travers photograph|トラヴァース @怒った作家
+337: 子ども部屋 絵画 19世紀=children nursery painting 19th century @子どものいる家
+341: メアリー・ポピンズ 本 表紙=Mary Poppins 1934 book cover @トラヴァース
+343: コペンハーゲン 人魚姫の像=Little Mermaid statue Copenhagen @人魚姫を助けられる
+346: アンデルセン 子どもたち 読み聞かせ 絵画=Andersen reading to child painting Jerichau-Baumann|アンデルセン @恋/一生独身
+347: アンデルセン 晩年 写真=Hans Christian Andersen old age photograph|アンデルセン @70歳
+350: アンデルセンの墓=Hans Christian Andersen grave @墓地
+
+## まとめ
+354: 人魚姫 石像 ロビンソン=W. Heath Robinson Little Mermaid statue @-
+359: 人魚 岩 波 絵画=mermaid rocks waves painting 19th century @人魚姫
+362: 夜明けの海 絵画 19世紀=sea sunrise painting 19th century @選ばれなかった夜
