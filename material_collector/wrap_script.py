@@ -378,6 +378,35 @@ def person_length_note(script_text: str) -> str:
     return "\n".join(notes)
 
 
+COMMA_SHARE = 0.1  # 「、」が2個以上入ったセリフの割合の上限(物を並べる所などのゆとり)
+LOOSE_COMMA = re.compile(r"(?:^|[。！？])(?:だが|しかも|そして|だから|ただ|でも|それでも|ところが|しかし|さらに|すると|つまり|実は)、")
+
+
+def comma_note(script_text: str) -> str:
+    """「、」が多すぎたら、知らせる文を返す(ユーザーの希望。2026年12月28日「「、」おおくない？」)。
+
+    1つのセリフに1個まで。『』の中と、セリフを2つに分けた所の最後の「、」は数えない。
+    """
+    lines, total, loose = [], 0, 0
+    for match in re.finditer(r"^\s*(霊夢|魔理沙)「(.*?)」\s*$", script_text, re.M | re.S):
+        total += 1
+        text = match.group(2).replace("\n", "")
+        plain = re.sub(r"『.*?』", "『』", text).rstrip("、")
+        loose += len(LOOSE_COMMA.findall(plain))
+        if plain.count("、") >= 2:
+            line = sum(1 for l in script_text[: match.start(1)].splitlines() if l.strip()) + 1
+            lines.append(f"  {line}行: {match.group(1)}「{text}」")
+    if len(lines) <= total * COMMA_SHARE:
+        return ""
+    return "\n".join(
+        [
+            f"★「、」が多い(2個以上のセリフが{total}個中{len(lines)}個、{round(len(lines) / total * 100)}%。上限は{round(COMMA_SHARE * 100)}%。"
+            f"「だが、」のようなつなぎの後ろが{loose}か所)。1つのセリフに1個までに減らす。物を並べる所と、ないと読み間違える所は残す"
+        ]
+        + lines
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="台本の長いセリフを「」の中で改行し、区切り表・読みの表の行番号を付け直す")
     parser.add_argument("script")
@@ -409,6 +438,8 @@ def main(argv: list[str] | None = None) -> int:
         print(person_length_note(wrapped))
     if rough_note(wrapped):
         print(rough_note(wrapped))
+    if comma_note(wrapped):
+        print(comma_note(wrapped))
     return 0
 
 

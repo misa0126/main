@@ -1,0 +1,259 @@
+# 板東英二の解説台本・その2(bando_eiji_2.txt)の区切りと画像(2026年12月27日)
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
+#   ・開始行は、台本の空行を除いた行番号(「」の中で改行した続きの行も1行と数える)
+# 決め方:
+#   ・1つの話のまとまりに画像1枚。横に並べるのは、同じセリフで2人を並べて言う所だけ(上岡龍太郎+横山ノック)
+#   ・透かしのない、本人に関係ある写真(本人・ポスター・番組・話に出てくる人物・ゆかりの場所)
+#   ・同じ写真は3回まで。いらすとやは、できるだけ使わない(5枚以下)
+#   ・作品そのものの話はポスター、役・受賞の話は本人の写真
+#   ・貨車に置いていかれかける場面と、亡くなる場面は、写真を1枚のまま動かさない
+#   ・晩年の家(東京の娘の家)や家族の写真は探さない
+# 人の写真には「|名前」を付けている。主人公の板東英二には付けない
+
+## つかみ：仮病で休んだプロ野球選手
+1: 名古屋 栄 繁華街 昭和30年代 白黒写真=Nagoya Sakae downtown 1960s black and white photo @副業/お守り
+
+## 甲子園の怪物
+8: 甲子園球場 昭和 外観 白黒写真=Koshien Stadium exterior old photo @甲子園
+
+## 板東英二の紹介
+13: 板東英二 徳島商業 甲子園 1958 投球=Eiji Bando Koshien 1958 pitching @板東英二
+
+## 誕生日を裁判所で変えた
+17: 板東英二 若い頃 写真=young Eiji Bando photo @誕生日
+
+## 満州の虎林に生まれる
+26: 満洲国 街並み 写真=Manchukuo city street 1940 photo @満州国
+
+## 図們の大きな料亭
+29: 図們 満洲 古写真=Tumen Manchuria old photo 1930s @図們
+
+## 敗戦で全部なくす
+32: 満洲 引き揚げ 1946 白黒写真=Japanese repatriates Manchuria 1946 photo @戦争に負け
+
+## 屋根のない貨車
+44: 引き揚げ 無蓋車 満州 写真=Japanese repatriates open freight car Manchuria 1946 @貨車
+
+## 博多から神戸へ
+56: 引き揚げ 博多港 白黒写真=repatriation Hakata port 1946 photo @博多
+
+## 徳島・捕虜収容所の住宅
+63: 板東俘虜収容所 写真=Bando prisoner of war camp Naruto photo @板東町
+
+## 食べる物がない
+68: 戦後 食糧難 白黒写真=postwar Japan food shortage 1946 photo @食べるもの
+
+## 野球との出会い・61連勝
+77: 板東英二 少年時代 中学 野球=Eiji Bando boyhood baseball @中学
+
+## 徳島商業に進学
+81: 徳島商業高校 旧校舎 古写真=Tokushima Commercial High School old photo @徳島商業
+
+## 夜11時までの練習
+90: 徳島商業 野球部 練習 昭和30年代=Tokushima Commercial baseball team practice 1950s @時間がおかしい
+
+## 1日1000球の投げ込み
+99: 板東英二 高校時代 投球 写真=Eiji Bando high school pitcher 1958 photo @投げ込み
+
+## 逃げ出す部員たち
+109: 小松島港 昭和30年代 船 古写真=Komatsushima port Tokushima 1950s ship old photo @逃げた
+
+## 心を許せたのは玉置だけ
+115: 徳島商業 1958 野球部 集合写真 板東英二=Tokushima Commercial 1958 baseball team photo @玉置秀雄
+
+## 春の四国大会・延長25回
+123: 高松商業 板東英二 延長25回 四国大会=Takamatsu Commercial 1958 Shikoku 25 innings @四国大会
+
+## 甲子園への切符
+136: 甲子園球場 昭和33年 写真=Koshien Stadium 1958 photo @甲子園
+
+## 300球投げてから17奪三振
+140: 板東英二 甲子園 秋田商業 1958=Eiji Bando Koshien 1958 Akita Commercial @初戦
+
+## 甲子園は練習より楽
+150: 板東英二 甲子園 ベンチ 徳島商業=Eiji Bando Koshien bench Tokushima @甲子園
+
+## 魚津高校の村椿輝雄
+155: 村椿輝雄 魚津 1958 投球=Teruo Muratsubaki Uozu 1958 pitcher|村椿輝雄 @魚津/村椿輝雄
+
+## 0対0のまま延長18回
+163: 魚津 徳島商 延長18回 スコアボード=Uozu Tokushima 18 innings scoreboard 1958 @曲がる球/三振の山
+
+## 1試合25奪三振
+170: 板東英二 延長18回 引き分け 甲子園 1958=Eiji Bando 18 innings draw Koshien 1958|村椿輝雄 位置=32,85 @25個
+
+## 翌日の再試合と準決勝
+172: 魚津 再試合 1958 甲子園=Uozu replay game 1958 Koshien @やり直しの試合
+
+## 決勝・柳井高校に敗れる
+179: 柳井高校 1958 甲子園 優勝=Yanai High School 1958 Koshien champion @決勝
+
+## 大会83奪三振
+183: 板東英二 83奪三振 準優勝 1958=Eiji Bando 83 strikeouts 1958 Koshien @83個
+
+## 国語の先生になりたかった
+186: 慶應義塾大学 三田 昭和30年代 古写真=Keio University Mita 1950s old photo @なりたかった/慶応
+
+## スカウトが押し寄せる
+191: 板東英二 高校 学生服 1958=Eiji Bando 1958 school uniform @ドラフト会議
+
+## 現金2000万円
+196: 一万円札 札束 昭和33年 聖徳太子=10000 yen banknotes Shotoku Taishi 1958 @中日ドラゴンズ/現金2000万円
+
+## 先生の夢が消える
+206: 板東英二 中日 入団 1958 写真=Eiji Bando Chunichi Dragons signing 1958 photo @-
+
+## 深夜の岡山駅
+216: 岡山駅 昭和30年代 古写真=Okayama Station 1950s old photo @岡山駅
+
+## 夜行列車で鹿児島へ
+224: 急行 高千穂 昭和30年代 列車 写真=express Takachiho train 1950s Japan photo @車内
+
+## 江藤慎一
+226: 江藤慎一 中日 写真=Shinichi Eto Chunichi Dragons photo|江藤慎一 @江藤慎一
+
+## 西沢道夫の引退試合
+230: 西沢道夫 中日 写真=Michio Nishizawa Chunichi Dragons photo|西沢道夫 @3月15日/西沢道夫
+
+## 杉浦忠の3球
+232: 杉浦忠 南海 写真=Tadashi Sugiura Nankai Hawks photo|杉浦忠 @南海ホークス/杉浦忠
+
+## 野球以外の稼ぎ方を作ると決める
+238: 板東英二 中日 新人 1959 写真=Eiji Bando Chunichi rookie 1959 photo @小さな体
+
+## 父が株で契約金をなくす
+250: 兜町 証券取引所 昭和30年代 写真=Tokyo Stock Exchange Kabutocho 1959 photo @株/父親
+
+## ジュークボックスと牛乳屋
+256: ジュークボックス 昭和30年代 日本 写真=jukebox 1960s Japan photo @ジュークボックス
+
+## 10勝・開幕投手・結婚
+259: 板東英二 中日 投手 1960年代 写真=Eiji Bando Chunichi pitcher 1960s photo @2年目
+
+## 2勝9敗・ひじの悲鳴
+265: 板東英二 プロ野球 選手時代 写真=Eiji Bando baseball player era photo @ひじ
+
+## 近藤貞雄が救援をすすめる
+271: 近藤貞雄 中日 写真=Sadao Kondo Chunichi Dragons coach photo|近藤貞雄 @近藤貞雄
+
+## 救援で花開く
+281: 板東英二 中日 リリーフ 写真=Eiji Bando Chunichi relief pitcher photo @ぴたりとはまった
+
+## 権藤博が見た投げっぷり
+288: 権藤博 中日 投手 1961 写真=Hiroshi Gondo Chunichi pitcher 1961 photo|権藤博 @権藤博
+
+## 1球で勝利投手
+292: 後楽園球場 巨人戦 昭和40年代 写真=Korakuen Stadium Giants 1960s photo @巨人戦
+
+## 名古屋に4階建てのビル
+297: 名古屋 広小路通 昭和40年代 白黒写真=Nagoya Hirokoji street 1960s photo @副業/名古屋
+
+## 右ひじの手術
+308: 東京大学医学部附属病院 昭和 古写真=University of Tokyo Hospital old photo @ひじ
+
+## 水原茂とコーチの話
+318: 水原茂 中日 監督 写真=Shigeru Mizuhara Chunichi manager photo|水原茂 位置=50,75 @水原茂
+
+## 29歳で引退
+323: 板東英二 引退 1969 写真=Eiji Bando retirement 1969 photo @ユニフォームを脱ぐ
+
+## しゃべることが武器
+331: 板東英二 野球解説者 1970年代 写真=Eiji Bando baseball commentator 1970s photo @次の列車/しゃべる
+
+## CBCの解説者
+337: CBC 中部日本放送 旧社屋 写真=CBC Chubu Nippon Broadcasting old building photo @CBC
+
+## 燃えよドラゴンズ!
+339: 燃えよドラゴンズ 板東英二 レコード ジャケット=Moeyo Dragons Eiji Bando record cover @1974年/燃えよドラゴンズ
+
+## 1974年の中日優勝
+343: 中日ドラゴンズ 1974 優勝 写真=Chunichi Dragons 1974 Central League champion photo @優勝
+
+## 巨人戦の中継で苦情が殺到
+348: 板東英二 野球中継 解説者 中日=Eiji Bando baseball commentator Chunichi photo @その口
+
+## 長嶋監督のサインを読んでクビ
+355: 長嶋茂雄 監督 巨人 1979 写真=Shigeo Nagashima Giants manager 1979 photo|長嶋茂雄 @長嶋茂雄
+
+## 大阪で司会の仕事
+361: THE ビッグ 朝日放送 板東英二=The Big Asahi Broadcasting bingo show Eiji Bando @大阪のテレビ局
+
+## 関西へ・上岡龍太郎と横山ノック
+365: 上岡龍太郎 写真=Ryutaro Kamioka photo|上岡龍太郎 @上岡龍太郎 + 横山ノック 写真=Knock Yokoyama photo|横山ノック @横山ノック
+
+## 漫談・新聞の評論
+372: 板東英二 1980年代 写真=Eiji Bando 1980s photo @漫談
+
+## ベストセラー
+378: プロ野球知らなきゃ損する 板東英二 表紙=Pro Yakyu Shiranakya Son suru Eiji Bando book cover @プロ野球知らなきゃ損する
+
+## 『金曜日の妻たちへⅡ』
+384: 金曜日の妻たちへⅡ 1984 DVD=Kinyobi no Tsumatachi e II 1984 drama DVD @俳優
+
+## 映画『あ・うん』
+393: あ・うん 1989 映画 ポスター=A Un 1989 film poster Ken Takakura @あ・うん
+
+## 最優秀助演男優賞
+396: 板東英二 あ・うん 日本アカデミー賞 助演男優賞=Eiji Bando Japan Academy Prize supporting actor 1990 @日本アカデミー賞
+
+## 高倉健の素顔
+398: 高倉健 写真=Ken Takakura actor photo|高倉健 @健さん
+
+## 『マジカル頭脳パワー!!』
+406: マジカル頭脳パワー 板東英二 司会=Magical Zunou Power Eiji Bando host @マジカル頭脳パワー
+
+## 五味一男がトークを削る
+413: 五味一男 プロデューサー 写真=Kazuo Gomi TV producer photo|五味一男 @五味一男
+
+## 使われなくてもしゃべる
+416: 板東英二 司会者 1990年代 写真=Eiji Bando TV host 1990s photo @しゃべり続けて
+
+## 『世界・ふしぎ発見！』と黒柳徹子
+427: 世界ふしぎ発見 板東英二 黒柳徹子=Sekai Fushigi Hakken Eiji Bando Tetsuko Kuroyanagi|黒柳徹子 位置=80,70 @ふしぎ発見
+
+## ゆで卵
+430: 板東英二 ゆで卵=Eiji Bando boiled egg @ゆで卵
+
+## 養命酒の株
+438: 養命酒 昭和 広告=Yomeishu vintage advertisement @お金を増やそうと/養命酒
+
+## 断った土地で万博
+443: 大阪万博 1970 太陽の塔 写真=Osaka Expo 1970 Tower of the Sun photo @大きな魚/竹やぶ
+
+## 何でも笑い話に
+449: 板東英二 笑顔 写真=Eiji Bando smiling photo @笑い話
+
+## 高校野球だけは笑いにしない
+454: 板東英二 徳島商業 ユニフォーム 2008 甲子園=Eiji Bando Tokushima uniform 2008 Koshien @高校野球
+
+## 50年ぶりの村椿輝雄
+459: 村椿輝雄 板東英二 2008 甲子園 キャッチボール=Teruo Muratsubaki Eiji Bando 2008 Koshien|村椿輝雄 位置=80,58 @村椿輝雄/2008年
+
+## 申告漏れ
+464: 名古屋国税局 庁舎 写真=Nagoya Regional Taxation Bureau building photo @ひっくり返る/個人事務所
+
+## 番組から消される
+475: 板東英二 世界ふしぎ発見 解答者=Eiji Bando Sekai Fushigi Hakken panelist|黒柳徹子 位置=80,85 @番組
+
+## 涙の会見
+479: 板東英二 謝罪会見 2013 植毛=Eiji Bando apology press conference 2013 @会見
+
+## 吉本でテレビに戻る・マルタの大会
+489: 板東英二 吉本興業 復帰 2014=Eiji Bando Yoshimoto comeback 2014 @吉本興業
+
+## 第100回大会の始球式
+493: 板東英二 レジェンド始球式 2018 甲子園=Eiji Bando legend first pitch Koshien 2018 @100回大会
+
+## 「野球は、嫌いですわ」
+500: 板東英二 晩年 写真=Eiji Bando later years photo @2020年2月
+
+## 転倒・表舞台から消える・最期
+509: 板東英二 タレント 写真=Eiji Bando TV personality photo @転び
+
+## 追悼・黒柳徹子と野々村真
+519: 黒柳徹子 写真=Tetsuko Kuroyanagi photo|黒柳徹子 @黒柳徹子
+
+## まとめ
+523: 板東英二 徳島商業 1958 エース=Eiji Bando ace 1958 Tokushima Commercial @少年
