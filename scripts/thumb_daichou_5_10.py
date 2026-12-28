@@ -66,4 +66,4 @@ def P():
       9:('No9_祖母の謎',lambda:I(fin(sobo()),('産み終えても生きる','祖母の謎'))),10:('No10_ゾウとがん',lambda:I(fin(zou()),('巨体のパラドックス','ゾウとがん'),meishi=('がん',)))}
 if __name__=='__main__':
     q=P();N=[int(v) for v in sys.argv[3:]] or list(q)
-    for i in N: kata.build([(q[i][0],q[i][1]())],f'{O}/{i}',f'dai{i}_')
+    for i in N: kata.build([(q[i][0],q[i][1]())],f'{O}/{i}',f'dai{i}b_' if i in (5,8) else f'dai{i}_')   # b = 1行の字の形を直した版

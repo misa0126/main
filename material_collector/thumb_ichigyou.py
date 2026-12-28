@@ -129,5 +129,6 @@ def ichigyou(bg, moji, y=None, width=1220, faces=214, ue="", shita="", **kw):
         put("文字", hako(moji, 1200, 286, **big), moji, cy=332 if y is None else y)
         put("小さい文字", hako(shita, W - 2 * (max(re_.width, ma.width) + 34), 124, **small), shita, cy=596)
     else:
-        put("文字", gin(moji, width, **kw), moji, cy=H / 2 if y is None else y)
+        # 1行だけのときも、ほかの置き方と同じ字の形(縦1.12倍)にそろえる(2026年12月28日「文字がなんか違う気がする」。前は1.32倍で縦長だった)
+        put("文字", hako(moji, width - 20, 300, **big), moji, cy=H / 2 if y is None else y)
     return ps + [("霊夢", re_, 12, fy - re_.height, ""), ("魔理沙", ma, W - ma.width - 12, fy - ma.height, "")]
