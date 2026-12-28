@@ -2,7 +2,7 @@
 ユーザーの希望(2026年12月25日「サムネはなぜ方式がいいな 上と下で文字分けて だからいまより長めでいい」)。
   e()     絵を切り取り、上下の文字の後ろを暗くする(box=左,上,横幅の割合。絵の外まで書いてよい。外は絵のぼかしでうまる。soto=外の明るさ。紙の色が明るい浮世絵は1にすると境目が消える。真ん中の高さ20〜78%に顔や主役が来るようにする)
 ユーザーの希望(同じ日、試しの10枚を見て「めっちゃいいやん 霊夢と魔理沙はなしで 文字は横枠いっぱいで 字数が少ないものは横枠いっぱいにしない方がバランスいいか」)。
-  joge()  上下2段。横枠いっぱい。字数が少ない段は高さの上限で止めて真ん中に置く。aka= の1語だけ赤
+  joge()  上下2段。横枠いっぱい(ippai=True で、字数が少ない段も必ず横いっぱい)。字数が少ない段は高さの上限で止めて真ん中に置く。aka= の1語だけ赤
 ユーザーの希望(同じ日「文字に隠れて絵が良く見えないからいい感じに見えるようにできる？」): 文字は上下の端に寄せる。
 絵は引いて、主役の顔と体が文字の間(縦20〜78%)に全部入るようにする。暗くするのは文字のすぐ後ろだけ。
 次の見本で「文字つぶれてよがんでみえる 絵もできれば横いっぱいほしいけどよがむよね」: 字は縦につぶさない。絵は伸ばさず、box の横幅を1以下にして左右いっぱいに敷く。
@@ -67,5 +67,25 @@ def dan(moji, y, saidai, aka="", meishi=(), haba=1224):
     return "文字_" + moji, im, round(W / 2 - (x0 + x1) / 2), round(y - (y0 + y1) / 2), moji
 
 
-def joge(bg, ue, shita, aka="", meishi=()):
+def dan_ippai(moji, haji, saidai, ue, aka="", meishi=(), haba=1224):
+    """1段を必ず横枠いっぱいにする(ユーザーの希望。2026年12月28日「文字横いっぱいバージョンもみたい」)。
+    字の形は横に伸ばさない。saidai まで縦横いっしょに大きくし、残りは字と字の間を広げてうめる。haji = 画面の端がわの字のふちの高さ"""
+    def ink(im):
+        a = np.asarray(im)
+        m = (a[..., 3] > 200) & (a[..., 0] > 120)
+        ys, xs = np.where(m.any(1))[0], np.where(m.any(0))[0]
+        return xs[0], xs[-1] + 1, ys[0], ys[-1] + 1
+    kw = dict(tall=TATE, fat=5, aka=aka, meishi=meishi, okuri=.86, joshi=.68)
+    x0, x1, _, _ = ink(t.gin(moji, size=100, **kw))
+    size, aki = min(saidai, 100 * haba / (x1 - x0)), 24
+    for _ in range(3):                     # 字の間を、幅がちょうどになるまで合わせる
+        im = t.gin(moji, size=size, aki=round(aki), **kw)
+        x0, x1, y0, y1 = ink(im)
+        aki += (haba - (x1 - x0)) * 400 / size / (len(moji) - 1)
+    return "文字_" + moji, im, round(W / 2 - (x0 + x1) / 2), round(haji - (y0 if ue else y1)), moji
+
+
+def joge(bg, ue, shita, aka="", meishi=(), ippai=False):
+    if ippai:
+        return [("背景", bg, 0, 0, ""), dan_ippai(ue, 16, 172, True, aka if aka in ue else "", meishi), dan_ippai(shita, H - 16, 192, False, aka if aka in shita else "", meishi)]
     return [("背景", bg, 0, 0, ""), dan(ue, 80, 134, aka if aka in ue else "", meishi), dan(shita, 630, 158, aka if aka in shita else "", meishi)]
