@@ -1,0 +1,112 @@
+# 村下孝蔵 その2 区切り表(行番号は murashita_kozo_2.txt の空行を除いた行)
+# 人物の生涯解説なので写真だけ(図解なし)。1つの話のまとまりに1枚。主人公の写真には名前を付けない。
+# 同じ写真は3回まで。台本で名前を言わない人の写真は使わない。いらすとやは使わない。
+# 作品の話はレコードのジャケット、出来事の話は当時の写真、続きの話は本人のその頃の写真。
+
+## オープニング
+1: 釣り糸 ナイロン テグス 巻き=nylon fishing line spool @釣り糸
+9: 村下孝蔵 初恋 シングル レコード ジャケット=Kozo Murashita Hatsukoi 1983 single record cover @大ヒット曲
+17: 村下孝蔵 歌手 写真=Kozo Murashita singer photo @村下孝蔵
+
+## 水俣の映画館の子
+18: 水俣市 昭和30年代 古写真=Minamata Kumamoto 1950s old photograph @水俣
+28: 映画館 昭和30年代 行列 白黒写真=Japanese movie theater 1950s crowd black and white photograph @映画館
+43: 日劇ウエスタンカーニバル 1958年 写真=Nichigeki Western Carnival 1958 rockabilly photograph @ロカビリー
+47: 加山雄三 若い頃 写真=young Yuzo Kayama 1960s photo|加山雄三 @加山雄三
+49: エレキの若大将 映画 ポスター=Elekitorikku no Wakadaisho 1965 film poster @エレキの若大将
+59: エレキブーム 1965年 若者 エレキギター 白黒写真=Japan eleki boom 1965 teenagers electric guitar photograph @エレキ
+65: 加山雄三 エレキギター モズライト 1965年=Yuzo Kayama electric guitar Mosrite 1960s|加山雄三 位置=39,41 @作る/加山
+74: ザ・ベンチャーズ 1965年 来日=The Ventures 1965 Japan tour photo|ザ・ベンチャーズ @ベンチャーズ
+80: グヤトーン エレキギター 1960年代 ビンテージ=Guyatone electric guitar 1960s vintage @-
+83: 水俣第一中学校=Minamata First Junior High School @水俣第一中学校/同じ頃
+
+## 没落と水泳
+95: 閉館した映画館 昭和 建物=closed old Japanese movie theater building Showa @映画館
+98: 白黒テレビ 昭和30年代 家族 茶の間 写真=Japanese family watching television 1960s photograph @テレビ
+104: 阿蘇 ホテル 昭和40年代 絵葉書=Aso Kumamoto hotel 1960s postcard @阿蘇
+109: 鎮西高校 熊本 旧校舎=Chinzei High School Kumamoto old school building @鎮西高校
+119: モズライト ベンチャーズモデル 1960年代 ギター=Mosrite Ventures model 1965 guitar @モズライト
+126: 八幡製鐵所 昭和40年代 写真=Yawata Steel Works 1960s 1970s photograph @八幡製鐵所
+135: 君原健二 メキシコオリンピック マラソン 1968年=Kenji Kimihara 1968 Mexico Olympics marathon|君原健二 @君原健二/メキシコ
+139: 田口信教 ミュンヘンオリンピック 1972年 金メダル=Nobutaka Taguchi 1972 Munich Olympics gold medal|田口信教 位置=67,61 @田口信教
+143: 村下孝蔵 若い頃=young Kozo Murashita @-
+
+## 広島
+150: 広島市 昭和40年代 街並み 路面電車 古写真=Hiroshima city 1970s street tram old photograph @広島
+152: 平和記念公園 広島 昭和40年代 写真=Hiroshima Peace Memorial Park 1970s photograph @平和公園
+156: 広島フォーク村 コンサート 写真=Hiroshima Folk Mura 1970 @フォーク
+159: 吉田拓郎 1970年代 若い頃=Takuro Yoshida 1970s young photo|吉田拓郎 @吉田拓郎
+162: 村下孝蔵 ギター 広島時代=Kozo Murashita acoustic guitar 1970s Hiroshima @-
+165: 村下孝蔵 ひとりぽっちの雨の中 自主制作 レコード=Kozo Murashita Hitoripocchi no Ame no Naka single record @ひとりぽっちの雨の中
+174: ヤマハ 広島店 旧店舗 本通=Yamaha Hiroshima store old photo @ヤマハ/300枚
+177: ピアノ調律師 昭和 仕事 写真=piano tuner at work vintage photograph @調律師
+188: ピアノ 弦 内部 アップライト=upright piano strings inside @調律
+193: ホテル法華クラブ 広島 昭和=Hotel Hokke Club Hiroshima old photo @ホテル/音楽
+205: 中国放送 RCC 旧社屋=RCC Broadcasting Hiroshima old building @中国放送
+206: 西田篤史 広島 タレント=Atsushi Nishida Hiroshima RCC tarento|西田篤史 @西田篤史
+
+## 出番のなかった東京
+214: 中野サンプラザ 1970年代=Nakano Sunplaza 1970s photograph @コンテスト
+227: 新宿ロフト 1970年代 ライブハウス 西新宿=Shinjuku Loft live house 1970s @新宿ロフト
+233: 浜田省吾 1979年 若い頃=young Shogo Hamada 1979|浜田省吾 @浜田省吾
+240: 村下孝蔵 それぞれの風 アルバム ジャケット=Kozo Murashita Sorezore no Kaze 1979 album cover @アルバム
+252: 広島 松山 フェリー 瀬戸内海汽船 昭和=Hiroshima Matsuyama ferry 1970s Setonaikai Kisen @松山
+256: CBSソニー 市ヶ谷 ビル 1970年代=CBS Sony Ichigaya building Tokyo 1970s @CBS・ソニー
+260: HOUND DOG バンド 1980年 大友康平=HOUND DOG Japanese rock band 1980|HOUND DOG @HOUND DOG + 堀江淳 メモリーグラス 1981年=Jun Horie Memory Glass 1981|堀江淳 @堀江淳
+262: 村下孝蔵 1980年 デビュー当時=Kozo Murashita 1980 debut photo @孝蔵
+268: 須藤晃 音楽プロデューサー=Akira Sudo music producer|須藤晃 @須藤晃
+279: 村下孝蔵 月あかり シングル ジャケット=Kozo Murashita Tsukiakari 1980 single cover @月あかり
+284: 村下孝蔵 春雨 シングル ジャケット=Kozo Murashita Harusame 1981 single cover @春雨
+286: 村下孝蔵 ライブ 1980年代=Kozo Murashita live 1980s @ライブハウス
+292: 村下孝蔵 ゆうこ シングル ジャケット=Kozo Murashita Yuko 1982 single cover @ピアノを弾く
+306: 村下孝蔵 夜のヒットスタジオ 1982年=Kozo Murashita Yoru no Hit Studio 1982 @夜のヒットスタジオ
+
+## 初恋
+314: 島崎藤村 肖像 写真=Toson Shimazaki portrait photograph|島崎藤村 @島崎藤村
+316: 村下孝蔵 1983年 写真=Kozo Murashita 1983 photo @-
+320: 広島市立梅林小学校 校庭=Bairin Elementary School Hiroshima schoolyard @広島の小学校
+324: 村下孝蔵 レコーディング スタジオ=Kozo Murashita recording studio singing @歌わせて/詞
+331: 水谷公生 ギタリスト 編曲家=Kimio Mizutani guitarist arranger|水谷公生 @水谷公生
+336: 須藤晃 プロデューサー 若い頃=Akira Sudo producer CBS Sony young|須藤晃 @須藤
+339: 村下孝蔵 初恋 レコード ジャケット 1983年=Kozo Murashita Hatsukoi record sleeve @初恋
+349: 三田寛子 初恋 1983年 セーラー服=Hiroko Mita 1983 Hatsukoi single idol|三田寛子 @三田寛子
+354: 村下孝蔵 初恋 浅き夢みし アルバム ジャケット=Kozo Murashita Hatsukoi Asaki Yumemishi 1983 album cover @-
+362: ザ・ベストテン TBS 1983年 スタジオ=The Best Ten TBS 1983 studio set @ザ・ベストテン
+368: 村下孝蔵 ポートレート 1980年代=Kozo Murashita portrait 1980s @-
+375: 久米宏 黒柳徹子 ザ・ベストテン 司会=Hiroshi Kume Tetsuko Kuroyanagi The Best Ten hosts|久米宏と黒柳徹子 @久米宏/順位
+380: 村下孝蔵 踊り子 シングル ジャケット=Kozo Murashita Odoriko 1983 single cover @踊り子
+381: 特急踊り子 185系 1983年 国鉄=JNR 185 series Odoriko express 1980s @踊り子号/駅
+385: 水俣市文化会館=Minamata City Cultural Hall Kumamoto @水俣
+389: 広島 並木通り 1980年代=Hiroshima Namiki-dori street 1980s @広島/ビル
+398: 村下孝蔵 花ざかり アルバム ジャケット 1984年=Kozo Murashita Hanazakari 1984 album cover @-
+
+## ギターと憧れの人
+405: 村下孝蔵 かざぐるま ジャケット 1986年=Kozo Murashita Kazaguruma 1986 cover @1986年/ギター
+408: めぞん一刻 アニメ 陽だまり 村下孝蔵 シングル ジャケット=Maison Ikkoku Hidamari Kozo Murashita single cover @めぞん一刻
+412: 村下孝蔵 ひとりベンチャーズ ギター 弾き語り=Kozo Murashita hitori Ventures acoustic guitar live @ベンチャーズ
+418: ザ・ベンチャーズ 1988年 ライブ=The Ventures 1980s live concert|ザ・ベンチャーズ @ベンチャーズ
+425: ボブ・ボーグル ベンチャーズ=Bob Bogle The Ventures bass|ボブ・ボーグル @ボブ・ボーグル
+430: 村下孝蔵 エレキギター モズライト=Kozo Murashita Mosrite electric guitar @筋金入り
+437: 村下孝蔵 恋文 アルバム ジャケット 1988年=Kozo Murashita Koibumi 1988 album cover @歌
+442: 村下孝蔵 野菊よ 僕は アルバム ジャケット 1989年=Kozo Murashita Nogiku yo Boku wa 1989 album cover @レコード
+447: 村下孝蔵 1990年代 写真=Kozo Murashita 1990s photo @-
+452: 村下孝蔵 ロマンスカー シングル ジャケット 1992年=Kozo Murashita Romance Car 1992 single CD cover @ロマンスカー
+458: 村下孝蔵 コンサート 熱唱=Kozo Murashita concert singing @コンサート
+462: 須藤晃 作家 インタビュー=Akira Sudo interview music producer Karinto Factory|須藤晃 @須藤
+469: 加山雄三 1995年 コンサート=Yuzo Kayama 1990s concert|加山雄三 @憧れの人/加山雄三
+471: 玉置浩二 1995年=Koji Tamaki 1995|玉置浩二 @玉置浩二/チャリティー
+475: 村下孝蔵 1997年=Kozo Murashita 1997 @-
+
+## 同窓会と最期
+487: 村下孝蔵 同窓会 シングル ジャケット 1998年=Kozo Murashita Dosokai 1998 single CD cover @同窓会/続き
+493: 村下孝蔵 晩年 写真=Kozo Murashita late 1990s photo @-
+499: 渡辺真知子 歌手 1990年代=Machiko Watanabe singer|渡辺真知子 @渡辺真知子
+500: 尾崎紀世彦 歌手=Kiyohiko Ozaki singer|尾崎紀世彦 @尾崎紀世彦
+503: 村下孝蔵 1999年=Kozo Murashita 1999 @-
+507: 虎の門病院 旧本館=Toranomon Hospital old building Tokyo @虎ノ門
+516: 村下孝蔵 追悼 白黒 ポートレート=Kozo Murashita memorial portrait black and white @-
+526: 渋谷公会堂 1990年代=Shibuya Public Hall 1990s @渋谷公会堂
+530: 村下孝蔵 同窓會 アルバム ジャケット 1999年=Kozo Murashita Dosokai 1999 last album cover @同窓會/合唱
+533: 村下孝蔵 初恋 歌碑 水俣 少女像 初恋通り=Kozo Murashita Hatsukoi monument Minamata statue @歌碑
+535: ガンバレ!中村くん!! アニメ キービジュアル=Ganbare Nakamura-kun anime 2026 key visual @アニメ
+538: 村下孝蔵 笑顔=Kozo Murashita smile @-
