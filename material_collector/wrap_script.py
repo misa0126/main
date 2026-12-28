@@ -382,6 +382,36 @@ COMMA_SHARE = 0.1  # 「、」が2個以上入ったセリフの割合の上限(
 LOOSE_COMMA = re.compile(r"(?:^|[。！？])(?:だが|しかも|そして|だから|ただ|でも|それでも|ところが|しかし|さらに|すると|つまり|実は)、")
 
 
+SHORT_SERIF = 25  # この字数までのセリフは、「、」を付けないのが基本
+SHORT_COMMA_SHARE = 0.2  # 短いセリフのうち「、」が入ったものの割合の上限
+INTERJECTION = re.compile(r"^(?:えっ?|うわっ?|うん|いや|はい|あら|ああ|あっ|ねえ|へえ|ほら|まあ|さあ|おっ|よし|待って|霊夢|魔理沙)、")
+
+
+def short_comma_note(script_text: str) -> str:
+    """短いセリフにまで「、」が付いていたら、知らせる文を返す(ユーザーの希望。2026年12月28日「１行が短いのに毎回、がついててめっちゃ気になった」)。
+
+    「えっ、」のような呼びかけ・驚きの後ろと、『』の中は数えない。
+    """
+    lines, total = [], 0
+    for match in re.finditer(r"^\s*(霊夢|魔理沙)「(.*?)」\s*$", script_text, re.M | re.S):
+        text = match.group(2).replace("\n", "")
+        if len(text) > SHORT_SERIF:
+            continue
+        total += 1
+        if "、" in INTERJECTION.sub("", re.sub(r"『.*?』", "『』", text).rstrip("、")):
+            line = sum(1 for l in script_text[: match.start(1)].splitlines() if l.strip()) + 1
+            lines.append(f"  {line}行: {match.group(1)}「{text}」")
+    if len(lines) <= total * SHORT_COMMA_SHARE:
+        return ""
+    return "\n".join(
+        [
+            f"★短いセリフに「、」が多い({SHORT_SERIF}字までの{total}個中{len(lines)}個、{round(len(lines) / total * 100)}%。"
+            f"上限は{round(SHORT_COMMA_SHARE * 100)}%)。短いセリフの「、」は取る。ないと読み間違える所だけ残す"
+        ]
+        + lines
+    )
+
+
 def comma_note(script_text: str) -> str:
     """「、」が多すぎたら、知らせる文を返す(ユーザーの希望。2026年12月28日「「、」おおくない？」)。
 
@@ -440,6 +470,8 @@ def main(argv: list[str] | None = None) -> int:
         print(rough_note(wrapped))
     if comma_note(wrapped):
         print(comma_note(wrapped))
+    if short_comma_note(wrapped):
+        print(short_comma_note(wrapped))
     return 0
 
 

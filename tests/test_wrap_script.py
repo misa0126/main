@@ -1,6 +1,6 @@
 import unittest
 
-from material_collector.wrap_script import comma_note, ending_note, reimu_note, renumber, split_serif, wrap_body, wrap_script
+from material_collector.wrap_script import comma_note, ending_note, reimu_note, renumber, short_comma_note, split_serif, wrap_body, wrap_script
 
 
 class ReimuNoteTest(unittest.TestCase):
@@ -170,6 +170,10 @@ class ReimuSentenceSplitTest(unittest.TestCase):
         self.assertIn("こいつ", rough_note("霊夢「こいつは何？」\n"))
         # 『』の中のほかの人の言葉と、「奴隷」「ドイツ」は知らせない
         self.assertEqual(rough_note("魔理沙「父は『お前は\n歌えない』と言った」\n魔理沙「奴隷もドイツにいた」\n"), "")
+
+    def test_short_comma_note(self):
+        self.assertIn("2行: 魔理沙「彼は、戸の前で待った」", short_comma_note("霊夢「えっ、本当？」\n魔理沙「彼は、戸の前で待った」\n"))
+        self.assertEqual(short_comma_note("霊夢「えっ、本当？」\n魔理沙「" + "あ" * 25 + "、い」\n"), "")
 
     def test_comma_note(self):
         note = comma_note("霊夢「うん」\n\n魔理沙「だが、兄は、\n家を出た」\n")
