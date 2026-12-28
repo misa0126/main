@@ -44,214 +44,214 @@
 56: タクシー 昭和30年代 東京 白黒写真=Tokyo taxi 1950s photo @白タク
 
 ## 冬は猟師
-65: 西村寿行 猟銃 写真=Juko Nishimura with hunting gun photo @猟師
+64: 西村寿行 猟銃 写真=Juko Nishimura with hunting gun photo @猟師
 
 ## 雪の上の鳥
-71: 雪原 鳥の足跡 写真=bird tracks in snow field photo @雪
+70: 雪原 鳥の足跡 写真=bird tracks in snow field photo @雪
 
 ## 大藪春彦
-77: 大藪春彦 作家 写真=Haruhiko Oyabu writer portrait|大藪春彦 @大藪春彦
+76: 大藪春彦 作家 写真=Haruhiko Oyabu writer portrait|大藪春彦 @大藪春彦
 
 ## 新宿の活魚料理店
-85: 新宿 昭和40年代 飲み屋街 写真=Shinjuku 1960s bar alley photo @新宿
+83: 新宿 昭和40年代 飲み屋街 写真=Shinjuku 1960s bar alley photo @新宿
 
 ## 赤字の店で酒を覚える
-91: 居酒屋 昭和40年代 店内 客 白黒写真=Japan izakaya 1960s interior customers photo @常連
+89: 居酒屋 昭和40年代 店内 客 白黒写真=Japan izakaya 1960s interior customers photo @常連
 
 ## 『オール讀物』と宣言
-103: オール讀物 昭和44年 表紙=All Yomimono magazine 1969 cover @オール讀物
+101: オール讀物 昭和44年 表紙=All Yomimono magazine 1969 cover @オール讀物
 
 ## 『犬鷲』
-115: イヌワシ 飛ぶ 写真=golden eagle Japan photo @鷹/ワシ
+113: イヌワシ 飛ぶ 写真=golden eagle Japan photo @鷹/ワシ
 
 ## 選考委員
-123: 池波正太郎 作家 写真=Shotaro Ikenami writer portrait|池波正太郎 @池波正太郎 + 瀬戸内晴美 若い頃 写真=young Harumi Setouchi writer|瀬戸内晴美 @瀬戸内晴美
+121: 池波正太郎 作家 写真=Shotaro Ikenami writer portrait|池波正太郎 @池波正太郎 + 瀬戸内晴美 若い頃 写真=young Harumi Setouchi writer|瀬戸内晴美 @瀬戸内晴美
 
 ## 女房のヒモ
-126: 西村寿行 若い頃 写真=young Juko Nishimura writer photo @-
+124: 西村寿行 若い頃 写真=young Juko Nishimura writer photo @-
 
 ## サンケイ新聞社へ
-132: サンケイ新聞社 大手町 昭和40年代 写真=Sankei Building Otemachi 1960s photo @サンケイ新聞社
+130: サンケイ新聞社 大手町 昭和40年代 写真=Sankei Building Otemachi 1960s photo @サンケイ新聞社
 
 ## 松本清張のブーム
-139: 松本清張 作家 写真=Seicho Matsumoto writer portrait|松本清張 @松本清張
+137: 松本清張 作家 写真=Seicho Matsumoto writer portrait|松本清張 @松本清張
 
 ## 『瀬戸内殺人海流』
-143: 瀬戸内殺人海流 西村寿行 表紙=Setouchi satsujin kairyu Nishimura Juko book cover @瀬戸内殺人海流
+141: 瀬戸内殺人海流 西村寿行 表紙=Setouchi satsujin kairyu Nishimura Juko book cover @瀬戸内殺人海流
 
 ## 『安楽死』
-148: 安楽死 西村寿行 表紙=Anrakushi Nishimura Juko book cover @安楽死
+146: 安楽死 西村寿行 表紙=Anrakushi Nishimura Juko book cover @安楽死
 
 ## 推理作家の悩み
-154: 西村寿行 推理作家 写真=Juko Nishimura mystery writer photo @-
+152: 西村寿行 推理作家 写真=Juko Nishimura mystery writer photo @-
 
 ## 生島治郎の助言
-161: 追いつめる 生島治郎 表紙=Oitsumeru Jiro Ikushima book cover @生島治郎
+159: 追いつめる 生島治郎 表紙=Oitsumeru Jiro Ikushima book cover @生島治郎
 
 ## 『君よ憤怒の河を渉れ』
-168: 君よ憤怒の河を渉れ 西村寿行 表紙=Kimi yo fundo no kawa o watare novel cover @君よ憤怒の河を渉れ
+166: 君よ憤怒の河を渉れ 西村寿行 表紙=Kimi yo fundo no kawa o watare novel cover @君よ憤怒の河を渉れ
 
 ## 講談社で断られる
-179: 講談社 本社 旧社屋 昭和 写真=Kodansha old headquarters building photo @講談社
+177: 講談社 本社 旧社屋 昭和 写真=Kodansha old headquarters building photo @講談社
 
 ## 徳間書店『問題小説』
-183: 問題小説 徳間書店 昭和50年 表紙=Mondai Shosetsu magazine 1975 cover @徳間書店/問題小説
+181: 問題小説 徳間書店 昭和50年 表紙=Mondai Shosetsu magazine 1975 cover @徳間書店/問題小説
 
 ## 高倉健の映画
-194: 君よ憤怒の河を渉れ 映画 ポスター 高倉健=Kimi yo fundo no kawa o watare 1976 movie poster @高倉健
+192: 君よ憤怒の河を渉れ 映画 ポスター 高倉健=Kimi yo fundo no kawa o watare 1976 movie poster @高倉健
 
 ## 動物が主役に
-202: 西村寿行 娘 八ヶ岳 写真=Juko Nishimura with his daughter photo @一人娘
+200: 西村寿行 娘 八ヶ岳 写真=Juko Nishimura with his daughter photo @一人娘
 
 ## 『犬笛』
-205: 犬笛 映画 ポスター 菅原文太=Inubue 1978 movie poster Bunta Sugawara @笛/犬笛
+203: 犬笛 映画 ポスター 菅原文太=Inubue 1978 movie poster Bunta Sugawara @笛/犬笛
 
 ## 『滅びの笛』
-210: 滅びの笛 西村寿行 表紙=Horobi no fue Nishimura Juko book cover @滅びの笛
+208: 滅びの笛 西村寿行 表紙=Horobi no fue Nishimura Juko book cover @滅びの笛
 
 ## 直木賞に3回落ちる
-217: 直木賞 選考会 新喜楽 築地=Naoki Prize selection Shinkiraku Tsukiji @3回続けて/候補
+215: 直木賞 選考会 新喜楽 築地=Naoki Prize selection Shinkiraku Tsukiji @3回続けて/候補
 
 ## 松本清張の選評
-226: 松本清張 書斎 白黒写真=Seicho Matsumoto study black and white photo|松本清張 @松本清張
+223: 松本清張 書斎 白黒写真=Seicho Matsumoto study black and white photo|松本清張 @松本清張
 
 ## 劇画で結構
-233: 西村寿行 ハードロマン 作家=Juko Nishimura hard roman writer photo @-
+230: 西村寿行 ハードロマン 作家=Juko Nishimura hard roman writer photo @-
 
 ## 断り状
-242: 文藝春秋 本社ビル 紀尾井町=Bungeishunju building Kioicho Tokyo @文藝春秋
+239: 文藝春秋 本社ビル 紀尾井町=Bungeishunju building Kioicho Tokyo @文藝春秋
 
 ## 職人だから
-247: 西村寿行選集 徳間 ノベルス 表紙=Nishimura Juko selection Tokuma novels cover @-
+244: 西村寿行選集 徳間 ノベルス 表紙=Nishimura Juko selection Tokuma novels cover @-
 
 ## 中国で公開
-253: 追捕 高倉健 中国 ポスター 1978=Zhui bu 1978 China poster Ken Takakura @中国
+250: 追捕 高倉健 中国 ポスター 1978=Zhui bu 1978 China poster Ken Takakura @中国
 
 ## 文化大革命
-264: 文化大革命 批判大会 白黒写真=Cultural Revolution struggle session photo @文化大革命
+261: 文化大革命 批判大会 白黒写真=Cultural Revolution struggle session photo @文化大革命
 
 ## 高倉健のコート
-269: 高倉健 1970年代 写真=Ken Takakura 1970s photo|高倉健 @高倉健
+266: 高倉健 1970年代 写真=Ken Takakura 1970s photo|高倉健 @高倉健
 
 ## 張芸謀
-271: 張芸謀 若い頃 監督=young Zhang Yimou director=张艺谋 年轻|張芸謀 @張芸謀
+268: 張芸謀 若い頃 監督=young Zhang Yimou director=张艺谋 年轻|張芸謀 @張芸謀
 
 ## 高倉健を主役に
-273: 単騎 千里を走る 映画 ポスター=Riding Alone for Thousands of Miles movie poster @高倉健
+270: 単騎 千里を走る 映画 ポスター=Riding Alone for Thousands of Miles movie poster @高倉健
 
 ## 原稿用紙に埋もれる
-277: 原稿用紙 万年筆 昭和 作家=Japanese manuscript paper fountain pen writer desk @原稿用紙
+274: 原稿用紙 万年筆 昭和 作家=Japanese manuscript paper fountain pen writer desk @原稿用紙
 
 ## 1メートルの資料
-290: 西村寿行 書斎 本の山=Juko Nishimura in his study with books @資料
+286: 西村寿行 書斎 本の山=Juko Nishimura in his study with books @資料
 
 ## 『炎の大地』
-293: 炎の大地 西村寿行 表紙=Honoo no daichi Nishimura Juko book cover @ブラジル
+289: 炎の大地 西村寿行 表紙=Honoo no daichi Nishimura Juko book cover @ブラジル
 
 ## 『蒼茫の大地、滅ぶ』
-296: 蒼茫の大地 滅ぶ 西村寿行 表紙=Sobo no daichi horobu book cover @蒼茫の大地
+292: 蒼茫の大地 滅ぶ 西村寿行 表紙=Sobo no daichi horobu book cover @蒼茫の大地
 
 ## 多摩市の豪邸
-300: 多摩市 昭和50年代 聖蹟桜ヶ丘 写真=Tama city Tokyo 1970s photo @多摩市
+296: 多摩市 昭和50年代 聖蹟桜ヶ丘 写真=Tama city Tokyo 1970s photo @多摩市
 
 ## 猫のエレ
-309: 飼い猫 昭和 縁側 写真=Japanese house cat 1970s photo @飼い猫
+304: 飼い猫 昭和 縁側 写真=Japanese house cat 1970s photo @飼い猫
 
 ## 塀を越える父
-314: 運動会 小学校 昭和40年代 写真=Japan elementary school sports day 1970s photo @運動会
+309: 運動会 小学校 昭和40年代 写真=Japan elementary school sports day 1970s photo @運動会
 
 ## 兄もデビュー
-318: 鬼畜 西村望 表紙=Kichiku Nozomu Nishimura book cover @望
+313: 鬼畜 西村望 表紙=Kichiku Nozomu Nishimura book cover @望
 
 ## 『丑三つの村』
-323: 丑三つの村 西村望 表紙=Ushimitsu no mura book cover @丑三つの村
+318: 丑三つの村 西村望 表紙=Ushimitsu no mura book cover @丑三つの村
 
 ## 高松の父
-325: 高松 昭和50年代 街並み 写真=Takamatsu Kagawa 1970s street photo @高松
+320: 高松 昭和50年代 街並み 写真=Takamatsu Kagawa 1970s street photo @高松
 
 ## 番付の1位と2位
-331: 森村誠一 作家 写真 1970年代=Seiichi Morimura writer 1970s photo|森村誠一 @長者番付/森村誠一 + 松本清張 1970年代 写真=Seicho Matsumoto 1970s photo|松本清張 @長者番付/松本清張
+326: 森村誠一 作家 写真 1970年代=Seiichi Morimura writer 1970s photo|森村誠一 @長者番付/森村誠一 + 松本清張 1970年代 写真=Seicho Matsumoto 1970s photo|松本清張 @長者番付/松本清張
 
 ## 作家1位
-336: 西村寿行 長者番付 1位 作家=Juko Nishimura bestselling writer 1980 photo @-
+331: 西村寿行 長者番付 1位 作家=Juko Nishimura bestselling writer 1980 photo @-
 
 ## 税金と借金
-346: 聖徳太子 一万円札 札束=Shotoku Taishi 10000 yen banknotes @手元/税金
+341: 聖徳太子 一万円札 札束=Shotoku Taishi 10000 yen banknotes @手元/税金
 
 ## 休めない日々
-354: 西村寿行 作家 仕事場=Juko Nishimura writer at work photo @-
+349: 西村寿行 作家 仕事場=Juko Nishimura writer at work photo @-
 
 ## ちー子の死
-364: 紀州犬 白 写真=Kishu Inu white dog photo @紀州犬
+359: 紀州犬 白 写真=Kishu Inu white dog photo @紀州犬
 
 ## 人間より犬
-386: 旅券のない犬 西村寿行 表紙=Nishimura Juko dog novel cover @犬
+381: 旅券のない犬 西村寿行 表紙=Nishimura Juko dog novel cover @犬
 
 ## 編集者との大宴会
-390: アーリータイムズ バーボン ボトル 昭和=Early Times bourbon bottle vintage @バーボン/アーリータイムズ
+385: アーリータイムズ バーボン ボトル 昭和=Early Times bourbon bottle vintage @バーボン/アーリータイムズ
 
 ## 人間のクズ
-397: 西村寿行 顔 白黒写真=Juko Nishimura face black and white @-
+392: 西村寿行 顔 白黒写真=Juko Nishimura face black and white @-
 
 ## 電話代2万円
-406: 黒電話 昭和 写真=Japanese black rotary phone photo @電話
+401: 黒電話 昭和 写真=Japanese black rotary phone photo @電話
 
 ## 寂しがりや
-412: 西村寿行 ポートレート=Juko Nishimura portrait photo @-
+407: 西村寿行 ポートレート=Juko Nishimura portrait photo @-
 
 ## 『地獄』
-418: 地獄 西村寿行 徳間 表紙=Jigoku Nishimura Juko book cover @地獄
+413: 地獄 西村寿行 徳間 表紙=Jigoku Nishimura Juko book cover @地獄
 
 ## 孤北丸
-422: 西村寿行 孤北丸 クルーザー=Juko Nishimura on his boat @クルーザー
+417: 西村寿行 孤北丸 クルーザー=Juko Nishimura on his boat @クルーザー
 
 ## 夢枕獏
-431: 夢枕獏 若い頃 作家=young Baku Yumemakura writer photo|夢枕獏 @夢枕獏
+426: 夢枕獏 若い頃 作家=young Baku Yumemakura writer photo|夢枕獏 @夢枕獏
 
 ## 担当者が逃げる
-435: 徳間書店 本社 新橋 ビル=Tokuma Shoten building Shimbashi Tokyo @担当/徳間書店
+430: 徳間書店 本社 新橋 ビル=Tokuma Shoten building Shimbashi Tokyo @担当/徳間書店
 
 ## 根室
-442: 根室 花咲港 漁港 写真=Nemuro Hanasaki port photo @根室
+437: 根室 花咲港 漁港 写真=Nemuro Hanasaki port photo @根室
 
 ## 知床でカニづくし
-445: 毛ガニ 山盛り 北海道=horsehair crab pile Hokkaido photo @知床
+440: 毛ガニ 山盛り 北海道=horsehair crab pile Hokkaido photo @知床
 
 ## 忘れられない作家
-453: 西村寿行 小説家 写真 1980年代=Juko Nishimura novelist 1980s photo @-
+448: 西村寿行 小説家 写真 1980年代=Juko Nishimura novelist 1980s photo @-
 
 ## 喉のがん
-460: 西村寿行 晩年 写真=Juko Nishimura later years photo @-
+455: 西村寿行 晩年 写真=Juko Nishimura later years photo @-
 
 ## 病院を抜けて山へ
-473: 丹沢 大山 登山道 写真=Tanzawa Oyama mountain trail photo @山
+467: 丹沢 大山 登山道 写真=Tanzawa Oyama mountain trail photo @山
 
 ## 友人の記者
-484: クルーザー 海 夕暮れ 写真=motor yacht at sea dusk photo @孤北丸
+478: クルーザー 海 夕暮れ 写真=motor yacht at sea dusk photo @孤北丸
 
 ## 右手の骨折
-498: 万年筆 アウロラ 原稿=Aurora fountain pen manuscript photo @万年筆
+492: 万年筆 アウロラ 原稿=Aurora fountain pen manuscript photo @万年筆
 
 ## また書き始める
-502: 西村寿行 1990年代 作家=Juko Nishimura 1990s writer photo @-
+496: 西村寿行 1990年代 作家=Juko Nishimura 1990s writer photo @-
 
 ## 『月を撃つ男』
-505: 月を撃つ男 西村寿行 表紙=Tsuki o utsu otoko Nishimura Juko book cover @月を撃つ男
+499: 月を撃つ男 西村寿行 表紙=Tsuki o utsu otoko Nishimura Juko book cover @月を撃つ男
 
 ## 犬のボスと暮らす
-511: 西村寿行 紀州犬 散歩=Juko Nishimura walking Kishu dog @紀州犬
+505: 西村寿行 紀州犬 散歩=Juko Nishimura walking Kishu dog @紀州犬
 
 ## 海賊料理の主人に戻る
-516: 西村寿行 毛ガニ 料理=Juko Nishimura cooking crab @カニ
+510: 西村寿行 毛ガニ 料理=Juko Nishimura cooking crab @カニ
 
 ## 最期の日
-526: 西村寿行 作家 死去=Juko Nishimura writer obituary photo @-
+520: 西村寿行 作家 死去=Juko Nishimura writer obituary photo @-
 
 ## 海から来た人
-539: 男木島 灯台 海=Ogijima lighthouse sea photo @海/死
+533: 男木島 灯台 海=Ogijima lighthouse sea photo @海/死
 
 ## 新しい映画
-544: マンハント 映画 ポスター 福山雅治 チャン・ハンユー=Manhunt 2017 John Woo movie poster @福山雅治
+538: マンハント 映画 ポスター 福山雅治 チャン・ハンユー=Manhunt 2017 John Woo movie poster @福山雅治
 
 ## 結び
-550: 西村寿行 著者近影=Juko Nishimura author photo @-
+544: 西村寿行 著者近影=Juko Nishimura author photo @-

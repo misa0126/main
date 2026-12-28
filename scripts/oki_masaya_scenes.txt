@@ -83,229 +83,229 @@
 142: 沖雅也 1969年 日活 青春映画=Masaya Oki 1969 Nikkatsu film @-
 
 ## 先輩の渡哲也
-145: 渡哲也 日活 若い頃=young Tetsuya Watari Nikkatsu|渡哲也 @渡哲也
+144: 渡哲也 日活 若い頃=young Tetsuya Watari Nikkatsu|渡哲也 @渡哲也
 
 ## 雲の上の石原裕次郎
-146: 石原裕次郎 男の世界 1971年=Yujiro Ishihara Otoko no sekai 1971|石原裕次郎 位置=54,55 @石原裕次郎
+145: 石原裕次郎 男の世界 1971年=Yujiro Ishihara Otoko no sekai 1971|石原裕次郎 位置=54,55 @石原裕次郎
 
 ## やくざ映画の時代
-151: 流血の抗争 日活 1971 映画 ポスター=Ryuketsu no koso 1971 Nikkatsu poster @日活
+150: 流血の抗争 日活 1971 映画 ポスター=Ryuketsu no koso 1971 Nikkatsu poster @日活
 
 ## 『八月の濡れた砂』
-154: 八月の濡れた砂 映画 ポスター=Wet Sand in August 1971 poster @主役
+153: 八月の濡れた砂 映画 ポスター=Wet Sand in August 1971 poster @主役
 
 ## 変わっていく日活
-164: 日活 映画館 昭和46年 写真=Nikkatsu movie theater 1970s photo @日活
+163: 日活 映画館 昭和46年 写真=Nikkatsu movie theater 1970s photo @日活
 
 ## 『クラスメート』の不良
-169: 沖雅也 クラスメート 火曜日の女 武原英子=Masaya Oki Classmate 1971 TV drama @-
+168: 沖雅也 クラスメート 火曜日の女 武原英子=Masaya Oki Classmate 1971 TV drama @-
 
 ## 『さぼてんとマシュマロ』
-181: さぼてんとマシュマロ 吉沢京子 沖雅也=Saboten to Mashumaro Kyoko Yoshizawa Masaya Oki|吉沢京子 位置=36,96 @さぼてんとマシュマロ
+180: さぼてんとマシュマロ 吉沢京子 沖雅也=Saboten to Mashumaro Kyoko Yoshizawa Masaya Oki|吉沢京子 位置=36,96 @さぼてんとマシュマロ
 
 ## カラーテレビの時代
-191: カラーテレビ 昭和40年代 家庭 写真=1970s Japan color television family photo @カラーテレビ
+190: カラーテレビ 昭和40年代 家庭 写真=1970s Japan color television family photo @カラーテレビ
 
 ## 歌手デビュー
-194: 沖雅也 哀しみをこえて レコード ジャケット=Masaya Oki Kanashimi wo koete record @アイドル雑誌
+193: 沖雅也 哀しみをこえて レコード ジャケット=Masaya Oki Kanashimi wo koete record @アイドル雑誌
 
 ## 大分でコンサート
-200: 大分文化会館 写真=Oita Bunka Kaikan hall photo @大分
+199: 大分文化会館 写真=Oita Bunka Kaikan hall photo @大分
 
 ## 趣味は盆栽
-210: 沖雅也 盆栽=Masaya Oki bonsai @-
+209: 沖雅也 盆栽=Masaya Oki bonsai @-
 
 ## 国風盆栽展で2位
-218: 国風盆栽展 五葉松=Kokufu bonsai exhibition pine @国風盆栽展
+217: 国風盆栽展 五葉松=Kokufu bonsai exhibition pine @国風盆栽展
 
 ## 欲しかったのは当たり役
-223: 沖雅也 1973年 写真=Masaya Oki 1973 photo @-
+222: 沖雅也 1973年 写真=Masaya Oki 1973 photo @-
 
 ## 『必殺仕置人』
-226: 必殺仕置人 DVD ジャケット=Hissatsu Shiokinin DVD cover @必殺仕置人
+225: 必殺仕置人 DVD ジャケット=Hissatsu Shiokinin DVD cover @必殺仕置人
 
 ## 棺桶の錠
-233: 必殺仕置人 棺桶の錠 沖雅也=Hissatsu Shiokinin Masaya Oki Jo @棺桶
+232: 必殺仕置人 棺桶の錠 沖雅也=Hissatsu Shiokinin Masaya Oki Jo @棺桶
 
 ## 中村主水
-236: 中村主水 藤田まこと 必殺仕置人=Makoto Fujita Nakamura Mondo|藤田まこと @主水
+235: 中村主水 藤田まこと 必殺仕置人=Makoto Fujita Nakamura Mondo|藤田まこと @主水
 
 ## 京都の撮影所で浮く
-240: 京都 松竹撮影所 太秦 昭和 写真=Shochiku Kyoto studio Uzumasa photo @京都の撮影所
+239: 京都 松竹撮影所 太秦 昭和 写真=Shochiku Kyoto studio Uzumasa photo @京都の撮影所
 
 ## 山﨑努との出会い
-246: 山崎努 念仏の鉄 必殺仕置人=Tsutomu Yamazaki Hissatsu Shiokinin|山﨑努 位置=21,67 @山﨑努
+245: 山崎努 念仏の鉄 必殺仕置人=Tsutomu Yamazaki Hissatsu Shiokinin|山﨑努 位置=21,67 @山﨑努
 
 ## 芝居で勝負する俳優へ
-251: 沖雅也 1974年 俳優 写真=Masaya Oki 1974 photo @-
+250: 沖雅也 1974年 俳優 写真=Masaya Oki 1974 photo @-
 
 ## NHK『三四郎』
-255: 三四郎 夏目漱石 初版 表紙=Sanshiro Natsume Soseki first edition cover @三四郎
+254: 三四郎 夏目漱石 初版 表紙=Sanshiro Natsume Soseki first edition cover @三四郎
 
 ## 『ふりむくな鶴吉』
-257: ふりむくな鶴吉 沖雅也=Furimukuna Tsurukichi Masaya Oki @ふりむくな鶴吉
+256: ふりむくな鶴吉 沖雅也=Furimukuna Tsurukichi Masaya Oki @ふりむくな鶴吉
 
 ## 西田敏行に手を引かれて
-264: 西田敏行 若い頃 1970年代=young Toshiyuki Nishida 1970s|西田敏行 @西田敏行
+262: 西田敏行 若い頃 1970年代=young Toshiyuki Nishida 1970s|西田敏行 @西田敏行
 
 ## 父のいる大分へ
-269: 大分駅 昭和50年 写真=Oita station 1970s photo @大分
+267: 大分駅 昭和50年 写真=Oita station 1970s photo @大分
 
 ## 公園ではしゃぐ
-275: 沖雅也 公園 遊具=Masaya Oki at the park @公園
+273: 沖雅也 公園 遊具=Masaya Oki at the park @公園
 
 ## 父の死
-277: 沖雅也 1975年 写真=Masaya Oki 1975 photo @-
+275: 沖雅也 1975年 写真=Masaya Oki 1975 photo @-
 
 ## 小田原の墓
-291: 小田原 酒匂川 昭和 写真=Odawara Sakawa river photo @小田原
+289: 小田原 酒匂川 昭和 写真=Odawara Sakawa river photo @小田原
 
 ## 日景の養子に
-296: 日景忠男 沖雅也=Tadao Hikage Masaya Oki|日景忠男 @日景忠男
+294: 日景忠男 沖雅也=Tadao Hikage Masaya Oki|日景忠男 @日景忠男
 
 ## 『必殺仕置屋稼業』の市松
-307: 必殺仕置屋稼業 市松 沖雅也=Hissatsu Shiokiya Kagyo Ichimatsu Masaya Oki @必殺仕置屋稼業
+305: 必殺仕置屋稼業 市松 沖雅也=Hissatsu Shiokiya Kagyo Ichimatsu Masaya Oki @必殺仕置屋稼業
 
 ## 影を生かした蔵原監督
-315: 沖雅也 市松 影のある顔=Masaya Oki Ichimatsu shadow @影/蔵原惟繕
+313: 沖雅也 市松 影のある顔=Masaya Oki Ichimatsu shadow @影/蔵原惟繕
 
 ## 市松の大当たり
-320: 沖雅也 市松 竹串 必殺=Masaya Oki Ichimatsu Hissatsu @市松
+318: 沖雅也 市松 竹串 必殺=Masaya Oki Ichimatsu Hissatsu @市松
 
 ## 松に付けた名前
-325: 黒松 盆栽 名品=black pine bonsai masterpiece @盆栽
+323: 黒松 盆栽 名品=black pine bonsai masterpiece @盆栽
 
 ## 岡田晋吉
-329: 岡田晋吉 プロデューサー 日本テレビ=Hirokichi Okada producer|岡田晋吉 @岡田晋吉
+327: 岡田晋吉 プロデューサー 日本テレビ=Hirokichi Okada producer|岡田晋吉 @岡田晋吉
 
 ## 『太陽にほえろ！』
-330: 太陽にほえろ 石原裕次郎 ボス=Taiyo ni Hoero Yujiro Ishihara boss|石原裕次郎 @太陽にほえろ
+328: 太陽にほえろ 石原裕次郎 ボス=Taiyo ni Hoero Yujiro Ishihara boss|石原裕次郎 @太陽にほえろ
 
 ## スターになった新人刑事たち
-332: 萩原健一 マカロニ 太陽にほえろ=Kenichi Hagiwara Taiyo ni Hoero|萩原健一 @萩原健一 + 松田優作 ジーパン 太陽にほえろ=Yusaku Matsuda Taiyo ni Hoero|松田優作 @松田優作 + 勝野洋 テキサス 太陽にほえろ=Hiroshi Katsuno Taiyo ni Hoero|勝野洋 @勝野洋
+330: 萩原健一 マカロニ 太陽にほえろ=Kenichi Hagiwara Taiyo ni Hoero|萩原健一 @萩原健一 + 松田優作 ジーパン 太陽にほえろ=Yusaku Matsuda Taiyo ni Hoero|松田優作 @松田優作 + 勝野洋 テキサス 太陽にほえろ=Hiroshi Katsuno Taiyo ni Hoero|勝野洋 @勝野洋
 
 ## 岡田の悩み
-335: 太陽にほえろ レコード ジャケット=Taiyo ni Hoero soundtrack LP cover @-
+333: 太陽にほえろ レコード ジャケット=Taiyo ni Hoero soundtrack LP cover @-
 
 ## スコッチ刑事
-343: 沖雅也 スコッチ刑事=Masaya Oki Scotch detective @-
+341: 沖雅也 スコッチ刑事=Masaya Oki Scotch detective @-
 
 ## 1人でいたスコッチ
-350: 沖雅也 太陽にほえろ スコッチ 三つぞろい=Masaya Oki Taiyo ni Hoero Scotch suit @スコッチ
+348: 沖雅也 太陽にほえろ スコッチ 三つぞろい=Masaya Oki Taiyo ni Hoero Scotch suit @スコッチ
 
 ## 小野寺昭の証言
-352: 小野寺昭 殿下 太陽にほえろ=Akira Onodera Taiyo ni Hoero|小野寺昭 @小野寺昭
+350: 小野寺昭 殿下 太陽にほえろ=Akira Onodera Taiyo ni Hoero|小野寺昭 @小野寺昭
 
 ## 俺もやりたいんだけど
-359: 麻雀牌 昭和 レトロ=vintage mahjong tiles @麻雀
+357: 麻雀牌 昭和 レトロ=vintage mahjong tiles @麻雀
 
 ## 視聴率40.3%
-367: スコッチ刑事登場 沖雅也 1976=Masaya Oki Scotch 1976 @-
+365: スコッチ刑事登場 沖雅也 1976=Masaya Oki Scotch 1976 @-
 
 ## 冷たさの裏の理由
-373: スコッチ刑事 沖雅也 拳銃=Masaya Oki Scotch detective gun @-
+371: スコッチ刑事 沖雅也 拳銃=Masaya Oki Scotch detective gun @-
 
 ## 素顔はジーンズ
-381: 沖雅也 私服 素顔=Masaya Oki casual photo @-
+379: 沖雅也 私服 素顔=Masaya Oki casual photo @-
 
 ## 正月のパリ
-390: パリ 1970年代 写真=Paris 1970s street photo @パリ
+387: パリ 1970年代 写真=Paris 1970s street photo @パリ
 
 ## 屋根裏部屋の脚本家
-394: パリ 屋根裏部屋 アパート=Paris attic apartment roof photo @屋根裏部屋
+391: パリ 屋根裏部屋 アパート=Paris attic apartment roof photo @屋根裏部屋
 
 ## 『俺たちは天使だ！』
-399: 俺たちは天使だ DVD ジャケット=Oretachi wa tenshi da DVD cover @俺たちは天使だ
+396: 俺たちは天使だ DVD ジャケット=Oretachi wa tenshi da DVD cover @俺たちは天使だ
 
 ## キャップこと麻生雅人
-401: 俺たちは天使だ 沖雅也 麻生雅人=Masaya Oki Oretachi wa tenshi da CAP @麻生雅人
+398: 俺たちは天使だ 沖雅也 麻生雅人=Masaya Oki Oretachi wa tenshi da CAP @麻生雅人
 
 ## もとは沖田総司の時代劇
-405: 沖雅也 時代劇 侍=Masaya Oki samurai period drama @時代劇
+402: 沖雅也 時代劇 侍=Masaya Oki samurai period drama @時代劇
 
 ## 裏番組は大河ドラマ
-407: 草燃える NHK 大河ドラマ 1979=Kusa moeru NHK taiga drama 1979 @大河ドラマ
+404: 草燃える NHK 大河ドラマ 1979=Kusa moeru NHK taiga drama 1979 @大河ドラマ
 
 ## アドリブだらけの仲間
-413: 渡辺篤史 若い頃 俳優=young Atsushi Watanabe actor|渡辺篤史 @渡辺篤史 + 柴田恭兵 若い頃=young Kyohei Shibata|柴田恭兵 @柴田恭兵 + 神田正輝 若い頃=young Masaki Kanda|神田正輝 @神田正輝
+410: 渡辺篤史 若い頃 俳優=young Atsushi Watanabe actor|渡辺篤史 @渡辺篤史 + 柴田恭兵 若い頃=young Kyohei Shibata|柴田恭兵 @柴田恭兵 + 神田正輝 若い頃=young Masaki Kanda|神田正輝 @神田正輝
 
 ## ドジなお兄さん
-415: 沖雅也 キャップ 俺たちは天使だ 笑顔=Masaya Oki CAP smile @-
+412: 沖雅也 キャップ 俺たちは天使だ 笑顔=Masaya Oki CAP smile @-
 
 ## 本来の自分が出ている役
-421: 沖雅也 俺たちは天使だ 1979=Masaya Oki 1979 photo @キャップ
+418: 沖雅也 俺たちは天使だ 1979=Masaya Oki 1979 photo @キャップ
 
 ## 『3年B組金八先生』
-426: 3年B組金八先生 1979 第1シリーズ=Kinpachi sensei 1979 @金八先生
+423: 3年B組金八先生 1979 第1シリーズ=Kinpachi sensei 1979 @金八先生
 
 ## スコッチの復帰
-430: 沖雅也 スコッチ 1980=Masaya Oki Scotch 1980 @スコッチ
+427: 沖雅也 スコッチ 1980=Masaya Oki Scotch 1980 @スコッチ
 
 ## 週に8本のドラマ
-441: 江戸の朝焼け 沖雅也=Edo no asayake Masaya Oki @-
+438: 江戸の朝焼け 沖雅也=Edo no asayake Masaya Oki @-
 
 ## 『戦場のメリークリスマス』
-449: 戦場のメリークリスマス 坂本龍一 ヨノイ=Ryuichi Sakamoto Merry Christmas Mr Lawrence|坂本龍一 @坂本龍一
+446: 戦場のメリークリスマス 坂本龍一 ヨノイ=Ryuichi Sakamoto Merry Christmas Mr Lawrence|坂本龍一 @坂本龍一
 
 ## 東名高速の事故
-454: 東名高速道路 昭和50年代 写真=Tomei Expressway 1970s photo @車
+451: 東名高速道路 昭和50年代 写真=Tomei Expressway 1970s photo @車
 
 ## 躁うつ病
-457: 沖雅也 1981年=Masaya Oki 1981 photo @-
+454: 沖雅也 1981年=Masaya Oki 1981 photo @-
 
 ## 早すぎる復帰
-464: 国際放映 撮影所 昭和 写真=Japan TV drama film studio 1980 photo @撮影現場
+461: 国際放映 撮影所 昭和 写真=Japan TV drama film studio 1980 photo @撮影現場
 
 ## スコッチを降りる
-473: 沖雅也 太陽にほえろ 1981 スコッチ=Masaya Oki Taiyo ni Hoero 1981 @-
+470: 沖雅也 太陽にほえろ 1981 スコッチ=Masaya Oki Taiyo ni Hoero 1981 @-
 
 ## スコッチの最期
-483: スコッチよ静かに眠れ 沖雅也=Masaya Oki Scotch last episode @スコッチ刑事
+480: スコッチよ静かに眠れ 沖雅也=Masaya Oki Scotch last episode @スコッチ刑事
 
 ## 新歌舞伎座の座長公演
-484: 大阪 新歌舞伎座 難波 写真=Osaka Shin-Kabukiza Namba photo @新歌舞伎座
+481: 大阪 新歌舞伎座 難波 写真=Osaka Shin-Kabukiza Namba photo @新歌舞伎座
 
 ## 30歳の再出発
-489: 沖雅也 1982年=Masaya Oki 1982 photo @-
+486: 沖雅也 1982年=Masaya Oki 1982 photo @-
 
 ## つかこうへい
-492: つかこうへい 劇作家 若い頃=Kohei Tsuka playwright|つかこうへい @つかこうへい
+489: つかこうへい 劇作家 若い頃=Kohei Tsuka playwright|つかこうへい @つかこうへい
 
 ## テレビ版『蒲田行進曲』
-503: 沖雅也 蒲田行進曲 銀四郎=Masaya Oki Kamata koshinkyoku 1983 @蒲田行進曲
+500: 沖雅也 蒲田行進曲 銀四郎=Masaya Oki Kamata koshinkyoku 1983 @蒲田行進曲
 
 ## 映画の銀四郎
-506: 風間杜夫 蒲田行進曲 銀四郎=Morio Kazama Fall Guy 1982|風間杜夫 @風間杜夫
+503: 風間杜夫 蒲田行進曲 銀四郎=Morio Kazama Fall Guy 1982|風間杜夫 @風間杜夫
 
 ## 汗だくの収録
-510: 沖雅也 1983年 蒲田行進曲=Masaya Oki 1983 photo @-
+507: 沖雅也 1983年 蒲田行進曲=Masaya Oki 1983 photo @-
 
 ## 1983年6月28日
-513: 沖雅也 白黒 肖像=Masaya Oki black and white portrait @-
+509: 沖雅也 白黒 肖像=Masaya Oki black and white portrait @-
 
 ## 涅槃という言葉
-519: 涅槃図=nirvana painting nehanzu @涅槃
+515: 涅槃図=nirvana painting nehanzu @涅槃
 
 ## おやじとは誰か
-526: 日景忠男 記者会見=Tadao Hikage press conference|日景忠男 @日景
+522: 日景忠男 記者会見=Tadao Hikage press conference|日景忠男 @日景
 
 ## もう1つの遺書
-528: 沖雅也 横顔 写真=Masaya Oki profile photo @-
+524: 沖雅也 横顔 写真=Masaya Oki profile photo @-
 
 ## 選んだ写真はキャップ
-532: 沖雅也 俺たちは天使だ 写真=Masaya Oki Oretachi wa tenshi da photo @俺たちは天使だ
+528: 沖雅也 俺たちは天使だ 写真=Masaya Oki Oretachi wa tenshi da photo @俺たちは天使だ
 
 ## 葬儀
-537: つかこうへい 1983年=Kohei Tsuka 1983|つかこうへい @つか
+533: つかこうへい 1983年=Kohei Tsuka 1983|つかこうへい @つか
 
 ## 最終回の石原裕次郎
-542: 石原裕次郎 1986年 太陽にほえろ 最終回=Yujiro Ishihara 1986|石原裕次郎 位置=37,40 @石原裕次郎/太陽にほえろ
+538: 石原裕次郎 1986年 太陽にほえろ 最終回=Yujiro Ishihara 1986|石原裕次郎 位置=37,40 @石原裕次郎/太陽にほえろ
 
 ## 日景の本
-550: 真相 沖雅也 日景忠男 本=Shinso Masaya Oki Tadao Hikage book @本を出し
+546: 真相 沖雅也 日景忠男 本=Shinso Masaya Oki Tadao Hikage book @本を出し
 
 ## 西麻布のお墓
-552: 長谷寺 西麻布=Chokokuji temple Nishi-Azabu Tokyo @西麻布
+548: 長谷寺 西麻布=Chokokuji temple Nishi-Azabu Tokyo @西麻布
 
 ## 役の中に残した素顔
-557: 沖雅也 俳優 ポートレート=Masaya Oki portrait @沖雅也
+553: 沖雅也 俳優 ポートレート=Masaya Oki portrait @沖雅也
