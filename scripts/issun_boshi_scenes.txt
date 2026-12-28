@@ -1,0 +1,89 @@
+# 一寸法師(issun_boshi.txt)の区切りと画像。チャンネル「本当は知らない物語」No.12
+# ・画像は、本物の昔の絵(御伽草子の版本・明治〜昭和初めの絵本・浮世絵・絵巻)と、ゆかりの場所・人の写真。人物解説と同じ大きさで出す
+# ・図解は3枚だけ(自作)。本物の昔の絵 + 読みやすい明朝体
+# ・今のアニメ風の絵、AIで作った絵は使わない
+
+## 導入
+1: 一寸法師 絵本 戦前 講談社の絵本 おわんの舟=Issun-boshi vintage Japanese picture book bowl boat @一寸法師
+6: 源氏物語 土佐派 姫君 眠る 絵=Tosa school Genji painting court lady sleeping @追い出された
+9: 一寸法師 鬼 明治 絵本 挿絵=Issun-boshi oni Meiji illustration @鬼を針で
+13: 米粒 米 稲穂 白黒写真 昭和=rice grains black and white photo @米をつける
+18: 婚礼 祝言 浮世絵 江戸時代=ukiyo-e wedding ceremony sake cups @結婚
+
+## 難波の家
+23: 御伽草子 渋川版 版本 江戸時代=Otogizoshi Shibukawa printed book Edo @御伽草子
+27: 難波 浪花名所図会 広重 住吉=Hiroshige Naniwa Sumiyoshi ukiyo-e @難波
+31: 御伽草子 一寸法師 版本 挿絵=Otogizoshi Issun-boshi woodblock illustration @一寸しかない
+34: 翁 嫗 老夫婦 絵巻 室町=old couple Japanese handscroll Muromachi @両親
+47: 縫い針 江戸時代 針 道具=antique Japanese sewing needles @針を1本
+50: 一寸法師 おわんの舟 旅立ち 絵本 昔=Issun-boshi leaving in bowl boat old illustration @引き止めた/両親
+
+## 京の屋敷
+55: 淀川 広重 三十石舟 浮世絵=Hiroshige Yodo River boat ukiyo-e @淀川
+56: 洛中洛外図屏風 公家屋敷=Rakuchu Rakugai zu screen noble residence @三条の宰相殿
+58: 一寸法師 下駄 宰相 絵本 昔=Issun-boshi geta minister old picture book @下駄/ごめんください
+65: 姫君 十二単 大和絵 土佐光起=Tosa Mitsuoki court lady painting junihitoe @姫がいて
+69: 平安貴族 男女 源氏物語絵巻 恋=Genji Monogatari Emaki couple nobleman @16歳と13歳
+75: 図 口に米をつける作戦 自作=figure the rice trick @米を手に入れて
+83: 神饌 米 三方 供え物 神社=Shinto offering rice sanbo shrine @うちまき/ただの米
+87: 平安貴族 束帯 肖像 大和絵=Heian nobleman sokutai portrait painting @怒った
+93: 一寸法師 歌川 浮世絵=Issun-boshi ukiyo-e woodblock print @気持ち
+96: 継子物語 住吉物語絵巻=Sumiyoshi Monogatari Emaki handscroll @姫のほう
+
+## 島の鬼と小槌
+102: 荒波 船 絵巻 中世=medieval Japanese handscroll ship stormy sea @船に乗った
+105: 鬼 絵巻 酒呑童子 室町=oni demon Japanese handscroll Muromachi @2人の鬼
+106: 打出の小槌 大黒天 浮世絵=Daikokuten mallet ukiyo-e print @打ち出の小槌
+110: 百鬼夜行絵巻 鬼 真珠庵=Hyakki Yagyo Emaki Shinjuan demon @もう1人
+114: 一寸法師 鬼 飲みこむ 目 絵本 昔=Issun-boshi swallowed by oni old book illustration @飲みこむ
+120: 一寸法師 打ち出の小槌 大きくなる 姫 絵本 昔=Issun-boshi mallet princess grows old illustration @打ち出の小槌
+125: 病草紙 食事 飯 絵巻=medieval Japanese scroll meal rice bowl @ごはん
+130: 紫宸殿 御所 年中行事絵巻=Nenju Gyoji Emaki imperial palace scroll @御所
+136: 公卿 牛車 絵巻 平安=Heian ox carriage noble handscroll @中納言
+142: 御伽草子 版本 一寸法師 本文=Otogizoshi Issun-boshi printed text page @謝って
+
+## 小男の草子
+152: 小男の草子 絵巻=Ko-otoko no soshi small man handscroll @よく似た主人公
+157: 清水寺 参詣曼荼羅 清水寺縁起絵巻=Kiyomizu-dera pilgrimage mandala painting @清水寺
+159: 古筆 恋文 和歌 仮名 平安=Heian kana calligraphy waka letter @手紙を書いた
+165: 五條天神社 京都 五条天神=Gojo Tenjin shrine Kyoto @神さまになった
+167: 御伽草子 絵巻 恋 男女 室町=Muromachi otogizoshi emaki lovers @恋物語
+
+## 各地の昔話
+170: 囲炉裏 昔話 語り 農家 昭和 白黒写真=irori hearth farmhouse Japan black and white photo @昔話
+171: 岩手県 紫波郡 農村 昭和 古写真=Iwate farm village old photograph @岩手県
+177: 米袋 民具 江戸 農家 蔵 長者 古写真=old Japanese wealthy farmhouse photograph @隣の長者
+186: タニシ 図譜 本草 貝=pond snail Japanese natural history illustration @タニシ
+193: 島原半島 小浜 古写真=Obama Shimabara Nagasaki old photograph @長崎
+196: 柳田國男 民俗学者 写真=Yanagita Kunio folklorist portrait|柳田国男 @柳田国男/まねした
+
+## 米の意味
+205: 稲 田植え 浮世絵 広重=rice planting ukiyo-e Hiroshige @なぜ米
+206: 奄美大島 昭和30年代 古写真=Amami Oshima old photograph village @奄美大島
+208: 蛙 日本画 河鍋暁斎 鳥獣戯画=Kawanabe Kyosai frog painting @蛙の子
+213: 奄美 餅 婚礼 古い写真=Amami wedding old photo mochi @結婚を申しこむ/奄美
+218: 平安時代 食事 貴族 絵巻 餅=Heian noble banquet scroll food @いっしょに食べる
+220: 三三九度 結婚式 昭和 白黒写真=san-san-kudo Japanese wedding old photograph @三三九度
+225: 柳田國男 書斎=Yanagita Kunio in study|柳田国男 @柳田
+230: 桃太郎 きびだんご 浮世絵 絵本=Momotaro kibidango old illustration @きびだんご
+233: 図 結婚のしるしが作戦に変わる 自作=figure meaning of rice changed @作法
+240: 桃太郎の誕生 柳田國男 初版 表紙=Yanagita Kunio Momotaro no Tanjo book cover @1つの説
+242: 御伽草子 一寸法師 挿絵 鬼 姫 版本=Otogizoshi Issun-boshi princess oni woodblock @御伽草子
+
+## 絵本から消えた米
+248: 巌谷小波 肖像=Iwaya Sazanami portrait|巌谷小波 @巌谷小波
+249: 日本昔噺 一寸法師 巌谷小波 博文館 表紙=Nihon Mukashibanashi Issun-boshi Hakubunkan 1896 @日本昔噺
+252: 清水寺 明治 古写真 舞台=Kiyomizu-dera Meiji hand-colored photograph @清水寺
+257: 一寸法師 姫 小槌 振る 絵本 明治 大正=Issun-boshi princess holding mallet Taisho picture book @小槌の使い方
+262: 明治 小学校 授業 錦絵 古写真=Meiji elementary school classroom photograph @明治/まじめに働いて
+265: 尋常小学唱歌 一寸法師 楽譜 明治=Meiji school songbook Issun-boshi @歌もできて/刷り直された
+270: 巌谷小波 口演 子ども=Iwaya Sazanami storyteller children|巌谷小波 @小波が残した
+274: 楠山正雄 日本童話宝玉集=Kusuyama Masao book cover @楠山正雄
+278: 一寸法師 絵本 大正 昭和初期 姫=Issun-boshi 1930s picture book princess @口の場面
+287: 図 3つの本の口につけた物 自作=figure three versions @結婚のしるし
+
+## まとめ
+290: 一寸法師 絵葉書 おわん 箸 戦前=Issun-boshi vintage postcard @最初の疑問
+297: 住吉大社 種貸社=Sumiyoshi Taisha Tanekashisha @種貸社
+301: 住吉大社 一寸法師の碑=Sumiyoshi Taisha Issun-boshi monument @一寸法師の碑
+303: 上村松園 姫 日本画=Uemura Shoen princess painting @姫が
