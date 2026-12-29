@@ -1,0 +1,121 @@
+# フランキー堺(その2) 区切り表(行番号は frankie_sakai_2.txt の空行を除いた行)
+# 人物の生涯解説なので写真だけ(図解・自作の図・いらすとやは使わない)。1つの話のまとまりに画像1枚。
+# 主人公だけの写真には |名前 を付けない。同じ写真は3回まで。役の話は扮装した本人の写真、作品の話はポスター。
+# 台本で名前を言わない人(士官・舞踊家・若者・マネージャー)の写真は使わない。
+# 山場(川島の死、本人の死)はボケなしで、画像も落ち着いた1枚のまま続ける。
+## オープニング
+1: 劇場 舞台 昭和20年代 楽団 白黒写真=Japanese big band stage 1950s photograph @舞台
+12: フランキー堺 俳優 写真=Frankie Sakai actor portrait @フランキー堺
+## 生い立ち
+14: 鹿児島市 天文館 昭和 戦前 古写真=Kagoshima city prewar 1930s photograph @鹿児島
+17: 曾我廼家五九郎 ノンキナトウサン=Soganoya Goro comedian Nonkina Tosan|曾我廼家五九郎 @曾我廼家五九郎
+22: 合唱 小学生 戦前 ラジオ 放送 白黒写真=Japanese children choir radio broadcast 1930s @歌
+27: ラジオ 家族 戦前 昭和 白黒写真=Japanese family listening radio 1930s photograph @テレビ
+31: 池上本門寺 戦前 古写真 大森区=Ikegami Honmonji Tokyo prewar old photo @池上
+33: 麻布中学 旧校舎 戦前 写真=Azabu Middle School old building Tokyo @麻布中学
+37: 加藤武 俳優 若い頃=Takeshi Kato actor young|加藤武 @加藤武 + なだいなだ 作家=Inada Nada writer psychiatrist|なだいなだ @なだいなだ
+38: 内藤法美 越路吹雪=Tsunemi Naito Fubuki Koshiji|内藤法美 @内藤法美 + 小沢昭一 若い頃=Shoichi Ozawa actor young|小沢昭一 @小沢昭一
+41: 旧制中学 生徒 昭和10年代 白黒写真 教室=Japanese middle school students 1940s classroom photograph @人を笑わせる
+52: 東京 空襲 1945年 白黒写真=Tokyo air raid 1945 photograph @空襲警報
+57: 寄席 戦前 昭和 白黒写真=yose rakugo theater Tokyo old photograph @寄席
+66: フランキー堺 落語 高座=Frankie Sakai rakugo @-
+74: 終戦直後 学校 生徒 白黒写真=Japan 1946 school students photograph @戦争が終わる
+81: フランキー堺 ギター=Frankie Sakai guitar @ギター
+## ドラマー
+89: 慶應義塾大学 三田 昭和20年代 写真=Keio University Mita 1940s photograph @慶應
+90: 白鳥の湖 1946年 東京バレエ団 帝国劇場=Swan Lake 1946 Tokyo Ballet Imperial Theatre @白鳥の湖
+96: フランキー堺 ドラム=Frankie Sakai drums drummer @ドラム
+101: 進駐軍 クラブ ジャズ バンド 昭和20年代 白黒写真=occupied Japan jazz band US army club 1940s @当時の日本/進駐軍
+110: フランキー堺 ドラマー 若い頃 シックス・レモンズ=Frankie Sakai jazz drummer Six Lemons @リズム
+115: 東京銀行協会ビル 東京銀行集会所 古写真=Tokyo Bankers Club building Marunouchi old photo @クラブ
+122: 多忠修 ゲイ・スターズ=Tadanobu Ono Gay Stars jazz band 1950 @ゲイ・スターズ
+128: 日劇 日本劇場 昭和20年代 白黒写真=Nichigeki theater Yurakucho 1950 photograph @日劇
+139: 日劇ダンシングチーム 昭和20年代 白黒写真=Nichigeki Dancing Team 1950 @踊り子
+140: フランキー堺 谷さゆり 夫婦=Frankie Sakai wife Sayuri Tani|谷さゆり 位置=64,40 @谷さゆり
+144: 秋吉敏子 1950年代 ピアノ=Toshiko Akiyoshi piano 1950s|秋吉敏子 @秋吉敏子
+## 冗談音楽
+149: スパイク・ジョーンズ シティ・スリッカーズ 音楽家=Spike Jones and his City Slickers|スパイク・ジョーンズ @バカ/スパイク・ジョーンズ
+160: フランキー堺 昭和28年 青春ジャズ娘=Frankie Sakai 1953 Seishun Jazz Musume @-
+165: 岩井直溥 若い頃 トランペット=Naohiro Iwai arranger young|岩井直溥 @岩井直溥
+173: フランキー堺とシティ・スリッカーズ=Frankie Sakai and City Slickers band @1954年
+182: シティ・スリッカーズ フランキー堺 ステージ 写真=Frankie Sakai City Slickers stage 1954 @公演
+191: 日劇 客 行列 昭和20年代 写真=Nichigeki theater crowd line 1950s @日劇
+194: 自動車修理工場 昭和20年代 白黒写真=Japan auto repair shop 1950s photograph @自動車工場
+196: 大阪劇場 千日前 昭和 古写真 大劇=Osaka Gekijo Daigeki theater Sennichimae 1950s @大阪
+207: フランキー堺 シティ・スリッカーズ 植木等 谷啓 桜井センリ=Frankie Sakai City Slickers Hitoshi Ueki Kei Tani @楽団
+208: 谷啓 トロンボーン 若い頃=Kei Tani trombone young|谷啓 @谷啓
+210: 植木等 若い頃 ギター=Hitoshi Ueki young guitar|植木等 @植木等
+213: 桜井センリ ピアノ 若い頃=Senri Sakurai pianist Crazy Cats|桜井センリ @桜井センリ
+217: スパイク・ジョーンズ・スタイル フランキー堺 レコード ジャケット=Frankie Sakai City Slickers record cover @楽団
+225: 銀座 ナイトクラブ 昭和20年代 白黒写真=Tokyo nightclub 1950s dance floor photograph @ナイトクラブ
+230: 映画館 昭和30年代 白黒写真=Japanese movie theater 1950s street photograph @映画
+232: 伴淳三郎 俳優=Junzaburo Ban actor comedian|伴淳三郎 @伴淳三郎
+238: 日活 撮影所 昭和30年代 写真=Nikkatsu studio Chofu 1950s photograph @日活
+244: 水の江滝子 プロデューサー 日活=Takiko Mizunoe producer Nikkatsu|水の江滝子 @水の江滝子
+245: 愛のお荷物 1955 映画 ポスター=Ai no onimotsu 1955 film poster @愛のお荷物
+246: 川島雄三 監督=Yuzo Kawashima film director|川島雄三 @川島雄三
+247: フランキー堺 昭和30年代 スチール=Frankie Sakai 1950s still @日活
+253: ハナ肇 谷啓 植木等 キューバン・キャッツ=Hana Hajime Cuban Cats 1957|クレージーキャッツ @ハナ肇
+262: 牛乳屋フランキー 映画 ポスター=Gyunyuya Frankie 1956 poster @牛乳屋フランキー
+## 幕末太陽傳
+264: 幕末太陽傳 映画 ポスター=Bakumatsu Taiyoden poster 1957 @代表作/幕末太陽傳
+266: 幕末太陽傳 居残り佐平次 フランキー堺=Bakumatsu Taiyoden Frankie Sakai Saheiji @佐平次
+275: フランキー堺 佐平次 幕末太陽傳 羽織=Frankie Sakai Saheiji Sun in the Last Days of the Shogunate @ジャズ/羽織
+282: 石原裕次郎 幕末太陽傳 高杉晋作=Yujiro Ishihara Bakumatsu Taiyoden 1957|石原裕次郎 位置=74,73 @石原裕次郎 + 幕末太陽傳 小沢昭一 貸本屋金造=Shoichi Ozawa Bakumatsu Taiyoden|小沢昭一 @小沢昭一
+288: 川島雄三 フランキー堺 撮影 幕末太陽傳=Yuzo Kawashima directing on set|川島雄三 位置=38,37 @川島
+299: 品川 昭和30年代 国道 白黒写真=Shinagawa Tokyo 1950s street cars photograph @結末/今の東京
+310: フランキー堺 ブルーリボン賞 1957 主演男優賞=Frankie Sakai 1958 Blue Ribbon award @主演男優賞
+## 私は貝になりたい
+318: フランキー堺 谷さゆり 息子 東京新聞=Frankie Sakai family 1950s|谷さゆり 位置=64,40 @お父さん
+328: 私は貝になりたい 1958 テレビ フランキー堺=I Want to Be a Shellfish 1958 TV Frankie Sakai @私は貝になりたい
+331: 私は貝になりたい フランキー堺 兵隊=Frankie Sakai soldier Watashi wa kai ni naritai @兵隊
+334: 私は貝になりたい フランキー堺 MP 死刑=Frankie Sakai I Want to Be a Shellfish prison @戦争が終わ
+344: テレビ局 スタジオ 生放送 昭和30年代 カメラ=Japanese TV studio 1958 camera live broadcast @生放送/録画
+352: 私は貝になりたい 1959 映画 ポスター=I Want to Be a Shellfish 1959 poster @ドラマ
+## 喜劇スター
+358: 喜劇 駅前旅館 ポスター 森繁久彌 フランキー堺 伴淳三郎=Ekimae Ryokan 1958 poster @駅前シリーズ
+364: 社長シリーズ フランキー堺 外国人 バイヤー=Frankie Sakai Shacho series foreigner role @社長シリーズ
+369: 小沢昭一 俳優 昭和40年代=Shoichi Ozawa actor 1960s|小沢昭一 @小沢昭一
+371: フランキー堺 川島雄三 貸間あり=Frankie Sakai Kashima Ari 1959 film still @川島
+375: モスラ 1961 フランキー堺=Mothra 1961 Frankie Sakai reporter @モスラ
+385: 世界大戦争 1961 フランキー堺=The Last War 1961 Frankie Sakai @世界大戦争
+389: 桂文楽 八代目=Katsura Bunraku VIII rakugo|桂文楽 @桂文楽
+391: 羽織の大将 フランキー堺 ポスター=Haori no taisho 1960 Frankie Sakai @落語家
+392: 小林信彦 作家 若い頃=Nobuhiko Kobayashi writer young|小林信彦 @小林信彦
+397: フランキー堺 インタビュー 昭和=Frankie Sakai 1960s portrait @-
+399: 君も出世ができる 1964 映画 ポスター=Kimi mo shusse ga dekiru 1964 poster @君も出世ができる
+## 写楽の約束
+405: 川島雄三 映画監督 ポートレート=Yuzo Kawashima portrait|川島雄三 @川島
+407: 東洲斎写楽 大谷鬼次=Sharaku Otani Oniji III woodblock print @写楽
+413: 川島雄三 晩年=Yuzo Kawashima 1962|川島雄三 @川島
+423: 江戸商売図絵 三谷一馬=Edo Shobai Zue Mitani Kazuma book @江戸商売図絵
+429: フランキー堺 1965年=Frankie Sakai 1965 @研究
+435: 内田吐夢 監督=Tomu Uchida film director|内田吐夢 @内田吐夢
+441: 東洲斎写楽 市川鰕蔵=Sharaku Ichikawa Ebizo print @書斎
+444: 喜劇 急行列車 団体列車 フランキー堺 旅行シリーズ 車掌=Frankie Sakai conductor Ryoko series Shochiku @旅行シリーズ
+452: 大阪芸術大学 キャンパス 昭和=Osaka University of Arts campus @大阪芸術大学
+457: 霊感ヤマカン第六感 フランキー堺 司会=Frankie Sakai quiz show host 1977 @クイズ番組
+461: 赤かぶ検事奮戦記 フランキー堺=Akakabu Kenji Frankie Sakai @赤かぶ検事奮戦記
+468: 和久峻三 作家=Shunzo Waku writer|和久峻三 @和久峻三
+471: フランキー堺 徳川家康 おんな太閤記=Frankie Sakai Tokugawa Ieyasu @徳川家康
+473: フランキー堺 1980年代=Frankie Sakai 1980s @-
+477: 山頭火 何でこんなに淋しい風ふく フランキー堺=Frankie Sakai Santoka 1989 NHK @山頭火
+479: 渥美清=Kiyoshi Atsumi|渥美清 @渥美清
+482: 種田山頭火 フランキー堺 ドラマ 1989=Santoka Taneda Frankie Sakai NHK drama @-
+## 写楽の完成
+488: 写楽道行 フランキー堺 書影=Sharaku Michiyuki Frankie Sakai book cover @小説
+497: 芸夢感覚 フランキー人生劇場 書影=Frankie Sakai autobiography Geimu Kankaku 1993 book @自伝
+502: 篠田正浩 監督=Masahiro Shinoda director|篠田正浩 @篠田正浩
+507: フランキー堺 晩年=Frankie Sakai 1990s @-
+510: 真田広之 写楽 1995=Hiroyuki Sanada Sharaku 1995|真田広之 @真田広之
+514: フランキー堺 蔦屋重三郎 写楽=Frankie Sakai Tsutaya Juzaburo Sharaku 1995 @蔦屋重三郎
+521: みろくの里 江戸 吉原 オープンセット 写楽=Miroku no Sato Edo film set Fukuyama @福山
+522: 金丸座 旧金毘羅大芝居=Kanamaru-za Konpira kabuki theater Kotohira @芝居小屋
+526: 川島雄三 撮影現場 カメラ=Yuzo Kawashima on set camera|川島雄三 @-
+530: フランキー堺 写楽 撮影 1994 蔦重=Frankie Sakai Sharaku 1994 film set @フランキー
+534: 写楽 1995 映画 ポスター=Sharaku 1995 film poster Shinoda @写楽
+539: フランキー堺 俳優 晩年 白黒=Frankie Sakai late years @フランキー
+548: 川島雄三 映画監督 写真=Yuzo Kawashima director photograph|川島雄三 @川島
+551: フランキー堺 没後30年 神保町シアター=Frankie Sakai retrospective Jinbocho Theater @-
+557: 東洲斎写楽 役者絵 大首絵=Sharaku actor print portrait @-
+561: フランキー堺 ドラム 演奏=Frankie Sakai playing drums @フランキー堺
