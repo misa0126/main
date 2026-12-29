@@ -1,0 +1,97 @@
+# 名前テロップ: 毎回
+# 走れメロス(hashire_melos.txt)の区切りと画像。チャンネル「本当は知らない物語」No.14
+# ・画像は、本物の昔の絵(ダモンとピュティアスの版画・油絵、ダモクレスの剣、シラーの詩の挿絵)、古代ギリシャの壺絵・彫刻・銀貨、シラクサの写真、太宰治と作家たちの当時の写真、本の書影。人物解説と同じ大きさで出す
+# ・図解は3枚だけ(自作)。本物の昔の絵 + 読みやすい明朝体
+# ・アニメ・今の絵本の絵、AIで作った絵は使わない
+
+## 導入
+1: 走れメロス 太宰治 本 表紙=Run Melos Dazai book cover @走れメロス
+8: ダモンとピュティアス 王 絵画=Damon and Pythias Dionysius painting @仲間に入れて
+13: 古代ギリシャ パピルス 文字=ancient Greek papyrus manuscript @古い記録
+17: サウル王 玉座 レンブラント=Rembrandt Saul throne David harp @椅子
+
+## 静かな町
+24: 太宰治 写真 白黒=Osamu Dazai portrait photograph|太宰治 @太宰治
+27: 羊飼い 古代ギリシャ 絵画=ancient Greek shepherd painting @羊を飼って
+28: シチリア 古地図=antique map of Sicily @シラクス
+33: 老人 哲学者 リベーラ 油絵=Jusepe de Ribera old man painting @おじいさん
+37: 古代ギリシャ 墓碑 家族=ancient Greek grave stele family @妹の夫
+48: 鎖につながれた捕虜 彫刻 古代=ancient captive bound relief sculpture @人質
+54: シラクサ エウリュアロス城 遺跡=Castello Eurialo Syracuse @城に
+59: 人質 シラー 挿絵 1 王の前=Trentsensky Schiller Bürgschaft lithograph 1 @つかまって
+
+## 王の孤独
+61: サウル王 レンブラント 油絵=Rembrandt Saul curtain painting @王の顔
+
+## 本物の王
+80: ダモクレスの剣 ウェストール 絵画=Richard Westall Sword of Damocles @本物の王
+82: シラクサ 銀貨 デカドラクマ=Syracuse silver decadrachm coin @シラクス
+87: キケロ 胸像=Cicero bust|キケロ @キケロ
+89: 古代 カミソリ 青銅=ancient bronze razor @床屋
+92: ディオニュシオス ひげをそる娘たち 油絵=Dionysius tyrant shaved by his daughters painting @娘たち
+95: クルミ 静物画=walnuts still life painting @クルミ
+97: はね橋 堀 城 版画=drawbridge moat castle engraving @寝る/堀
+103: 古代ギリシャ 球遊び レリーフ=ancient Greek ball game relief @若者
+109: 古代ギリシャ 鉄の剣=ancient Greek sword xiphos museum @殺させた
+118: 牢屋 ピラネージ 版画=Piranesi Imaginary Prisons @牢屋
+126: 図 王の輪 自作=figure loop @疑うから殺す
+132: 竪琴 詩人 古代ギリシャ 絵画=ancient Greek poet lyre reading painting @詩
+134: ディオニュシオスの耳 シラクサ 石切り場=Ear of Dionysius Syracuse latomia @石切り場
+
+## 約束の3日間
+148: ディオニュシオス 王 版画 着色=Dionysius tyrant of Syracuse coloured engraving @死刑
+150: 古代ギリシャ 彫刻家 石工 絵画=ancient Greek sculptor stonemason painting @石工
+155: ダモクレス 王の椅子 版画=Damocles engraving @王は
+165: 古代ギリシャ 結婚式 壺絵=ancient Greek wedding vase painting @結婚式
+166: 嵐の風景 雨 油絵 19世紀=rain storm landscape painting 19th century @雨
+170: 人質 シラー 挿絵 2 川=Trentsensky Schiller Bürgschaft lithograph 2 @橋が流され
+171: 人質 シラー 挿絵 3 山賊=Trentsensky Schiller Bürgschaft lithograph 3 @山賊
+174: マラトンの兵士 倒れる メルソン=Luc-Olivier Merson Soldier of Marathon @メロスの心
+187: 泉 わき水 森 油絵=woodland spring water painting 19th century @水の流れる音/わき水
+192: ダモンとピュティアス グエルチーノ 素描=Damon and Pythias drawing Art Institute of Chicago @人質
+196: 人質 シラー 挿絵 5 帰還=Trentsensky Schiller Bürgschaft lithograph 5 @刑場に
+
+## 太宰が足した場面
+208: 引き出された2人の友 ウェスト 油絵=Benjamin West Pylades and Orestes brought as victims @人ごみの後ろ
+212: シラー 肖像画=Friedrich Schiller portrait|シラー @シラー
+214: 人質 シラー 挿絵 6 玉座の前=Trentsensky Schiller Bürgschaft lithograph 6 @玉座
+217: ダモンとピュティアス 仲間 王=Damon and Pythias king asks friendship @人ごみの後ろ
+222: 図 2人の王 自作=figure two kings @わしの孤独
+226: アキレウスとパトロクロス 壺絵=Achilles and Patroclus Sosias cup @あの2人
+
+## いちばん古い記録
+238: ヘルクラネウム パピルス ギリシャ語=Herculaneum papyrus Greek scroll @古い記録
+240: ダモンとフィンチアス 絵画=Damon and Phintias painting @ダモン
+243: ピタゴラス アテナイの学堂=Pythagoras School of Athens|ピタゴラス 位置=57,90 @ピタゴラス
+250: 古代ギリシャ 演劇 仮面=ancient Greek theatre mask @芝居
+258: イフィゲネイア 身代わりの鹿 絵画=Sacrifice of Iphigenia deer painting @シカ
+261: 古代ギリシャ 握手 レリーフ=ancient Greek handshake relief @3人目
+270: 図 試した王 自作=figure test @試す
+
+## 椅子をおりた王
+274: コリント 遺跡 アポロ神殿 古い絵=Corinth temple of Apollo old painting @恥ずかしい話
+279: 古代ギリシャ 学校 壺絵 ドゥリス=Douris school cup @先生
+282: シラクサ ギリシャ劇場 古い写真=Syracuse Greek theatre old photograph @息子
+286: 古代ギリシャ おもちゃ 車輪の馬=ancient Greek toy horse on wheels @おもちゃの車
+289: アテナイ軍 シラクサ 戦い 版画=Athenian army Syracuse battle engraving @戦い
+293: 古代ギリシャ 船 壺絵=ancient Greek ship vase painting @船1そう
+295: アイスキネス 彫像 マント=Aeschines statue himation @上着
+302: プラトン 胸像=Plato bust|プラトン @プラトン
+
+## 太宰とこの王
+317: 太宰治 若い頃 写真=young Osamu Dazai photograph|太宰治 @太宰
+319: 太宰治 昭和11年 写真=Osamu Dazai 1936 photograph|太宰治 @薬
+325: 熱海 昭和初期 古写真=Atami old photograph 1930s @熱海
+326: 檀一雄 作家 写真=Kazuo Dan writer photograph|檀一雄 @檀一雄
+328: 熱海温泉 旅館 絵はがき 戦前=Atami onsen old postcard ryokan @飲んで
+334: 井伏鱒二 作家 写真=Masuji Ibuse writer photograph|井伏鱒二 @井伏鱒二
+336: 将棋盤 駒 古い=old shogi board pieces @将棋
+341: 小説太宰治 檀一雄 本 表紙=Kazuo Dan Shosetsu Dazai Osamu book cover @檀は
+347: 井伏鱒二 和服 写真=Masuji Ibuse kimono photograph|井伏鱒二 @井伏
+348: 太宰治 手紙 直筆=Osamu Dazai handwritten letter @手紙
+351: 太宰治 石原美知子 結婚 写真=Osamu Dazai wedding 1939 photograph|太宰治 位置=72,72 @結婚
+
+## まとめ
+356: 走れメロス 太宰治 新潮 1940 女の決闘 初版=Onna no Ketto Dazai 1940 first edition @-
+362: ダモクレスの剣 油絵 王=Damocles Dionysius painting throne @疑って
+368: 太宰治 三鷹 写真=Osamu Dazai Mitaka photograph|太宰治 位置=46,82 @太宰

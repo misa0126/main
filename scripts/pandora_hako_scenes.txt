@@ -1,0 +1,126 @@
+# 名前テロップ: 毎回
+# パンドラの箱(pandora_hako.txt)の区切りと画像。チャンネル「本当は知らない物語」No.16
+# ・画像は、本物の昔の絵(ウォーターハウス、ロセッティ、レーニエ、フラックスマン、ウォルター・クレイン、ラッカムなど)、古代ギリシャの壺絵、甕や場所の写真。人物解説と同じ大きさで出す
+# ・図解は2枚だけ(自作)。本物の昔の絵 + 読みやすい明朝体
+# ・裸の絵、今のアニメ風の絵、AIで作った絵は使わない
+
+## 導入
+1: パンドラ ウォーターハウス 1896=John William Waterhouse Pandora 1896 @パンドラの箱
+4: パンドラ 箱 チャーチ 絵画=Frederick Stuart Church Opened up a Pandora's box @何の入れ物
+11: 希望 ワッツ 絵画=George Frederic Watts Hope painting @希望こそ
+13: パンドラ ロセッティ 絵画=Dante Gabriel Rossetti Pandora 1871 @箱も
+16: 希望 バーン=ジョーンズ 絵画=Edward Burne-Jones Hope painting @2つの顔
+
+## 牛の肉と盗まれた火
+21: ヘシオドス 胸像=Hesiod bust ancient|ヘシオドス @2700年前/詩人
+23: 牛 いけにえ 古代ギリシャ 壺絵=ancient Greek vase ox sacrifice @1頭の牛
+27: プロメテウス 絵画 粘土 人間=Prometheus painting creating man|プロメテウス @プロメテウス
+30: ゼウス 古代 彫刻 オトリコリ=Zeus of Otricoli bust|ゼウス @ゼウス
+36: プロメテウス 火を盗む コシエール=Jan Cossiers Prometheus carrying fire|プロメテウス @天から盗み出した
+37: ゼウス 雷 絵画 アングル=Jupiter thunder painting Olympus|ゼウス 位置=50,42 @ゼウス
+
+## 贈り物のパンドラ
+42: パンドラ 創造 バッテン 絵画=John D. Batten Creation of Pandora @最初の女
+44: パンドラ フラックスマン 版画=John Flaxman Pandora attired Hesiod engraving @知恵の女神
+47: ヘルメス パンドラ 運ぶ フラックスマン=Flaxman Hermes carrying Pandora @ヘルメス
+49: パンドラ 神々の贈り物 絵画=gods presenting gifts to Pandora painting @すべての贈り物
+51: エピメテウス パンドラ ホルツィウス=Goltzius Hermes presenting Pandora to Epimetheus @プロメテウスの弟
+54: プロメテウス エピメテウス パンドラ 絵画=Prometheus Epimetheus Pandora painting @兄のプロメテウス
+57: エピメテウス パンドラ 受け取る 挿絵=Epimetheus receives Pandora illustration @大喜びで受け取った
+
+## 箱ではなく甕
+61: ピトス 甕 クノッソス 写真=pithos Knossos large storage jar photo @最初のひっくり返し
+66: ピトス 甕 倉庫 古い写真=Knossos magazines pithoi old photograph @酒や油や麦
+68: ディオゲネス ウォーターハウス 絵画=John William Waterhouse Diogenes|ディオゲネス 位置=76,93 @ディオゲネス
+72: パンドラ 箱を持つ 絵画 19世紀=Pandora holding box 19th century painting @話が変わったあと
+74: パンドラ 甕 版画 16世紀=Pandora jar engraving 16th century Bonasone @決して開けるな
+78: パンドラ 甕 ふた レーニエ=Nicolas Regnier Pandora vase painting @大きなふた
+
+## 飛び出した災い
+82: 黄金時代 絵画 クラナッハ=Golden Age painting Lucas Cranach @それまでの人間
+83: パンドラ 災い 飛び出す 挿絵=Pandora opens box evils fly out vintage illustration @数えきれない災い
+85: 疫病 絵画 アテネの疫病=Plague of Athens painting Michael Sweerts @病気には声がない
+91: ギリシャ 壺 赤絵 甕 希望=ancient Greek pithos jar relief museum @1つだけ残った
+97: ゼウス 雲 絵画=Zeus clouds eagle painting @ゼウス
+103: ラファエロ アテナイの学堂 議論=Raphael School of Athens detail @学者たち
+
+## 甕が箱になった日
+107: エラスムス 肖像画 ホルバイン=Erasmus portrait Holbein|エラスムス @1508年
+109: ピュクシス 古代ギリシャ 小箱=ancient Greek pyxis white ground @ピュクシス
+114: プシュケ 箱を開ける ウォーターハウス=Waterhouse Psyche opening the golden box @プシュケ
+115: 眠るプシュケ 絵画=sleeping Psyche Cupid painting @深い眠り
+118: パンドラ 宝石箱 絵画 18世紀=Pandora casket painting classical @大当たり
+120: パンドラ 小箱 絵画 アルマ=Pandora with box Victorian painting @宝石箱
+
+## 子どもの本のパンドラ
+123: ホーソーン 作家 肖像=Nathaniel Hawthorne portrait|ホーソーン @1851年/ホーソーン
+125: ウォルター・クレイン ワンダーブック パンドラ=Walter Crane Wonder Book Pandora @いっしょに暮らす子ども
+126: ワンダーブック 箱 子ども パンドラ 挿絵=Hawthorne Wonder Book Pandora box child illustration @不思議な男
+129: ラッカム ワンダーブック パンドラ=Arthur Rackham Wonder Book Pandora troubles @パンドラが箱を開ける
+131: パンドラ 泣く 箱 挿絵=Pandora weeping box illustration @2人が泣いている
+135: パンドラ 希望 妖精 挿絵=Pandora Hope fairy wings box illustration @光る羽の妖精
+
+## 希望は届いていない？
+140: パンドラ 希望 挿絵 昔の本=Pandora Hope vintage book illustration @思い出してくれ
+145: 図 希望の居場所 自作=figure where is hope @いちばん大事な所
+151: 哲学者 議論 絵画 古代=ancient philosophers debate painting @学者の意見
+152: 古代 倉庫 甕 アクロティリ=Akrotiri storage jars pithoi @食べ物をしまう倉
+158: 牢屋 絵画 19世紀=prison cell painting 19th century @牢屋
+162: パンドラ 甕 版画 エピメテウス=Epimetheus opening jar engraving @おかしな所
+166: パンドラ 箱 煙 暗い 絵画=Pandora dark symbolist painting box @いちばんこわい読み方
+
+## 希望は災い？
+169: ニーチェ 肖像 写真=Friedrich Nietzsche photograph|ニーチェ @ニーチェ
+171: 宝箱 静物画=treasure chest still life painting @宝物
+175: 希望 絵画 船 窓辺 19世紀=waiting at window painting 19th century @明日はよくなる
+178: ニーチェ 1882 写真=Nietzsche 1882 portrait photograph|ニーチェ @最悪の災い
+184: ギリシャ 希望の女神 エルピス スペス 像=Spes goddess statue Roman @希望を手放しで
+189: 占い師 予言 巫女 絵画=oracle Delphi priestess painting Collier @悪い予感
+196: ギリシャ 円形劇場 エピダウロス=ancient theatre Epidaurus @芝居
+198: 縛られたプロメテウス 絵画=Prometheus bound painting Thomas Cole|プロメテウス @岩山
+201: 縛られたプロメテウス 海の娘たち 絵画=Prometheus Oceanids painting|プロメテウス 位置=66,90 @目の見えない希望
+204: 種まく人 ミレー=Jean-Francois Millet The Sower @種をまいたり
+
+## もう1つの甕
+209: パンドラ 絵画 甕 青い服=Pandora jar painting @最初の疑問
+213: 竪琴 詩人 宴 壺絵=ancient Greek symposium vase lyre poet @詩人
+216: 三美神 ボッティチェリ=Botticelli Primavera three graces @美しさの女神
+218: イソップ ベラスケス=Velazquez Aesop|イソップ @イソップ
+219: エピメテウス 甕 ボナゾーネ 版画=Giulio Bonasone Epimetheus opening Pandora's box engraving @良い物を全部
+228: アネシドラ 杯 大英博物館=Anesidora kylix British Museum Tarquinia Painter @パンドラの正体
+236: パンドラ 地面から 壺絵 アシュモレアン=Pandora rising from earth Ashmolean volute krater @両手をあげて
+238: 大地の女神 ガイア デメテル レリーフ=Tellus relief Ara Pacis @大地の恵みの女神
+241: 図 2つの甕 自作=figure two jars @もっと前/甕の話があった
+247: 発掘 ギリシャ 古い写真 甕=excavation Greece old photograph pithos @見つかったわけじゃない
+
+## 弟への手紙
+251: ヘシオドス 詩の女神 モロー=Gustave Moreau Hesiod and the Muse|ヘシオドス 位置=62,97 @だれに向けて
+256: 畑 古代ギリシャ 牛 耕す 壺絵=ancient Greek plowing vase ox @畑を分ける
+257: 古代 裁判 絵画=ancient judges trial painting @領主
+260: 仕事と日 写本 古い本=Hesiod Works and Days manuscript @仕事と日
+263: 農夫 畑 働く 絵画 ミレー=Millet man with a hoe @働かないと食べていけない
+269: 鍛冶屋 火 絵画=blacksmith forge painting Wright of Derby @鍛冶屋
+276: ヘシオドス モザイク=Hesiod mosaic Monnus Trier|ヘシオドス @2つの顔
+278: 古代ギリシャ 戦士 戦い 壺絵=ancient Greek vase warriors battle @戦争
+281: 居眠り 農夫 絵画=sleeping peasant painting noon rest @なまけさせる
+
+## 希望のいる家
+286: 甕 台所 クレタ=Crete pithoi storeroom @甕の中/どこに残った
+292: 酒の祭り 壺絵 アンテステリア=Anthesteria festival chous vase @甕開き
+297: 死者の霊 ヘルメス 冥界 壺絵=Hermes psychopomp vase souls Charon @あの世の霊
+299: 甕を開ける ヘルメス 壺絵 イエナ=pithos lekythos Jena Hermes souls @ふたを開ける
+302: 災い 黒い雲 嵐 絵画=storm clouds painting 19th century landscape @災い
+304: 甕 ピトス 博物館 模様=decorated pithos museum Heraklion @こわれない家
+308: 収穫 麦 絵画=wheat harvest painting 19th century @麦を入れる
+
+## パンドラのその後
+311: パンドラ エピメテウス 夫婦 絵画=Pandora Epimetheus couple painting @エピメテウスの妻
+312: 大洪水 絵画=deluge painting 19th century Deucalion flood @大洪水
+314: デウカリオン ピュラ 絵画=Deucalion and Pyrrha painting @デウカリオン
+317: デウカリオン ピュラ 石を投げる ルーベンス=Deucalion Pyrrha stones Rubens @石を拾って
+
+## まとめ
+322: パンドラ レッドマン 昔の挿絵 箱=Pandora sitting on box painting @最初の問い
+327: 希望の女神 絵画 花=allegory of Hope painting anchor flower @人間の手の届く所
+330: ギリシャ 農村 ヘリコン山=Mount Helicon landscape @少し厳しい話
+335: 賽銭箱 神社=saisen bako shrine offering box @-
