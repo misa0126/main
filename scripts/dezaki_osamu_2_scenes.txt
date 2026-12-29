@@ -1,0 +1,109 @@
+# 出崎統(第2版) 区切り表(行番号は dezaki_osamu_2.txt の空行を除いた行)
+# 1つの話のまとまりに画像1枚。人物の回なので写真・表紙・ポスターとアニメの絵だけ(図解・自作の図は使わない)。
+# 名前を言っていない人(手塚の会社の社長、降りた脚本家、説教された若手など)の写真は出さない。
+# 主人公・出崎統だけの写真には |名前 を付けない。同じ写真は3回まで。
+## オープニング
+1: あしたのジョー2 夕日 矢吹丈 止め絵=Ashita no Joe 2 Joe Yabuki sunset @夕日
+18: 出崎統 監督=Osamu Dezaki director @出崎統
+## 生い立ち
+19: 目黒 昭和初期 古写真=Meguro Tokyo 1930s photograph @目黒区
+25: 相馬 松川浦 古写真 絵はがき=Soma Matsukawaura Fukushima old photograph @相馬/埋め立て
+31: 渋谷 昭和20年代 白黒写真=Shibuya Tokyo 1950s black and white @渋谷/東京
+34: 手塚治虫 若い頃 漫画=young Osamu Tezuka drawing 1950s|手塚治虫 @手塚治虫
+40: 映画館 昭和20年代 白黒写真=Japanese movie theater 1950s black and white @さぼって/映画館
+45: カサブランカ 映画 ポスター=Casablanca 1942 poster @カサブランカ
+53: 北園高校 旧校舎=Kitazono High School Tokyo old building @北園高校
+54: 貸本漫画 街 セントラル文庫 表紙=kashihon manga Machi cover @街
+58: 貸本屋 昭和30年代 白黒写真=Japanese rental bookstore 1950s @10円/借りて
+63: 貸本漫画 アクション 昭和30年代 表紙=kashihon manga action 1950s cover @二枚目
+69: 街頭テレビ 昭和30年代 白黒写真=Japan 1950s crowd watching television @注文/テレビ
+77: 東芝 工場 昭和30年代 白黒写真=Toshiba factory 1960s Japan @東芝
+## 虫プロダクション
+89: 虫プロダクション 富士見台 スタジオ 1960年代=Mushi Production studio 1960s @求人広告/虫プロダクション
+93: 鉄腕アトム 1963 アニメ=Astro Boy 1963 anime @鉄腕アトム
+98: 虫プロ アニメーター 作業風景 1960年代 白黒写真=Mushi Production animators working 1960s @若者/絵の描ける
+107: 杉井ギサブロー アニメ監督=Gisaburo Sugii director|杉井ギサブロー @先輩/杉井ギサブロー
+111: アニメ 動画 トレス台 昭和 作業=1960s Japanese animator drawing desk @動画
+121: 手塚治虫 虫プロ 仕事 1960年代=Osamu Tezuka Mushi Production 1960s animation|手塚治虫 @気まずい
+137: 出崎統 絵コンテ=Osamu Dezaki storyboard @絵コンテ
+144: 悟空の大冒険 アニメ 1967=Goku no Daiboken 1967 anime @自分たちの会社/杉井
+150: 出崎哲 監督=Satoshi Dezaki director|出崎哲 @弟/哲
+156: 杉野昭夫 アニメーター=Akio Sugino animator|杉野昭夫 @1969年/杉野昭夫
+## あしたのジョー
+169: あしたのジョー 漫画 1巻 表紙=Ashita no Joe manga volume 1 cover @あしたのジョー
+173: 力石徹 葬儀 1970 講談社=Toru Rikiishi funeral 1970 Kodansha @力石徹
+178: 丸山正雄 プロデューサー=Masao Maruyama producer Madhouse|丸山正雄 @丸山正雄
+184: あしたのジョー 漫画 名場面 原画=Ashita no Joe manga original art punch @漫画の絵
+192: あしたのジョー アニメ 1970 DVD=Ashita no Joe 1970 TV anime @1970年
+198: 出崎統 若い頃=young Osamu Dezaki @出崎
+211: 矢吹丈 アニメ 目 アップ=Joe Yabuki anime face close up @画面/目の表情
+218: あしたのジョー 出崎統 ハーモニー 止め絵=Dezaki postcard memory Ashita no Joe @一枚の絵
+225: 力石徹 アニメ=Toru Rikiishi Ashita no Joe anime @視聴率
+226: 富野由悠季 監督=Yoshiyuki Tomino director|富野由悠季 @富野由悠季
+232: カーロス・リベラ あしたのジョー アニメ=Carlos Rivera Ashita no Joe anime @途中で終わって
+## マッドハウス
+239: 手塚治虫 1970年代=Osamu Tezuka 1970s portrait|手塚治虫 @虫プロ/手塚
+242: マッドハウス ロゴ アニメ=Madhouse anime studio logo @自分たちの会社/マッドハウス
+250: 麻雀 昭和40年代 白黒写真=mahjong Japan 1970s black and white photograph @麻雀
+252: 侍ジャイアンツ DVD=Samurai Giants anime 1973 @侍ジャイアンツ + 元祖天才バカボン DVD=Ganso Tensai Bakabon anime 1975 @天才バカボン
+254: 出崎統 アニメーション監督=Osamu Dezaki anime director @ペンネーム
+267: エースをねらえ! アニメ 1973 DVD=Aim for the Ace 1973 anime @エースをねらえ
+280: 宗方仁 エースをねらえ アニメ=Jin Munakata Aim for the Ace anime @宗方仁
+288: 岡ひろみ エースをねらえ アニメ 1973=Hiromi Oka Aim for the Ace 1973 @視聴率
+293: エースをねらえ! 漫画 表紙 山本鈴美香=Aim for the Ace manga cover @逆転
+300: イージー・ライダー ポスター=Easy Rider 1969 poster @イージー・ライダー
+308: アニメ 撮影台 セル画=animation rostrum camera cel multiplane @撮影監督
+314: 小林七郎 美術監督=Shichiro Kobayashi art director|小林七郎 @小林七郎
+316: ガンバの冒険 DVD=Gamba no Boken 1975 anime @ガンバの冒険
+319: ノロイ ガンバの冒険=Noroi Gamba no Boken white weasel @ノロイ
+323: ガンバの冒険 7匹 仲間 アニメ=Gamba and seven friends anime @視聴率
+325: 家なき子 アニメ 1977 DVD=Nobody's Boy Remi 1977 anime @家なき子
+335: 宝島 アニメ 1978 DVD=Treasure Island 1978 anime @宝島
+336: 宝島 アニメ 1978 シルバー=Treasure Island 1978 anime Silver Dezaki @シルバー
+344: 出崎統 杉野昭夫=Osamu Dezaki Akio Sugino|杉野昭夫 位置=78,52 @4人の組
+346: 劇場版 エースをねらえ! ポスター 1979=Aim for the Ace 1979 movie poster @劇場映画
+356: 押井守 監督=Mamoru Oshii director|押井守 @押井守
+## ジョーとの再会
+366: ベルサイユのばら アニメ DVD=Rose of Versailles anime 1979 @ベルサイユのばら
+374: 荒木伸吾 アニメーター=Shingo Araki animator|荒木伸吾 @荒木伸吾
+376: オスカル アンドレ ベルサイユのばら アニメ=Oscar Andre Rose of Versailles anime @革命
+378: あしたのジョー2 DVD 表紙=Ashita no Joe 2 1980 anime @あしたのジョー
+383: 出崎統 マッドハウス 時代=Osamu Dezaki 1980s photo @会社とぶつかった
+391: 善福寺 善福寺公園 昭和=Zenpukuji park Suginami Tokyo @-
+401: ちばてつや 漫画家=Tetsuya Chiba manga artist|ちばてつや 位置=71,63 @ちばてつや
+404: あしたのジョー 真っ白な灰 ラストシーン=Ashita no Joe ending white ash @最後の場面
+407: あしたのジョー2 最終回 旅姿 夕日=Ashita no Joe 2 ending Joe walking sunset @もう1つだけ絵
+415: スペースアドベンチャー コブラ 映画 ポスター=Space Adventure Cobra 1982 poster @コブラ
+417: 宮崎駿 1980年代=Hayao Miyazaki 1980s|宮崎駿 @宮崎駿
+428: ゴルゴ13 劇場版 1983 ポスター=Golgo 13 The Professional 1983 poster @ゴルゴ13
+437: ゴルゴ13 アニメ デューク東郷 1983=Duke Togo Golgo 13 1983 anime @声を入れる
+445: 出崎統 絵コンテ 直筆=Osamu Dezaki storyboard handwritten @絵コンテ
+## アメリカと手塚の遺作
+449: ロサンゼルス 1980年代=Los Angeles 1980s skyline @アメリカ
+454: マイティ・オーボッツ=Mighty Orbots 1984 @マイティ・オーボッツ
+457: リトル・ニモ 映画 ポスター 1989=Little Nemo Adventures in Slumberland poster @アメリカ/ニモ
+463: ルパン三世 バイバイ・リバティー危機一発=Lupin III Bye Bye Liberty Crisis @1989年
+467: おにいさまへ アニメ=Dear Brother Oniisama e anime 1991 @おにいさまへ
+468: 池田理代子 漫画家=Riyoko Ikeda manga artist|池田理代子 @池田理代子
+471: 手塚治虫 晩年=Osamu Tezuka 1980s portrait|手塚治虫 @手塚治虫
+474: 手塚治虫の旧約聖書物語=In the Beginning The Bible Stories Tezuka @旧約聖書物語
+482: ブラック・ジャック OVA 出崎統=Black Jack OVA 1993 Dezaki @ブラック・ジャック
+489: ブラック・ジャック 劇場版 1996 ポスター=Black Jack The Movie 1996 poster @映画版
+491: 出崎統 仕事=Osamu Dezaki working anime director @若手
+507: 白鯨 メルヴィル 挿絵=Moby Dick Rockwell Kent illustration @白鯨/20年
+509: 白鯨伝説 アニメ=Hakugei Legend of the Moby Dick anime @白鯨伝説
+## 最後の絵コンテ
+524: 劇場版 とっとこハム太郎 ポスター=Hamtaro movie poster 2001 @ハム太郎
+535: 劇場版 AIR ポスター=AIR movie 2005 anime poster Dezaki @AIR + 劇場版 CLANNAD ポスター=Clannad movie 2007 poster @CLANNAD
+537: 雪の女王 アニメ 2005 出崎統=The Snow Queen 2005 anime @雪の女王
+545: 丸山正雄 マッドハウス=Masao Maruyama Madhouse MAPPA|丸山正雄 @マッドハウス/丸山
+550: 源氏物語千年紀 Genji アニメ=Genji Monogatari Sennenki anime @源氏物語千年紀
+558: 出崎統 インタビュー=Osamu Dezaki interview @若いころ
+564: 出崎統 晩年=Osamu Dezaki 2009 @治療
+569: ブラック・ジャック FINAL DVD=Black Jack Final OVA 2011 @ブラック・ジャック
+574: 出崎統 喫茶店=Osamu Dezaki cafe @2011年の1月
+581: ちばてつや ポートレート=Tetsuya Chiba portrait|ちばてつや @ちばてつや
+582: 出崎統 貸本漫画 原稿=Osamu Dezaki rental manga original @貸本漫画
+## その後
+587: 矢吹丈 夕日 アニメ=Joe Yabuki sunset anime Dezaki light @止めた絵
+592: 出崎統 アニメ監督 写真=Osamu Dezaki photo @少年
