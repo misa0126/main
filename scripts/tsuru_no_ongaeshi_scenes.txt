@@ -1,0 +1,104 @@
+# 名前テロップ: 毎回
+# 鶴の恩返し(tsuru_no_ongaeshi.txt)の区切りと画像。チャンネル「本当は知らない物語」No.15
+# ・画像は、本物の昔の絵(北斎・広重・古邨・歌麿などの浮世絵、花鳥画、昔の挿絵)と、話に出てくる本・人・場所の写真。人物解説と同じ大きさで出す
+# ・図解は3枚だけ(自作)。本物の昔の絵 + 読みやすい明朝体
+# ・今のアニメ風の絵、AIで作った絵は使わない
+
+## 導入
+1: 鶴 浮世絵 小原古邨=Ohara Koson crane woodblock print @鶴の恩返し
+5: 機織り 浮世絵 歌麿=Utamaro woman weaving ukiyo-e @のぞかないで
+10: 鶴 飛ぶ 浮世絵 広重=Hiroshige cranes flying woodblock @鶴が去る
+17: 鶴 月 浮世絵=crane moon woodblock print @-
+
+## 鶴女房
+21: つるにょうぼう 絵本 赤羽末吉 表紙=Akaba Suekichi Crane Wife book cover @絵本
+26: 農民 若者 浮世絵 北斎=Hokusai farmer ukiyo-e @若者
+31: 柴刈り 浮世絵=woodcutter carrying firewood ukiyo-e @柴
+36: 雪の夜 民家 浮世絵 川瀬巴水=Kawase Hasui snow night house @寒い晩
+43: 美人画 雪 着物 浮世絵=ukiyo-e woman in snow kimono @嫁
+48: 機織り 農家 浮世絵 北斎=Hokusai weaving loom @小屋
+51: 錦 織物 江戸時代 鶴 文様=Edo period brocade crane textile @錦
+56: 大名 殿様 浮世絵=daimyo lord ukiyo-e @殿さま
+63: 機織り 女 明治 古写真=Meiji Japan woman weaving loom old photograph @パタンパタン
+67: 障子 のぞく 浮世絵=ukiyo-e peeping shoji @のぞいた
+68: 白い鶴 羽づくろい 日本画=crane preening Japanese painting @1羽の鶴
+80: 群鶴図 屏風=flock of cranes folding screen @たくさんの鶴
+
+## 正体を隠さない鶴
+83: 鶴 飛び去る 太陽 日本画=crane flying sun Japanese painting @-
+85: 捜神記 古書=Soushen Ji ancient Chinese book @捜神記
+88: 双鶴 中国 絵画=pair of cranes Chinese painting @夫婦そろって/ある夜
+95: 鶴の草子 絵巻=Tsuru no soshi picture scroll @鶴の草子
+99: 御伽草子 絵巻 夫婦=otogizoshi emaki couple @美しい女/夫婦
+107: 白沢 鳥山石燕 獣=Toriyama Sekien beast hakutaku @獣
+111: 鶴 松 浮世絵=crane and pine ukiyo-e @鶴です/打ち明ける
+120: 御伽草子 奈良絵本 結婚=nara ehon wedding procession @生まれ変わる/江戸時代
+123: 鶴 波 小原古邨=Ohara Koson cranes water @-
+
+## 布を織る小屋の決まり
+127: 機織り 絵巻 職人=weaving artisans scroll Japan @小屋
+129: 神御衣祭 伊勢 機殿=Ise shrine weaving hall kamuhatori @神さま
+131: スサノオ 浮世絵=Susanoo ukiyo-e @スサノオ
+137: 柳田國男 写真=Kunio Yanagita photograph|柳田國男 @柳田國男
+141: 七夕 織姫 浮世絵=Tanabata weaver ukiyo-e @見ないでください
+
+## もう1つの秘密
+154: 鶴の羽 拡大 写真=red-crowned crane feathers close up @-
+155: 小判 千両箱 江戸時代=koban gold coins Edo @値段/千両
+159: 若冲 鶴 掛け軸=Ito Jakuchu crane @羽
+168: 図 鶴が隠していた2つの秘密 自作=figure two secrets @見せなかった
+176: 雪 夫婦 浮世絵 傘 春信=Harunobu lovers umbrella snow @のぞいてはいけなかった/2人の暮らし
+181: 木下順二 写真=Junji Kinoshita playwright|木下順二 @木下順二
+182: 夕鶴 木下順二 本 表紙=Yuzuru Kinoshita book cover @夕鶴
+186: 夕鶴 山本安英 舞台 写真=Yuzuru Yamamoto Yasue stage @与ひょう
+191: 山本安英 写真=Yasue Yamamoto actress|山本安英 @山本安英
+
+## 言えたからす、言えなかった鶴
+197: からす 枝 小原古邨=Ohara Koson crow branch @鳥
+199: グリム童話 からす 挿絵=Grimm The Raven illustration vintage @からす
+205: 男 眠る グリム 昔の挿絵=sleeping man vintage fairy tale illustration @お酒/助け方
+209: ガラスの山 昔の挿絵=glass mountain fairy tale vintage illustration @ガラスの山
+211: 河合隼雄 写真=Hayao Kawai psychologist|河合隼雄 @河合隼雄
+212: 図 からすと鶴 自作=figure raven crane @からす
+219: 豊玉姫 絵=Toyotama-hime painting @海の神/神話
+222: 豊玉姫 鵜戸 浮世絵=Toyotama hime dragon ukiyo-e @ワニ
+225: 海 波 浮世絵 広重=Hiroshige sea waves @海へ
+
+## 置き手紙
+235: 秋田 雪 川瀬巴水=Kawase Hasui Akita snow @秋田
+238: 母と子 浮世絵 歌麿=Utamaro mother and child @子ども
+239: 農家 いろり 古写真=old Japanese farmhouse irori photograph @妻がいない
+240: 皿 古い 陶器 江戸時代=Edo period ceramic dish @皿
+254: 図 針と皿の手紙 自作=figure needle dish letter @皿の池
+257: 和尚 僧侶 浮世絵=Buddhist monk ukiyo-e @和尚
+266: 旅人 街道 浮世絵 広重=Hiroshige travelers road Tokaido @秋田から
+
+## 池の別れ
+268: 鶴 水辺 群れ 広重=Hiroshige cranes marsh @水辺
+271: コウノトリ 日本画 浮世絵=stork Japanese woodblock print @鳥
+279: 鶴 夕暮れ 飛ぶ 日本画=crane flying evening Japanese painting @お幸せに
+284: 池 月 浮世絵 吉田博=Hiroshi Yoshida pond woodblock @別れ
+
+## 鶴居と鳥取の話
+286: 市川町 鶴居 皿池 鶴 像=Ichikawa Tsurui Saraike crane monument @皿池/鶴居
+291: タンチョウ 鶴居村 雪=Tsurui village red-crowned crane snow @タンチョウ
+295: 鶴 歩く 小原古邨=Ohara Koson crane walking @-
+300: 老夫婦 昔話 挿絵 ちりめん本=Japanese fairy tale old man old woman chirimen-bon @おじいさん
+310: 鶴 北斎 浮世絵=Hokusai cranes ukiyo-e @鳥だ/わな
+316: 松江城 古写真=Matsue castle old photograph @殿さま
+323: 鶴 羽 広げる 日本画=crane spread wings painting @羽
+327: 岩手 山 川瀬巴水=Kawase Hasui Iwate Hiraizumi @岩手
+
+## 南陽の寺
+332: 珍蔵寺 南陽市=Chinzoji temple Nanyo Yamagata @お寺
+333: 鶴 子ども 浮世絵=ukiyo-e children crane @しばられた/金蔵
+339: 鶴 振り返る 日本画=crane looking back Japanese painting @はだかの鶴
+345: 珍蔵寺 山門 鐘=Chinzoji temple bell gate @珍蔵寺
+350: 京都 西陣 機織り 古写真=Kyoto Nishijin weaving old photograph @寺/つる
+357: 白鳥織 亀田 秋田=Hakucho-ori Kameda Akita @布/白鳥織
+
+## まとめ
+362: 鶴 朝日 浮世絵=crane sunrise ukiyo-e @-
+372: 若い夫婦 浮世絵=ukiyo-e young couple house @若者
+376: 鶴 梅 日本画=crane plum blossom painting @羽
+380: お茶 美人画 浮世絵=ukiyo-e tea serving woman @-
