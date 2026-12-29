@@ -61,7 +61,7 @@ def gyaku(z=.36,x=640,y=350):
     return nose(a,np.clip(koku(v[...,:3],1.5,1.05),0,255),m,.8,(120,220,255),18)
 def P():
     I=t.ichigyou
-    return {16:('No16_のどの設計ミス',lambda:I(fin(nodo()),('のどの','設計ミス'))),17:('No17_最初の記憶',lambda:I(fin(kioku()),('3歳より前は空白','最初の記憶'))),
+    return {16:('No16_のどの設計ミス',lambda:I(fin(nodo()),('のどの','設計ミス'),meishi=('のど',))),17:('No17_最初の記憶',lambda:I(fin(kioku()),('3歳より前は空白','最初の記憶'))),
       18:('No18_働かないアリ',lambda:I(fin(ari()),'働かないアリ')),19:('No19_反物質',lambda:I(fin(han()),('宇宙から消えた片割れ','反物質'))),
       20:('No20_地磁気逆転',lambda:I(fin(gyaku()),('北と南が入れ替わる','地磁気逆転')))}
 if __name__=='__main__':
