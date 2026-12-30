@@ -41,14 +41,137 @@ def tadpole():
     return ("-34 22 330 112", s + flow("M-26 82H22", B, 8))
 
 
+# ---- 組み直し(2026年12月30日)で足した、1画面に1つの大きな図 ----
+_sp = importlib.util.spec_from_file_location("ji", Path(__file__).with_name("naze_jiyuishi_figs.py"))
+ji = importlib.util.module_from_spec(_sp)
+_sp.loader.exec_module(ji)
+ic, man, g, R, T, CI = ji.ic, ji.man, ji.g, ji.R, ji.T, ji.CI
+STAND = "M0 26L-12 60M0 26L12 60", "M0 6L-24 22M0 6L24 22"
+LN = lambda d, c="#fff", w=6: f'<path d="{d}" stroke="{c}" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
 
 
+def which():
+    lab = lambda x, c, t: g(x, 0, R(-62, 0, 124, 42, c, 8, W) + T(0, 30, t, 23, INK))
+    return ("-10 -6 380 176", lab(70, O, "食べ物の道") + lab(290, B, "空気の道") + g(70, 86, man(0, 0, 1, *STAND)) + g(290, 86, man(0, 0, 1, *STAND)) + T(180, 118, "？", 60, Y))
+
+
+def nosignal():
+    s = R(0, 0, 420, 230, "#3C4454", 14, 'stroke="#fff" stroke-width="4"') + LN("M40 40Q210 60 380 190", "#5C6678", 46) + LN("M40 190Q210 170 380 40", "#5C6678", 46)
+    s += DEFS + flow("M40 40Q210 60 360 178", B, 13) + flow("M40 190Q210 170 360 54", O, 13) + CI(211, 115, 34, "none", f'stroke="{Y}" stroke-width="7"')
+    s += T(92, 32, "空気", 24, B) + T(98, 222, "食べ物", 24, O)
+    s += g(196, 8, R(0, 0, 84, 32, "#20242E", 14, W) + CI(18, 16, 9, "#5A6070", "") + CI(42, 16, 9, "#5A6070", "") + CI(66, 16, 9, "#5A6070", "")) + LN("M190 4L286 46M286 4L190 46", RD, 7)
+    return ("-6 -6 432 242", s)
+
+
+def flap():
+    """気管の入り口に倒れてかぶさるふた(拡大)"""
+    s = DEFS + tube("M60 120V214", B, 40) + tube("M20 40Q190 40 230 110V214", O, 34) + f'<path d="M22 112Q60 70 104 104Q92 124 58 116Q36 118 22 112Z" fill="{RD}" {W}/>'
+    s += flow("M30 40Q184 44 228 110V186", "#ffffff", 9) + CI(150, 52, 13, "#E8C07A", W) + T(60, 180, "気管", 23, INK) + T(278, 176, "食道", 23, O) + T(70, 94, "ふた", 22, "#fff", extra='stroke="#1A1A22" stroke-width="5" paint-order="stroke"')
+    return ("-6 12 320 214", s)
+
+
+def three_nolid():
+    return ("-4 -6 664 252", "".join(g(i * 226, 0, nolid.replace(DEFS, DEFS if not i else "")) for i in range(3)))
+
+
+def guard_(ok):
+    """門番: 声帯の門の前に立つ人。ok=むせて押し返しているところ"""
+    s = R(0, 20, 34, 180, HOLE, 6, W) + R(246, 20, 34, 180, HOLE, 6, W) + R(34, 84, 104, 30, RD, 8, W) + R(142, 84, 104, 30, RD, 8, W) + T(140, 108, "声帯の門", 21, "#fff")
+    s += g(140, 24, man(0, 0, .95, "M0 26L-14 58M0 26L14 58", "M0 6L-34 -4M0 6L34 -4")) + f'<path d="M118 -20Q140 -42 162 -20L158 -8H122Z" fill="#33508F" {W}/>'
+    if ok:
+        s += DEFS + flow("M140 200V136", B, 16) + CI(140, -66, 11, O, W) + LN("M112 -58L100 -72M168 -58L180 -72M106 -40H88M174 -40H192", Y, 6)
+        return ("-6 -84 292 290", s)
+    return ("-6 -48 292 254", s + T(140, 172, "この先は 肺", 22, B))
+
+
+def spiracle():
+    v, b = n.beetle() if isinstance(n.beetle(), tuple) else ("2 14 250 126", n.beetle())
+    return ("2 6 262 160", b + LN("M152 118V138", Y, 5) + T(152, 160, "空気の穴", 21, Y))
+
+
+def crowd5():
+    s = "".join(ic(k, i * 142, 0, 4) for i, k in enumerate(("frog", "snake", "bird", "dog-face", "man")))
+    return ("-4 -4 704 176", s + "".join(T(64 + i * 142, 164, t, 24, "#fff") for i, t in enumerate(("カエル", "ヘビ", "鳥", "犬", "人"))))
+
+
+def hint():
+    s = R(0, 0, 150, 190, "#2F6B4F", 6, W) + R(12, 0, 8, 190, "#1F4A37", 0, "") + T(84, 72, "種の", 32, "#F6E7B4") + T(84, 112, "起源", 32, "#F6E7B4")
+    return ("-6 -6 524 202", DEFS + s + flow("M166 95H196", Y, 9) + g(226, 28, fish(gill=True, pouch=2, up=True).replace(DEFS, "")))
+
+
+def gulp():
+    s = R(0, 0, 330, 220, "#CDEBF8", 12, "") + f'<path d="M0 62Q20 52 41 62T82 62T124 62T165 62T206 62T248 62T289 62T330 62V208Q330 220 318 220H12Q0 220 0 208Z" fill="#2B7FA8"/>'
+    s += DEFS + f'<g transform="translate(52 40) rotate(28) scale(.86)">{fish(gill=True).replace(DEFS, "")}</g>' + "".join(CI(x, y, r, "#fff", f'stroke="{B}" stroke-width="3"') for x, y, r in ((44, 40, 13), (26, 20, 8), (70, 24, 9), (112, 104, 8), (146, 122, 7)))
+    return ("-4 -4 338 228", s + R(0, 0, 330, 220, "none", 12, 'stroke="#fff" stroke-width="4"'))
+
+
+def wall():
+    """食べ物の道の壁と血管。空気の粒から血へ"""
+    s = R(0, 0, 420, 84, "#E9B98A", 0, "") + R(0, 84, 420, 26, O, 0, "") + f'<path d="M0 170Q105 140 210 168T420 164" stroke="#C93A4C" stroke-width="42" fill="none"/>'
+    s = f'<defs><clipPath id="wl"><rect width="420" height="220" rx="12"/></clipPath></defs><g clip-path="url(#wl)">{R(0, 0, 420, 220, "#F2C9B4", 0, "") + s}</g>'
+    s += DEFS + "".join(CI(x, 44, 21, B, W) for x in (70, 160, 250, 340)) + "".join(flow(f"M{x} 72V132", "#ffffff", 7) + CI(x, 164, 8, B, W) for x in (115, 205, 295))
+    s += T(356, 104, "道の壁", 19, INK) + T(368, 172, "血", 24, "#fff") + T(28, 26, "空気", 20, INK, "start")
+    return ("-4 -4 428 228", s + R(0, 0, 420, 220, "none", 12, 'stroke="#fff" stroke-width="4"'))
+
+
+def pouches():
+    f = lambda k: fish(gill=True, pouch=k).replace(DEFS, "")
+    s = DEFS + "".join(g(0 if i % 2 == 0 else 0, i * 146, f(i)) for i in range(3)) + "".join(T(316, 88 + i * 146, t, 40, c, "start") for i, (t, c) in enumerate((("1本道", "#fff"), ("ふくらみ", B), ("袋になる", Y))))
+    return ("0 4 490 428", s)
+
+
+def embryo4():
+    e = lambda k: n.embryo(k)[1]
+    s = "".join(g(i * 128, 0, e(i)) for i in range(4)) + "".join(LN(f"M{x} 90H{x+18}M{x+18} 90l-9 -8M{x+18} 90l-9 8", "#fff", 5) for x in (92, 218, 348))
+    return ("-10 -4 494 216", s + T(452, 206, "肺", 24, B) + T(60, 206, "1本の管", 21, O))
+
+
+def snorkel():
+    s = R(0, 0, 330, 200, "#CDEBF8", 12, "") + f'<path d="M0 60Q20 50 41 60T82 60T124 60T165 60T206 60T248 60T289 60T330 60V188Q330 200 318 200H12Q0 200 0 188Z" fill="#2B7FA8"/>'
+    s += DEFS + f'<g transform="translate(34 24) rotate(17) scale(.84)">{n.fish_cross().replace(DEFS, "")}</g>' + flow("M20 22Q36 24 46 42", B, 8)
+    return ("-4 -4 338 208", s + R(0, 0, 330, 200, "none", 12, 'stroke="#fff" stroke-width="4"'))
+
+
+def stand2():
+    f = f'<g transform="translate(140 24) rotate(90)">{fish(gill=False, pouch=2).replace(DEFS, "")}</g>'
+    return ("-6 -4 470 342", DEFS + f + LN("M186 160H226M226 160l-13 -11M226 160l-13 11", Y, 8) + g(250, 34, head("pipes").replace(DEFS, ""), 1.1) + "")
+
+
+def gate2():
+    s = g(0, 0, gate(False)[1].replace(DEFS, "")) + g(290, 0, gate(True)[1].replace(DEFS, ""))
+    return ("0 8 530 200", DEFS + s + T(120, 200, "水の中", 26, "#fff") + T(410, 200, "空気のとき", 26, B))
+
+
+def lift():
+    s = g(130, 96, man(0, 0, 1.4, "M0 26L-20 44L-16 60M0 26L20 44L16 60", "M0 2L-30 -10L-34 -44M0 2L30 -10L34 -44")) + R(66, -34, 128, 62, "#B98552", 5, W) + R(120, -34, 20, 62, "#E6BE8A", 0, "") + T(130, 10, "", 20)
+    s += CI(130, 106, 13, RD, W) + R(212, 40, 80, 44, "#fff", 10, 'stroke="#2B2B33" stroke-width="3"') + T(252, 72, "うっ", 26, INK) + R(60, 180, 140, 10, "#5C6678", 4, "")
+    return ("20 -42 280 236", s)
+
+
+def vowel():
+    a = f'<path d="M20 70Q20 14 96 10Q176 6 188 66Q176 128 96 124Q24 124 20 70Z" fill="{B}" {W}/>'
+    i = f'<path d="M20 70Q30 48 84 54Q104 56 112 22Q160 4 188 66Q176 128 130 120Q108 84 84 88Q34 90 20 70Z" fill="{B}" {W}/>'
+    return ("6 0 500 180", a + g(290, 0, i) + T(104, 88, "あ", 60, INK) + T(436, 88, "い", 60, INK) + T(104, 166, "広い部屋", 22, "#fff") + T(394, 166, "形を変える", 22, "#fff"))
+
+
+def sandwich():
+    s = "".join(R(0, y, 330, 48, c, 10, W) + T(165, y + 34, t, 27, INK) for y, c, t in ((0, B, "鼻"), (76, O, "食べ物の道"), (152, B, "肺")))
+    return ("-6 -6 390 212", DEFS + s + flow("M352 24V160", Y, 11))
+
+
+def mochi20():
+    return ("4 6 560 292", "".join(g((i % 5) * 110, (i // 5) * 70, n.mochi()) for i in range(20)))
 
 
 F = os_.FIG
 F.update({
     "h_nolid": one(nolid, HB), "h_raise": one(raised, HB), "h_door": one(head("none", extra=DOOR), HB),
     "gate0": gate(False), "gate1": gate(True), "voice": voice(), "tadpole": tadpole(),
+})
+F.update({
+    "which": which(), "nosignal": nosignal(), "flap": flap(), "three_nolid": three_nolid(), "guard": guard_(False), "guard_ok": guard_(True), "spiracle": spiracle(), "crowd5": crowd5(),
+    "hint": hint(), "gulp": gulp(), "wall": wall(), "pouches": pouches(), "embryo4": embryo4(), "snorkel": snorkel(), "stand2": stand2(), "gate2": gate2(), "lift": lift(),
+    "vowel": vowel(), "sandwich": sandwich(), "mochi20": mochi20(),
 })
 if __name__ == "__main__":
     os_.main()
