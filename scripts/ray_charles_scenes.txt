@@ -1,0 +1,100 @@
+# レイ・チャールズ 区切り表(行番号は ray_charles.txt の空行を除いた行)
+# 人物の生涯解説なので写真だけ(図解・自作の図・いらすとやは使わない)。1つの話のまとまりに画像1枚。
+# 主人公だけの写真には |名前 を付けない。同じ写真は3回まで。伝記映画『Ray』の場面写真は使わず、映画の話はポスターにする。
+# 山場(弟の死、母の死、最期)は落ち着いた1枚のまま続ける。母・弟・父・ピットマンは本人と確かめられる写真がなければ場所の写真にする。
+## オープニング
+1: 停電 暗い部屋 ろうそく 写真=dark room candle light blackout at home photograph @停電
+10: レイ・チャールズ ピアノ 歌う 1960年代 白黒写真=Ray Charles singing at piano 1960s black and white photograph @ピアノ
+## 生い立ち
+26: レイ・チャールズ 若い頃 写真=young Ray Charles portrait 1950s photograph @-
+29: フロリダ グリーンビル 古い家 1930年代 白黒写真=Greenville Florida old house 1930s Ray Charles boyhood home @アレサ
+46: アメリカ南部 洗濯 黒人女性 1930年代 白黒写真=African American woman washing clothes wash tub 1930s Farm Security Administration photograph @洗濯
+53: ジューク・ジョイント 1930年代 店 白黒写真=juke joint 1930s Florida Farm Security Administration photograph @店
+64: グランド・オール・オープリー 1930年代 ラジオ 白黒写真=Grand Ole Opry 1930s radio broadcast WSM photograph @ラジオのカントリー/教会
+71: アメリカ南部 田舎 庭 洗濯たらい 1930年代 白黒写真=1930s southern sharecropper yard wash tub black and white photograph @ジョージ
+82: アメリカ南部 夕日 田舎 1930年代 白黒写真=rural Florida 1930s landscape sun trees black and white photograph @レイの目
+101: 薪割り 1930年代 アメリカ南部 白黒写真=chopping wood pile 1930s rural South photograph FSA @薪割り
+## 盲学校
+113: フロリダ州立 盲ろう学校 セントオーガスティン 1930年代 古写真=Florida School for the Deaf and Blind St. Augustine 1930s old photograph @学校
+122: アメリカ南部 人種隔離 水飲み場 1930年代 白黒写真=colored drinking fountain segregation 1938 photograph @分けられて
+133: 点字 楽譜 指で読む=braille music score hands reading photograph @人生を変える/点字
+142: 盲学校 楽団 1930年代 生徒 白黒写真=school for the blind band students 1930s 1940s photograph @クラリネット
+154: アメリカ南部 田舎の教会 墓地 1940年代 白黒写真=rural southern church cemetery 1940s black and white photograph @母が亡くなった
+163: ジャクソンビル ラビラ 1940年代 古写真=LaVilla Jacksonville Florida 1940s Ashley Street Ritz Theatre old photograph @ひとりで働いて
+171: 街角 ギター 黒人 1930年代 白黒写真=blind street musician guitar 1930s black and white photograph FSA @ギターを弾いて
+178: ミュージシャン組合 ピアノ 1940年代 白黒写真=1940s jazz pianist upright piano club black and white photograph @音楽家の組合
+181: オーランド 1940年代 古写真 通り=Orlando Florida 1940s street vintage photograph @オーランド
+186: ラッキー・ミリンダー 楽団 1940年代=Lucky Millinder orchestra 1940s photograph|ラッキー・ミリンダー 位置=53,75 @ラッキー・ミリンダー
+192: カントリー楽団 1940年代 フロリダ 白黒写真=1940s hillbilly western swing band photograph fiddle steel guitar @カントリー楽団
+## シアトル
+200: アメリカ 地図 1940年代 古地図=1940s United States highway map vintage @新しい町
+208: シアトル 1940年代 古写真 街=Seattle 1940s downtown vintage photograph @シアトル
+215: シアトル ジャクソン・ストリート ジャズ 1948年=Jackson Street Seattle jazz club 1940s Black and Tan Rocking Chair photograph @店で歌って
+222: クインシー・ジョーンズ 若い頃 トランペット=young Quincy Jones trumpet 1950s photograph|クインシー・ジョーンズ 位置=46,60 @クインシー・ジョーンズ
+234: クインシー・ジョーンズ レイ・チャールズ 2人=Quincy Jones and Ray Charles together photograph|クインシー・ジョーンズ 位置=57,45 @友情
+242: ナット・キング・コール 1940年代 ピアノ=Nat King Cole piano 1940s photograph|ナット・キング・コール @ナット・キング・コール
+246: レイ・チャールズ マクシン・トリオ 1949=Ray Charles Maxin Trio 1949 McSon Trio Confession Blues @1949年
+251: シュガー・レイ・ロビンソン ボクサー=Sugar Ray Robinson boxer photograph 1940s|シュガー・レイ・ロビンソン @シュガー・レイ・ロビンソン
+254: ジャズクラブ 夜 煙 1940年代 白黒写真=1940s jazz club night smoke musicians backstage black and white photograph @シアトル
+264: ローウェル・フルソン ブルース=Lowell Fulson blues guitarist photograph|ローウェル・フルソン @ローウェル・フルソン
+266: レイ・チャールズ 1950年代初め スウィングタイム=Ray Charles early 1950s Swing Time publicity photo @-
+## アトランティック
+273: アーメット・アーティガン アトランティック・レコード 1950年代=Ahmet Ertegun Atlantic Records 1950s photograph|アーメット・アーティガン @アトランティック
+280: レイ・チャールズ 楽団 1950年代 巡業=Ray Charles band 1950s tour photograph @自分の楽団
+282: ゴスペル 聖歌隊 1950年代 教会 白黒写真=1950s gospel choir church singing black and white photograph @ゴスペル
+289: レイ・チャールズ アイ・ガット・ア・ウーマン レコード=Ray Charles I've Got a Woman Atlantic 45 single record @アイ・ガット・ア・ウーマン
+298: 黒人教会 牧師 説教 1950年代 白黒写真=1950s African American preacher pulpit sermon black and white photograph @牧師
+306: レイ・チャールズ 1950年代 歌う 熱唱=Ray Charles performing 1950s shouting piano microphone photograph @レイにとっては
+314: レイ・チャールズ デラ 妻 子ども=Ray Charles wife Della Robinson children family photograph|デラ 位置=48,60 @デラ
+318: マージー・ヘンドリックス レイレッツ=Margie Hendrix Raelettes photograph|マージー・ヘンドリックス 位置=70,45 @マージー・ヘンドリックス
+324: 1950年代 ダンスホール 踊る 黒人 白黒写真=1950s African American dance hall dancing crowd black and white photograph @ダンスホール
+330: レイ・チャールズ ウーリッツァー 電気ピアノ 1950年代=Ray Charles Wurlitzer electric piano photograph @電気ピアノ
+341: レイ・チャールズ ホワッド・アイ・セイ アルバム=Ray Charles What'd I Say album cover Atlantic @ホワッド・アイ・セイ
+354: ビートルズ ハンブルク 1960年 若い頃=Beatles Hamburg 1960 Paul McCartney stage photograph|ポール・マッカートニー 位置=67,38 @ポール・マッカートニー
+358: レイ・チャールズ 公演 舞台 観客=Ray Charles concert stage orchestra Raelettes photograph @公演
+## ABCと『わが心のジョージア』
+362: レイ・チャールズ 1960年 契約 ABCパラマウント=Ray Charles 1960 ABC-Paramount portrait suit photograph @ABC
+369: 録音テープ マスターテープ 1960年代 スタジオ=1960s master tape reel recording studio Ampex photograph @原盤
+375: レイ・チャールズ 録音スタジオ 1960年代=Ray Charles recording studio 1960s headphones photograph @録音
+385: レイ・チャールズ わが心のジョージア ジャケット=Ray Charles Georgia on My Mind single Genius Hits the Road album cover @運転手/古い歌
+391: レイ・チャールズ レイレッツ マージー 1961=Ray Charles and the Raelettes 1961 stage photograph @旅立てジャック
+394: オーガスタ ジョージア 1960年代 ベル公会堂=Bell Auditorium Augusta Georgia old photograph @ジョージア州/オーガスタ
+400: レイ・チャールズ 1961年 サングラス 横顔=Ray Charles 1961 portrait sunglasses profile photograph @演奏を断る
+413: キング牧師 演説 1960年代=Martin Luther King Jr. 1960s speech photograph|キング牧師 位置=51,62 @キング牧師
+419: レイ・チャールズ モダン・サウンズ・イン・カントリー アルバム=Ray Charles Modern Sounds in Country and Western Music album cover @1962年
+423: レイ・チャールズ 1964年 ピアノ 横顔 白黒写真=Ray Charles 1964 photograph piano @カントリー
+427: レイ・チャールズ シド・フェラー=Ray Charles Sid Feller recording session photograph|シド・フェラー 位置=30,62 @シド・フェラー
+434: レイ・チャールズ 愛さずにはいられない レコード ジャケット=Ray Charles I Can't Stop Loving You single cover Japan @全米1位
+444: レイ・チャールズ 飛行機 自家用機=Ray Charles private airplane 1960s photograph @億万長者/飛行機
+## 麻薬と裁判
+447: レイ・チャールズ 1960年代 逮捕=Ray Charles arrest 1961 Indianapolis photograph @ヘロイン
+458: ボストン ローガン空港 1960年代=Logan Airport Boston 1960s photograph @ボストンの空港
+465: リトルリーグ 少年野球 1960年代 トロフィー=1960s Little League baseball boys trophy photograph @長男
+475: ロサンゼルス セントフランシス病院 リンウッド 1960年代=St. Francis Hospital Lynwood California 1960s photograph @病院
+487: レイ・チャールズ チェス=Ray Charles playing chess photograph @チェス
+495: ウィリー・ネルソン レイ・チャールズ=Willie Nelson and Ray Charles photograph|ウィリー・ネルソン 位置=24,65 @ウィリー・ネルソン
+498: ボストン 連邦裁判所 1960年代=Boston federal courthouse Post Office Square 1960s photograph @裁判所
+507: レイ・チャールズ クライング・タイム アルバム=Ray Charles Crying Time album cover 1966 @クライング・タイム
+511: レイ・チャールズ 1970年代 ピアノ うつむく=Ray Charles 1970s sitting by upright piano photograph @家庭
+517: レイ・チャールズ 自伝 ブラザー・レイ 表紙=Brother Ray: Ray Charles' Own Story book cover @自伝
+## 復活
+520: レイ・チャールズ 1970年代 舞台=Ray Charles 1970s concert photograph @1970年代
+525: レイ・チャールズ ジョージア州議会 1979=Ray Charles Georgia legislature March 7 1979 state song photograph @1979年
+535: ブルース・ブラザース レイ・チャールズ 楽器店=Ray Charles Blues Brothers 1980 Ray's Music Exchange @ブルース・ブラザース
+539: ウィ・アー・ザ・ワールド 録音 レイ・チャールズ クインシー=We Are the World recording session Ray Charles Quincy Jones 1985 @ウィ・アー・ザ・ワールド
+543: レイ・チャールズ ロックの殿堂 1986=Ray Charles Rock and Roll Hall of Fame 1986 induction photograph @ロックの殿堂
+545: レイ・チャールズ 1980年代 ポートレート=Ray Charles 1980s portrait smiling photograph @財団
+553: レイ・チャールズ いとしのエリー CD ジャケット=Ray Charles Ellie My Love single 1989 Suntory @いとしのエリー
+561: レイ・チャールズ 晩年 2002=Ray Charles 2002 portrait photograph @2002年
+570: レイ・チャールズ 2003年=Ray Charles 2003 photograph @2003年
+573: レイ・チャールズ ジーニアス・ラヴ 録音 B.B.キング=Ray Charles B.B. King Genius Loves Company recording studio|B・B・キング 位置=72,82 @アルバムを録音
+576: レイ・チャールズ 晩年 録音 マイク=Ray Charles late years studio microphone photograph @録音/つぎ込んだ
+580: レイ・チャールズ スタジオ 2004年4月30日 歴史的建造物 クリント・イーストウッド=Ray Charles April 30 2004 studio historic landmark ceremony @2004年4月30日
+583: レイ・チャールズ 白黒 ポートレート 晩年=Ray Charles black and white portrait late years @息を引き取る
+586: レイ・チャールズ 葬儀 2004年 ロサンゼルス=Ray Charles funeral June 2004 Los Angeles @葬儀
+588: クインシー・ジョーンズ レイ・チャールズ 晩年=Quincy Jones Ray Charles later years photograph|クインシー・ジョーンズ 位置=66,67 @クインシー
+591: レイ・チャールズ ジーニアス・ラヴ アルバム ジャケット=Ray Charles Genius Loves Company album cover @最後のアルバム
+595: 映画 Ray ポスター 2004=Ray 2004 movie poster Jamie Foxx @『Ray』
+597: ジェイミー・フォックス アカデミー賞 2005=Jamie Foxx Oscar 2005 best actor photograph|ジェイミー・フォックス @ジェイミー・フォックス
+604: カントリー・ミュージック殿堂 レイ・チャールズ 2021=Country Music Hall of Fame rotunda Nashville photograph @カントリーの殿堂
+606: レイ・チャールズ 笑顔 ピアノ=Ray Charles smiling piano joyful photograph @-
