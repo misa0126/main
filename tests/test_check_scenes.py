@@ -117,32 +117,22 @@ if __name__ == "__main__":
     unittest.main()
 
 
-class WipeCountTest(unittest.TestCase):
-    """図解の回の、画面を全部消す回数(1本40回前後)"""
+class SceneCountTest(unittest.TestCase):
+    """図解の回の、後ろの画像の区切りの数(画面を全部消す回数は決めない)"""
 
     SCRIPT = "\n".join(f"魔理沙「セリフ{i}」" for i in range(1, 301))
 
-    def note(self, wipes, drawn=150, scenes=1, wipe="消す 全部"):
-        from material_collector.check_scenes import wipe_note
+    def note(self, scenes, drawn=150):
+        from material_collector.check_scenes import scene_count_note
 
         rows = [f"{i + 1}: 下地 森{i}=forest @-" for i in range(scenes)]
-        rows += [f"~{n}: 文字「あ」 @-" for n in range(101, 101 + drawn)]
-        rows += [f"~{n}: {wipe} @-" for n in range(101, 101 + wipes)]
-        return wipe_note(self.SCRIPT, "## a\n" + "\n".join(rows) + "\n")
+        rows += [f"~{n}: 文字「あ」 @-" for n in range(101, 101 + drawn)] + [f"~{n}: 消す 全部 @-" for n in range(101, 191)]
+        return scene_count_note(self.SCRIPT, "## a\n" + "\n".join(rows) + "\n")
 
-    def test_count(self):
-        for n in (35, 40, 45):
-            self.assertIsNone(self.note(n))
-        self.assertIn("46回", self.note(46))
-        self.assertIn("34回", self.note(34))
-        self.assertIsNone(self.note(40, wipe="消す"))
-        # 種類や言葉を選んで消すのは数えない
-        self.assertIn("0回", self.note(40, wipe="消す 文字"))
-        self.assertIn("0回", self.note(40, wipe="消す「あ」"))
-
-    def test_scenes_and_few_figures(self):
-        self.assertIn("区切りが16個", self.note(40, scenes=16))
-        self.assertIsNone(self.note(5, drawn=50))
+    def test_scenes(self):
+        self.assertIsNone(self.note(9))
+        self.assertIn("区切りが16個", self.note(16))
+        self.assertIsNone(self.note(16, drawn=50))
 
 
 class PageIdTest(unittest.TestCase):
@@ -173,6 +163,7 @@ class LayoutNoteTest(unittest.TestCase):
 
         two_rows = [f"絵 物{i} 位置={x},{y}" for i, (x, y) in enumerate(((30, 20), (66, 20), (30, 51), (66, 51)))]
         self.assertIn("30回続いている", layout_note(self.table(30, two_rows)))
+        self.assertIn("30画面のうち30画面", layout_note(self.table(30, two_rows)))
         self.assertIsNone(layout_note(self.table(30, two_rows + ["グラフ 値=0,1 位置=50,30"])))  # グラフのある画面は数えない
         self.assertIsNone(layout_note(self.table(30, ["絵 大きな図 位置=48,28"] + ["文字「名前」 位置=70,20"] * 3)))
         self.assertIsNone(layout_note(self.table(3, two_rows)))  # 図解の少ない回は見ない
