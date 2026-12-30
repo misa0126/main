@@ -1,7 +1,7 @@
 """1万円札の回の自作の絵。区切り表の「自作=名前」の番号に入れる。
-PYTHONPATH=. python scripts/naze_ichimanen_figs.py scripts/naze_ichimanen_scenes.txt <作業フォルダ> <国の形 geo.json>
+PYTHONPATH=. python scripts/naze_ichimanen_figs.py scripts/naze_ichimanen_scenes.txt <作業フォルダ>
 色: 黄=値打ち、薄赤=使えない、水色=国。部品は naze_jiyuishi_figs.py、書き出しは naze_osu_figs.py
-geo.json は npm の world-atlas(countries-50m)から Iraq・Philippines・Palau・Micronesia の geometry を抜いたもの"""
+naze_ichimanen_geo.json は npm の world-atlas(countries-50m)から Iraq・Philippines・Palau・Micronesia の geometry を抜いたもの"""
 import importlib.util, json, math, random, sys
 from pathlib import Path
 
@@ -75,7 +75,7 @@ def many(n=26):
 
 
 def geo(name):
-    d = json.loads(Path(sys.argv[3]).read_text())[name]
+    d = json.loads(Path(__file__).with_name("naze_ichimanen_geo.json").read_text())[name]
     return [r[0] for r in ([d["coordinates"]] if d["type"] == "Polygon" else d["coordinates"])]
 
 
@@ -217,6 +217,131 @@ def shred():
     return ("-20 -2 240 128", s)
 
 
+# ---- 組み直し(2026年12月30日)で足した、1画面に1つの大きな図 ----
+ic, tip, man = ji.ic, ji.tip, ji.man
+AR = lambda x1, y1, x2, y2, c="#fff", w=7: L(f"M{x1} {y1}L{x2} {y2}", c, w) + tip(x2, y2, math.atan2(y2 - y1, x2 - x1), c, w)
+DOT = 'stroke-dasharray="8 8"'
+HAND = "M0 26L-12 60M0 26L12 60", "M0 6L-24 22M0 6L26 0"
+STAND = "M0 26L-12 60M0 26L12 60", "M0 6L-24 22M0 6L24 22"
+
+
+def note_drop():
+    s = g(0, 40, old(), 1.1) + g(290, 14, CI(48, 48, 46, "#ffffffee", 'stroke="#D9303F" stroke-width="7"') + T(48, 69, "国", 58, "#D9303F"), 1.1)
+    return ("-4 6 408 142", s + L("M296 20L390 114M390 20L296 114", PK, 12))
+
+
+def cloak():
+    s = g(0, 40, ticket()[1], 1.05) + AR(184, 92, 240, 92) + g(270, 4, coat()[1]) + T(80, 190, "お札", 28, YE) + T(346, 194, "金貨", 28, YE)
+    return ("-6 -4 440 206", s)
+
+
+def cloak_no():
+    return ("-6 -4 440 176", g(0, 40, ticket()[1], 1.05) + AR(184, 92, 240, 92) + g(270, 4, coat(False)[1]))
+
+
+def swap():
+    s = g(0, 30, note()) + g(330, 30, note()) + L("M212 60H308", "#fff", 7) + tip(308, 60, 0, "#fff", 7) + L("M318 92H222", "#fff", 7) + tip(222, 92, math.pi, "#fff", 7)
+    return ("-4 20 540 112", s)
+
+
+def stone_man():
+    s = stone()[1] + g(230, 126, man(0, 0, .62, *STAND)) + L("M-34 6V158M-44 6h20M-44 158h20", YE, 5)
+    return ("-50 -4 330 176", s)
+
+
+def owner():
+    s = EL(230, 176, 90, 10, "#5E8E4E") + g(150, 16, stone_body()) + g(50, 110, man(0, 0, 1.05, *STAND)) + g(410, 110, man(0, 0, 1.05, *HAND)) + L("M70 40Q230 -56 392 36", YE, 7) + tip(392, 36, .9, YE, 7)
+    return ("0 -50 460 240", s + T(230, -22, "持ち主だけ 変わる", 24, YE))
+
+
+def sunk2():
+    s = R(0, 0, 340, 200, "#BFE6F5", 10, "") + P("M0 44H120Q150 60 156 90L190 200H0Z", "#C9AE7A") + P("M120 60H340V200H176Q150 90 120 60Z", "#2E86B5") + P("M150 172Q240 160 340 170V200H176Z", "#A98E5C")
+    s += g(22, -20, ic("hut", 0, 0, 2.1)) + g(226, 112, stone_body(), .44) + f'<path d="M94 34Q210 20 258 104" fill="none" stroke="{YE}" stroke-width="6" stroke-dasharray="12 9"/>'
+    return ("-4 -26 348 230", s + R(0, 0, 340, 200, "none", 10, W3))
+
+
+def heads():
+    s = ""
+    for i in range(3):
+        x = i * 150
+        s += g(x + 60, 150, man(0, 0, .95, *STAND)) + EL(x + 60, 40, 62, 40, "#fff", K2) + CI(x + 60, 90, 7, "#fff", K2) + g(x + 36, 16, stone_body(), .3)
+    return ("-6 -4 432 218", s)
+
+
+def leaf1():
+    s = g(90, 116, man(0, 0, 1.15, *HAND)) + ic("leaf-fluttering-in-wind", 118, 70, 1.7) + g(300, 116, man(0, 0, 1.15, *STAND)) + g(400, 116, man(0, 0, 1.15, *STAND))
+    s += R(130, 8, 104, 44, "#fff", 8, K2) + T(182, 39, "1万円！", 24, INK) + T(300, 52, "？", 44, PK) + T(400, 52, "？", 44, PK)
+    return ("30 0 420 196", s)
+
+
+def mismatch():
+    s = g(56, 110, man(0, 0, 1, *HAND)) + g(384, 110, man(0, 0, 1, "M0 26L-12 60M0 26L12 60", "M0 6L24 22M0 6L-26 0"))
+    s += ic("cheese-wedge", 88, 76, 1.7) + g(296, 74, jar("#C2334A", "ジャム")[1], .44) + L("M168 104H270", "#fff", 7) + L("M202 84L238 124M238 84L202 124", PK, 9)
+    s += R(-18, -2, 148, 44, "#fff", 8, K2) + T(56, 28, "ジャム ほしい", 20, INK) + R(300, -2, 168, 44, "#fff", 8, K2) + T(384, 28, "チーズは いらない", 18, INK)
+    return ("-24 -6 498 184", s)
+
+
+def pas():
+    s = "".join(g(40 + i * 150, 70, man(0, 0, 1.05, *HAND)) for i in range(4)) + "".join(g(82 + i * 150, 58, CIG, .9) + AR(84 + i * 150, 96, 146 + i * 150, 96, YE, 6) for i in range(3))
+    return ("0 14 530 126", s)
+
+
+def bread_note():
+    return ("-4 -4 530 150", ic("bread", 0, 0, 4.4) + L("M176 58H286", "#fff", 7) + tip(286, 58, 0, "#fff", 7) + L("M286 92H176", "#fff", 7) + tip(176, 92, math.pi, "#fff", 7) + g(310, 22, note(), 1.05))
+
+
+def circle():
+    """パン屋→小麦粉の会社→社員→パン屋"""
+    s = ic("bread", 156, 0, 2.6) + g(20, 148, flour()[1], .62) + ic("office-worker", 312, 142, 2.8)
+    s += L("M140 60Q70 80 60 132", YE, 8) + tip(60, 132, 1.75, YE, 8) + L("M112 204H300", YE, 8) + tip(300, 204, 0, YE, 8) + L("M356 130Q340 76 256 58", YE, 8) + tip(256, 58, 3.4, YE, 8)
+    s += g(162, 112, note(), .4) + T(198, 100, "パン屋", 19, "#fff") + T(56, 248, "小麦粉の会社", 19, "#fff") + T(358, 248, "社員", 19, "#fff")
+    return ("-12 -4 434 262", s)
+
+
+def crowd():
+    s = R(0, 0, 470, 84, "#4A5578", 6, W3) + "".join(R(24 + i * 150, 22, 118, 46, "#DDF1FA", 4, K2) + R(18 + i * 150, 66, 130, 12, "#A9713F", 3, K2) for i in range(3)) + T(233, 16, "", 10)
+    q = random.Random(4)
+    for r, y in enumerate((112, 140, 168)):
+        for i in range(9 + r % 2):
+            x = 22 + i * 50 + q.uniform(-7, 7) - (r % 2) * 20
+            s += P(f"M{x-20} {y+42}V{y+20}Q{x-18} {y+4} {x} {y+4}Q{x+18} {y+4} {x+20} {y+20}V{y+42}Z", ["#7FB6E8", "#E6A57A", "#9AD6A0", "#C9CDD6"][(i + r) % 4], K2) + CI(x, y - 6, 13, "#3A2E28", K2)
+    return ("-6 -4 482 216", s)
+
+
+def letgo():
+    s = g(60, 86, man(0, 0, 1.15, "M0 26L-22 52M0 26L20 42L16 60", "M0 6L-20 18M0 6L28 -8")) + L("M6 60H28M0 84H22M8 108H26", "#fff", 5)
+    s += "".join(g(x, y, f'<g transform="rotate({a})">{old()}</g>', .42) for x, y, a in ((112, 48, -14), (206, 22, 10), (226, 92, -8), (318, 60, 16)))
+    return ("-4 6 420 156", s)
+
+
+def pizza2():
+    p = lambda x: CI(x, 80, 74, "#D9963F", K2) + CI(x, 80, 61, "#FFD35C", "") + "".join(CI(x + a, 80 + b, 11, "#D9432F", 'stroke="#A32A1C" stroke-width="2"') for a, b in ((-28, -24), (22, -34), (36, 10), (-6, 6), (-34, 24), (10, 38))) + L(f"M{x} 19V141M{x-53} 49L{x+53} 111M{x-53} 111L{x+53} 49", "#C98A32", 2.5)
+    return ("0 0 340 160", p(82) + p(258))
+
+
+def balloon():
+    s = P("M150 0Q236 4 234 88Q228 160 158 186H142Q72 160 66 88Q64 4 150 0Z", "#F2A33A", K2) + P("M142 186L134 200H166L158 186Z", "#C97F22", K2) + L("M150 200Q140 224 154 246", "#fff", 5) + EL(104, 56, 12, 22, "#ffffff88")
+    s += T(150, 82, "次に ほしい", 22, INK) + T(150, 112, "人がいる", 22, INK)
+    s += "".join(AR(*a, c=YE, w=8) for a in ((56, 90, 14, 90), (244, 90, 286, 90)))
+    return ("4 -6 292 256", s)
+
+
+def recycle():
+    s = g(0, 40, old(), .8) + AR(176, 78, 214, 78) + g(240, 26, shred()[1], .78) + AR(424, 78, 462, 78) + ic("roll-of-paper", 480, 14, 4)
+    return ("-4 6 620 140", s)
+
+
+def three():
+    return ("-4 -4 570 150", g(0, 0, stone_body(), .88) + g(178, 28, old(), .95) + ic("cigarette", 408, -2, 4.4))
+
+
+def net():
+    pts = [(60, 40), (210, 16), (370, 36), (460, 120), (330, 170), (170, 176), (30, 140), (250, 96)]
+    s = "".join(L(f"M{pts[a][0]} {pts[a][1]}L{pts[b][0]} {pts[b][1]}", YE, 4) for a, b in ((0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 0), (7, 0), (7, 1), (7, 2), (7, 4), (7, 5), (7, 3), (7, 6)))
+    s += "".join(CI(x, y, 24, "#fff", K2) + CI(x - 8, y - 2, 2.8, INK, "") + CI(x + 8, y - 2, 2.8, INK, "") + L(f"M{x-7} {y+7}Q{x} {y+13} {x+7} {y+7}", INK, 3) for x, y in pts[:7])
+    return ("-2 -14 496 220", s + g(206, 76, note(), .46))
+
+
 F = os_.FIG
 F.clear()
 F.update({
@@ -227,6 +352,11 @@ F.update({
     "cig_many": cigs([(x * 74, y * 18) for x in range(3) for y in range(6)]), "cig_few": cigs([(74, 46), (40, 66)]), "flour": flour(),
     "ring": ring(), "ring_down": ring(True), "pile": pile(), "ledger": ledger(), "goldtag": goldtag(), "btc": btc(),
     "torn23": torn(.68), "torn25": torn(.44), "ash": ash(), "shred": shred(),
+})
+F.update({
+    "note_drop": note_drop(), "cloak": cloak(), "cloak_no": cloak_no(), "swap": swap(), "stone_man": stone_man(), "owner": owner(), "sunk2": sunk2(), "heads": heads(), "leaf1": leaf1(),
+    "mismatch": mismatch(), "pass": pas(), "bread_note": bread_note(), "circle": circle(), "crowd": crowd(), "letgo": letgo(), "pizza2": pizza2(), "balloon": balloon(),
+    "recycle": recycle(), "three": three(), "net": net(),
 })
 if __name__ == "__main__":
     os_.main()
