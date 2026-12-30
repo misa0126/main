@@ -290,6 +290,135 @@ def fridge():
     return ("-4 -4 88 148", s)
 
 
+# ---- 組み直し(2026年12月30日)で足した、1画面に1つの大きな図 ----
+def ic(name, x, y, k, turn=False, op=1):
+    from material_collector.flat_icon import icons
+    t = f"translate({x+32*k} {y}) scale({-k} {k})" if turn else f"translate({x} {y}) scale({k})"
+    return f'<g transform="{t}" opacity="{op}">{icons()[name]["body"]}</g>'
+
+
+def tip(x, y, a, c, w=6):
+    return L("".join(f"M{x} {y}L{x-14*math.cos(a+d):.1f} {y-14*math.sin(a+d):.1f}" for d in (.6, -.6)), c, w)
+
+
+def man(x, y, k=1, leg="M0 26L-10 58M0 26L10 58", arm="M0 6L-18 22M0 6L18 22", face="M-4 -5Q0 -1 4 -5"):
+    """まるい頭の白い人"""
+    d = leg + arm + "M0 4V28"
+    return g(x, y, L(d, "#2B2B33", 17) + L(d, "#fff", 12) + CI(0, -14, 20, "#fff", K2) + CI(-7, -16, 2.4, INK, "") + CI(7, -16, 2.4, INK, "") + L(face, INK, 2.5), k)
+
+
+def puppet():
+    s = "".join(L(d, "#fff", 3) for d in ("M62 26L62 122", "M100 22V66", "M138 26L138 122", "M80 24L88 158", "M120 24L112 158"))
+    s += R(48, 14, 104, 11, "#A9713F", 4, W2) + R(94, 0, 12, 34, "#A9713F", 4, W2)
+    return ("0 -6 200 186", s + man(100, 88, 1, "M0 28L-14 66M0 28L14 66", "M0 6L-24 20L-38 34M0 6L24 20L38 34".replace("L-38 34", "L-38 30").replace("L38 34", "L38 30"), "M-5 -4H5"))
+
+
+def meeting():
+    b = lambda x, y, c: g(x, y, brain()[1] + CI(56, 60, 5, INK, "") + CI(92, 60, 5, INK, "") + L("M66 76Q74 84 82 76", INK, 4) + (f'<rect x="4" y="112" width="140" height="10" rx="5" fill="{c}"/>'), .52)
+    s = b(8, 40, BL) + b(108, 18, BL) + b(208, 40, BL) + P("M20 122Q150 88 280 122L296 160H4Z", "#A9713F", W2)
+    return ("-4 6 308 160", s + "".join(R(x, y, 34, 20, "#fff", 2, K2) for x, y in ((62, 126), (133, 120), (204, 126))))
+
+
+def lrbuttons():
+    b = lambda x, t, c: R(x, 30, 120, 84, "#4A5164", 14, W3) + CI(x + 60, 66, 34, "#22262F", "") + CI(x + 60, 60, 34, c, W2) + T(x + 60, 74, t, 38, INK)
+    return ("-4 20 288 100", b(0, "左", BL) + b(160, "右", YE))
+
+
+def brain_in():
+    v, s = brain()
+    for x, y, a, b in ((60, -14, 66, 40), (96, -18, 94, 46), (130, -10, 120, 54)):
+        s += L(f"M{x} {y}L{a} {b}", "#2B2B33", 6) + L(f"M{x} {y}L{a} {b}", "#DDE3EC", 3) + CI(a, b, 6, YE, K2)
+    return ("-6 -22 176 168", s + L("M60 -14Q96 -30 130 -10", "#DDE3EC", 3))
+
+
+def spy():
+    s = g(0, 0, slope()[1]) + ic("robot", 262, 14, 3)
+    s += f'<path d="M262 56L186 44M262 66L186 80" stroke="{PK}" stroke-width="4" stroke-dasharray="8 6"/>' + CI(178, 62, 24, "none", f'stroke="{PK}" stroke-width="6"')
+    return ("-4 -4 370 128", s)
+
+
+def slope_stop():
+    q, s = rnd(5), box(230, 120)
+    pts = [(14 + i / 40 * 190, 92 + q.uniform(-2.5, 2.5) - 66 * max(0, (i / 40 - .38) / .62) ** 1.7) for i in range(31)]
+    x, y = pts[-1]
+    s += poly(pts, BL) + poly([(x, y), (x + 20, 84), (x + 60, 92)], "#B9BEC7", 4) + L(f"M{x+14} 14V106", PK, 6) + CI(x, y, 8, PK, K2)
+    return ("-4 -4 238 128", s)
+
+
+def even():
+    s = R(144, 20, 12, 130, "#C9CDD6", 4, K2) + P("M108 160Q150 132 192 160Z", "#C9CDD6", K2) + L("M40 40H260", "#2B2B33", 13) + L("M40 40H260", "#C9CDD6", 8) + CI(150, 38, 11, YE, K2)
+    for x, t in ((46, "今"), (254, "3秒後")):
+        s += L(f"M{x} 42L{x-36} 104M{x} 42L{x+36} 104", "#fff", 3) + P(f"M{x-46} 104H{x+46}Q{x+38} 128 {x} 128Q{x-38} 128 {x-46} 104Z", "#fff", K2) + T(x, 98, t, 25, YE if t == "今" else BL, extra='stroke="#1A1A22" stroke-width="5" paint-order="stroke"')
+    return ("-6 14 312 150", s)
+
+
+def push():
+    s = P("M0 150V84Q24 40 70 46Q112 56 104 92Q92 72 76 80Q66 104 104 130Q150 142 270 142V150Z", "#3E8FD0", 'stroke="#fff" stroke-width="4" stroke-linejoin="round"') + L("M18 104Q36 66 70 66", "#BFE6F5", 5)
+    s += man(160, 78, 1, "M0 26L20 40L14 60M0 26L-14 42L-32 40", "M0 6L22 12L36 0M0 6L-16 18L-28 6", "M-3 -6Q3 1 9 -6")
+    return ("-4 34 274 120", s + L("M206 88H250", YE, 7) + tip(250, 88, 0, YE, 7))
+
+
+def shelf():
+    s = R(0, 0, 260, 140, "#3A4152", 8, W3) + R(8, 112, 244, 12, "#C9CDD6", 3, "") + ic("rice-ball", 28, 24, 2.7) + ic("rice-ball", 146, 24, 2.7)
+    return ("-4 -4 268 148", s + "".join(R(x, 114, 44, 20, "#fff", 2, K2) + T(x + 22, 130, "おにぎり", 10, INK) for x in (49, 167)))
+
+
+def donkey(go):
+    s = L("M0 132H320", "#C9A56B", 6) + ic("sheaf-of-rice", 0, 52, 2.5) + ic("sheaf-of-rice", 240, 52, 2.5)
+    s += ic("donkey", 142 if go else 112, 30, 3.1, turn=go)
+    if go:
+        s += L("M112 22Q130 6 148 22Q166 38 184 14Q196 0 212 6", BL, 7) + tip(212, 6, .1, BL, 7)
+    else:
+        s += T(160, 28, "？", 32, "#fff", extra='stroke="#1A1A22" stroke-width="6" paint-order="stroke"')
+    return ("-4 -10 328 148", s)
+
+
+def tvhand():
+    s = R(0, 0, 176, 116, "#22262F", 10, W3) + R(10, 10, 156, 96, "#DCEBF5", 4, "") + ic("raised-hand", 46, 14, 2.7, op=.55) + R(78, 116, 20, 14, "#8D94A1", 0, "") + R(48, 130, 80, 8, "#8D94A1", 4, "")
+    s += ic("raised-hand", 222, 22, 3) + f'<path d="M216 66H186" stroke="{PK}" stroke-width="7"/>' + tip(184, 66, math.pi, PK, 7)
+    return ("-4 -4 326 148", s)
+
+
+def robofinger():
+    s = R(0, 0, 74, 60, "#8D94A1", 8, W2) + CI(22, 22, 7, PK, "") + CI(48, 22, 7, BL, "") + L("M74 30H124L142 58", "#C9CDD6", 15) + L("M142 58L128 78M142 58L162 72", "#C9CDD6", 11)
+    return ("-4 -4 254 152", s + ic("backhand-index-pointing-up", 116, 56, 2.7) + L("M206 74V40M206 40l-10 12M206 40l10 12", PK, 6))
+
+
+def cal():
+    s = R(0, 14, 170, 126, "#FFFDF4", 8, K2) + R(0, 14, 170, 28, "#E0566A", 8, K2) + "".join(L(f"M{x} 4V24", "#C9CDD6", 7) for x in (36, 134))
+    s += "".join(R(12 + i * 31, 52 + j * 28, 22, 20, YE if (i, j) == (3, 1) else "#E3E6EC", 3, "") for i in range(5) for j in range(3)) + CI(116, 90, 20, "none", f'stroke="{PK}" stroke-width="6"')
+    s += f'<path d="M140 90Q190 84 206 104" stroke="{YE}" stroke-width="6" stroke-dasharray="9 7" fill="none"/>'
+    return ("-4 -2 290 148", s + man(238, 84, .9, "M0 26L16 40L12 58M0 26L-12 42L-26 42", "M0 6L18 18M0 6L-16 20"))
+
+
+def drive():
+    s = L("M0 128H340", "#8D94A1", 12) + "".join(L(f"M{x} 128h24", "#fff", 3) for x in range(10, 330, 48))
+    s += P("M232 122V70L282 30L332 70V122Z", "#F3E3C3", K2) + P("M222 74L282 24L342 74L332 82L282 42L232 82Z", "#C8553D", K2) + R(266, 84, 30, 38, "#8A5A3C", 2, K2) + R(244, 76, 0, 0, YE, 0, "")
+    s += ic("automobile", 40, 42, 2.8, turn=True) + "".join(L(f"M{4} {y}h26", "#ffffffbb", 5) for y in (70, 88, 106))
+    return ("-4 14 352 124", s)
+
+
+def clocks():
+    return ("0 0 230 104", ic("alarm-clock", 2, 2, 3.1) + ic("alarm-clock", 128, 2, 3.1))
+
+
+def promise():
+    s = P("M0 0H130L150 20V140H0Z", "#FFFDF4", K2) + P("M130 0V20H150Z", "#D8D2C0", K2) + T(72, 38, "約束", 28, INK) + "".join(L(f"M18 {y}H{x}", "#A7AFC0", 5) for y, x in ((60, 130), (80, 130), (100, 90)))
+    s += CI(116, 116, 15, "none", f'stroke="{PK}" stroke-width="5"')
+    s += L("M168 70H196", YE, 8) + tip(198, 70, 0, YE, 8)
+    s += P("M214 140V104Q234 82 254 104Q274 128 294 104Q312 84 330 100V140Z", "#3E8FD0", W2)
+    return ("-4 -4 340 150", s + man(272, 52, 1, "M0 26L-14 54M0 26L14 54", "M0 6L-22 -14M0 6L22 -14", "M-5 -7Q0 1 5 -7"))
+
+
+def cakes():
+    return ("0 0 220 100", ic("shortcake", 0, 0, 3.1) + ic("shortcake", 118, 0, 3.1))
+
+
+def fridge3():
+    s = g(200, 0, fridge()[1], 1.05) + "".join(L(f"M44 {y}H176", YE if i % 2 == 0 else BL, 6) + (tip(178, y, 0, YE, 6) if i % 2 == 0 else tip(42, y, math.pi, BL, 6)) for i, y in enumerate((8, 32, 56, 80, 104, 128)))
+    return ("-34 -6 326 160", s + g(4, 60, man(0, 0, .95, "M0 26L14 42L10 60M0 26L-12 42L-26 42")))
+
+
 F = os_.FIG
 F.clear()
 F.update({
@@ -302,6 +431,9 @@ F.update({
     "beep0": beep(False), "beep1": beep(True), "diary": diary(), "pull": pull(), "lips": lips(), "split": split(), "foot": foot(), "snow": snow(), "shovel": shovel(),
     "jam0": jams(False), "jam1": jams(True), "photos": picks(), "anchor": anchor(), "clips0": clips(False), "clips1": clips(True), "house": housebrain(),
     "path": walkpath(), "fridge": fridge(),
+    "puppet": puppet(), "meeting": meeting(), "lr": lrbuttons(), "brain_in": brain_in(), "spy": spy(), "slope_stop": slope_stop(), "even": even(), "push": push(),
+    "shelf": shelf(), "donkey_mid": donkey(False), "donkey_go": donkey(True), "tvhand": tvhand(), "robofinger": robofinger(), "cal": cal(), "drive": drive(),
+    "clocks": clocks(), "promise": promise(), "cakes": cakes(), "fridge3": fridge3(),
 })
 if __name__ == "__main__":
     os_.main()
