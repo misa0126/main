@@ -226,9 +226,32 @@ def draw(name: str, expr: str, source: Image.Image) -> Image.Image:
     return big.resize(base.size, Image.LANCZOS)
 
 
+def blank(name: str, source: Image.Image) -> Image.Image:
+    """目・まゆ毛・口のない顔(図解の「棒人間 だれ=」用。目と口は html_sheet_template.html の zkWhoFace が描く)。"""
+    ch = CHARS[name]
+    x0, y0 = ch["box"][:2]
+    img = cut_out(source, ch["box"])
+    a = np.asarray(img).copy()
+    rgb = a[..., :3].astype(int)
+    hi, lo = rgb.max(axis=2), rgb.min(axis=2)
+    # 前髪: 霊夢は灰色っぽい黒、魔理沙は黄色。目のまわりだけ調べ、髪につながっていない物(目・まゆ毛)を肌の色にする
+    hair = (hi < 100) & (hi - lo < 22) if name == "reimu" else (rgb[..., 0] > 150) & (rgb[..., 2] < 150) & (rgb[..., 1] > 110) & (rgb[..., 1] * 1.0 > rgb[..., 0] * 0.68)
+    for (ex0, ey0, ex1, ey1) in ch["eyes"]:
+        X0, Y0, X1, Y1 = ex0 - x0, ey0 - 4 - y0, ex1 - x0, ey1 + 4 - y0
+        for x in range(X0, X1):
+            y = Y0
+            while y < Y1 and hair[y, x] and y < Y0 + (26 if name == "reimu" else 40):
+                y += 1
+            a[y:Y1, x, :3] = np.where(((rgb[y:Y1, x] - np.array(SKIN)) ** 2).sum(axis=1, keepdims=True) > 0, np.array(SKIN), a[y:Y1, x, :3])
+    mx, my = ch["mouth"][0] - x0, ch["mouth"][1] - y0
+    a[my - 6:my + 7, mx - 32:mx + 33, :3] = SKIN
+    return Image.fromarray(a)
+
+
 def main() -> int:
     source = Image.open(SOURCE).convert("RGB")
     for name in CHARS:
+        blank(name, source).save(ASSETS / f"{name}_顔なし.webp", quality=92, method=6)
         for expr in EXPRESSIONS:
             out = ASSETS / f"{name}_{expr}.png"
             draw(name, expr, source).save(out, optimize=True)

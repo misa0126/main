@@ -391,6 +391,10 @@ def build_sheet(
     if wide:
         # 図解の文字の字体(Noto Sans JP Black)。使う文字だけを抜き出して入れる
         data["zkFont"] = font_subset(overlay_text(table_text))
+        # 「棒人間 だれ=霊夢」の顔(立ち絵から目と口を消したもの。thumb_faces.py で作る)
+        heads = {w: Path(__file__).with_name("thumb_assets") / f"{f}_顔なし.webp" for w, f in (("霊夢", "reimu"), ("魔理沙", "marisa"))}
+        data["zkHeads"] = {w: "data:image/webp;base64," + base64.b64encode(p.read_bytes()).decode()
+                           for w, p in heads.items() if re.search(rf"だれ[=＝]{w}", table_text)}
         # 人物の生涯解説ではない回なので、画像の枠を横79%に広げる(2026-12-09)
         data["wide"] = True
     payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")

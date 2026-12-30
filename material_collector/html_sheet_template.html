@@ -989,8 +989,10 @@ const ZK_PREVIEW = WIDE ? { w: 1920, h: 1080 } : { w: 1190, h: 745 };  // 画像
 const LAYOUT_KEY = WIDE ? "ymm4-layout-zukai-full" : "ymm4-layout";
 const ZK_FONT = DATA.zkFont ? "ZKFont" : null;
 const ZK_FONT_DEFAULT = "";
+const ZK_HEADS = {};
 const zkFontReady = (async () => {
   if (!DATA.zkFont) return;
+  for (const [w, u] of Object.entries(DATA.zkHeads || {})) { const im = new Image(); im.src = u; try { await im.decode(); ZK_HEADS[w] = im; } catch (e) {} }
   try { const f = new FontFace("ZKFont", `url(${DATA.zkFont})`, { weight: "900" }); await f.load(); document.fonts.add(f); } catch (e) {}
 })();
 // 図解の文字の字体: ダイアログで名前を書いたらそれ、なければ画像リストに入れた太いゴシック(Noto Sans JP Black)
@@ -1589,7 +1591,7 @@ async function ovRender0(o, BW, BH, H) {
   // 時計: 自分で描く時計の文字盤(目盛り=12・10・24 で数字の数、時刻=8:00 で針)。
   // ユーザーの希望(2026年12月18日「るーいだと図を作ったり動かしたりしてて見やすいけどこれ基本フォントばっかじゃない？」)
   // 棒人間: るーいの白い棒人間(白くぬって黒いふち)。ポーズ・表情・向きを変えられる。自分で描くので検索は要らない
-  if (o.kind === "棒人間") return zkStick(o, BH, o.phase || 0);
+  if (o.kind === "棒人間") return zkStick(o, BH);
   if (o.kind === "水そう" || o.kind === "湖") return zkWater(o, BW, BH, k);
   if (o.kind === "時計") {
     const d = BH * ({ "特大": 0.5, "大": 0.38, "中": 0.28, "小": 0.19, "極小": 0.13 }[o.size] || 0.28), pad = d * 0.1;
@@ -1883,8 +1885,59 @@ function zkBend(p, q, a, b, side) {
   const t = Math.max(-1, Math.min(1, (a * a + d * d - b * b) / (2 * a * d))), h = a * Math.sqrt(1 - t * t);
   return [[p[0] + dx / d * a * t - dy / d * h * side, p[1] + dy / d * a * t + dx / d * h * side], q];
 }
-// 棒人間を描く。phase=1 は歩く・走るの2コマ目(足と手を入れかえる)
-function zkStick(o, BH, phase) {
+// 棒人間を描く。k=何コマ目か(0=止まった姿、1〜=歩く・走る・気持ちの動きのコマ、"目"=まばたき)。どのコマも同じ大きさに切る
+function zkStick(o, BH, k = 0) {
+  const A = zkAnim(o), list = A ? [0, "目", ...Array.from({ length: A.n }, (_, i) => i + 1)] : [0];
+  const key = JSON.stringify([o.pose, o.who, o.size, o.joints, o.rot, o.tint, o.color, o.face, o.mark, o.hold, o.facing, !!o.move, BH]);
+  let S = zkStickCache.get(key);
+  if (!S) {
+    const raw = list.map(q => o.who ? zkActor(o, BH, q, A) : zkStickRaw(o, BH, q, A));
+    let x0 = 1e9, y0 = 1e9, x1 = 0, y1 = 0;
+    for (const c of raw) {
+      const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+      for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    }
+    // 行ったり来たりする人は向きを変えても同じ所に出るように、左右の幅をそろえる
+    if (A && A.walk) { const m = raw[0].width / 2, w = Math.max(m - x0, x1 - m); x0 = Math.max(0, Math.floor(m - w)); x1 = Math.min(raw[0].width - 1, Math.ceil(m + w)); }
+    S = { m: new Map() };
+    raw.forEach((c, i) => { const t = zkCanvas(x1 - x0 + 1, y1 - y0 + 1); t.getContext("2d").drawImage(c, -x0, -y0); S.m.set(list[i], { c: t, ax: (c.width / 2 - x0) / t.width, ay: (c.height / 2 - y0) / t.height }); });
+    if (zkStickCache.size > 60) zkStickCache.clear();
+    zkStickCache.set(key, S);
+  }
+  return S.m.get(k) || S.m.get(0);
+}
+const zkStickCache = new Map();
+// 動き方: 歩く・走る(動く= を書いたとき)は足を運ぶ。霊夢・魔理沙は、そのほかのポーズでも気持ちに合わせて少し動く
+function zkAnim(o) {
+  if (zkWalks(o)) return o.pose === "走る" ? { walk: true, n: 10, sec: 0.55, stride: 0.17, lift: 0.13 } : { walk: true, n: 10, sec: o.pose === "運ぶ" ? 1.1 : 0.9, stride: 0.115, lift: 0.07 };
+  if (o.who && !o.dim) { const e = ZK_EMOTE[o.pose] || ZK_EMOTE["立つ"]; return { n: 10, sec: e.sec, emote: e }; }
+  return null;
+}
+// 歩き・走りの1コマ(t=0〜1で2歩)。地面についた足は同じ速さで後ろへ、上がった足はひざを曲げて前へ
+function zkGait(P, A, t, keepArms) {
+  const foot = u => { u = ((u % 1) + 1) % 1; return u < 0.5 ? [A.stride * (1 - 4 * u), 0] : [A.stride * (-1 + 4 * (u - 0.5)), Math.sin((u - 0.5) * 2 * Math.PI) * A.lift]; };
+  const [hx, hy] = P.hip, run = A.stride > 0.15, up = Math.abs(Math.sin(t * 2 * Math.PI)) * (run ? 0.035 : 0.014);
+  const leg = u => { const [x, l] = foot(u); return [[hx + x * 0.5 + 0.02 + l * 0.75, hy + 0.19 - l * 0.35], [hx + x - (run ? 0.03 : 0), hy + 0.38 - l]]; };
+  const arm = u => { const x = -foot(u)[0] * (run ? 0.95 : 0.85); return run ? [[P.neck[0] + x * 0.75 - 0.07, P.neck[1] + 0.2 - Math.abs(x) * 0.15], [P.neck[0] + x * 1.35 + 0.03, P.neck[1] + 0.21 - x * 0.45]] : [[P.neck[0] + x * 0.5, P.neck[1] + 0.16], [P.neck[0] + x * 1.75 + 0.01, P.neck[1] + 0.3 - Math.abs(x) * 0.35]]; };
+  return Object.assign({}, P, { legs: [leg(t), leg(t + 0.5)], arms: keepArms ? P.arms : [arm(t), arm(t + 0.5)], dy: -up, side: true });
+}
+// 気持ちの動き: dy=体の上下、tilt=首のかたむき(度)、arm=手の上下、sq=のびちぢみ、dx=左右(どれも t=0〜1 で1回)
+const ZK_EMOTE = (() => {
+  const S = t => Math.sin(t * 2 * Math.PI), H = t => Math.abs(Math.sin(t * Math.PI));
+  const hop = { sec: 0.7, f: t => ({ dy: -0.09 * H(t), sq: t < 0.12 || t > 0.88 ? 0.95 : 1.02, arm: -0.05 * H(t), tilt: 3 * S(t) }) };
+  const nod = { sec: 0.9, f: t => ({ tilt: 4 * S(t), sq: 1 - 0.015 * H(t) }) };
+  const shake = { sec: 0.7, f: t => ({ tilt: 5 * S(t * 2), dx: 0.012 * S(t * 2) }) };
+  const slow = { sec: 1.6, f: t => ({ tilt: 5 * S(t), dy: 0.008 * S(t) }) };
+  const breath = { sec: 1.4, f: t => ({ sq: 1 - 0.03 * H(t), dy: 0.012 * H(t), arm: 0.02 * H(t), tilt: 2 * S(t) }) };
+  const wave = { sec: 0.8, f: t => ({ arm: 0.05 * S(t * 2), tilt: 4 * S(t) }) };
+  return {
+    "立つ": nod, "得意げ": nod, "座る": nod, "歩く": nod, "喜ぶ": hop, "ひらめく": hop, "飛び込む": hop, "考える": slow, "新聞を読む": slow, "指す": { sec: 0.7, f: t => ({ reach: 0.05 * H(t), tilt: 3 * S(t) }) },
+    "驚く": { sec: 0.6, f: t => ({ dy: -0.07 * H(t), sq: 1 + 0.05 * H(t), arm: -0.03 * H(t) }) }, "怒る": { sec: 0.6, f: t => ({ dx: 0.012 * S(t * 3), tilt: 3 * S(t * 3), dy: 0.012 * H(t * 2) }) },
+    "困る": shake, "なめる": shake, "縛られる": shake, "疲れる": breath, "寝る": breath, "浮く": breath, "湯船": breath, "倒れる": breath, "泣く": { sec: 0.7, f: t => ({ dy: 0.012 * H(t * 2), sq: 1 - 0.02 * H(t * 2) }) },
+    "沈む": wave, "落ちる": wave, "うつ伏せ": wave, "水をかける": wave, "ひげそり": wave, "顔をつける": breath, "運ぶ": breath, "走る": nod,
+  };
+})();
+function zkStickRaw(o, BH, k, A) {
   let P = ZK_POSES[o.pose] || ZK_POSES["立つ"];
   // 頭=・腰=・手=・足=(高さの%。体の真ん中が横0、てっぺんが縦0): 話に合わせて自由にポーズを作る
   if (o.joints) {
@@ -1895,16 +1948,17 @@ function zkStick(o, BH, phase) {
     if (J.hands) P.arms = J.hands.map(u).map(q => zkBend(sh0, q, 0.2, 0.2, q[0] >= sh0[0] ? 1 : -1));
     if (J.feet) P.legs = J.feet.map(u).map((q, k) => zkBend(P.hip, q, 0.2, 0.21, k ? -1 : 1));
   }
+  if (A && A.walk && k > 0) P = zkGait(P, A, (k - 1) / A.n, o.pose === "運ぶ");
   const Hh = BH * ({ "特大": 0.4, "大": 0.28, "中": 0.2, "小": 0.15, "極小": 0.11 }[o.size] || 0.2);
   // まるい人: 大きい丸い頭・もちのような体・短くて太い手足・点の目(ユーザーの希望。2026年12月22日「もっとまるっこく親しみやすいほうがいい」「表情もなんかきもい」)
   const rot = (o.rot != null ? o.rot : P.rot != null ? P.rot : P.lie ? 90 : 0) * Math.PI / 180;
-  const ol = Math.max(2, Hh * 0.018), hr = Hh * ZK_STICK_HEAD, walk = zkWalks(o), LIMB = Hh * 0.125, BODY = Hh * 0.25;
-  const c = zkCanvas(Hh * 2.3, Hh * 2.3), ctx = c.getContext("2d"), W = ZK_WHO[o.who];
-  const skin = W ? W.skin : "#FFFDF7", fill = W ? W.dress : o.tint || o.color ? zkColor(o.tint || o.color, "白") : skin, INK = "#2E2A36", flip = o.facing === "左";
+  const ol = Math.max(2, Hh * 0.018), hr = Hh * ZK_STICK_HEAD, LIMB = Hh * 0.125, BODY = Hh * 0.25;
+  const c = zkCanvas(Hh * 2.3, Hh * 2.3), ctx = c.getContext("2d");
+  const skin = "#FFFDF7", fill = o.tint || o.color ? zkColor(o.tint || o.color, "白") : skin, INK = "#2E2A36", flip = o.facing === "左";
   ctx.translate(c.width / 2, c.height / 2);
   if (flip) ctx.scale(-1, 1);
-  ctx.rotate(rot); ctx.translate(0, -Hh * 0.5);
-  const arms0 = phase && P.armsB ? P.armsB : P.arms, legs0 = phase && P.legsB ? P.legsB : P.legs;
+  ctx.rotate(rot); ctx.translate(0, -Hh * 0.5 + (P.dy || 0) * Hh);
+  const arms0 = P.arms, legs0 = P.legs;
   // 手足は短く、体は少し長く見せる(ポーズの点は前のまま使い、描くときに縮める)
   const N = P.neck, hipY = P.hip, bodyEnd = [N[0] + (hipY[0] - N[0]) * 0.86, N[1] + (hipY[1] - N[1]) * 0.86];
   const sh = [N[0] * 0.8 + hipY[0] * 0.2, N[1] + (hipY[1] - N[1]) * 0.2];
@@ -1921,80 +1975,176 @@ function zkStick(o, BH, phase) {
   const layer = (list, w, col) => { line(list, w + ol * 2, INK); line(list, w, col); };
   if (hold === "袋" || hold === "荷物") zkProp(ctx, hold, [-0.24 * Hh, 0.32 * Hh], Hh, ol, INK, rot, flip);
   // うすい影をまとめて付けてから、奥から順に描く
-  ctx.save(); if (!W) { ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = Hh * 0.05; ctx.shadowOffsetY = Hh * 0.015; }
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = Hh * 0.05; ctx.shadowOffsetY = Hh * 0.015;
   line([...legs, ...arms], LIMB + ol * 2, INK); line(body, BODY + ol * 2, INK); head(hr + ol, INK); ctx.restore();
   if (P.seat) layer([[[-0.12, 0.8], [0.3, 0.8]]], LIMB * 0.7, "#C99A5B");
   // 体と手足は1つのかたまりにぬる(中に線を入れない)
   line([...legs, ...arms], LIMB, fill); line(body, BODY, fill);
-  // 手の先(そでから出た手)
-  const tip = a => { const q = pt(a[a.length - 1]); ctx.beginPath(); ctx.arc(q[0], q[1], LIMB * 0.44, 0, 7); ctx.strokeStyle = INK; ctx.lineWidth = ol * 2; ctx.stroke(); ctx.fillStyle = skin; ctx.fill(); };
-  if (W) {
-    // 霊夢・魔理沙: 足 → スカート → 体 → そで の順に描き、髪・リボン・帽子を足す
-    const [bx, by] = bodyEnd, ux = bodyEnd[0] - N[0], uy = bodyEnd[1] - N[1], ul = Math.hypot(ux, uy) || 1, U = [ux / ul, uy / ul], V = [-U[1], U[0]];
-    const at = (a, b) => [(bx + U[0] * a + V[0] * b) * Hh, (by + U[1] * a + V[1] * b) * Hh];
-    const poly = (pts, col) => { ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = ol * 2; ctx.lineJoin = "round"; ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q)); ctx.closePath(); ctx.stroke(); ctx.fill(); };
-    layer(legs, LIMB, W.leg); layer(body, BODY, W.dress);
-    poly([at(-0.14, -0.1), at(-0.14, 0.1), at(0.12, 0.2), at(0.12, -0.2)], W.dress);
-    if (W.apron) poly([at(-0.12, -0.055), at(-0.12, 0.055), at(0.08, 0.11), at(0.08, -0.11)], W.apron);
-    else { ctx.strokeStyle = "#fff"; ctx.lineWidth = Hh * 0.022; ctx.beginPath(); ctx.moveTo(...at(0.088, -0.18)); ctx.lineTo(...at(0.088, 0.18)); ctx.stroke(); }
-    layer(arms, LIMB * 0.84, W.sleeve); arms.forEach(tip);
-    ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); zkWhoBack(ctx, o.who, hr, ol, INK); ctx.restore();
-  }
+  if (P.side && k > 0) { layer([arms[0]], LIMB * 0.9, fill); }  // 歩く・走る: 手前の腕を体の前で振る
   head(hr + ol, INK); head(hr, skin);
   // 顔は、体を横にしても正面を向ける(寝ている人・浮く人の表情も読めるように)
-  ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if (P.lie && flip) ctx.scale(-1, 1); zkFace(ctx, o.face || P.face, hr, INK); if (W) zkWhoFront(ctx, o.who, hr, ol, INK); ctx.restore();
-  if (P.handFront) { const f = [arms[0]]; const lw = W ? LIMB * 0.84 : LIMB; line(f, lw + ol * 2, INK); line(f, lw, W ? W.sleeve : fill); if (W) tip(arms[0]); else line(body, BODY - ol, fill); }
+  ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if (P.lie && flip) ctx.scale(-1, 1); zkFace(ctx, o.face || P.face, hr, INK); ctx.restore();
+  if (P.handFront) { const f = [arms[0]]; line(f, LIMB + ol * 2, INK); line(f, LIMB, fill); line(body, BODY - ol, fill); }
   if (hold && hold !== "袋" && hold !== "荷物") zkProp(ctx, hold, hold === "縄" ? [0, 0.38 * Hh] : hand, Hh, ol, INK, rot, flip);
-  if (W) { // 暗い背景に帽子・髪が沈まないように、まわりに白いふちを付ける
-    const m = zkCanvas(c.width, c.height), q = m.getContext("2d"), e = Math.max(2, Hh * 0.014);
-    for (let k = 0; k < 20; k++) q.drawImage(c, Math.cos(k * Math.PI / 10) * e, Math.sin(k * Math.PI / 10) * e);
-    q.globalCompositeOperation = "source-in"; q.fillStyle = "#fff"; q.fillRect(0, 0, m.width, m.height);
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "destination-over"; ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = Hh * 0.05; ctx.shadowOffsetY = Hh * 0.015; ctx.drawImage(m, 0, 0); ctx.restore();
-  }
   // 汗・怒りの印・！・？・電球(頭の横に。いつもまっすぐ)
   const mark = o.mark || P.mark;
-  if (mark) { ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if (flip) ctx.scale(-1, 1); ctx.translate((flip ? -1 : 1) * hr * (W ? 1.75 : 1.4), -hr * 0.9); zkMarkDraw(ctx, mark, hr * 0.8, ol, INK); ctx.restore(); }
-  // 歩く・走るは2コマを入れかえるので、2コマとも同じ大きさに切る
-  if (walk) { const t = zkCanvas(Hh * (hold || W ? 1.5 : 1.2), Hh * (W ? 2.1 : 1.5)); t.getContext("2d").drawImage(c, (t.width - c.width) / 2, (t.height - c.height) / 2); return { c: t, ax: 0.5, ay: 0.5 }; }
-  // まわりの空いた所を切り取る(枠の端に寄せたとき、見えない余白で押し戻されないように)
-  const d = ctx.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
-  for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-  const t = zkCanvas(x1 - x0 + 1, y1 - y0 + 1); t.getContext("2d").drawImage(c, -x0, -y0);
-  return { c: t, ax: (c.width / 2 - x0) / t.width, ay: (c.height / 2 - y0) / t.height };
+  if (mark) { ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if (flip) ctx.scale(-1, 1); ctx.translate((flip ? -1 : 1) * hr * 1.4, -hr * 0.9); zkMarkDraw(ctx, mark, hr * 0.8, ol, INK); ctx.restore(); }
+  return c;
 }
-// だれ=霊夢・魔理沙: まるい人に、リボン・髪・帽子・服を付ける(ユーザーの希望。2026年12月30日「棒人間を霊夢と魔理沙に出来ない？」)
+// だれ=霊夢・魔理沙: 画面の下の2人と同じ顔(立ち絵)に、体・服・表情を描いて動かす
+// (ユーザーの希望。2026年12月30日「棒人間を霊夢と魔理沙に出来ない？」「もっとどうにかならん？キャラデザもやし表情、動きも」)
+// 顔の画像(目と口のない顔)の中の場所: c=顔の真ん中、chin=あご、eyes=目の真ん中、mouth=口、face=もとの向き
 const ZK_WHO = {
-  "霊夢": { skin: "#FFEBDD", dress: "#D8433F", leg: "#FFEBDD", sleeve: "#FFFFFF" },
-  "魔理沙": { skin: "#FFEBDD", dress: "#4A4A5C", leg: "#FFEBDD", sleeve: "#FFFFFF", apron: "#FFFFFF" },
+  "霊夢": { c: [212, 200], chin: 290, eyes: [[167, 193], [262, 193]], mouth: [215, 240], face: 1, iris: ["#7A3A12", "#C9701F"], brow: "#3A302C", dress: "#C9403E", dark: "#9E2B2C", shoe: "#5A3428" },
+  "魔理沙": { c: [196, 280], chin: 370, eyes: [[148, 273], [243, 273]], mouth: [195, 320], face: -1, iris: ["#7A3A12", "#C9701F"], brow: "#8A5E14", dress: "#45454F", dark: "#2F2F38", shoe: "#33333C" },
 };
-function zkWhoPath(ctx, r, ol, INK, d, col, w = 2) {
-  ctx.save(); ctx.scale(r / 100, r / 100); const p = new Path2D(d); ctx.lineJoin = ctx.lineCap = "round";
-  if (w) { ctx.strokeStyle = INK; ctx.lineWidth = ol * w * 100 / r; ctx.stroke(p); } ctx.fillStyle = col; ctx.fill(p); ctx.restore();
-}
-// 頭の後ろ(後ろ髪・リボン)。頭の半径=100
-function zkWhoBack(ctx, who, r, ol, INK) {
-  const D = (d, col, w) => zkWhoPath(ctx, r, ol, INK, d, col, w);
-  if (who === "霊夢") {
-    for (const k of [-1, 1]) {
-      const f = (d) => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => `${k * x} ${y}`);
-      D(f("M0 -92C50 -140 120 -164 158 -150C172 -110 166 -56 144 -14C110 -30 50 -56 0 -92Z"), "#FFFFFF"); D(f("M0 -94C50 -134 108 -150 138 -140C148 -108 144 -66 130 -32C100 -44 48 -64 0 -94Z"), "#D8433F", 0);
+function zkActor(o, BH, k, A) {
+  let P = ZK_POSES[o.pose] || ZK_POSES["立つ"];
+  if (o.joints) {
+    const J = o.joints, u = p => [p[0] / 100, p[1] / 100]; P = Object.assign({}, P);
+    if (J.head) { P.headAt = u(J.head); P.neck = [P.headAt[0] * 0.8, P.headAt[1] + ZK_STICK_HEAD]; }
+    if (J.neck) P.neck = u(J.neck); if (J.hip) P.hip = u(J.hip);
+    const s0 = [P.neck[0] * 0.7 + P.hip[0] * 0.3, P.neck[1] + (P.hip[1] - P.neck[1]) * 0.15];
+    if (J.hands) P.arms = J.hands.map(u).map(q => zkBend(s0, q, 0.2, 0.2, q[0] >= s0[0] ? 1 : -1));
+    if (J.feet) P.legs = J.feet.map(u).map((q, i) => zkBend(P.hip, q, 0.2, 0.21, i ? -1 : 1));
+  }
+  if (A && A.walk && k > 0) P = zkGait(P, A, (k - 1) / A.n, o.pose === "運ぶ");
+  else if (A && A.walk && o.pose !== "運ぶ") P = Object.assign({}, ZK_POSES["立つ"], { face: P.face, rot: 0 });
+  const E = A && A.emote && k > 0 ? A.emote.f((k - 1) / A.n) : {}, W = ZK_WHO[o.who], Hh = zkStickH(o, BH);
+  const rot = (o.rot != null ? o.rot : P.rot != null ? P.rot : P.lie ? 90 : 0) * Math.PI / 180, flip = o.facing === "左";
+  const c = zkCanvas(Hh * 2.7, Hh * 2.7), ctx = c.getContext("2d"), INK = "#2A2228", ol = Math.max(1.4, Hh * 0.0105), SK = "#FFE7D3", sq = E.sq || 1;
+  ctx.translate(c.width / 2, c.height / 2 + Hh * 0.08); if (flip) ctx.scale(-1, 1);
+  ctx.rotate(rot); ctx.translate((E.dx || 0) * Hh, Hh * (0.5 + 0.0) - Hh * 0.0); ctx.scale(2 - sq, sq); ctx.translate(0, -Hh + ((P.dy || 0) + (E.dy || 0)) * Hh);
+  const pt = ([x, y]) => [x * Hh, y * Hh];
+  // 頭の真ん中 → 肩 → 腰 → すそ。U=体の向き、V=体の横
+  const HC = P.headAt || [P.neck[0], P.neck[1] - ZK_STICK_HEAD + 0.02], ax = P.hip[0] - P.neck[0], ay = P.hip[1] - P.neck[1], al = Math.hypot(ax, ay) || 1, U = [ax / al, ay / al], V = [U[1], -U[0]];
+  const at = (a, b) => [HC[0] + U[0] * a + V[0] * b, HC[1] + U[1] * a + V[1] * b], X = (a, b) => pt(at(a, b));
+  const hip = at(0.5, 0), sh = [at(0.3, -0.055), at(0.3, 0.055)];
+  const legs = P.legs.map((l, i) => { const s = at(0.52, (l[1][0] - P.hip[0] >= l[0][0] * 0 && (P.side ? i === 0 : l[1][0] >= P.hip[0])) ? 0.05 : -0.05), S0 = P.side ? at(0.52, 0) : s; return [S0, ...l.map(q => [hip[0] + (q[0] - P.hip[0]) * 0.85, hip[1] + (q[1] - P.hip[1]) * 0.85])]; });
+  const ps = [P.neck[0] * 0.8 + P.hip[0] * 0.2, P.neck[1] + (P.hip[1] - P.neck[1]) * 0.2];
+  const arms = P.arms.map((a, i) => {
+    const front = P.side ? null : a[1][0] >= ps[0], s = P.side ? at(0.31, 0) : sh[front ? 1 : 0], up = a[1][1] < ps[1] - 0.03;
+    if (up && !P.handFront && !P.side && a[1][1] < 0.12) { const g = a[1][0] >= ps[0] ? 1 : -1, ea = E.arm || 0; return Object.assign([s, [s[0] + g * 0.2, s[1] - 0.02 + ea * 0.4], [s[0] + g * 0.33, s[1] - 0.24 + a[1][1] * 0.5 + ea]], { up }); }
+    const m = q => { const dy = q[1] - ps[1]; return [s[0] + (q[0] - ps[0]) * (up && !P.handFront ? 1.18 : 0.86) + (i === 0 ? (E.reach || 0) : 0), s[1] + dy * 0.8 + (E.arm || 0)]; };
+    return Object.assign([s, ...a.map(m)], { up });
+  });
+  const quad = p => { const q = p.map(pt); return [q[0], [q[1][0] * 1.35 - (q[0][0] + q[2][0]) * 0.175, q[1][1] * 1.35 - (q[0][1] + q[2][1]) * 0.175], q[2]]; };
+  const on = (q, t) => [0, 1].map(i => (1 - t) * (1 - t) * q[0][i] + 2 * t * (1 - t) * q[1][i] + t * t * q[2][i]);
+  // 太さの変わる手足(t0〜t1 の所だけ、太さ w0→w1)
+  const tube = (q, t0, t1, w0, w1, col) => {
+    const L = [], R = []; for (let i = 0; i <= 14; i++) { const t = t0 + (t1 - t0) * i / 14, a = on(q, Math.max(0, t - 0.02)), b = on(q, Math.min(1, t + 0.02)), d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, n = [-(b[1] - a[1]) / d, (b[0] - a[0]) / d], m = on(q, t), w = (w0 + (w1 - w0) * i / 14) * Hh / 2; L.push([m[0] + n[0] * w, m[1] + n[1] * w]); R.unshift([m[0] - n[0] * w, m[1] - n[1] * w]); }
+    shape([...L, ...R], col);
+  };
+  const paint = (col, w = 2) => { ctx.lineJoin = ctx.lineCap = "round"; if (w) { ctx.strokeStyle = INK; ctx.lineWidth = ol * w; ctx.stroke(); } ctx.fillStyle = col; ctx.fill(); };
+  const shape = (pts, col, w) => { ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q)); ctx.closePath(); paint(col, w); };
+  const ball = (q, r0, col) => { ctx.beginPath(); ctx.arc(q[0], q[1], r0 * Hh, 0, 7); paint(col); };
+  const leg = l => {
+    const q = quad(l), e = q[2], a = on(q, 0.9), d = Math.atan2(e[1] - a[1], e[0] - a[0]) - Math.PI / 2;
+    tube(q, 0, 0.75, 0.085, 0.07, SK); tube(q, 0.5, 1, 0.078, 0.07, "#FFFFFF");
+    ctx.save(); ctx.translate(e[0], e[1]); ctx.rotate(P.side || P.seat ? d * 0.75 : d * 0.4); const z = Hh;
+    const fx = P.side || P.seat ? 0.028 : l[2][0] >= hip[0] ? 0.014 : -0.014;
+    ctx.beginPath(); ctx.moveTo((fx - 0.062) * z, 0.032 * z); ctx.bezierCurveTo((fx - 0.07) * z, -0.035 * z, (fx + 0.03) * z, -0.05 * z, (fx + 0.062) * z, 0.0 * z); ctx.quadraticCurveTo((fx + 0.075) * z, 0.032 * z, (fx + 0.05) * z, 0.032 * z); ctx.closePath(); paint(W.shoe);
+    ctx.fillStyle = "rgba(255,255,255,0.28)"; ctx.beginPath(); ctx.ellipse((fx + 0.022) * z, -0.012 * z, 0.018 * z, 0.007 * z, 0.3, 0, 7); ctx.fill(); ctx.restore();
+  };
+  const arm = a => {
+    const q = quad(a), e = q[2];
+    ball(e, 0.036, SK);
+    if (o.who === "霊夢") { tube(q, 0, 0.4, 0.062, 0.06, SK); tube(q, 0.2, 0.93, 0.075, 0.125, "#FFFFFF"); tube(q, 0.8, 0.88, 0.112, 0.12, "#D8433F"); }
+    else { tube(q, 0, 0.93, 0.082, 0.07, "#FFFFFF"); tube(q, 0.84, 0.96, 0.085, 0.085, "#F3F3F6"); ball(on(q, 0.12), 0.055, "#FFFFFF"); }
+  };
+  const sway = P.side ? -0.03 : (E.dx || 0) * 2;
+  const torso = () => {
+    // スカート(すそのフリル)
+    const hem = 0.665, hw = 0.185, n = 9, fr = [];
+    for (let i = 0; i <= n; i++) fr.push(X(hem + 0.028 + (i % 2 ? 0.012 : 0) - Math.abs(i / n - 0.5) * 0.03, sway - hw - 0.006 + (2 * hw + 0.012) * i / n));
+    shape([X(0.6, -0.14), X(0.6, 0.14), ...fr.reverse()], "#FFFFFF");
+    ctx.beginPath(); ctx.moveTo(...X(0.42, -0.085)); ctx.lineTo(...X(0.42, 0.085)); ctx.quadraticCurveTo(...X(0.54, 0.13), ...X(hem - 0.012, hw + sway)); ctx.quadraticCurveTo(...X(hem + 0.03, sway), ...X(hem - 0.012, -hw + sway)); ctx.quadraticCurveTo(...X(0.54, -0.13), ...X(0.42, -0.085)); ctx.closePath(); paint(W.dress);
+    ctx.save(); ctx.clip(); ctx.fillStyle = W.dark; for (const [a, b] of [[-0.12, -0.075], [0.03, 0.065], [0.14, 0.2]]) { ctx.beginPath(); ctx.moveTo(...X(0.45, a * 0.4)); ctx.lineTo(...X(0.72, a + sway)); ctx.lineTo(...X(0.72, b + sway)); ctx.closePath(); ctx.fill(); }
+    if (o.who === "霊夢") { ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = Hh * 0.011; ctx.beginPath(); ctx.moveTo(...X(hem - 0.035, -hw * 0.98 + sway)); ctx.quadraticCurveTo(...X(hem + 0.008, sway), ...X(hem - 0.035, hw * 0.98 + sway)); ctx.stroke(); }
+    ctx.restore();
+    // 上半身
+    ctx.beginPath(); ctx.moveTo(...X(0.24, -0.06)); ctx.lineTo(...X(0.24, 0.06)); ctx.quadraticCurveTo(...X(0.29, 0.1), ...X(0.34, 0.092)); ctx.lineTo(...X(0.45, 0.086)); ctx.lineTo(...X(0.45, -0.086)); ctx.lineTo(...X(0.34, -0.092)); ctx.quadraticCurveTo(...X(0.29, -0.1), ...X(0.24, -0.06)); ctx.closePath(); paint(W.dress);
+    if (o.who === "霊夢") {
+      shape([X(0.25, -0.075), X(0.32, -0.085), X(0.3, 0), X(0.32, 0.085), X(0.25, 0.075)], "#FFFFFF");
+      shape([X(0.3, -0.016), X(0.3, 0.016), X(0.375, 0.026), X(0.39, 0), X(0.375, -0.026)], "#F6C63C"); ball(X(0.302, 0), 0.016, "#F6C63C");
+    } else {
+      shape([X(0.25, -0.05), X(0.25, 0.05), X(0.32, 0.03), X(0.32, -0.03)], "#FFFFFF");
+      // エプロン(すそにフリル)
+      const ap = []; for (let i = 0; i <= 6; i++) ap.push(X(hem - 0.04 + (i % 2 ? 0.014 : 0) - Math.abs(i / 6 - 0.5) * 0.02, sway * 0.8 + 0.108 - 0.216 * i / 6));
+      shape([X(0.44, -0.062), X(0.44, 0.062), ...ap], "#FFFFFF"); shape([X(0.425, -0.088), X(0.425, 0.088), X(0.455, 0.09), X(0.455, -0.09)], "#FFFFFF");
+      ctx.strokeStyle = "rgba(90,100,130,0.35)"; ctx.lineWidth = ol; for (const b of [-0.035, 0.035]) { ctx.beginPath(); ctx.moveTo(...X(0.49, b * 0.7)); ctx.lineTo(...X(0.6, b * 1.5 + sway * 0.6)); ctx.stroke(); }
     }
-    D("M-112 -20C-120 40 -112 90 -92 112C-70 118 -52 104 -44 88H44C52 104 70 118 92 112C112 90 120 40 112 -20Z", "#4A3F3D");
-  } else D("M-114 -20C-128 40 -126 88 -112 108C-92 118 -70 108 -56 92H56C70 108 92 118 112 108C126 88 128 40 114 -20Z", "#F6CF4E");
+  };
+  const hold = o.hold || P.hold, fr = i => P.side ? i === 0 : arms[i].up || P.handFront || !(o.who && Math.abs(arms[i][2][0] - HC[0]) > 0.2) || i === 0;
+  if (hold === "袋" || hold === "荷物") zkProp(ctx, hold, [-0.27 * Hh, 0.34 * Hh], Hh, ol, INK, rot, flip);
+  arms.forEach((a, i) => { if (!fr(i)) arm(a); });
+  if (P.side) { leg(legs[1]); leg(legs[0]); } else legs.forEach(leg);
+  if (P.seat) shape([X(0.62, -0.2), X(0.62, 0.12), X(0.67, 0.12), X(0.67, -0.2)], "#C99A5B");
+  torso();
+  if (P.seat) legs.forEach(l => { tube([X(0.55, 0.02), pt([l[1][0] * 0.6, l[1][1] - 0.01]), pt([l[1][0] + 0.02, l[1][1] + 0.01])], 0, 1, 0.13, 0.1, W.dress); });
+  const over = i => arms[i].up || (P.handFront && i === 0);
+  arms.forEach((a, i) => { if (fr(i) && !over(i)) arm(a); });
+  if (hold === "縄") zkProp(ctx, hold, X(0.36, 0), Hh, ol, INK, rot, flip);
+  // 頭: 立ち絵の顔。体を横にしても、顔は起こして見せる
+  const s = Hh * 0.0022, H = ZK_HEADS[o.who], [hx, hy] = pt(HC);
+  ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if ((P.lie || Math.abs(rot) > 1) && flip) ctx.scale(-1, 1);
+  ctx.translate(0, 0.25 * Hh); ctx.rotate(((E.tilt || 0) + (A && A.walk && k > 0 ? Math.sin((k - 1) / A.n * 4 * Math.PI) * 1.6 : 0)) * Math.PI / 180);
+  ctx.scale(s * W.face, s); ctx.translate(-W.c[0], -W.chin);
+  if (H) { ctx.imageSmoothingQuality = "high"; ctx.drawImage(H, 0, 0); }
+  zkWhoFace(ctx, W, k === "目" ? "まばたき:" + (o.face || P.face) : o.face || P.face);
+  ctx.restore();
+  arms.forEach((a, i) => { if (over(i)) arm(a); });
+  if (hold && !["袋", "荷物", "縄"].includes(hold)) zkProp(ctx, hold, pt(arms[0][2]), Hh, ol, INK, rot, flip);
+  const mark = o.mark || P.mark, still = A && A.walk && k === 0;
+  if (mark && !(still && !o.mark)) { ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if (flip) ctx.scale(-1, 1); ctx.translate((flip ? -1 : 1) * Hh * 0.4, -Hh * 0.22); zkMarkDraw(ctx, mark, Hh * 0.2, ol * 1.5, INK); ctx.restore(); }
+  // 暗い背景にも沈まないように、まわりに細い白いふちとうすい影
+  const t = zkCanvas(c.width, c.height), q = t.getContext("2d"), e = Math.max(1.5, Hh * 0.012);
+  for (let i = 0; i < 20; i++) q.drawImage(c, Math.cos(i * Math.PI / 10) * e, Math.sin(i * Math.PI / 10) * e);
+  q.globalCompositeOperation = "source-in"; q.fillStyle = "#fff"; q.fillRect(0, 0, t.width, t.height);
+  const z = zkCanvas(c.width, c.height), g = z.getContext("2d"); g.shadowColor = "rgba(0,0,0,0.55)"; g.shadowBlur = Hh * 0.04; g.shadowOffsetY = Hh * 0.012; g.drawImage(t, 0, 0); g.shadowColor = "transparent"; g.drawImage(c, 0, 0);
+  return z;
 }
-// 頭の前(前髪・髪かざり・帽子)
-function zkWhoFront(ctx, who, r, ol, INK) {
-  const D = (d, col, w) => zkWhoPath(ctx, r, ol, INK, d, col, w);
-  if (who === "霊夢") {
-    D("M-110 14C-118 -64 -66 -108 0 -108C66 -108 118 -64 110 14C100 6 92 -6 88 -22C80 -14 72 -10 62 -8C60 -18 56 -26 50 -32C42 -20 32 -14 20 -12C18 -20 14 -28 8 -34C0 -20 -12 -14 -24 -12C-26 -20 -30 -28 -36 -34C-44 -20 -54 -10 -66 -6C-70 -12 -76 -18 -86 -24C-92 -6 -100 6 -110 14Z", "#4A3F3D");
-    for (const k of [-1, 1]) { const x = k * 104; D(`M${x - 17} 22H${x + 17}V74H${x - 17}Z`, "#D8433F"); D(`M${x - 17} 22H${x + 17}V32H${x - 17}ZM${x - 17} 64H${x + 17}V74H${x - 17}Z`, "#FFFFFF", 0); }
-  } else {
-    D("M-110 24C-116 -40 -80 -84 0 -84C80 -84 116 -40 110 24C100 12 92 2 86 -14C78 -8 68 -6 58 -6C56 -16 52 -24 46 -30C38 -18 26 -12 14 -10C12 -18 8 -26 2 -32C-6 -18 -18 -12 -30 -10C-32 -18 -36 -26 -42 -30C-50 -16 -60 -8 -74 -4C-78 -10 -82 -14 -88 -18C-94 0 -102 14 -110 24Z", "#F6CF4E");
-    D("M92 30C112 40 114 60 100 76C112 88 108 106 94 116C78 106 76 90 86 76C74 60 78 42 92 30Z", "#F6CF4E"); D("M92 92L74 82V104ZM96 92L114 82V104Z", "#FFFFFF");
-    D("M-152 -34C-120 -78 -60 -92 0 -92C60 -92 120 -78 152 -34C110 -52 60 -62 0 -62C-60 -62 -110 -52 -152 -34Z", "#4A4A5C");
-    D("M-84 -80C-60 -130 -30 -186 10 -204C40 -200 70 -186 96 -160C82 -158 72 -154 66 -146C74 -124 82 -102 86 -80C40 -94 -40 -94 -84 -80Z", "#4A4A5C");
-    D("M-84 -80C-80 -90 -76 -98 -72 -106C-30 -118 40 -118 78 -106C82 -98 84 -90 86 -80C40 -94 -40 -94 -84 -80Z", "#FFFFFF", 0);
-    D("M-6 -100C-30 -132 -62 -138 -76 -128C-80 -106 -76 -86 -66 -72C-44 -76 -20 -84 -6 -100ZM6 -100C30 -132 62 -138 76 -128C80 -106 76 -86 66 -72C44 -76 20 -84 6 -100Z", "#FFFFFF"); D("M-12 -110H12V-88H-12Z", "#FFFFFF");
+// 目・まゆ・口(顔の画像の大きさのまま描く)。立ち絵と同じ茶色の目
+function zkWhoFace(ctx, W, name) {
+  const blink = name.startsWith("まばたき:"), face = blink ? name.slice(5) : name, INK = "#2A1A18", [mx, my] = W.mouth, d = W.face;
+  ctx.lineCap = ctx.lineJoin = "round";
+  const each = f => W.eyes.forEach(([x, y], i) => { ctx.save(); ctx.translate(x, y + 2); ctx.scale(i ? 1.2 : -1.2, 1.2); f(i); ctx.restore(); }); // 横は外側が+
+  const go = (pts, w, col = INK, close) => { ctx.beginPath(); pts.forEach((q, i) => i ? (q.length > 2 ? ctx.quadraticCurveTo(...q) : ctx.lineTo(...q)) : ctx.moveTo(...q)); if (close) { ctx.closePath(); ctx.fillStyle = close; ctx.fill(); } if (w) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.stroke(); } };
+  const cheek = a => W.eyes.forEach(([x, y], i) => { const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 20); g.addColorStop(0, `rgba(255,110,110,${a})`); g.addColorStop(1, "rgba(255,110,110,0)"); ctx.save(); ctx.translate(x + (i ? 6 : -6), y + 34); ctx.scale(1, 0.6); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 20, 0, 7); ctx.fill(); ctx.restore(); });
+  // 開いた目: h=たての大きさ、p=黒目の大きさ、look=黒目のずれ、lid=上まぶたの下がり
+  const eye = ({ h = 19, w = 17, p = 1, look = [0, 0], lid = 0, wet = false } = {}) => each(i => {
+    const sx = i ? 1 : -1, top = -h + lid * h * 2, path = () => { ctx.beginPath(); ctx.moveTo(-w, top + 5); ctx.quadraticCurveTo(-w * 0.2, top - (lid ? 0 : 5), w, top + 3); ctx.quadraticCurveTo(w * 1.05, h * 0.75, w * 0.5, h); ctx.quadraticCurveTo(-w * 0.3, h * 1.12, -w * 0.8, h * 0.8); ctx.quadraticCurveTo(-w * 1.1, 0, -w, top + 5); ctx.closePath(); };
+    path(); ctx.fillStyle = "#FFFFFF"; ctx.fill(); ctx.save(); ctx.clip();
+    const ix = look[0] * sx, iy = look[1], rx = 12.5 * p, ry = 17 * p, g = ctx.createLinearGradient(0, iy - ry, 0, iy + ry); g.addColorStop(0, W.iris[0]); g.addColorStop(1, W.iris[1]);
+    ctx.fillStyle = "#3B1A0C"; ctx.beginPath(); ctx.ellipse(ix, iy + 1, rx, ry, 0, 0, 7); ctx.fill(); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(ix, iy + 1, rx - 1.8, ry - 1.8, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = "#2B1008"; ctx.beginPath(); ctx.ellipse(ix, iy, rx * 0.45, ry * 0.5, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.ellipse(ix - 4.5 * sx * p, iy - 7 * p, 4.6 * p, 5.4 * p, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(ix + 4.5 * sx * p, iy + 8 * p, 2.3 * p, 0, 7); ctx.fill();
+    if (wet) { ctx.fillStyle = "rgba(190,230,255,0.9)"; ctx.beginPath(); ctx.ellipse(0, h, w, 7, 0, 0, 7); ctx.fill(); }
+    ctx.fillStyle = "rgba(60,30,40,0.22)"; ctx.fillRect(-w - 2, top - 6, w * 2 + 4, 9); ctx.restore();
+    go([[-w - 1, top + 6], [-w * 0.2, top - (lid ? 1 : 6), w + 1, top + 3], [w + 6, top + 1]], 4.6);
+  });
+  const shut = up => each(() => go(up ? [[-16, 6], [0, -13, 16, 5]] : [[-16, 0], [0, 12, 17, 0]], 4.6));
+  // まゆ: inn=内側の高さ、out=外側の高さ(目の真ん中から上へ)
+  const brow = (inn, out, w = 4) => each(() => go([[-15, -inn], [2, -(inn + out) / 2 - 3, 19, -out]], w, W.brow));
+  const line = (pts, w = 3.4) => { ctx.save(); ctx.translate(mx, my + 3); ctx.scale(1.25, 1.25); go(pts, w, "#5A231F"); ctx.restore(); };
+  const open = (w, h, teeth) => { ctx.save(); ctx.translate(mx, my + 1); ctx.scale(1.2, 1.15); const m = () => { ctx.beginPath(); ctx.moveTo(-w, -4); ctx.quadraticCurveTo(0, 0, w, -4); ctx.quadraticCurveTo(w * 0.8, h, 0, h); ctx.quadraticCurveTo(-w * 0.8, h, -w, -4); ctx.closePath(); }; m(); ctx.fillStyle = "#9A2B30"; ctx.fill(); ctx.save(); ctx.clip(); ctx.fillStyle = "#F0787C"; ctx.beginPath(); ctx.ellipse(0, h, w * 0.65, h * 0.45, 0, 0, 7); ctx.fill(); if (teeth) { ctx.fillStyle = "#fff"; ctx.fillRect(-w, -8, w * 2, 10); } ctx.restore(); m(); ctx.strokeStyle = "#5A231F"; ctx.lineWidth = 3; ctx.stroke(); ctx.restore(); };
+  const oval = (w, h) => { ctx.save(); ctx.translate(mx, my + h * 0.35); ctx.scale(1.15, 1.15); ctx.beginPath(); ctx.ellipse(0, 0, w, h, 0, 0, 7); ctx.fillStyle = "#9A2B30"; ctx.fill(); ctx.strokeStyle = "#5A231F"; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = "#F0787C"; ctx.beginPath(); ctx.ellipse(0, h * 0.5, w * 0.6, h * 0.35, 0, 0, 7); ctx.fill(); ctx.restore(); };
+  const drop = (x, y, r) => { ctx.beginPath(); ctx.moveTo(x, y - r * 1.7); ctx.quadraticCurveTo(x + r * 1.5, y + r * 0.2, x, y + r); ctx.quadraticCurveTo(x - r * 1.5, y + r * 0.2, x, y - r * 1.7); ctx.fillStyle = "#8FD4FF"; ctx.fill(); ctx.strokeStyle = "#3F87C4"; ctx.lineWidth = 2; ctx.stroke(); };
+  const E = spec => blink ? shut(false) : eye(spec);
+  switch (face) {
+    case "寝る": cheek(0.35); shut(false); oval(6, 7); break;
+    case "気持ちいい": cheek(0.6); shut(true); brow(30, 30); line([[-13, 0], [-6, 9, 0, 1], [6, 9, 13, 0]]); break;
+    case "笑う": cheek(0.5); shut(true); brow(32, 30); open(19, 20); break;
+    case "大笑い": cheek(0.6); shut(true); brow(35, 32); open(25, 29, true); break;
+    case "驚く": E({ h: 23, w: 19, p: 0.62 }); brow(40, 37); oval(12, 16); break;
+    case "焦る": E({ h: 21, w: 18, p: 0.6 }); brow(36, 26); line([[-20, 4], [-15, -6, -10, 2], [-5, 10, 0, 2], [5, -6, 10, 2], [15, 9, 20, 1]]); ctx.fillStyle = "rgba(120,150,220,0.16)"; ctx.fillRect(mx - 60, W.eyes[0][1] - 18, 120, 12); break;
+    case "困る": cheek(0.25); E({ h: 17, look: [0, 3], p: 0.9 }); brow(36, 21, 4.6); line([[-14, 7], [-7, -5, 0, 2], [7, 8, 14, 0]]); break;
+    case "泣く": cheek(0.5); E({ h: 17, wet: true, look: [0, 1] }); brow(36, 22); open(15, 15); W.eyes.forEach(([x, y], i) => { drop(x + (i ? 13 : -13), y + 38, 8); drop(x + (i ? 6 : -6), y + 62, 5); }); break;
+    case "怒る": cheek(0.45); E({ h: 17, lid: 0.16 }); brow(13, 32, 5.5); ctx.save(); ctx.translate(mx, my + 2); go([[-13, -7], [0, -11, 13, -7], [22, 14, 17, 14], [0, 8, -17, 14], [-22, 14, -13, -7]], 3, "#5A231F", "#9A2B30"); go([[-11, -6], [0, -9, 11, -6], [12, -1], [0, -4, -12, -1]], 0, INK, "#FFFFFF"); ctx.restore(); break;
+    case "苦い": case "痛い": cheek(0.3); each(() => go([[15, -11], [-10, 0], [15, 11]], 4.8)); brow(20, 30); line([[-18, 5], [-12, -5, -6, 3], [0, 10, 6, 3], [12, -5, 18, 5]]); break;
+    case "得意": cheek(0.4); E({ lid: 0.33, p: 0.95 }); brow(24, 36, 4.6); ctx.save(); ctx.translate(mx, my); ctx.scale(1.2, 1.2); go([[-17, -2], [2, 5, 20, -10], [16, 12, 0, 12], [-10, 12, -17, -2]], 3, "#5A231F", "#9A2B30"); ctx.restore(); break;
+    case "考える": E({ look: [5 * d, -6], h: 18, p: 0.85 }); brow(28, 35); line([[-9, 3], [0, 0, 9, 4]]); break;
+    default: cheek(0.4); E(); brow(31, 32); line([[-14, -1], [0, 10, 14, -1]]);
   }
 }
 // まるい人の顔(r=頭の半径。真ん中が0,0)。点の目・小さい口・うすいほおだけ。白目・歯・舌・青ざめた色は描かない(ユーザーの指摘「表情もなんかきもい」)
@@ -2046,26 +2196,46 @@ function zkProp(ctx, kind, at, H, ol, INK, rot, flip) {
   else if (kind === "コップ") { ctx.fillStyle = "#9FDCF7"; ctx.beginPath(); ctx.moveTo(-0.06 * H, -0.1 * H); ctx.lineTo(0.06 * H, -0.1 * H); ctx.lineTo(0.045 * H, 0.07 * H); ctx.lineTo(-0.045 * H, 0.07 * H); ctx.closePath(); ctx.fill(); ctx.stroke(); }
   ctx.restore();
 }
+// 動く=・歩く・走る・気持ちの動きを、いつ・どこに・どの絵で出すか(見本とYMM4で同じ物を使う)。e=出てからの秒
+// 行ったり来たりは、はしで少し止まってから戻る。歩く・走るは歩はばに合った速さ、物はゆっくり動き出してゆっくり止まる
+// (ユーザーの指摘。2026年12月30日「行ったり来たりの動きがなんか早いのかな？変に見える」。前は1.2秒ですぐ折り返していた)
+function zkMoveAt(o, A, dist, Hh, e) {
+  let f = 0, back = false, k = 0;
+  if (o.move) {
+    const T = o.moveSec || (A && A.walk ? Math.max(0.8, dist / (4 * A.stride * (o.who ? 0.85 : 0.74) * Hh / A.sec)) : Math.max(2, Math.min(4, dist / 110))), W = ZK_MOVE_REST, u = e % ((T + W) * 2);
+    back = u >= T + W;
+    const q = back ? u - T - W : u, go = q < T, v = Math.min(1, q / T), z = A && A.walk ? v : (1 - Math.cos(v * Math.PI)) / 2;
+    f = back ? 1 - z : z;
+    if (A && A.walk) k = go ? 1 + Math.floor(q / A.sec * A.n + 1e-6) % A.n : 0;
+  }
+  if (A && !A.walk) {
+    // 出たときに2回、そのあとは4秒ほどおきに1回だけ動く。あいだは時々まばたきする
+    const R = A.sec * 2, C = A.sec + 4;
+    if (e < R) k = 1 + Math.floor((e % A.sec) / A.sec * A.n + 1e-6) % A.n;
+    else { const u = (e - R) % C; k = u < 4 ? ((u > 1.4 && u < 1.53) || (u > 3.1 && u < 3.23) ? "目" : 0) : 1 + Math.floor((u - 4) / A.sec * A.n + 1e-6) % A.n; }
+  }
+  return { f, back, k };
+}
+const zkBack = o => Object.assign({}, o, { facing: o.facing === "左" ? "右" : "左" });
+const zkStickH = (o, BH) => BH * ({ "特大": 0.4, "大": 0.28, "中": 0.2, "小": 0.15, "極小": 0.11 }[o.size] || 0.2);
 // 動くイラストのくり返し(画像リストの見本)。im が画面から外れたら止まる
-function zkLoop(im, o, r, BH, from, to, delay) {
-  const walk = zkWalks(o), ms = (o.moveSec || ZK_MOVE_SEC) * 1000;
-  const fa = r.c.toDataURL(), fb = walk ? zkStick(o, BH, 1).c.toDataURL() : fa;
-  let ra = fa, rb = fb;
-  if (walk && to) { const back = Object.assign({}, o, { facing: o.facing === "左" ? "右" : "左" }); ra = zkStick(back, BH, 0).c.toDataURL(); rb = zkStick(back, BH, 1).c.toDataURL(); }
-  const t0 = performance.now() + delay;
+function zkLoop(im, o, r, BW, BH, from, to, delay) {
+  const A = o.kind === "棒人間" ? zkAnim(o) : null, src = new Map(), base = im.getAttribute("src");
+  const get = (k, back) => { if (!A) return base; const q = back + "/" + k; if (!src.has(q)) src.set(q, zkStick(back ? zkBack(o) : o, BH, k).c.toDataURL()); return src.get(q); };
+  const dist = to ? Math.hypot((to[0] - from[0]) * BW, (to[1] - from[1]) * BH) / 100 * 1080 / BH : 0, t0 = performance.now() + delay;
   const tm = setInterval(() => {
     if (!im.isConnected) { clearInterval(tm); return; }
-    const e = performance.now() - t0;
+    const e = (performance.now() - t0) / 1000;
     if (e < 0) return;
-    let back = false;
-    if (to) { const ph = (e / ms) % 2; back = ph >= 1; const f = back ? 2 - ph : ph; im.style.left = (from[0] + (to[0] - from[0]) * f) + "%"; im.style.top = (from[1] + (to[1] - from[1]) * f) + "%"; }
-    if (walk) { const k = Math.floor(e / (ZK_STEP_SEC * 1000)) % 2, src = back ? (k ? rb : ra) : (k ? fb : fa); if (im.getAttribute("src") !== src) im.src = src; }
-  }, 40);
+    const m = zkMoveAt(o, A, dist, zkStickH(o, 1080), e), u = get(m.k, m.back && A && A.walk);
+    if (to) { im.style.left = (from[0] + (to[0] - from[0]) * m.f) + "%"; im.style.top = (from[1] + (to[1] - from[1]) * m.f) + "%"; }
+    if (im.getAttribute("src") !== u) im.src = u;
+  }, 33);
 }
 // 棒人間の頭の大きさ(高さに対する半径)と、印の大きさ(頭に対する倍率)
 const ZK_STICK_HEAD = 0.235;
-// 動く=: 何秒で動くか(ふつう)と、歩く・走るの足を入れかえる間かく
-const ZK_MOVE_SEC = 1.2, ZK_STEP_SEC = 0.15;
+// 動く=: はしに着いてから、向きを変えて戻るまでに止まっている秒
+const ZK_MOVE_REST = 0.6;
 // 動くのは「動く=」を書いた棒人間だけ(ユーザーの希望。2026年12月22日「棒人間の動きも必要なとこだけでいい」。前は歩く・走るがいつも足ぶみした)
 const zkWalks = o => o.kind === "棒人間" && !!o.move && ["歩く", "走る", "運ぶ"].includes(o.pose);
 function zkPlace(o, r, BW, BH) {
@@ -2222,7 +2392,7 @@ async function drawPreview(wrap) {
     box.append(im);
     // 動くイラストは、切り替わるまでくり返し動き続ける(ユーザーの希望。2026年12月21日「動くイラストはループしてうごかしてください」)。
     // 歩く・走るの棒人間は足を動かし続け、動く=があれば行ったり来たりする(戻るときは向きを変える)。グラフ・矢印の伸びる動きは1回だけ
-    if (!o.dim && (mv || zkWalks(o))) zkLoop(im, o, r, BH, [x, y], mv, o.at === line ? 300 : 0);
+    if (!o.dim && (mv || (o.kind === "棒人間" && zkAnim(o)))) zkLoop(im, o, r, BW, BH, [x, y], mv, o.at === line ? 300 : 0);
     // そのセリフで出てくる物は、YMM4と同じように動いて出る(伸びる・ぽんと出る・浮かぶ)
     const mot = o.at === line && !o.dim && zkMotion(o);
     if (mot && im.animate) {
@@ -2872,24 +3042,27 @@ async function placeIntoYmm4(pickedFile) {
     // 動く=: 出ているあいだずっと、書いた位置と動く先のあいだを「直線移動」で行ったり来たりする。歩く・走るの棒人間は、
     // 足を入れかえた2つの画像を交互に置いて足を動かし続ける(戻るときは向きを変えた画像)。グラフ・矢印の伸びる動きは1回だけ
     // (ユーザーの希望。2026年12月21日「動くイラストはループしてうごかしてください」。前は1回動いたら切り替わるまで止まっていた)
-    const walk = zkWalks(o);
-    if ((o.move || walk) && !p.dimFrom && first.length > 12) {
+    const A = o.kind === "棒人間" ? zkAnim(o) : null;
+    if ((o.move || A) && !p.dimFrom && first.length > 12) {
       let x2 = x, y2 = y;
       if (o.move) { const [tx, ty] = zkPlace(Object.assign({}, o, { pos: o.move }), r, BW, BH); x2 = L.x - BW / 2 + BW * tx / 100; y2 = L.y - BH / 2 + BH * ty / 100; }
-      const total = first.length, mF = o.move ? Math.max(6, Math.round((o.moveSec || ZK_MOVE_SEC) * fps)) : total;
-      const step = walk ? Math.max(2, Math.round(ZK_STEP_SEC * fps)) : mF;
-      const png = async (oo, ph, name) => zkSave(`${stem}_${name}.png`, await new Promise(res => zkStick(oo, BH, ph).c.toBlob(res, "image/png")));
-      let pB = path, pFA = path, pFB = path;
-      if (walk) {
-        pB = await png(o, 1, "b");
-        if (o.move) { const bk = Object.assign({}, o, { facing: o.facing === "左" ? "右" : "左" }); pFA = await png(bk, 0, "r"); pFB = await png(bk, 1, "rb"); }
-      }
-      for (let a = 0, k = 0; a < total; k++) {
-        const leg = Math.floor(a / mF), back = !!o.move && leg % 2 === 1, b = Math.min(total, (leg + 1) * mF, a + step);
-        const f = q => { const u = Math.min(1, (q - leg * mF) / mF); return back ? 1 - u : u; };
-        const img = walk ? (back ? (k % 2 ? pFB : pFA) : (k % 2 ? pB : path)) : path;
-        const xs = o.move ? [x + (x2 - x) * f(a), x + (x2 - x) * f(b)] : x, ys = o.move ? [Math.round(y + (y2 - y) * f(a)), Math.round(y + (y2 - y) * f(b))] : y;
-        zkItems.push(zkImage(img, xs, ys, 100, { start: first.start + a, length: b - a }, lay, 100, a === 0 && first.fi, b >= total && first.fo));
+      const total = first.length, dist = Math.hypot(x2 - x, y2 - y), pics = new Map();
+      const pic = async m => {
+        if (!A) return path;
+        const back = !!(m.back && A.walk), key = (back ? "r" : "f") + (m.k === "目" ? "m" : m.k);
+        if (key === "f0") return path;
+        if (!pics.has(key)) pics.set(key, await zkSave(`${stem}_${key}.png`, await new Promise(res => zkStick(back ? zkBack(o) : o, BH, m.k).c.toBlob(res, "image/png"))));
+        return pics.get(key);
+      };
+      // 絵が変わる所・進む向きが変わる所・動きの曲がる所で区切り、あいだは「直線移動」でつなぐ
+      const at = q => zkMoveAt(o, A, dist, zkStickH(o, BH), q / fps), grid = A ? 1e9 : Math.max(4, Math.round(fps / 6));
+      for (let a = 0; a < total;) {
+        const m = at(a), d0 = Math.sign(at(a + 1).f - m.f);
+        let b = a + 1;
+        while (b < total && b - a < grid) { const q = at(b); if (q.k !== m.k || q.back !== m.back || (o.move && Math.sign(at(b + 1).f - q.f) !== d0)) break; b++; }
+        const n = at(b), g = n.back === m.back ? n.f : m.back ? 0 : 1;
+        const xs = o.move && g !== m.f ? [x + (x2 - x) * m.f, x + (x2 - x) * g] : x + (x2 - x) * m.f, ys = o.move && g !== m.f ? [Math.round(y + (y2 - y) * m.f), Math.round(y + (y2 - y) * g)] : Math.round(y + (y2 - y) * m.f);
+        zkItems.push(zkImage(await pic(m), xs, ys, 100, { start: first.start + a, length: b - a }, lay, 100, a === 0 && first.fi, b >= total && first.fo));
         a = b;
       }
       first.start += total; first.length = 0; first.fi = false;
