@@ -1,0 +1,103 @@
+# 高橋和希 区切り表(行番号は takahashi_kazuki.txt の空行を除いた行)
+# 人物の生涯解説なので写真だけ(図解なし)。1つの話のまとまりに1枚。主人公の写真には名前を付けない。
+# 本人の写真はネットに少ないので、作品の話は表紙・カード・ポスター、出来事の話は場所や物の写真にする。同じ写真は3回まで。
+# 台本で名前を言わない人(担任、最初の編集者、アメリカ軍の少佐)の写真は使わない。海の話(572〜583)は写真1枚のまま。
+
+## オープニング
+1: 週刊少年ジャンプ 1990年代 表紙=Weekly Shonen Jump 1990s cover @-
+10: 遊戯王 カード 初期 ブルーアイズ ブースター=Yu-Gi-Oh cards original series @ゲーム/カード
+23: 高橋和希 漫画家=Kazuki Takahashi manga artist @高橋和希
+
+## 第1章
+24: 東京 昭和36年 白黒写真=Tokyo 1961 street photo @東京
+31: ウルトラマン 1966 怪獣 スチール=Ultraman 1966 kaiju still @怪獣
+42: レゴ 商品カタログ 1967年版=LEGO catalog Japan 1967 @1968年
+45: レゴ ロケット 1960年代 ブロック 宇宙=vintage 1960s LEGO rocket @ロケット
+66: 路地裏 昭和40年代 東京 白黒写真=Tokyo alley 1960s @家までの道
+73: 紙芝居 おじさん 自転車 昭和 白黒写真=kamishibai storyteller bicycle Showa @紙芝居
+81: 貸本屋 昭和 写真=kashihon rental bookstore Showa @貸本屋
+89: アントニオ猪木 1970年代 試合=Antonio Inoki 1970s match|アントニオ猪木 位置=30,62 @プロレス
+104: 中学校 教室 昭和40年代 白黒写真=Japanese junior high classroom 1970s @中学1年
+
+## 第2章
+115: 週刊少年サンデー 1981年 31号 表紙=Weekly Shonen Sunday 1981 cover @1981年/新人コミック大賞
+121: 赤塚不二夫 漫画家 白黒写真=Fujio Akatsuka manga artist|赤塚不二夫 @赤塚不二夫
+128: 週刊少年サンデー増刊号 1982年 表紙=Shonen Sunday zokan 1982 cover @増刊
+135: パチスロ 1980年代 初期 台 パネル=pachislo 1980s slot machine @スロットマシン
+137: ダンジョンズ＆ドラゴンズ 赤箱 ダイス 1980年代=Dungeons and Dragons 1980s dice @サイコロ
+145: 剛Q超児イッキマン 単行本 高橋かずお=Go-Q-Choji Ikkiman manga cover @1986年/イッキマン
+152: 黒電話 アパート 四畳半 昭和 部屋=Showa apartment room black telephone @電話
+160: 森川ジョージ 漫画家=George Morikawa manga artist|森川ジョージ @大事な友達/森川ジョージ
+172: 剛Q超児イッキマン アニメ=Ikkiman anime 1986 @最初の連載
+
+## 第3章
+178: アントニオ猪木 闘魂 リング=Antonio Inoki ring @闘い
+181: 週刊少年ジャンプ 1980年代 ドラゴンボール 北斗の拳 表紙=Weekly Shonen Jump 1980s cover Dragon Ball @週刊少年ジャンプ
+186: 集英社 旧社屋 神保町=Shueisha building Jimbocho @編集部
+200: 高橋一雅 BURAY 著者近影=Kazuki Takahashi 1992 author photo @闘輝王の鷹
+207: 週刊少年ジャンプ 1991年 50号 BURAY 新連載=Weekly Shonen Jump 1991 BURAY cover @BURAY
+215: 天燃色男児BURAY 1巻 書影=BURAY manga volume 1 cover @打ち切り
+218: 週刊少年ジャンプ 1991年 ドラゴンボール 表紙=Weekly Shonen Jump 1991 Dragon Ball cover @ドラゴンボール + 週刊少年ジャンプ 1991年 スラムダンク 表紙=Weekly Shonen Jump 1991 Slam Dunk cover @スラムダンク + 週刊少年ジャンプ 1992年 幽遊白書 表紙=Weekly Shonen Jump 1992 Yu Yu Hakusho cover @幽遊白書
+226: 神保町交差点 1990年代 写真=Jimbocho crossing 1990s @神保町/編集部
+
+## 第4章
+241: 瓶子吉久 ジャンプ 編集長=Yoshihisa Heishi Jump editor|瓶子吉久 @瓶子吉久
+248: 高橋和希 若い頃=Kazuki Takahashi young @高橋
+259: 初代プレイステーション 1994年 本体=PlayStation 1994 original console @プレイステーション
+261: ボードゲーム サイコロ カード 対面 友達=friends playing dice board game table @サイコロ
+266: セネト 古代エジプト ゲーム盤 ツタンカーメン=Senet game board Tutankhamun @エジプト
+269: ギザ ピラミッド ロバ 観光=Giza pyramids donkey tourist @エジプト/ピラミッド
+275: 千年パズル 遊戯王=Millennium Puzzle Yu-Gi-Oh @パズル
+277: 武藤遊戯 城之内克也 遊戯王=Yugi Muto Joey Wheeler @武藤遊戯
+286: 遊戯王 1巻 表紙 単行本=Yu-Gi-Oh manga volume 1 cover @第1話
+298: 週刊少年ジャンプ 1996年 42号 表紙 遊戯王=Weekly Shonen Jump 1996 issue 42 cover @1996年
+304: 遊戯王 学園編 闇遊戯 ジャンプ コミックス=Dark Yugi manga early volume cover @-
+310: シャーディー 遊戯王=Shadi Yu-Gi-Oh @謎の男
+322: マジック ザ ギャザリング 初期 カード 1990年代=Magic the Gathering 1990s cards @アメリカ生まれ
+330: 遊戯王 2巻 表紙 単行本=Yu-Gi-Oh manga volume 2 cover @カード
+339: 海馬瀬人 遊戯王 原作=Seto Kaiba manga @海馬瀬人
+349: 青眼の白龍 カード 初期=Blue-Eyes White Dragon card @青眼の白龍
+351: 高橋和希 イラスト デュエルアート 画集=Kazuki Takahashi Duel Art book @怪獣デザイナー
+357: 遊戯王 決闘者の王国編 ペガサス 単行本 表紙=Yu-Gi-Oh Duelist Kingdom manga cover @カードバトル/物語の中心
+367: 海馬瀬人 カード 社長=Seto Kaiba card art @女の子/人気
+
+## 第5章
+373: 遊戯王 1998年 アニメ 東映=Yu-Gi-Oh 1998 Toei anime @テレビアニメ
+380: 遊戯王 カードダス 1998 バンダイ=Yu-Gi-Oh Carddass 1998 Bandai @販売機
+394: 東京ドーム 1999年 遊戯王 決闘者伝説=Tokyo Dome 1999 exterior @東京ドーム
+398: 遊戯王 スターターボックス 1999 パック=Yu-Gi-Oh 1999 Starter Box booster pack @袋
+403: 遊戯王デュエルモンスターズ DVD アニメ 2000=Yu-Gi-Oh Duel Monsters anime 2000 DVD cover @デュエルモンスターズ
+409: 風間俊介 遊戯王 若い頃=Shunsuke Kazama young|風間俊介 @風間俊介
+419: アフレコ スタジオ マイク=voice recording studio microphone @スタジオ
+425: 風間俊介 俳優=Shunsuke Kazama actor|風間俊介 @風間君
+436: 高橋和希 遊戯王 原作者 写真=Kazuki Takahashi Yu-Gi-Oh creator portrait @高橋
+443: 朝日新聞 2000年 遊戯王 作者に聞く=Asahi Shimbun 2000 Kazuki Takahashi interview @新聞
+447: 高橋和希 仕事場=Kazuki Takahashi studio drawing @自由な時間
+454: 遊戯王 13巻 表紙 単行本=Yu-Gi-Oh manga volume 13 cover @読者/単行本
+
+## 第6章
+459: 遊戯王 世界大会 2003 ニューヨーク=Yu-Gi-Oh World Championship 2003 New York @世界大会
+463: 高橋和希 原画 原稿=Kazuki Takahashi manga manuscript original art @仕事場
+471: 遊戯王 王の記憶編 アテム 表紙=Yu-Gi-Oh Millennium World cover Atem @王
+475: 救急車 夜 2000年代 東京=ambulance Tokyo night @血を吐いて/救急車
+487: 高橋和希 ペン 執筆=Kazuki Takahashi signing drawing @仕事
+495: 遊戯王 38巻 表紙 単行本=Yu-Gi-Oh manga volume 38 cover @最後の勝負
+502: 週刊少年ジャンプ 2004年 15号 表紙 遊戯王=Weekly Shonen Jump 2004 issue 15 cover @2004年
+
+## 第7章
+511: 遊戯王R 1巻 表紙 伊藤彰=Yu-Gi-Oh R volume 1 cover @アシスタント/伊藤彰
+515: 遊戯王デュエルモンスターズGX DVD=Yu-Gi-Oh GX DVD cover @アニメ
+523: サンディエゴ コミコン 2007 会場=San Diego Comic-Con 2007 convention center @サンディエゴ
+533: 遊戯王 文庫版 表紙 高橋和希 描き下ろし=Yu-Gi-Oh bunko edition cover @パソコン
+544: 石垣島 川平湾=Ishigaki Kabira Bay @石垣島
+548: 遊戯王 ギネス 世界一 カードゲーム 2011=Yu-Gi-Oh Guinness World Record trading card game @ギネス
+553: 遊☆戯☆王 THE DARK SIDE OF DIMENSIONS ポスター=Yu-Gi-Oh The Dark Side of Dimensions poster @遊戯と海馬
+563: 高橋和希 コミコン 2015 サンディエゴ=Kazuki Takahashi Comic-Con 2015 Inkpot Award @2015年
+565: THE COMIQ 高橋和希 表紙=The Comiq Kazuki Takahashi cover @2018年
+
+## 第8章
+571: 恩納村 真栄田 海岸 海=Onna Okinawa Mermaid's Grotto coast @沖縄の海
+584: 海上保安庁 巡視船 沖縄=Japan Coast Guard patrol ship Okinawa @最初のニュース
+589: 高橋和希 近影 コミコン=Kazuki Takahashi portrait @ヒーロー
+591: 森川ジョージ はじめの一歩 作者=George Morikawa Hajime no Ippo author|森川ジョージ @森川ジョージ
+595: 高橋和希 笑顔=Kazuki Takahashi smile @高橋和希
