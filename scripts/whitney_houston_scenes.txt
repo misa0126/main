@@ -1,0 +1,139 @@
+# ホイットニー・ヒューストン 区切り表(行番号は whitney_houston.txt の空行を除いた行)
+# 人物の生涯解説なので写真・ジャケット・ポスターだけ(図解・自作の図・いらすとやなし)。1つの話のまとまりに1枚。
+# 山場(流産・父の死・最期)は切り替えを少なくする。主人公だけの写真には |名前 を付けない。同じ写真は3回まで。
+# 台本で名前を言っていない人(ダイアン・ソイヤー、バート・バカラック、ジェーン・クロウなど)の写真は出さない。
+
+## オープニング
+1: カラオケ マイク=karaoke microphone @カラオケ
+4: オールウェイズ・ラヴ・ユー ジャケット=Whitney Houston I Will Always Love You single cover @エンダー
+15: ホイットニー・ヒューストン 1980年代 笑顔=Whitney Houston portrait 1980s smiling @ホイットニー・ヒューストン
+
+## 生い立ち
+19: シシー・ヒューストン スウィート・インスピレーションズ=Cissy Houston Sweet Inspirations 1960s|シシー・ヒューストン @シシー
+20: エルヴィス・プレスリー ラスベガス 1969年=Elvis Presley Las Vegas International Hotel 1969 stage|エルヴィス・プレスリー @エルヴィス
+24: ディオンヌ・ワーウィック 1960年代=Dionne Warwick 1960s portrait|ディオンヌ・ワーウィック @ディオンヌ
+28: ニューアーク 1960年代 白黒写真=Newark New Jersey 1960s street photograph @ニューアーク
+31: ニューアーク暴動 1967年=Newark riots 1967 photograph @暴動
+35: イーストオレンジ ホイットニー・ヒューストン 子供時代の家=Whitney Houston childhood home East Orange New Jersey @イーストオレンジ
+45: ホイットニー・ヒューストン 子供時代=Whitney Houston childhood photo little girl @秘密
+50: ホイットニー・ヒューストン 小学生 写真=Whitney Houston school photo child @学校
+
+## 教会と母の特訓
+62: ニュー・ホープ・バプテスト教会 ニューアーク=New Hope Baptist Church Newark exterior @ニュー・ホープ
+72: シシー・ヒューストン ホイットニー 若い頃 親子=Cissy Houston and Whitney Houston 1980s mother daughter|シシー・ヒューストン 位置=60,90 @シシー
+83: ジョン・ヒューストン 父 ホイットニー=Whitney Houston with father John Houston|ジョン・ヒューストン 位置=38,45 @お父さん/家の中
+
+## 母のステージとモデル
+91: ザ・タウンホール ニューヨーク=The Town Hall New York theater 1970s @ステージ/ホール
+98: シシー・ヒューストン 1970年代 歌手=Cissy Houston singing 1970s stage|シシー・ヒューストン @シシー
+108: ホイットニー・ヒューストン セブンティーン 表紙=Whitney Houston Seventeen magazine cover 1981 @モデル
+115: ホイットニー・ヒューストン 1982年 若い頃=Whitney Houston 1982 early photo @-
+
+## ロビン・クロフォード
+119: ロビン・クロフォード ホイットニー 若い頃=Robyn Crawford Whitney Houston 1980s young|ロビン・クロフォード 位置=79,97 @ロビン
+124: ロビン・クロフォード ホイットニー・ヒューストン 恋人=Robyn Crawford and Whitney Houston together|ロビン・クロフォード 位置=60,87 @ロビン
+
+## デイヴィスとの契約
+136: スウィートウォーターズ ホイットニー 1983=Whitney Houston 1983 nightclub performing Sweetwaters @アリスタ/クラブ
+138: クライヴ・デイヴィス 1970年代=Clive Davis 1970s portrait Arista|クライヴ・デイヴィス @クライヴ・デイヴィス
+143: ホイットニー・ヒューストン 契約 1983年 アリスタ=Whitney Houston Clive Davis signing Arista 1983|クライヴ・デイヴィス 位置=34,39 @契約
+
+## デビュー
+147: クライヴ・デイヴィス ホイットニー スタジオ=Clive Davis Whitney Houston 1985|クライヴ・デイヴィス 位置=45,87 @デビューアルバム/デイヴィス
+153: ホイットニー・ヒューストン マーヴ・グリフィン・ショー=Whitney Houston Merv Griffin Show 1983 Home @テレビ
+160: そよ風の贈りもの ホイットニー ジャケット=Whitney Houston 1985 debut album cover @そよ風の贈りもの
+164: ホイットニー・ヒューストン 1985年 ライブ=Whitney Houston 1985 concert performing @ラジオ
+173: ホイットニー 恋は手さぐり ビデオ=Whitney Houston How Will I Know music video 1985 @MTV
+182: ホイットニー・ヒューストン グラミー賞 1986年=Whitney Houston 1986 Grammy Awards trophy @グラミー賞
+183: 日本武道館 1980年代=Nippon Budokan 1980s exterior @武道館
+188: ホイットニー テイキン・ア・チャンス サンヨー=Whitney Houston Takin' a Chance Japan single @日本だけのシングル/CM
+
+## 7曲連続1位
+189: ホイットニーII ジャケット=Whitney Houston 1987 album cover Whitney @ホイットニーII
+192: ホイットニー ブロークン・ハーツ シングル=Whitney Houston Where Do Broken Hearts Go single cover @ブロークン・ハーツ
+194: ホイットニー・ヒューストン 1988年 コンサート=Whitney Houston 1988 concert stage @7曲
+198: ホイットニー マンデラ 70歳 コンサート 1988=Whitney Houston Nelson Mandela 70th Birthday Tribute Wembley 1988 @南アフリカ
+
+## ブーイング
+205: ホイットニー ソウル・トレイン賞 1988=Whitney Houston Soul Train Awards 1988 @ソウル・トレイン賞/客が集まる場所
+212: ホイットニー・ヒューストン 1987年 ポートレート=Whitney Houston 1987 portrait photoshoot @歌手
+220: ホイットニー・ヒューストン 真剣な表情 1980年代=Whitney Houston serious black and white portrait @黒人らしくない
+
+## ボビー・ブラウン
+226: ボビー・ブラウン 1989年=Bobby Brown 1989 Don't Be Cruel|ボビー・ブラウン @男/ボビー
+237: ホイットニー ボビー・ブラウン 1990年 交際=Whitney Houston Bobby Brown early 1990s couple|ボビー・ブラウン 位置=58,69 @誕生日会
+244: アイム・ユア・ベイビー・トゥナイト ジャケット=Whitney Houston I'm Your Baby Tonight album cover @3枚目のアルバム
+
+## 国歌
+250: スーパーボウル 1991 タンパ・スタジアム=Super Bowl XXV 1991 Tampa Stadium @スーパーボウル
+257: ホイットニー スタジオ 録音 1990年=Whitney Houston recording studio 1990 @国歌
+264: ジョン・ヒューストン ホイットニーの父 社長=John Houston Whitney Houston father manager|ジョン・ヒューストン @ジョン
+270: ホイットニー・ヒューストン スーパーボウル 国歌 1991=Whitney Houston Super Bowl 1991 national anthem @当日/ジャージ
+278: ホイットニー 星条旗 シングル=Whitney Houston Star Spangled Banner single cover @シングル
+
+## ボディガード
+282: ケビン・コスナー 1990年=Kevin Costner 1990 portrait|ケビン・コスナー @映画スター/ケビン・コスナー
+284: ボディガード 映画 ポスター=The Bodyguard 1992 movie poster @ボディガード
+287: ケビン・コスナー ホイットニー ボディガード 撮影=Kevin Costner Whitney Houston The Bodyguard set|ケビン・コスナー 位置=35,37 @コスナー/ホイットニー
+296: ホイットニー ボディガード レイチェル・マロン=Whitney Houston Rachel Marron The Bodyguard @テスト/カメラ
+311: ホイットニー・ヒューストン 1991年 ツアー=Whitney Houston 1991 tour concert @ツアー
+312: ホイットニー ボディガード 場面 銀のドレス=Whitney Houston Bodyguard Queen of the Night costume @撮影
+
+## 主題歌
+317: ボディガード サウンドトラック ジャケット=The Bodyguard original soundtrack album cover @主題歌
+321: ドリー・パートン 1974年=Dolly Parton 1974 portrait|ドリー・パートン @ドリー・パートン
+326: エルヴィス・プレスリー 1974年 ステージ=Elvis Presley 1974 concert jumpsuit|エルヴィス・プレスリー @エルヴィス
+330: ドリー・パートン 1970年代 ギター=Dolly Parton 1970s guitar smiling|ドリー・パートン @ドリー
+334: ケビン・コスナー 1992年=Kevin Costner 1992|ケビン・コスナー @コスナー
+336: デイヴィッド・フォスター プロデューサー 1990年代=David Foster producer 1990s|デイヴィッド・フォスター @フォスター
+340: ホイットニー・ヒューストン オールウェイズ・ラヴ・ユー 歌う=Whitney Houston I Will Always Love You music video chair @歌いだす
+
+## 頂点
+347: ホイットニー ボビー・ブラウン 結婚式 1992=Whitney Houston Bobby Brown wedding 1992|ボビー・ブラウン 位置=62,50 @結婚
+348: ホイットニー・ヒューストン 1993年 ライブ=Whitney Houston 1993 concert Bodyguard tour @主題歌
+357: ホイットニー 娘 ボビー・クリスティーナ 赤ちゃん=Whitney Houston baby Bobbi Kristina 1993|ボビー・クリスティーナ 位置=58,83 @ボビー・クリスティーナ
+359: ホイットニー・ヒューストン グラミー賞 1994年=Whitney Houston 1994 Grammy Awards holding trophies @グラミー賞
+361: ホイットニー ネルソン・マンデラ 1994=Whitney Houston Nelson Mandela 1994 South Africa|ネルソン・マンデラ 位置=60,34 @南アフリカ/マンデラ
+366: ホイットニー 南アフリカ コンサート 1994=Whitney Houston Concert for a New South Africa 1994 @20万人
+
+## 崩れていく家
+369: ホイットニー ボビー・ブラウン 1990年代=Whitney Houston Bobby Brown 1990s red carpet|ボビー・ブラウン 位置=69,59 @ボビー/家の中
+378: ホイットニー・ヒューストン 1995年=Whitney Houston 1995 @-
+383: 天使の贈りもの ホイットニー ポスター=The Preacher's Wife 1996 movie poster @天使の贈りもの
+389: マイ・ラヴ・イズ・ユア・ラヴ ジャケット=Whitney Houston My Love Is Your Love album cover @スタジオアルバム
+392: コナ国際空港 ハワイ=Kona International Airport Hawaii terminal @空港
+394: クライヴ・デイヴィス ロックの殿堂 2000=Clive Davis Rock and Roll Hall of Fame 2000|クライヴ・デイヴィス @デイヴィス
+396: ホイットニー・ヒューストン 2000年=Whitney Houston 2000 performance @アカデミー賞
+402: ロビン・クロフォード ホイットニー 1990年代=Robyn Crawford Whitney Houston 1990s assistant|ロビン・クロフォード 位置=19,66 @ロビン
+405: ホイットニー・ヒューストン 2001年=Whitney Houston 2001 Clive Davis Arista contract @契約
+407: ホイットニー マイケル・ジャクソン 30周年 2001=Whitney Houston Michael Jackson 30th Anniversary 2001|マイケル・ジャクソン @マイケル・ジャクソン
+409: ホイットニー・ヒューストン 2002年 インタビュー=Whitney Houston 2002 interview @インタビュー
+
+## 父の訴えと離婚
+415: ジョン・ヒューストン 父 晩年=John Houston Whitney's father later years|ジョン・ヒューストン 位置=40,55 @お父さん
+427: ホイットニー ボビー・ブラウン 2003=Whitney Houston Bobby Brown 2003 court|ボビー・ブラウン 位置=65,51 @ボビー
+430: ビーイング・ボビー・ブラウン 番組=Being Bobby Brown TV show 2005|ボビー・ブラウン 位置=71,55 @テレビ番組
+435: シシー・ヒューストン 2000年代=Cissy Houston 2000s portrait|シシー・ヒューストン 位置=36,83 @シシー
+439: ホイットニー 娘 ボビー・クリスティーナ 2000年代=Whitney Houston daughter Bobbi Kristina 2007|ボビー・クリスティーナ 位置=51,69 @娘/治療
+
+## 復帰
+446: クライヴ・デイヴィス ポートレート=Clive Davis portrait|クライヴ・デイヴィス @デイヴィス
+449: アイ・ルック・トゥ・ユー ジャケット=Whitney Houston I Look to You album cover @アイ・ルック・トゥ・ユー
+452: ホイットニー オプラ 2009 インタビュー=Whitney Houston Oprah Winfrey 2009 interview|オプラ・ウィンフリー 位置=85,43 @オプラ
+456: ホイットニー・ヒューストン さいたまスーパーアリーナ 2010=Whitney Houston Nothing But Love tour 2010 Japan @ツアー
+460: ホイットニー ロンドン O2 2010=Whitney Houston London O2 Arena April 2010 @ロンドン
+469: ホイットニー スパークル 母親役=Whitney Houston Emma Sparkle 2012 @スパークル
+
+## 最後の日々
+474: ホイットニー・ヒューストン 2012年 2月=Whitney Houston February 2012 last photos @2012年
+482: ビバリー・ヒルトン ホテル=Beverly Hilton hotel exterior @部屋/亡くなった
+486: ホイットニー 追悼 グラミー前夜祭 2012=Clive Davis pre-Grammy gala 2012 Whitney Houston tribute @前夜祭
+488: ホイットニー 葬儀 ニュー・ホープ教会 2012=Whitney Houston funeral New Hope Baptist Church 2012 @葬儀
+490: ケビン・コスナー ホイットニー 葬儀 弔辞=Kevin Costner Whitney Houston funeral eulogy 2012|ケビン・コスナー 位置=53,48 @ケビン・コスナー
+495: ホイットニー・ヒューストン 白黒 ポートレート=Whitney Houston black and white portrait beautiful @私で足りてる
+502: ホイットニー 棺 葬儀 運び出し=Whitney Houston casket carried church pallbearers @運び出
+503: ホイットニー・ヒューストン 墓 フェアビュー墓地=Whitney Houston grave Fairview Cemetery Westfield @お墓
+505: ボビー・クリスティーナ・ブラウン=Bobbi Kristina Brown 2012|ボビー・クリスティーナ @ボビー・クリスティーナ
+507: ハイヤー・ラヴ カイゴ ホイットニー=Kygo Whitney Houston Higher Love cover @ハイヤー・ラヴ/声
+513: ホイットニー ロックの殿堂 2020=Whitney Houston Rock and Roll Hall of Fame 2020 exhibit @ロックの殿堂
+514: ホイットニー・ヒューストン 歌う 名場面=Whitney Houston singing iconic live @歌うこと
