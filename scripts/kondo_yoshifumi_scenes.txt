@@ -1,0 +1,109 @@
+# 近藤喜文 区切り表(行番号は kondo_yoshifumi.txt の空行を除いた行)
+# 人物の生涯解説なので写真だけ(図解なし)。1つの話のまとまりに1枚。主人公の写真には名前を付けない。
+# 本人の写真はネットに少ないので、作品そのものの話はポスター、近藤が描いた場面の話はその場面の絵、場所の話は当時の写真にする。同じ写真は3回まで。
+# 台本で名前を言わない人の写真は使わない。仙台の夜(504〜520)と亡くなる所(552〜578)は画像を落ち着かせる。
+
+## オープニング
+1: 豆大福 和菓子=daifuku mochi @大福/夢
+8: 宮崎駿 1980年代=Hayao Miyazaki 1980s|宮崎駿 @宮崎駿
+15: 耳をすませば 自転車 坂道 二人乗り=Whisper of the Heart bicycle Seiji Shizuku @耳をすませば
+24: 近藤喜文 アニメーター=Yoshifumi Kondo animator @近藤喜文
+
+## 第1章
+26: 五泉市 昭和 古写真=Gosen Niigata old photo 1950s @雪国
+32: 近藤喜文 少年時代 絵 村松郷土資料館=Yoshifumi Kondo childhood drawings Muramatsu museum @夕飯
+51: 村松高校 旧校舎 新潟=Muramatsu High School Niigata old building @村松高校
+53: 白根大凧合戦=Shirone Giant Kite Battle @大凧合戦
+61: 昭和30年代 小学校 教室 先生 白黒写真=Japanese classroom teacher 1950s @お父さん
+68: 少年マガジン 1968年 表紙=Weekly Shonen Magazine 1968 cover @漫画家
+72: 上野駅 昭和40年代 白黒写真=Ueno Station 1960s black and white @1968年
+77: 新橋駅前 昭和40年代 写真=Shimbashi Tokyo 1960s @新橋
+
+## 第2章
+81: 太陽の王子 ホルスの大冒険 ポスター=Horus Prince of the Sun 1968 poster @ホルスの大冒険/映画が公開
+88: 東映動画 大泉 スタジオ 昭和=Toei Doga Oizumi studio 1960s @東映動画
+97: 大塚康生 アニメーター=Yasuo Otsuka animator|大塚康生 @大塚康生
+107: 近藤喜文 若い頃=Yoshifumi Kondo young @-
+111: 巨人の星 アニメ 1968 星飛雄馬=Star of the Giants anime 1968 @巨人の星
+119: 昭和40年代 茶の間 テレビ 白黒写真=Japanese family watching television 1960s @お父さん
+125: 近藤喜文 作画机=Yoshifumi Kondo desk @-
+128: ルパン三世 1971 第1シリーズ=Lupin III Part 1 1971 @1971年/ルパン三世
+136: 高畑勲 宮崎駿 若い頃=Isao Takahata Hayao Miyazaki young|宮崎駿と高畑勲 @2人の男
+144: パンダコパンダ ポスター=Panda! Go Panda! 1972 poster @パンダコパンダ/1972年
+151: ど根性ガエル アニメ 1972=Dokonjo Gaeru anime 1972 @ど根性ガエル
+157: 春闘 1974年 労働組合 集会=Japan labor union rally 1974 @給料
+166: 近藤喜文 ふとふり返ると 夫婦=Yoshifumi Kondo sketches Futo Furikaeru to @結婚/山浦浩子
+170: 保育園 昭和50年代 写真=Japanese nursery school 1970s @保育園
+
+## 第3章
+180: 未来少年コナン ポスター=Future Boy Conan 1978 poster @未来少年コナン/1978年
+186: 未来少年コナン 三角塔 飛び降りる=Future Boy Conan jump tower @飛び降りる
+194: 未来少年コナン ラナ 笑顔=Future Boy Conan and Lana smile @少女
+201: 宮崎駿 1970年代 作画机=Hayao Miyazaki 1970s desk|宮崎駿 @宮崎
+208: 高畑勲 1970年代=Isao Takahata 1970s|高畑勲 @男がいた/高畑勲
+211: 赤毛のアン アニメ 1979=Anne of Green Gables anime 1979 @赤毛のアン
+216: 近藤喜文 赤毛のアン キャラクターデザイン 設定=Yoshifumi Kondo Anne of Green Gables character design @原作
+228: 赤毛のアン アニメ 原画 近藤喜文展=Anne of Green Gables key animation Kondo @作画監督
+236: ルパン三世 カリオストロの城 ポスター=Castle of Cagliostro 1979 poster @おもしろくない
+
+## 第4章
+244: 名探偵ホームズ アニメ 宮崎駿=Sherlock Hound anime @同じ会社
+254: リトル・ニモ ウィンザー・マッケイ=Little Nemo in Slumberland Winsor McCay @リトル・ニモ
+257: ディズニー フランク・トーマス オーリー・ジョンストン=Frank Thomas Ollie Johnston Disney animators @アメリカ
+265: ゲイリー・カーツ=Gary Kurtz producer|ゲイリー・カーツ @映画の中身/ゲイリー・カーツ
+270: 近藤喜文 テレコム=Yoshifumi Kondo Telecom @近藤
+276: 片渕須直=Sunao Katabuchi director|片渕須直 @片渕須直
+284: ほんとうの空色 バラージュ 岩波少年文庫=Bela Balazs The Real Sky Blue book @絵の具
+291: ロンドン 1984年 街並み=London 1984 street @ロンドン
+298: ニモ 1984 パイロットフィルム 近藤喜文=Little Nemo 1984 pilot film Kondo @見本の映像
+302: 近藤喜文 横顔=Yoshifumi Kondo portrait @近藤
+310: スタジオジブリ 吉祥寺 1985=Studio Ghibli Kichijoji 1985 @アニメの会社
+
+## 第5章
+315: 愛の若草物語 アニメ 1987=Little Women anime 1987 @日本アニメーション
+321: となりのトトロ 火垂るの墓 同時上映 ポスター=My Neighbor Totoro Grave of the Fireflies double feature poster @1987年
+327: 宮崎駿 となりのトトロ 制作 1987=Hayao Miyazaki making Totoro 1987|宮崎駿 @宮崎
+332: 高畑勲 火垂るの墓 制作=Isao Takahata Grave of the Fireflies 1988|高畑勲 @高畑
+336: 鈴木敏夫 若い頃=Toshio Suzuki producer young|鈴木敏夫 @鈴木敏夫
+350: となりのトトロ サツキ メイ=My Neighbor Totoro Satsuki Mei @一方の近藤
+356: 火垂るの墓 ポスター=Grave of the Fireflies poster @火垂るの墓
+364: いわさきちひろ 戦火のなかの子どもたち=Chihiro Iwasaki Children in the Flames of War @いわさきちひろ
+366: 火垂るの墓 節子 ドロップ=Grave of the Fireflies Setsuko candy tin @節子
+369: 火垂るの墓 蛍 草むら 清太 節子=Grave of the Fireflies Seita Setsuko fireflies @草むら
+375: 火垂るの墓 食事 清太 節子 ごはん=Grave of the Fireflies eating rice @ごはん
+380: 火垂るの墓 1988 映画館 公開=Grave of the Fireflies 1988 release @公開日
+
+## 第6章
+391: 魔女の宅急便 ポスター=Kiki's Delivery Service poster @魔女の宅急便
+397: スタジオジブリ 社屋 小金井=Studio Ghibli building Koganei @解散する
+402: おもひでぽろぽろ ポスター=Only Yesterday 1991 poster @おもひでぽろぽろ
+404: おもひでぽろぽろ タエ子 笑顔 しわ=Only Yesterday Taeko smile @頬の筋肉
+422: そらいろのたね ジブリ 1992=Sorairo no Tane Ghibli 1992 @小さな転機
+
+## 第7章
+427: 宮崎駿 1990年代=Hayao Miyazaki 1990s|宮崎駿 @1993年
+431: りぼん 1989年 表紙=Ribon magazine 1989 cover @山小屋
+438: 耳をすませば 柊あおい 漫画 表紙=Whisper of the Heart manga Aoi Hiiragi cover @前と後ろの話
+444: 聖蹟桜ヶ丘 いろは坂 耳をすませば=Seiseki Sakuragaoka Irohazaka @聖蹟桜ヶ丘
+449: 近藤喜文 宮崎駿 耳をすませば=Yoshifumi Kondo Hayao Miyazaki Whisper of the Heart @監督が近藤
+454: 耳をすませば ムーン 猫=Whisper of the Heart Moon cat @猫の色
+460: 耳をすませば 月島雫 地球屋=Whisper of the Heart Shizuku Chikyuya @雫
+473: 耳をすませば バロン 空 雫=Whisper of the Heart Baron flying Shizuku @夢の中
+478: 耳をすませば カントリーロード 演奏 雫 聖司=Whisper of the Heart Country Roads scene @カントリー・ロード
+491: 近藤喜文 監督 耳をすませば 1995=Yoshifumi Kondo director 1995 @記者会見
+496: 耳をすませば 映画 ポスター=Whisper of the Heart 1995 poster @1995年
+504: 近藤喜文 鈴木敏夫 耳をすませば キャンペーン 1995=Yoshifumi Kondo Toshio Suzuki campaign 1995 @仙台
+513: 高畑勲 1990年代=Isao Takahata 1990s|高畑勲 @高畑
+
+## 第8章
+522: もののけ姫 アシタカ 侍=Princess Mononoke Ashitaka samurai @もののけ姫
+528: 金曜ロードショー フライデーおじさん=Friday Roadshow opening Miyazaki uncle @毎週
+539: もののけ姫 ポスター=Princess Mononoke poster @もののけ姫
+541: 近藤喜文 子どもたち スケッチ ふとふり返ると=Yoshifumi Kondo children sketch @次に作りたい映画
+552: 近藤喜文 晩年=Yoshifumi Kondo 1997 @-
+570: 五泉市 冬 雪 菅名岳=Gosen Niigata winter snow @古里
+572: 高畑勲 晩年=Isao Takahata portrait|高畑勲 @高畑
+579: 近藤喜文 ふとふり返ると 画文集 表紙=Futo Furikaeru to Yoshifumi Kondo art book cover @ふとふり返ると/3月31日
+583: 近藤喜文の仕事 動画で表現できること=Kondo Yoshifumi no Shigoto book @近藤喜文の仕事
+587: 近藤喜文展 新潟 ポスター=Yoshifumi Kondo exhibition poster @展覧会
+591: 近藤喜文 マイク 挨拶=Yoshifumi Kondo speech @近藤喜文
