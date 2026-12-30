@@ -306,5 +306,190 @@ F.update({
     "hand": hand(), "hand_web": hand(True), "wbc": one(wbc(), "-2 -4 102 94"), "pus": pus(), "cells": cells(), "cells_bad": cells(True), "ovum": ovum(),
     "guards": ("-3 -4 220 94", g(0, 0, wbc()) + g(112, 0, wbc())),
 })
+# ---- 2026年12月30日の組み直しで足した大きな図 ----
+cor = lambda w, h: f'<path d="M0 0h1v1H0ZM{w-1} {h-1}h1v1h-1Z" fill="#fff" fill-opacity=".02"/>'
+WL = "#fff"
+box = lambda w, h, s: (f"-3 -3 {w+6} {h+6}", cor(w, h) + s)
+
+
+def bearhead(k=1, mad=False):
+    s = CI(24, 22, 17, "#8A5A3C") + CI(96, 22, 17, "#8A5A3C") + CI(24, 22, 8, "#D9A070", "") + CI(96, 22, 8, "#D9A070", "")
+    s += E(60, 58, 54, 48, "#8A5A3C") + E(60, 74, 25, 20, "#E3B98D", 0, "") + E(60, 64, 9, 6.5, INK, 0, "") + L("M60 70V78M48 80Q60 90 72 80", INK, 3)
+    return g(0, 0, s + CI(40, 50, 5, INK, "") + CI(80, 50, 5, INK, "") + (L("M30 38L46 43M90 38L74 43", INK, 4) if mad else ""), k)
+
+
+def bearbody(k=1):
+    s = E(70, 150, 62, 60, "#8A5A3C") + E(70, 158, 38, 40, "#D9A070", 0, "") + E(28, 206, 24, 14, "#7A4A30") + E(112, 206, 24, 14, "#7A4A30")
+    s += E(14, 132, 14, 34, "#8A5A3C", 24) + E(126, 132, 14, 34, "#8A5A3C", -24)
+    return g(0, 0, s + g(10, 0, bearhead()), k)
+
+
+def forest(bear=False):
+    """木のうろの巣(と、来たクマ)。380×230"""
+    s = E(110, 40, 108, 46, "#4F8A4C") + P("M58 60H164Q160 140 182 226H38Q62 140 58 60Z", "#7A5334")
+    s += E(110, 130, 42, 56, "#3A2413") + "".join(P(f"M{x} {y}Q{x} {y+h} {x+9} {y+h+4}Q{x+18} {y+h} {x+18} {y}Z", HONEY) for x, y, h in ((82, 94, 48), (102, 84, 72), (122, 94, 50)))
+    s += "".join(g(x, y, bee(), .28) for x, y in ((166, 92), (178, 126), (20, 108), (150, 176)))
+    return box(380, 230, s + L("M4 226H376", "#5E8F4E", 6) + (g(232, 20, bearbody()) if bear else ""))
+
+
+def seesaw():
+    s = P("M190 150L160 222H220Z", "#8B93A0") + f'<g transform="rotate(-9 190 150)">' + R(10, 142, 360, 14, "#C9CFD6", 6) + "</g>"
+    return box(380, 226, s + g(4, 2, bearbody(.78)) + g(318, 84, bee(), .3))
+
+
+def smell():
+    """残った針から匂いが広がり、仲間が集まる。380×210"""
+    s = "".join(f'<path d="M{120+r} {100-r*.7}A{r} {r} 0 0 1 {120+r} {100+r*.7}" fill="none" stroke="{Y}" stroke-width="5" stroke-dasharray="10 8" opacity="{o}"/>' for r, o in ((26, 1), (54, .8), (84, .6)))
+    s += g(0, 20, sting_full()[1], .7)
+    return box(380, 214, s + "".join(g(x, y, FLIP(bee(), 90), .6) for x, y in ((252, 6), (318, 40), (250, 74), (320, 108), (252, 142))))
+
+
+def bunny():
+    s = E(50, 10, 7, 19, "#fff", 10, 'stroke="#A9B0BC" stroke-width="2.5"') + E(64, 11, 7, 19, "#fff", 22, 'stroke="#A9B0BC" stroke-width="2.5"')
+    s += E(32, 50, 28, 20, "#fff", 0, 'stroke="#A9B0BC" stroke-width="2.5"') + CI(58, 36, 16, "#fff", 'stroke="#A9B0BC" stroke-width="2.5"') + CI(4, 44, 7, "#fff", 'stroke="#A9B0BC" stroke-width="2.5"')
+    return s + CI(63, 33, 2.8, INK, "") + CI(73, 39, 2.4, "#FF8082", "") + L("M16 68H30M44 68H58", "#A9B0BC", 5)
+
+
+def grow(lost=False):
+    """1匹 → 2匹 → 4匹と増える枝。lost=命を捨てて刺した1匹で途切れる。380×220"""
+    s = ""
+    if lost:
+        s += "".join(L(d, "#8B93A0", 4).replace("/>", ' stroke-dasharray="9 8"/>', 1) for d in ("M96 110L160 56", "M96 110L160 164", "M222 56L290 28", "M222 56L290 84", "M222 164L290 136", "M222 164L290 192"))
+        s += "".join(CI(x, y, 24, "#5B6472", 'stroke="#A9B0BC" stroke-width="3" stroke-dasharray="6 6" opacity=".6"') for x, y in ((190, 56), (190, 164), (320, 28), (320, 84), (320, 136), (320, 192)))
+        return box(380, 220, s + g(8, 74, bee(torn=True), .78))
+    s += "".join(L(d, "#fff", 4) for d in ("M84 110L160 56", "M84 110L160 164", "M232 56L290 28", "M232 56L290 84", "M232 164L290 136", "M232 164L290 192"))
+    return box(380, 220, s + g(8, 74, bunny()) + "".join(g(x, y, bunny(), k) for x, y, k in ((160, 26, .8), (160, 134, .8), (298, 4, .62), (298, 60, .62), (298, 112, .62), (298, 168, .62))))
+
+
+def castes():
+    """女王だけが卵を産み、働きバチは産まない。360×210"""
+    s = g(70, 0, bee(queen=True), 1.05) + L("M200 50H226M216 40L228 50L216 60", "#fff", 5) + "".join(g(242 + i * 34, 22, egg(), .56) for i in range(3))
+    s += "".join(g(24 + i % 5 * 46, 116 + i // 5 * 42, bee(), .38) for i in range(10)) + L("M262 158H286M276 148L288 158L276 168", "#8B93A0", 5)
+    return box(360, 210, s + g(302, 126, egg("#C3C8D0"), .7) + g(302, 134, L("M0 8L38 50M38 8L0 50", RD, 8)))
+
+
+def rival():
+    s = g(0, 40, hive()) + g(260, 40, hive()) + g(146, 60, flower()[1], .9)
+    return box(380, 180, s + g(100, 6, bee(), .5) + g(216, 6, FLIP(bee(), 90), .5) + L("M172 26l12 12M184 26l-12 12", RD, 5))
+
+
+def cowtree(step):
+    """1=1頭を食べた 2=親と兄弟が見える 3=家族からまた生まれる。380×230"""
+    s = ""
+    if step > 1:
+        s += L("M190 74V96M62 116V96H318V116M190 96V116", "#fff", 4) + g(130, 0, cow(), .82)
+        s += g(0, 118, cow(), .74) + g(272, 118, cow(), .74)
+    s += f'<g opacity=".38">{g(136, 118, cow("#B98058"), .74)}</g>' + g(166, 130, L("M0 0L44 44M44 0L0 44", RD, 9))
+    if step == 3:
+        s += L("M318 190V200", "#fff", 4) + g(262, 192, cow("#D9964A"), .42) + g(316, 192, cow("#D9964A"), .42) + CI(290, 214, 0, Y, "")
+    return box(380, 236, s)
+
+
+def fam(step):
+    """両親から半分ずつもらう。1=両親と自分 2=妹も。380×230"""
+    def rc(a, b):
+        return R(0, 0, 60, 74, "#FFFDF4", 6) + "".join(L(f"M10 {11+i*7.6:.1f}H50", (a if i < 4 else b), 4.4) for i in range(8))
+    s = g(70, 0, my.guy("#4FA3DD", "#4B3527"), .82) + g(114, 14, rc(B, B), .7) + g(222, 0, my.lady("#F0934B", "#4B3527"), .82) + g(270, 14, rc("#FFB347", "#FFB347"), .7)
+    s += L("M190 60V104M98 122V104H" + ("282V122" if step > 1 else "190"), "#fff", 4)
+    s += g(64, 126, me, .92) + g(116, 138, rc(B, "#FFB347"), .84)
+    if step > 1:
+        s += g(244, 126, sis, .92) + g(300, 138, rc(B, "#FFB347"), .84)
+    return box(380, 228, s)
+
+
+def copies():
+    """自分は消えても、写しは家族の中にある。380×230"""
+    pts = [(190 + 150 * math.cos(a), 112 + 82 * math.sin(a)) for a in [i * math.pi / 4 + math.pi / 8 for i in range(8)]]
+    s = "".join(L(f"M190 112L{x:.0f} {y:.0f}", "#fff", 3).replace("/>", ' stroke-dasharray="7 7"/>', 1) for x, y in pts)
+    s += "".join(g(x - 21, y - 26, recipe(p), .7) for (x, y), p in zip(pts, (.5, .5, .25, .5, .5, .25, .5, .125)))
+    return box(380, 226, s + CI(190, 112, 44, "#2B3038", 'stroke="#fff" stroke-width="3"') + g(158, 72, f'<g opacity=".5">{with_rec(me, 1)}</g>', .78))
+
+
+def nest(step=1):
+    """巣の中。女王1匹と大勢の働きバチ。2=新しい巣へ分かれる。380×230"""
+    if step == 1:
+        s = "".join(R(190 - w / 2, y, w, 42, HONEY if i % 2 else "#E09A2E", 20) for i, (y, w) in enumerate(((0, 170), (36, 270), (74, 340), (112, 360), (150, 320), (186, 220))))
+        s += "".join(g(56 + i % 7 * 40, 44 + i // 7 * 36, bee(), .32) for i in range(28) if i not in (9, 10, 11, 16, 17, 18))
+        return box(380, 230, s + g(134, 74, bee(queen=True), .86))
+    s = g(0, 46, hive()) + L("M130 96L214 50M200 46L216 49L208 63M130 126L214 172M200 176L216 173L208 159", "#fff", 6) + g(236, 0, hive(), .8) + g(236, 124, hive(), .8)
+    return box(360, 226, s + g(132, 26, bee(queen=True), .5) + g(134, 164, bee("#D9A24A", male=True), .5))
+
+
+def dots():
+    """4000個の点(1つが10匹)。1つだけ赤い"""
+    s = "".join(f'<path d="M4 {4+r*5.4:.1f}H396" stroke="{HONEY}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0 3.96"/>' for r in range(40))
+    return box(400, 218, s + CI(202, 112, 5, RD, 'stroke="#fff" stroke-width="2"'))
+
+
+def antfight():
+    s = g(118, 26, ant(burst=True), 1.3) + g(0, 20, FLIP(ant("#4A5568", stuck=True), 104)) + g(4, 124, FLIP(ant("#4A5568", stuck=True), 104)) + g(262, 24, ant("#4A5568", stuck=True)) + g(266, 128, ant("#4A5568", stuck=True))
+    return box(374, 200, s)
+
+
+def comet():
+    """空を飛ぶ女王を、十数匹のオスが追う。380×200"""
+    pts = ((214, 40), (206, 92), (166, 14), (160, 62), (154, 112), (112, 34), (108, 84), (104, 134), (60, 12), (56, 60), (54, 110), (6, 40), (2, 92))
+    return box(380, 176, "".join(g(x, y, bee("#D9A24A", male=True), .42) for x, y in pts) + g(272, 44, bee(queen=True), .92))
+
+
+def grid(n, per, f, d, r=4):
+    rows = math.ceil(n / per)
+    return box(per * d, rows * d, "".join(f(i, i % per * d + d / 2, i // per * d + d / 2) for i in range(n)))
+
+
+def phylo():
+    """ハチやアリの家系図。根もとは相手が1匹の女王。380×230"""
+    s = L("M190 176V140M70 100V140H310V100M190 140V100", "#fff", 5)
+    s += "".join(L(f"M{x} 100L{x-34} 72M{x} 100V72M{x} 100L{x+34} 72", "#fff", 4) for x in (70, 190, 310))
+    s += g(32, 6, bee(), .72) + g(152, 10, ant(), .8) + g(270, 6, hornet()[1], .72)
+    return box(380, 236, s + CI(190, 206, 0, Y, "") + g(120, 168, bee(queen=True), .8) + g(210, 172, bee("#D9A24A", male=True), .72))
+
+
+def thermo():
+    """45度と46度の差。340×230"""
+    lv = lambda t: 200 - (t - 40) * 24
+    s = R(60, 4, 40, 190, "#F4F6FA", 20) + CI(80, 200, 30, RD) + f'<rect x="70" y="{lv(46.3):.0f}" width="20" height="{200-lv(46.3):.0f}" fill="{RD}"/>'
+    s += "".join(L(f"M104 {lv(t)}H{118 if t%5 else 128}", "#fff", 4) for t in range(41, 48))
+    s += f'<path d="M132 {lv(45)}H258" stroke="{B}" stroke-width="5" stroke-dasharray="11 8"/>' + f'<path d="M132 {lv(46)}H258" stroke="{RD}" stroke-width="6"/>'
+    return box(340, 232, s + g(150, 98, hornet()[1], .9))
+
+
+def bodycells():
+    """体の細胞の中に、子どもへ渡す細胞がひとにぎり。8×4"""
+    s = ""
+    for i in range(32):
+        s += g(i % 8 * 46, i // 8 * 46, (CI(21, 21, 21, "#FFD9A8") + CI(21, 21, 13, "#FFF3E0", "") + CI(21, 21, 6, "#E8904A", "")) if i in (21, 22) else R(0, 0, 42, 42, "#F7C7B0", 11) + CI(21, 21, 8, "#D9708A", ""))
+    return box(364, 180, s)
+
+
+def survive():
+    """上=大昔の巣(守った巣と食べられた巣) 下=今残っている巣。380×230"""
+    G = hive().replace(HONEY, "#A9B0BC").replace("#E09A2E", "#8B93A0")
+    s = ""
+    for i, ok in enumerate((1, 0, 1, 0, 0, 1)):
+        s += g(i * 65, 0, hive() if ok else f'<g opacity=".7">{G}</g>', .45)
+        s += L(f"M{i*65+27} 66V{116 if ok else 84}", "#fff" if ok else "#8B93A0", 4)
+        if ok:
+            s += L(f"M{i*65+19} 108L{i*65+27} 118L{i*65+35} 108", "#fff", 4) + "".join(g(i * 65 + a, 126 + b, hive(), .32) for a, b in ((-14, 0), (28, 0), (8, 44)))
+        else:
+            s += g(i * 65 + 14, 90, L("M0 0L26 26M26 0L0 26", RD, 6))
+    return box(400, 212, g(16, 0, s))
+
+
+def zoom():
+    """遺伝子 < 1匹 < 巣"""
+    s = g(20, 0, hive(), 1.9).replace("#5A3B1E", "#E09A2E") + E(134, 128, 88, 66, "#2B3038", 0, 'stroke="#fff" stroke-width="4"') + g(74, 74, bee(), 1.2)
+    return box(270, 244, s + CI(104, 134, 23, "#2B3038", 'stroke="#fff" stroke-width="4"') + g(92, 119, recipe(), .4))
+
+
+F.update({
+    "forest1": forest(), "forest2": forest(True), "seesaw": seesaw(), "smell": smell(), "rabgrow": grow(), "beegrow": grow(True), "castes": castes(), "rival": rival(),
+    "cowtree1": cowtree(1), "cowtree2": cowtree(2), "cowtree3": cowtree(3), "fam1": fam(1), "fam2": fam(2), "copies": copies(), "nest1": nest(), "nest2": nest(2), "dots": dots(),
+    "antfight": antfight(), "comet": comet(), "phylo": phylo(), "thermo": thermo(), "bodycells": bodycells(), "survive": survive(), "zoom": zoom(),
+    "eggs100": grid(100, 10, lambda i, x, y: g(x - 7, y - 10, egg("#C3C8D0" if i in (12, 27, 41, 58, 63, 76, 89) else Y), .24), 24),
+    "thou": grid(1000, 40, lambda i, x, y: CI(x, y, 3.6 if i != 499 else 6, HONEY if i != 499 else "#fff", "" if i != 499 else f'stroke="{RD}" stroke-width="3"'), 10),
+    "batsu": box(44, 44, L("M5 5L39 39M39 5L5 39", "#fff", 13) + L("M5 5L39 39M39 5L5 39", RD, 8)),
+    "bearhead": box(120, 110, bearhead()),
+})
 if __name__ == "__main__":
     os_.main()
