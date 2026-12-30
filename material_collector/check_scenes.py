@@ -19,7 +19,7 @@
   - 写真の下の文字(説明)を使っている(写真の画面は名前だけにする)
   - 図解の回で、後ろの画像の区切りが多すぎる(1つの章に1枚)
   - 図解の回で、同じ並べ方の画面(絵を横に並べて下に名前)が何画面も続く・半分を超えている
-  - 図解の文字に、1行で入るのに改行がある / 図解の画面が文字だけで、絵・図がない
+  - 図解の文字に、1行で入るのに改行がある
   (区切りの長さは見ない。話が変わる所なら1セリフで変えてよく、同じ話題なら何セリフ続いてもよい。ユーザーの希望)
 """
 
@@ -98,7 +98,6 @@ def unnamed_people(caption: str, lines: list[dict], first: int) -> list[tuple[st
 
 
 ONE_LINE = 14  # この字数までの図解の文字は1行で入る
-DRAWN = ("絵", "写真", "矢印", "棒", "円グラフ", "グラフ", "時計", "玉", "棒人間", "水そう", "湖", "丸", "線")
 
 
 def check(script_text: str, table_text: str, notes: list[str] | None = None) -> list[dict]:
@@ -144,9 +143,6 @@ def check(script_text: str, table_text: str, notes: list[str] | None = None) -> 
             plain = re.sub(r"[［］【】《》\n]", "", text)
             if ov["kind"] == "文字" and "\n" in text and len(plain) <= ONE_LINE:
                 notes.append(f"{ov['at']}行: 「{plain}」は{len(plain)}字なので1行で書く(改行をやめる)")
-        drawn = [ov for ov in list(seg["overlay"]) + seg["shapes"] if ov and ov["kind"] in DRAWN]
-        if any(ov["kind"] == "文字" for ov in seg["shapes"]) and not drawn:
-            notes.append(f"{seg['start']}行からの区切り「{seg['topic']}」: 文字だけで、絵・図がない")
         for ov in seg["shapes"]:
             if ov["kind"] not in ("消す", "薄く", "暗く", "戻す"):
                 images.append({

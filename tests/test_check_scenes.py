@@ -83,8 +83,7 @@ class ZukaiNotesTest(unittest.TestCase):
 
     def test_text_only_screen(self):
         found = self.notes("1: 下地 死海=Dead Sea @死海\n~1: 文字「死海 【約30％】」 位置=50,60 @死海\n")
-        self.assertEqual(len(found), 1)
-        self.assertIn("絵・図がない", found[0])
+        self.assertEqual(found, [])  # 文字だけの画面でもよい(2026年12月30日)
 
     def test_good_screen(self):
         self.assertEqual(self.notes("1: 下地 死海=Dead Sea @死海\n~1: 湖 位置=48,40 幅=60 高さ=28 出口 水位=80 塩=60\n~1: 文字「死海 【約30％】」 位置=50,62 @死海\n"), [])
