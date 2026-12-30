@@ -207,6 +207,173 @@ F.update({
     "tiles": tiles((13, 17)), "meet_a": meet(12, 18), "meet_b": meet(13, 17), "forks5": ("-14 -16 522 114", "".join(g(i * 102, 0, fork()) for i in range(5))),
     "start_ok": start(True), "start_ng": start(False),
 })
+# ---- 2026年12月30日の組み直しで足した大きな図 ----
+cor = lambda w, h: f'<path d="M0 0h1v1H0ZM{w-1} {h-1}h1v1h-1Z" fill="#fff" fill-opacity=".02"/>'
+box = lambda w, h, s: (f"-3 -3 {w+6} {h+6}", cor(w, h) + s)
+tip = lambda x, y, a, c="#fff", w=6: L("".join(f"M{x} {y}L{x-14*math.cos(a+d):.1f} {y-14*math.sin(a+d):.1f}" for d in (.6, -.6)), c, w)
+AR = lambda x1, y1, x2, y2, c="#fff", w=6: L(f"M{x1} {y1}L{x2} {y2}", c, w) + tip(x2, y2, math.atan2(y2 - y1, x2 - x1), c, w)
+
+
+def cal17():
+    """17年分の升目。1年目だけセミがいっぱい、あとの16年は空っぽ"""
+    s = ""
+    for i in range(17):
+        x, y = (i % 6) * 66, i // 6 * 66
+        s += R(x, y, 60, 60, "#FFF6DC" if i == 0 else "#2B3246", 8, 'stroke="#fff" stroke-width="2.5"')
+        if i == 0:
+            s += "".join(g(x + 4 + (j % 3) * 17, y + 6 + j // 3 * 25, cic(), .19) for j in range(6))
+        else:
+            s += T(x + 30, y + 41, i + 1, 27, "#8D94A1")
+    return box(390, 192, s)
+
+
+def div17():
+    """17個のケーキは、2人でも3人でも…きれいに分けられない(13も同じ)"""
+    s = ""
+    for r, n in enumerate((13, 17)):
+        s += T(30, r * 92 + 50, n, 42, YE)
+        for i in range(n):
+            s += CI(84 + (i % 9) * 34, r * 92 + 18 + i // 9 * 36, 13, YE if i < n - 1 else PK, W2)
+    return box(380, 172, s)
+
+
+def life():
+    """17年の輪。土の上はほんのすこし"""
+    C, r = 110, 88
+    pt = lambda a, k=r: (C + k * math.sin(a), C - k * math.cos(a))
+    x1, y1 = pt(.24); x0, y0 = pt(-.24)
+    s = f'<path d="M{x1:.1f} {y1:.1f}A{r} {r} 0 1 1 {x0:.1f} {y0:.1f}" stroke="#8A5A36" stroke-width="26" fill="none"/>' + f'<path d="M{x0:.1f} {y0:.1f}A{r} {r} 0 0 1 {x1:.1f} {y1:.1f}" stroke="{YE}" stroke-width="26" fill="none"/>'
+    s += "".join(L(f"M{pt(2*math.pi*i/17+.18,76)[0]:.1f} {pt(2*math.pi*i/17+.18,76)[1]:.1f}L{pt(2*math.pi*i/17+.18,100)[0]:.1f} {pt(2*math.pi*i/17+.18,100)[1]:.1f}", "#2B2B33", 2.5) for i in range(17))
+    return box(220, 220, s + g(62, 74, kid(), .62))
+
+
+def siege():
+    """まわりの敵がみんなセミをねらう"""
+    s = g(150, 58, cic(), .9)
+    s += g(8, 4, bird(), .56) + g(16, 128, enemy(0)[1].split("<rect")[0], .8) + g(306, 6, bird("hungry"), .56).replace(T(106, 30, "!", 34, PK), "") + g(300, 128, enemy(0)[1].split("<rect")[0], .8)
+    return box(390, 216, s + AR(104, 50, 142, 76, PK) + AR(104, 164, 142, 138, PK) + AR(290, 50, 252, 76, PK) + AR(290, 164, 252, 138, PK))
+
+
+def onigiri600():
+    s = ""
+    for i in range(600):
+        x, y, on = i % 40 * 9.6, i // 40 * 12.6, i < 10
+        s += f'<path d="M{x+4:.1f} {y}L{x+8.4:.1f} {y+9}H{x-.4:.1f}Z" fill="{"#FF5A5A" if on else "#fff"}" stroke="{"#FF5A5A" if on else "#fff"}" stroke-width="1.6" stroke-linejoin="round"/>' + ("" if on else R(round(x + 2.4, 1), y + 5, 3.2, 4.2, "#2B2B33", 0, ""))
+    return box(384, 190, s)
+
+
+def swarm(late=False):
+    """群れ。上の8匹は食べられ、残りは助かる / late=1匹だけ遅れてきた"""
+    s = ""
+    if not late:
+        for i in range(48):
+            s += g(i % 12 * 32, i // 12 * 44, cic(**GR) if i < 7 else cic(), .32)
+        return box(384, 184, s)
+    s += "".join(g(i % 6 * 30, i // 6 * 42, cic(), .3) for i in range(24)) + L("M196 -2V176", "#ffffff88", 4)
+    return box(390, 180, s + g(220, 60, cic(), .62) + g(290, 26, bird("hungry"), .72))
+
+
+def hits(a, foes):
+    """0〜40年の目もり。セミの年と、敵の年。重なる年を赤い輪で囲む"""
+    X, H, s = lambda t: 62 + t * 8, 46, ""
+    for r, n in enumerate((a, *foes)):
+        y, c = 24 + r * H, YE if n in (13, 17) else "#fff"
+        s += L(f"M62 {y}H384", "#ffffff66", 3) + T(24, y + 9, f"{n}年", 25, c)
+        for t in range(n, 41, n):
+            s += g(X(t) - 15, y - 18, cic(), .3) if r == 0 else CI(X(t), y, 6.5, "#B98AD6", W2)
+            if r and t % a == 0:
+                s += CI(X(t), y, 14, "none", f'stroke="{PK}" stroke-width="5"')
+    return box(390, 24 + len(foes) * H + 24, s)
+
+
+def child16(step):
+    """15年のお父さんと17年のお母さん → 16年の子"""
+    n = lambda x, y, m: g(x, y, num(m)[1], .72)
+    s = cor(380, 226) + n(60, 0, 15) + n(248, 0, 17) + P("M190 60Q168 42 176 30Q184 22 190 34Q196 22 204 30Q212 42 190 60Z", PK, W2)
+    if step:
+        s += L("M190 70V104", "#fff", 6) + tip(190, 106, math.pi / 2) + g(154, 112, num(16)[1], .72)
+    return ("-3 -3 386 232", s)
+
+
+def sap(twice):
+    """根の汁の栄養。1年ごとに山が1つ(実験は1年に2つ)"""
+    s = L("M10 4V166H376", "#fff", 5)
+    years = 3
+    for i in range(years):
+        x = 14 + i * 120
+        s += L(f"M{x+120} 158V174", "#fff", 4) + T(x + 60, 204, f"{i+1}年目", 26, "#fff")
+        for j in ((0,) if not (twice and i == 1) else (0, 1)):
+            w = 120 if not (twice and i == 1) else 60
+            a = x + j * w
+            s += P(f"M{a} 150C{a+w*.18} 150 {a+w*.2} 30 {a+w*.38} 30C{a+w*.58} 30 {a+w*.62} 150 {a+w} 150Z", YE if not (twice and i == 1) else PK, "")
+    return box(384, 210, s)
+
+
+def blocks(n):
+    """13=4×3+1、17=4×4+1 を積み木で"""
+    s, k = "", (n - 1) // 4
+    for i in range(k):
+        s += "".join(R(i * 82 + (j % 2) * 34, j // 2 * 34, 31, 31, BL, 4, W2) for j in range(4))
+    return box(376, 70, s + R(k * 82, 17, 31, 31, YE, 4, W2))
+
+
+def gates(marks=()):
+    """0〜17年の道と、4年ごとの関所"""
+    X, s = lambda t: 10 + t * 21.5, L("M4 150H384", "#C99A66", 9)
+    for t in (4, 8, 12, 16):
+        s += g(X(t) - 26, 100, gate()[1], .37) + T(X(t), 190, f"{t}年", 24, BL)
+    s += g(-2, 108, kid(), .36)
+    for t, c in marks:
+        s += L(f"M{X(t)} 92V60", c, 5) + tip(X(t), 60, -math.pi / 2, c, 5) + g(X(t) - 23, 0, cic(), .46)
+    return box(390, 196, s)
+
+
+def eyes3():
+    """白い目が、次の春の前に赤くなる"""
+    s = g(0, 40, kid(), 1.1) + g(216, 40, kid("#F0302E"), 1.1) + AR(172, 100, 206, 100)
+    return box(382, 172, s)
+
+
+def height():
+    """関所の身長制限。線にとどかない子ととどく子"""
+    s = L("M0 176H380", "#fff", 5) + g(206, 40, gate()[1], 1.12) + L("M20 78H190", PK, 5) + g(20, 116, kid(), .5) + g(98, 68, kid("#F0302E"), .92)
+    return box(384, 180, s)
+
+
+def coldrow(step):
+    """寒い年が続いて土の中で足止め → 暖かい年にそろって出る"""
+    w = "#9FC7E8" if not step else "#FFE2A0"
+    s = R(0, 0, 380, 88, w, 0, "") + P("M0 84Q190 72 380 84V200H0Z", "#6B4A2E", "") + P("M0 84Q190 72 380 84V98Q190 86 0 98Z", "#fff" if not step else "#6E9A55", "")
+    if not step:
+        s += "".join(L(f"M{x} {y-9}V{y+9}M{x-8} {y-4.5}L{x+8} {y+4.5}M{x-8} {y+4.5}L{x+8} {y-4.5}", "#fff", 3) for x, y in ((40, 30), (110, 52), (176, 24), (246, 50), (320, 28)))
+        s += "".join(g(24 + i * 88, 118, kid(sleep=True), .5) for i in range(4))
+    else:
+        s += CI(334, 36, 20, YE, "") + "".join(g(14 + i * 74, 14 + (i % 2) * 8, cic(), .54) for i in range(4))
+        s += "".join(P(f"M{40+i*74} 86h20q-4 40 2 62h-24q6 -22 2 -62Z", "#2E2016", "") for i in range(4))
+    return box(380, 200, f'<clipPath id="cr{step}"><rect width="380" height="200" rx="10"/></clipPath><g clip-path="url(#cr{step})">{s}</g>')
+
+
+def tree390():
+    """1つの先祖から3つの仲間へ。どの仲間にも13年と17年"""
+    s = CI(190, 196, 10, "#fff", "") + L("M190 196V150M190 150H64V112M190 150V112M190 150H316V112", "#fff", 7)
+    for i, v in enumerate(("#D9601F", "#F08A24", "#FFC23C")):
+        x = 64 + i * 126
+        s += g(x - 27, 48, cic(vein=v), .54) + g(x - 48, 0, tile(13), .46) + g(x + 6, 0, tile(17), .46)
+    return box(384, 206, s)
+
+
+def fate():
+    """いろいろな群れのうち、早すぎた者・混ざった者が消えて、13と17が残る"""
+    s = ""
+    for i, n in enumerate(ALL):
+        x, y = i % 6 * 66 + (33 if i > 5 else 0), i // 6 * 104
+        s += g(x, y, num(n, n not in (13, 17))[1], .62)
+    return box(392, 206, s)
+
+
+F.update({"cal17": cal17(), "div17": div17(), "life": life(), "siege": siege(), "onigiri600": onigiri600(), "swarm": swarm(), "late": swarm(True), "hits12": hits(12, (2, 3, 4, 6)), "hits13": hits(13, (3,)),
+          "child0": child16(0), "child1": child16(1), "sap1": sap(False), "sap2": sap(True), "blk13": blocks(13), "blk17": blocks(17), "gates": gates(), "gates13": gates(((13, YE),)), "gates17": gates(((13, YE), (17, YE))),
+          "early": gates(((13, PK), (17, "#fff"))), "eyes3": eyes3(), "height": height(), "cold0": coldrow(0), "cold1": coldrow(1), "tree390": tree390(), "fate": fate()})
 if __name__ == "__main__":
     import sys
     F["map_us"] = map_us(Path(sys.argv[2]))
