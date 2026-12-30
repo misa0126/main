@@ -1,0 +1,128 @@
+# ティト・ジャクソン 区切り表(行番号は tito_jackson.txt の空行を除いた行)
+# 人物の生涯解説なので写真だけ(図解なし)。1つの話のまとまりに1枚。主人公の写真には名前を付けない。
+# 同じ写真は3回まで。グループの写真は、その頃の時期のものを選ぶ。
+# 台本で名前を言わない人(元妻の交際相手、マイケルの3人の子、モータウンの演奏家)の写真は使わない。
+# ディーディーの死(373〜392)・マイケルの死(468〜475)・ティトの死(569〜575)は写真1枚のまま。
+
+## オープニング
+1: ギター 切れた弦=broken guitar string @-
+19: ティト・ジャクソン ギター=Tito Jackson guitar portrait @ティト・ジャクソン
+
+## 第1章
+22: ゲーリー インディアナ州 製鉄所 1950年代 白黒写真=Gary Indiana steel mill 1950s @ゲーリー/製鉄所
+25: マイケル・ジャクソン ティト・ジャクソン 1970年代=Michael Jackson and Tito Jackson 1970s|マイケル・ジャクソン 位置=67,95 @マイケル
+26: ジャクソン家 家族写真 1970年代=Jackson family portrait 1970s siblings @きょうだい
+30: ジャクソン通り2300番地 マイケル・ジャクソン 生家=2300 Jackson Street Gary house @小さな家
+37: ジョー・ジャクソン 若い頃=Joe Jackson father young|ジョー・ジャクソン @ジョー
+47: ジャクソン5 デビュー前 ティト ギター=Jackson 5 early Tito guitar child @ティト
+56: キャサリン・ジャクソン 若い頃=Katherine Jackson young|キャサリン・ジャクソン 位置=46,62 @キャサリン
+62: エレキギター 弦 切れる=electric guitar broken string closeup @弦
+68: ジョー・ジャクソン 1970年代=Joe Jackson manager 1970s|ジョー・ジャクソン @ジョー
+81: 1950年代 エレキギター ビンテージ=1950s vintage electric guitar @大事な
+88: 真空管ラジオ 1950年代 アメリカ=1950s American tube radio @ラジオ
+89: ジャクソン5 初期 ジャッキー ティト ジャーメイン=Jackie Tito Jermaine Jackson early @ジャッキー/ジャーメイン
+91: 三ばか大将=The Three Stooges @三ばか大将
+96: ジョー・ジャクソン ジャクソン5 父親=Joe Jackson with Jackson 5|ジョー・ジャクソン 位置=57,75 @ジョー
+105: マイケル・ジャクソン 幼少期 マーロン=young Michael and Marlon Jackson|マイケル・ジャクソン @ミニカー
+109: マイケル・ジャクソン 子供時代 歌=Michael Jackson child singing 1960s|マイケル・ジャクソン @マイケル
+117: ジャクソン5 1966年 ゲーリー=Jackson 5 1966 Gary Indiana @5人
+
+## 第2章
+123: ジャクソン5 練習 リハーサル=Jackson 5 rehearsal 1960s @特訓/練習
+130: シカゴ 1960年代 夜 白黒写真=Chicago 1960s night theater @シカゴ
+133: フォルクスワーゲン バス 1960年代=Volkswagen bus 1960s @ワーゲン
+138: ジョー・ジャクソン ティト・ジャクソン=Joe Jackson and Tito Jackson|ジョー・ジャクソン @ジョー
+146: ジャクソン5 1967年 ステージ=Jackson 5 1967 talent show @大会
+148: アポロ劇場 1960年代=Apollo Theater Harlem 1960s @アポロ劇場
+153: ジャクソン5 ビッグ・ボーイ スチールタウン レコード=Jackson 5 Big Boy Steeltown Records @スチールタウン
+157: モータウン ヒッツビルUSA 1960年代=Hitsville USA Motown 1960s @モータウン
+159: スティービー・ワンダー 1960年代=Stevie Wonder 1960s|スティービー・ワンダー @スティービー + ダイアナ・ロス 1960年代=Diana Ross 1960s|ダイアナ・ロス @ダイアナ
+163: ベリー・ゴーディ モータウン 創業者=Berry Gordy Motown 1960s|ベリー・ゴーディ @ベリー・ゴーディ
+168: ジャクソン5 1968年 モータウン オーディション=Jackson 5 1968 Motown audition @1968年
+174: ティト・ジャクソン 1969年=Tito Jackson 1969 @別の意見
+
+## 第3章
+184: ロサンゼルス 1969年 ヤシの木 ハリウッド=Los Angeles 1969 palm trees Hollywood @カリフォルニア
+195: ジャクソン5 帰ってほしいの レコード ジャケット=Jackson 5 I Want You Back single cover @帰ってほしいの
+197: ジャクソン5 ABC ジャケット=Jackson 5 ABC cover @ABC + ジャクソン5 小さな経験 ジャケット=Jackson 5 The Love You Save cover @小さな経験 + ジャクソン5 アイル・ビー・ゼア ジャケット=Jackson 5 I'll Be There cover @アイル・ビー・ゼア
+203: ティト・ジャクソン 1970年 ギター ステージ=Tito Jackson 1970 guitar stage @入っていない
+206: モータウン スタジオA=Motown Studio A Hitsville @モータウン
+220: ティト・ジャクソン 1972年 ギター=Tito Jackson 1972 guitar @ブルース
+224: ジャクソン5 ダンス 衣装 1970年代 ステージ=Jackson 5 dancing on stage 1970s @ズボン
+234: ギブソン ES-345 1960年代=Gibson ES-345 1960s @ギター
+236: B.B.キング 1969年 ギブソン=B.B. King 1969 Gibson|B.B.キング @B.B.キング
+238: ジャクソン5 エド・サリヴァン・ショー 1969年=Jackson 5 Ed Sullivan Show 1969 @エド・サリヴァン
+242: ジャクソン5 ファン 熱狂 1970年代=Jackson 5 fans crowd 1970s @人気
+243: ジャクソン5ive アニメ=The Jackson 5ive cartoon 1971 @アニメ
+245: ジャクソン5 1972年 イギリス 空港=Jackson 5 1972 London Heathrow airport @イギリス
+251: ジャクソン5 インタビュー 1970年代=Jackson 5 press interview 1970s @取材
+259: ティト・ジャクソン ディーディー 結婚 1972年=Tito Jackson Dee Dee wedding 1972|ディーディー 位置=65,95 @結婚/ディーディー
+266: ジャクソン5 来日 1973年=Jackson 5 Japan 1973 @日本
+277: ティト・ジャクソン 1973年 家族 タージ=Tito Jackson Dee Dee baby Taj 1973 @タージ
+
+## 第4章
+278: マイケル・ジャクソン ガット・トゥ・ビー・ゼア ジャケット=Michael Jackson Got to Be There album cover @ソロ + ジャーメイン・ジャクソン 1972年 アルバム ジャケット=Jermaine 1972 album cover @ソロ + ジャッキー・ジャクソン 1973年 アルバム ジャケット=Jackie Jackson 1973 album cover @ソロ
+282: ティト・ジャクソン 1974年=Tito Jackson 1974 @ギター
+288: ジャクソン5 1975年=Jackson 5 1975 @モータウン
+296: ジャクソンズ 1975年 記者会見 エピック=Jacksons 1975 press conference Epic CBS @エピック
+302: ザ・ジャクソンズ 1976年=The Jacksons 1976 @ザ・ジャクソンズ
+303: ジャーメイン・ジャクソン ヘイゼル・ゴーディ=Jermaine Jackson 1976 solo|ジャーメイン・ジャクソン 位置=35,60 @ジャーメイン
+305: ランディ・ジャクソン 1970年代 ジャクソンズ=Randy Jackson Jacksons 1970s|ランディ・ジャクソン @ランディ
+308: ザ・ジャクソンズ 1976年 アルバム 僕はゴキゲン ジャケット=The Jacksons 1976 album cover @1976年
+312: ティト・ジャクソン 1978年 ギター=Tito Jackson 1978 guitar @ティト
+314: ジャクソンズ デスティニー ジャケット=The Jacksons Destiny album cover @デスティニー
+319: ティト・ジャクソン 息子 タージ タリル TJ 子供時代=Tito Jackson with sons Taj Taryll TJ children @三男
+322: ドジャー・スタジアム 1980年代=Dodger Stadium 1980s @少年野球
+
+## 第5章
+330: ジャクソンズ ビクトリー・ツアー 1984年=Jacksons Victory Tour 1984 @ビクトリー・ツアー
+338: ジャクソンズ ビクトリー ジャケット=The Jacksons Victory album cover @アルバム
+348: ジャクソンズ 2300ジャクソン・ストリート ジャケット=Jacksons 2300 Jackson Street album cover @1989年
+356: ティト・ジャクソン ディーディー 夫婦=Tito Jackson and Delores Dee Dee Jackson|ディーディー 位置=30,95 @ディーディー
+359: 3T 若い頃 タージ タリル TJ=3T group young 1990s @長男/歌手
+368: 3T グループ 1995年=3T group 1995|3T @3T
+371: 3T マイケル・ジャクソン=3T with Michael Jackson 1995|マイケル・ジャクソン 位置=48,75 @マイケル
+373: ディーディー・ジャクソン ティト 元妻=Delores Dee Dee Jackson 3T mother|ディーディー @-
+
+## 第6章
+395: 3T ブラザーフッド ジャケット=3T Brotherhood album cover @アルバム
+397: 3T ホワイ マイケル・ジャクソン シングル ジャケット=3T Why Michael Jackson single cover @ホワイ
+402: 3T DDジャクソン財団=3T Dee Dee Jackson Foundation|ディーディー @財団
+406: ジャクソン5 ロックの殿堂 1997年=Jackson 5 Rock and Roll Hall of Fame 1997 @ロックの殿堂
+411: オックスナード カリフォルニア 街並み=Oxnard California downtown @オックスナード
+424: オックスナード イチゴ畑 農場=Oxnard strawberry field workers @野菜畑
+434: ティト・ジャクソン ブルース ライブ=Tito Jackson blues live 2000s @ブルース
+439: スティーブン・セガール ギター=Steven Seagal guitar|スティーブン・セガール @セガール
+447: ティト・ジャクソン 母 キャサリン=Tito Jackson with mother Katherine|キャサリン・ジャクソン 位置=34,93 @-
+453: B.B.キング ギター=B.B. King Lucille|B.B.キング @-
+458: アップルドア デボン イギリス 村=Appledore Devon village @アップルドア
+464: マイケル・ジャクソン ティト・ジャクソン 2000年代=Michael Jackson Tito Jackson 2000s|マイケル・ジャクソン 位置=68,97 @マイケル
+
+## 第7章
+468: マイケル・ジャクソン 2009年=Michael Jackson 2009|マイケル・ジャクソン @マイケル
+476: マイケル・ジャクソン 追悼式 棺 兄弟=Michael Jackson memorial brothers casket white glove @追悼式
+478: ティト・ジャクソン 2009年 追悼式=Tito Jackson 2009 memorial @ティト
+480: TJ・ジャクソン=TJ Jackson 3T|TJ・ジャクソン @TJ
+487: チャールズ・バークレー 解説=Charles Barkley Inside the NBA|チャールズ・バークレー @チャールズ・バークレー
+498: ジャクソン家 きょうだい 全員=Jackson siblings all together @きょうだい
+505: ティト・ジャクソン 3T 2010年代=Tito Jackson with Taj Taryll TJ 2010s|3T @息子
+511: ビッグ・ダディ・ケイン=Big Daddy Kane|ビッグ・ダディ・ケイン @ビッグ・ダディ・ケイン
+519: ジャクソンズ 2010年代 ジャッキー ティト ジャーメイン マーロン=The Jacksons 2010s Jackie Tito Jermaine Marlon @兄弟
+
+## 第8章
+524: ティト・ジャクソン ティト・タイム ジャケット=Tito Jackson Tito Time album cover @-
+526: ティト・ジャクソン 2016年=Tito Jackson 2016 @2016年
+532: ジャクソン家 兄弟姉妹 ジャネット ラトーヤ リビー=Jackson siblings Janet La Toya Rebbie Tito @全員がソロ
+537: ティト・ジャクソン 来日 2016年 ビルボードライブ=Tito Jackson Billboard Live Tokyo 2016 @日本
+547: ティト・ジャクソン アンダー・ユア・スペル ジャケット=Tito Jackson Under Your Spell album cover @アンダー・ユア・スペル
+550: スティービー・ワンダー ハーモニカ=Stevie Wonder harmonica|スティービー・ワンダー @スティービー
+553: B.B.キング 晩年=B.B. King 2000s|B.B.キング @B.B.キング
+555: クローデット・キング ブルース=Claudette King blues singer|クローデット・キング @クローデット
+558: ティト・ジャクソン 2021年=Tito Jackson 2021 @ティト
+562: クレアモア オクラホマ州=Claremore Oklahoma downtown @オクラホマ
+564: ジャクソンズ 2024年 公演=The Jacksons 2024 concert Jackie Marlon Tito @ジャッキー
+566: ミュンヘン マイケル・ジャクソン 記念碑=Munich Michael Jackson memorial Orlando di Lasso @記念の場所
+569: ティト・ジャクソン 晩年=Tito Jackson 2023 2024 @ティト
+576: 3T ティト・ジャクソン 父 息子=Tito Jackson and sons 3T red carpet|3T @息子たち
+582: 映画 Michael マイケル 2026 ポスター=Michael 2026 movie poster @伝記映画
+583: ティト・ジャクソン ギター 白黒写真=Tito Jackson guitar black and white @ギター
