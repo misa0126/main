@@ -242,6 +242,39 @@ def scene_count_note(script_text: str, table_text: str) -> str | None:
     return f"⚠ 後ろの画像の区切りが{len(segments)}個。1つの章に1枚にして、{MAX_SCENES}個までにする"
 
 
+SHORT_SCREEN = 6  # この行数より早く丸ごと替わる画面を「短い画面」と数える
+SHORT_RUN = 4  # 短い画面がこの数だけ続いたら知らせる
+
+
+def short_screens_note(table_text: str) -> str | None:
+    """図解の回で、画面が丸ごと替わる所が細かく続くときに知らせる
+
+    ユーザーの指摘(2026年12月30日「これコロコロ画が変わってッ疲れない？」)。1画面に図を1つずつにして、約4行に1回替わっていた。
+    同じ行に後ろの画像の切り替えと「消す 全部」があれば、1回と数える。
+    """
+    starts: list[int] = []
+    total = 0
+    for row in table_text.splitlines():
+        m = re.match(r"(~?)(\d+):\s*(.*)", row)
+        if not m:
+            continue
+        total += bool(m[1])
+        if (not m[1] or re.match(r"消す(\s+全部)?\s*(@|$)", m[3])) and int(m[2]) not in starts:
+            starts.append(int(m[2]))
+    if total < 100:
+        return None
+    notes, run = [], []
+    for at, end in zip(starts, starts[1:] + [starts[-1] + 999]):
+        if end - at < SHORT_SCREEN:
+            run.append(at)
+            continue
+        if len(run) >= SHORT_RUN:
+            notes.append(f"⚠ 短い画面が{len(run)}回続いている({'・'.join(map(str, run))}行)。"
+                         "図を出したまま、ラベルや数字を足して1つの画面にまとめる")
+        run = []
+    return "\n".join(notes) or None
+
+
 PICS = ("絵", "棒人間", "玉", "円グラフ", "時計", "水そう", "湖")
 CHARTS = ("棒", "グラフ", "線", "円グラフ", "時計")
 
@@ -348,8 +381,11 @@ def main(argv: list[str] | None = None) -> int:
     layout = layout_note(args.table.read_text(encoding="utf-8"))
     if layout:
         print(layout)
+    short = short_screens_note(args.table.read_text(encoding="utf-8"))
+    if short:
+        print(short)
     print(f"\n画像{len(images)}枚のうち、直したほうがよさそうな所があるのは{len(flagged)}枚です。")
-    return 1 if flagged or notes or ending or opening or rough or title or chapter or wipes or layout else 0
+    return 1 if flagged or notes or ending or opening or rough or title or chapter or wipes or layout or short else 0
 
 
 if __name__ == "__main__":

@@ -168,6 +168,17 @@ class LayoutNoteTest(unittest.TestCase):
         self.assertIsNone(layout_note(self.table(30, ["絵 大きな図 位置=48,28"] + ["文字「名前」 位置=70,20"] * 3)))
         self.assertIsNone(layout_note(self.table(3, two_rows)))  # 図解の少ない回は見ない
 
+    def test_short_screens(self):
+        from material_collector.check_scenes import short_screens_note
+
+        body = [f"文字「名前{i}」 位置=48,{10 + i}" for i in range(4)]
+        self.assertIsNone(short_screens_note(self.table(30, body)))  # 9行ごとならよい
+        rows = ["1: 下地 壁=wall @-"]
+        for n in range(30):
+            rows += [f"~{n * 4 + 2}: 消す 全部 @-"] + [f"~{n * 4 + 2}: {b} @-" for b in body]
+        self.assertIn("短い画面が", short_screens_note("\n".join(rows)))
+        self.assertIsNone(short_screens_note("\n".join(rows[:20])))  # 図解の少ない回は見ない
+
 
 class PreviousVersionsTest(unittest.TestCase):
     def test_previous_versions_list_old_ids_and_keywords(self):
