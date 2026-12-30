@@ -250,6 +250,11 @@ def care_b():
     return ("-112 -14 424 92", eggs() + g(-88, 8, ant(BL)) + flip(g(-88, 8, ant(BL)), 200))
 
 
+def care_bad():
+    """care_b と同じ大きさで、アリがいなくなってカビた卵"""
+    return ("-112 -14 424 92", eggs(True))
+
+
 def hedge():
     s = ic("shield", 0, 0, 4.6) + g(170, 34, ant(YE, "rest"), 1.5)
     return ("-4 -6 350 160", s)
@@ -293,7 +298,7 @@ def engawa():
 
 F.update({
     "riddle": riddle(), "team_b": team("b" * 30), "team_mix": team("bybbyb" "bbybby" "ybbbyb" "bbybbb" "bybbyb"), "team_y": team("y" * 30), "team_mix2": team("yYyyYy" "YyYyyY" "yyYYyy" "yYyyYy" "YyyYyY"), "team_r": team("r" * 30),
-    "hundred5": hundred5(), "queen": queen(), "match": match(), "care_b": care_b(), "care_swap": care("swap"), "hedge": hedge(), "out_top": row("--bbbbbbyy"), "in_top": row("YYbbbbbbyy"), "out_low": row("bbbbbbbb--"),
+    "hundred5": hundred5(), "queen": queen(), "match": match(), "care_b": care_b(), "care_bad": care_bad(), "care_swap": care("swap"), "hedge": hedge(), "out_top": row("--bbbbbbyy"), "in_top": row("YYbbbbbbyy"), "out_low": row("bbbbbbbb--"),
     "fire": fire(), "fat": fat(), "tunback": tunback(), "layer": layer(), "move": move(), "label2": label2(), "engawa": engawa(),
 })
 if __name__ == "__main__":
