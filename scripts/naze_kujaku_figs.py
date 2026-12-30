@@ -227,6 +227,99 @@ def boxes():
     return ("-4 2 284 206", s)
 
 
+# ---- 組み直し(2026年12月30日)で足した、1画面に1つの大きな図 ----
+ic, tip, man, box, poly, T = ji.ic, ji.tip, ji.man, ji.box, ji.poly, ji.T
+AR = lambda x1, y1, x2, y2, c="#fff", w=7: L(f"M{x1} {y1}L{x2} {y2}", c, w) + tip(x2, y2, __import__("math").atan2(y2 - y1, x2 - x1), c, w)
+KID = "M0 26L-12 60M0 26L12 60", "M0 6L-24 22M0 6L24 22"
+GRASS = lambda w, y: R(0, y, w, 12, "#4E8A4A", 5, W2)
+
+
+def choose():
+    return ("0 -4 560 220", g(10, 34, hen()[1], 1.05) + AR(206, 116, 260, 116, YE, 9) + g(440, 172, fan()[1], .62) + ic("red-heart", 214, 40, 1.3) + "")
+
+
+def len150():
+    s = g(0, 14, side(290)[1]) + g(530, 74, man(0, 0, 1.55, *KID))
+    s += L("M140 176H436M140 166v20M436 166v20", "#fff", 5) + L("M600 18V172M590 18h20M590 172h20", "#fff", 5)
+    return ("0 0 640 206", s + T(530, 204, "小学6年生", 22, "#fff") + T(288, 204, "飾り羽", 22, "#80FFFF"))
+
+
+def hunt():
+    s = GRASS(560, 176) + "".join(R(x, 60, 20, 120, "#7A5230", 4, K2) + CI(x + 10, 40, 48, "#2F7A46", K2) for x in (30, 250)) + g(70, 34, ic("tiger", 0, 0, 4.4))
+    return ("-32 -14 600 206", s + g(300, 28, side(110)[1], .98))
+
+
+def lekwalk():
+    b = fan()[1]
+    s = "".join(g(x, 118, b, .56) for x in (110, 340, 570)) + L("M60 246H640", "#fff", 0) + "".join(CI(x, 214, 4, YE, "") for x in range(180, 640, 26))
+    return ("0 0 680 250", s + g(40, 152, g(170, 0, "<g transform='scale(-1 1)'>" + hen()[1] + "</g>"), .56))
+
+
+def tree():
+    s = AR(150, 92, 108, 128) + AR(280, 92, 330, 128)
+    s += g(140, 0, hen()[1], .56) + g(230, 2, side(110)[1], .54) + g(10, 134, side(150)[1], .6) + g(300, 134, hen()[1], .6)
+    return ("0 -10 500 266", s + T(100, 252, "羽の長い息子", 20, "#80FFFF") + T(352, 252, "長い羽が好きな娘", 20, YE))
+
+
+def loop():
+    s = L("M96 60Q200 -6 304 60", "#fff", 9) + tip(304, 60, .62, "#fff", 9) + L("M304 158Q200 224 96 158", "#fff", 9) + tip(96, 158, 3.76, "#fff", 9)
+    s += R(-14, 72, 176, 74, "#2C5F8A", 16, W3) + R(238, 72, 176, 74, "#8A6B1C", 16, W3)
+    return ("-22 10 444 196", s + T(74, 118, "羽が伸びる", 27, "#fff") + T(326, 118, "好みが強まる", 25, "#fff"))
+
+
+def race():
+    run = "M0 26L-20 52M0 26L20 44L16 62", "M0 6L-22 16M0 6L24 0"
+    s = GRASS(500, 170) + g(170, 92, man(0, 0, 1.3, *run)) + g(330, 92, man(0, 0, 1.3, *run))
+    s += g(292, 70, P("M-34 -26Q0 -36 34 -26Q42 14 34 40Q0 50 -34 40Q-42 14 -34 -26Z", "#E9D9B4", K2) + T(0, 18, "米", 30, INK), .9, -14)
+    s += R(430, 20, 7, 154, "#fff", 2, "") + "".join(R(437 + (i % 3) * 18, 20 + (i // 3) * 18, 18, 18, "#fff" if i % 2 else "#2B2B33", 0, "") for i in range(6))
+    return ("0 4 504 184", s)
+
+
+def eaten():
+    s = GRASS(560, 166) + g(20, 14, ic("fox", 0, 14, 4.2)) + g(170, 6, side(290)[1], .9)
+    return ("0 -10 566 192", s + L("M206 -2L232 24M232 -2L206 24", PK, 7))
+
+
+def takeoff():
+    up = lambda x, n, t: g(x, 30, side(n)[1], .8) + AR(x + 46, 14, x + 46, -22, YE, 8) + T(x + 100, 186, t, 24, "#fff")
+    return ("0 -40 560 236", GRASS(560, 154) + up(20, 200, "羽あり") + up(340, 0, "羽なし"))
+
+
+def fat():
+    s = GRASS(620, 170) + g(0, 14, side(290)[1]) + g(480, 26, store()[1], .95)
+    return ("0 -4 620 194", s + T(538, 92, "脂肪", 26, INK))
+
+
+def two_eyes():
+    return ("-14 -4 460 206", g(0, 0, eye("#6F8583", "#3C4052", "#8F8260")[1], .95) + g(268, 0, eye("#2FF0E6", "#2238B8", "#F2B848", GLOW)[1], .95) + T(76, 196, "雑な羽", 24, "#fff") + T(344, 196, "丁寧な羽", 24, YE))
+
+
+def shake():
+    s = "".join(L(d, "#fff", 6) for d in ("M-206 -130Q-222 -90 -206 -50", "M-226 -140Q-246 -90 -226 -40", "M206 -130Q222 -90 206 -50", "M226 -140Q246 -90 226 -40"))
+    return ("-250 -202 500 246", s + fan()[1])
+
+
+def bags():
+    s = ic("handbag", 0, 0, 4.4) + g(230, 0, f'<g opacity=".6">' + ic("handbag", 0, 0, 4.4) + "</g>")
+    return ("-4 0 384 186", s + T(70, 178, "本物", 26, YE) + T(300, 178, "千円の偽物", 26, PK))
+
+
+def nesting():
+    s = "".join(L(f"M{x} 176Q{x+d} 130 {x+2*d} 96", "#5E9A4A" if i % 2 else "#8CCB5E", 7) for i, (x, d) in enumerate(((20, -6), (44, 5), (68, -4), (290, 6), (316, -5), (340, 7), (364, -4))))
+    s += g(94, 10, hen()[1].replace(legs(88, 108), "")) + P("M74 118H322Q306 178 198 178Q90 178 74 118Z", "#A9793F", K2) + L("M92 132L300 150M100 152L306 130M130 166L270 142", "#6E4A22", 4)
+    return ("0 -8 384 194", s)
+
+
+def surplus():
+    s = g(130, 168, fan()[1], .74) + "".join(g(210 + i * 62, 86, hen()[1], .5) for i in range(3))
+    s += L("M430 6V190", "#fff", 5) + "".join(g(446 + i * 118, 60, side(44, "#8D94A1")[1], .66) for i in range(3))
+    return ("-10 10 820 196", s + T(618, 196, "選ばれない", 24, PK))
+
+
+def cert2():
+    return ("0 -2 460 200", g(0, 26, hen()[1], 1) + g(190, 10, cert()[1], 1.12))
+
+
 F = os_.FIG
 F.clear()
 F.update({
@@ -235,6 +328,10 @@ F.update({
     "lek": lek(), "ten": ten(), "five": five(), "grow": grow(), "dot5": dot5(), "dot1": dot1(), "onemany": onemany(), "wid3": wid3(), "glue": glue(),
     "cert": cert(), "resume": resume(), "store": store(), "barb": barb(), "hencam": hencam(), "call": call(),
     "watch_c": watch("#3A3F4C", "#8D94A1", "#fff", False), "watch_g": watch("#D9A72E", "#F2C230", "#1C2670", True), "boxes": boxes(), "nest": nest(), "gazelle": gazelle(),
+})
+F.update({
+    "choose": choose(), "len150": len150(), "hunt": hunt(), "lekwalk": lekwalk(), "tree": tree(), "loop": loop(), "race": race(), "eaten": eaten(), "takeoff": takeoff(), "fat": fat(),
+    "two_eyes": two_eyes(), "shake": shake(), "bags": bags(), "nesting": nesting(), "surplus": surplus(), "cert2": cert2(),
 })
 if __name__ == "__main__":
     os_.main()
