@@ -1,0 +1,194 @@
+# ガッツ石松の解説台本(guts_ishimatsu.txt)の区切りと画像
+# 書き方:
+#   ## 話題の見出し
+#   開始行: 画像の検索ワード(日本語)=英語|名前 @きっかけ
+#   ・1つの区切りに画像1枚。その区切りのあいだ表示し続ける想定
+#   ・開始行は、台本の空行を除いた行番号(1行目から数える)
+# 人物の生涯解説なので写真だけ(図解なし)。本人の写真は時期ごとに変え、同じ写真は3回まで。
+# 主人公のガッツ石松には「|名前」を付けない。台本に名前の出ない人(弟・後援会長・スナックの夫婦など)の写真は使わない。
+
+## オープニング:賞状を言い訳にした男
+1: 池袋 昭和40年代 夜 繁華街 写真=Ikebukuro night 1970s photo @町
+8: ガッツ石松 現役時代 ファイティングポーズ=Guts Ishimatsu boxer fighting pose @ボクシング
+
+## 傘を差す家
+16: 栃木 粟野 山村 昭和 古写真=Awano Tochigi mountain village old photo @栃木県
+22: 茅葺き 粗末な家 昭和20年代 農村 白黒写真=poor rural house Japan 1940s @住んでいた家
+
+## お母さんの日当240円
+27: ニコヨン 日雇い 道路工事 女性 昭和 白黒写真=day laborer women road construction Japan 1950s @お父さん/道路工事
+
+## 新聞配達とイモ
+35: 新聞配達 少年 昭和30年代 白黒写真=newspaper delivery boy Japan 1950s @新聞配達
+
+## バナナ
+40: バナナ 昭和30年代 白黒写真 輸入=banana Japan 1950s import @黄色い物/バナナ
+
+## 野球を諦めて番長に
+48: 少年野球 昭和30年代 白黒写真 中学生=junior high baseball Japan 1950s @野球部
+
+## 家庭裁判所
+56: 宇都宮 家庭裁判所 旧庁舎=Utsunomiya family court old building @家庭裁判所
+
+## ラーメン1杯
+60: ラーメン 屋台 昭和30年代 白黒写真=ramen stall Japan 1950s @ラーメン屋
+
+## テレビとファイティング原田
+72: 昭和30年代 テレビ 見る 子供たち 白黒写真=children watching television Japan 1950s @テレビ/かせぐ
+77: ファイティング原田 1962 世界王者=Fighting Harada 1962 champion|ファイティング原田 位置=54,36 @ファイティング原田
+
+## 集団就職で東京へ
+83: 集団就職 上野駅 昭和40年 白黒写真=group employment train Ueno station 1960s @東京
+87: 町工場 昭和40年代 ネジ 工場 白黒写真=small factory screw Tokyo 1960s @ネジの工場
+
+## お母さんの千円札
+100: 道路工事 女性 土方 昭和 モッコ 白黒写真=women laborers construction Japan 1950s @だが村/道路工事/東京
+103: 聖徳太子 千円札=1000 yen note Prince Shotoku @サツ
+
+## 仕事を転々
+113: 牛乳配達 昭和40年代 自転車 白黒写真=milk delivery bicycle Japan 1960s @牛乳配達
+
+## ヨネクラジム
+117: ヨネクラジム 大塚 練習=Yonekura boxing gym Otsuka @ジム
+121: 米倉健司 ボクサー=Kenji Yonekura boxer|米倉健司 位置=69,60 @米倉健司
+
+## デビューとバナナ30本
+127: ガッツ石松 若い頃 デビュー 鈴木石松=young Guts Ishimatsu Suzuki @入門
+130: バナナ 果物屋 昭和40年代=banana fruit shop Japan 1960s @賞金
+
+## 鈴木石松
+138: ガッツ石松 三度笠 合羽 入場=Guts Ishimatsu sandogasa cape @鈴木石松
+
+## 嫌倒れ
+144: ガッツ石松 試合 ダウン 白黒写真=Guts Ishimatsu knocked down @試合
+156: ガッツ石松 練習 ジム サンドバッグ 白黒=Guts Ishimatsu training gym @練習嫌い
+
+## 新人王と後援会
+159: ガッツ石松 新人王 1969=Guts Ishimatsu rookie king 1969 @新人王/パンチ
+
+## 東映に売り込む
+172: 東映 東京撮影所 昭和 正門=Toei Tokyo studio gate old photo @東映
+174: 高倉健 任侠映画 若い頃=Ken Takakura yakuza film|高倉健 @高倉健
+
+## 柿沢に勝つ
+179: ジャガー柿沢 ボクサー=Jaguar Kakizawa boxer|ジャガー柿沢 @ジャガー柿沢/1970年
+
+## 最初の世界挑戦
+185: イスマエル・ラグナ ボクサー=Ismael Laguna boxer=Ismael Laguna boxeador|イスマエル・ラグナ 位置=79,75 @イスマエル・ラグナ
+
+## 代役で東洋王者
+193: 門田新一 ボクサー=Shinichi Kadota boxer|門田新一 @門田新一
+204: ガッツ石松 東洋ライト級 王者 1972=Guts Ishimatsu OPBF champion 1972 @ガッツ
+
+## 長女の誕生
+210: ガッツ石松 娘 鈴木佑季=Guts Ishimatsu daughter Yuki|鈴木佑季 位置=28,67 @佑季
+
+## 池袋の大げんか
+214: 池袋 昭和47年 路地 白黒写真=Ikebukuro alley 1972 @池袋/1972年
+220: ガッツ石松 拳 にらむ 写真=Guts Ishimatsu fists glare @8人/相手
+232: 菅原文太 仁義なき戦い 若い頃=Bunta Sugawara 1973|菅原文太 @菅原文太/新聞
+
+## デュラン戦
+236: ロベルト・デュラン 1973 ライト級=Roberto Duran 1973 lightweight=Roberto Duran boxeador|ロベルト・デュラン @世界挑戦
+239: ロベルト・デュラン ガッツ石松 1973=Duran vs Ishimatsu 1973|ロベルト・デュラン 位置=65,60 @1万6千人
+
+## ガッツがない
+251: ガッツ石松 1973 ボクサー 白黒写真=Guts Ishimatsu 1973 boxer portrait @ガッツがない
+259: ガッツ石松 ロードワーク 走る=Guts Ishimatsu roadwork running @スタミナ/負け
+
+## 毒グモで延期
+267: ロドルフォ・ゴンサレス ボクサー WBC ライト級=Rodolfo Gonzalez boxer lightweight champion=Rodolfo Gonzalez "Gato" boxeador|ロドルフォ・ゴンサレス @世界挑戦
+278: 毒グモ ドクイトグモ=brown recluse spider @毒グモ/知らせ
+282: ガッツ石松 合宿 練習 1974=Guts Ishimatsu training camp 1974 @ガッツ
+
+## エディと幻の右
+288: エディ・タウンゼント トレーナー=Eddie Townsend boxing trainer|エディ・タウンゼント @エディ
+293: モハメド・アリ 右ストレート=Muhammad Ali right punch|モハメド・アリ 位置=80,61 @幻の右
+
+## ゴンサレス戦
+297: 日大講堂 両国 旧国技館=Nihon University Auditorium Ryogoku old @日大講堂
+300: ガッツ石松 ゴンザレス 1974 世界戦=Guts Ishimatsu Rodolfo Gonzalez 1974 fight|ロドルフォ・ゴンサレス 位置=78,55 @倒した
+302: ゴンザレス ガッツ石松 レフェリー 引き起こす=referee pulls up Rodolfo Gonzalez 1974 @レフェリー
+307: ガッツ石松 幻の右 KO 1974=Guts Ishimatsu KO 1974 @あの男
+
+## ガッツポーズ
+311: ガッツ石松 KO勝ち 新王者 1974=Guts Ishimatsu knocks out Gonzalez 1974 @KO勝ち
+316: ガッツ石松 リング 娘 抱き上げ 1974=Guts Ishimatsu lifts daughter in ring 1974 @娘
+318: ガッツ石松 世界王者 ガッツポーズ 1974=Guts Ishimatsu guts pose 1974 @ガッツポーズ
+
+## 両親の家と5回防衛の約束
+325: ガッツ石松 チャンピオンベルト 世界王者 笑顔=Guts Ishimatsu WBC belt @大金
+
+## 防衛戦
+331: ガッツ石松 防衛戦 1974 大阪=Guts Ishimatsu title defense 1974 @防衛
+336: ケン・ブキャナン ボクサー=Ken Buchanan boxer|ケン・ブキャナン @ケン・ブキャナン
+341: ガッツ石松 防衛 1975 ロハス=Guts Ishimatsu 1975 title defense @5度目
+
+## 陥落と引退
+345: エステバン・デ・ヘスス ボクサー=Esteban De Jesus boxer=Esteban de Jesús boxeador|エステバン・デ・ヘスス 位置=47,33 @エステバン・デ・ヘスス
+348: ガッツ石松 センサク 1977=Guts Ishimatsu Saensak Muangsurin 1977 @1つ上の階級
+
+## 俳優の道
+355: 神戸国際ギャング 映画 ポスター=Kobe Kokusai Gang 1975 poster @俳優/神戸国際ギャング
+360: ガッツ石松 テレビ バラエティ 昭和=Guts Ishimatsu TV variety 1970s @番組
+372: ガッツ石松 昭和50年代 タレント=Guts Ishimatsu 1980s @商売
+
+## 小さな劇場から
+380: 銀座 みゆき館劇場=Miyukikan Theater Ginza @芝居/劇場
+
+## 橋田壽賀子
+390: おんな太閤記 大河ドラマ=Onna Taikoki NHK 1981 @おんな太閤記
+392: 橋田壽賀子 脚本家 若い頃=Sugako Hashida screenwriter|橋田壽賀子 @橋田壽賀子
+400: ガッツ石松 おしん 健さん=Guts Ishimatsu Oshin @おしん
+
+## ハリウッドへ
+411: 太陽の帝国 映画 ポスター=Empire of the Sun 1987 poster @太陽の帝国
+413: スティーヴン・スピルバーグ 1987=Steven Spielberg 1987|スピルバーグ 位置=72,75 @スピルバーグ
+416: ブラック・レイン 映画 ポスター 1989=Black Rain 1989 poster @ブラック・レイン
+418: 若山富三郎 俳優=Tomisaburo Wakayama actor|若山富三郎 @若山富三郎
+
+## カンバック
+423: カンバック 映画 ガッツ石松 1990 ポスター=Comeback 1990 Guts Ishimatsu film poster @自分で映画/カンバック
+428: ロバート・フラー ララミー牧場=Robert Fuller Laramie|ロバート・フラー @ララミー牧場
+439: ガッツ石松 1991 写真=Guts Ishimatsu 1990s @借金
+
+## 選挙
+445: ガッツ石松 選挙 1996 自民党 東京9区=Guts Ishimatsu election 1996 @選挙
+448: 森喜朗 幹事長 1994=Yoshiro Mori 1994|森喜朗 @森喜朗
+450: ガッツ石松 衆院選 出馬 街頭演説=Guts Ishimatsu campaign speech @記者
+460: ガッツ石松 落選 1996=Guts Ishimatsu lost election 1996 @投票
+
+## 3億円の借金
+464: ガッツ石松 横顔 白黒 写真=Guts Ishimatsu portrait black and white @命
+476: ガッツ石松 パチスロ ガッツだ!!森の石松=Guts Ishimatsu pachislot @300万円/仕事
+482: クイズダービー 大橋巨泉 解答者=Quiz Derby TBS @クイズダービー
+
+## ビバ・ガッツ
+486: はなわ 伝説の男 ビバ・ガッツ CD ジャケット=Hanawa Viva Guts CD @はなわ
+490: ガッツ石松 2000年代 笑顔=Guts Ishimatsu 2006 smile @返し終えた
+
+## ゴンサレスとの再会
+496: ガッツ石松 ゴンザレス 再会=Guts Ishimatsu Rodolfo Gonzalez reunion|ロドルフォ・ゴンサレス 位置=57,60 @ゴンサレス
+
+## 生前墓
+502: ガッツ石松 墓 鹿沼 さつき霊園=Guts Ishimatsu grave Kanuma @お墓
+
+## 世界チャンピオン会
+507: プロボクシング 世界チャンピオン会 ガッツ石松=Guts Ishimatsu world champions association @世界王者
+508: 大橋秀行 現役時代 世界王者=Hideyuki Ohashi boxer|大橋秀行 @大橋秀行
+
+## 晩年
+511: ガッツ石松 映画 罪と罰 監督=Guts Ishimatsu director Tsumi to Batsu @罪と罰
+513: ガッツ石松 2025=Guts Ishimatsu 2025 @2025年
+515: ガッツ石松 2026 大嶋宏成 ジム=Guts Ishimatsu 2026 gym opening @2026年3月
+
+## 死
+518: ガッツ石松 死去 晩年 写真=Guts Ishimatsu late years @亡くなった
+
+## お別れの会
+522: ガッツ石松 お別れの会 後楽園ホール=Guts Ishimatsu farewell Korakuen Hall @お別れの会
+525: 大橋秀行 お別れの会 ガッツ石松=Hideyuki Ohashi farewell Guts Ishimatsu|大橋秀行 位置=83,51 @大橋
+529: 具志堅用高 お別れの会 ガッツ石松=Yoko Gushiken farewell Guts Ishimatsu|具志堅用高 位置=50,62 @具志堅用高
+
+## 結び
+533: ガッツ石松 ガッツポーズ 笑顔=Guts Ishimatsu guts pose smile @お母さん

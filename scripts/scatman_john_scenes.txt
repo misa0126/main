@@ -1,0 +1,103 @@
+# スキャットマン・ジョン 区切り表(行番号は scatman_john.txt の空行を除いた行)
+# 人物の生涯解説なので写真だけ(図解・自作の図・いらすとやは使わない)。1つの話のまとまりに画像1枚。
+# 主人公だけの写真には |名前 を付けない。同じ写真は3回まで。若い頃・ジャズ時代の写真は公式サイトのギャラリーにある。
+# 台本で名前を言わない人(制作陣・友人・見舞いの仲間・サム・フィップスなど)が主役の写真は使わない。
+# 山場(ファレルの死、肺がんと最期)は落ち着いた1枚のまま続ける。
+## オープニング
+1: マイク 舞台 客席 1950年代 白黒写真=vintage microphone on stage audience black and white photograph @自己紹介
+19: スキャットマン・ジョン 帽子 ヒゲ 写真=Scatman John portrait hat @スキャットマン・ジョン
+## 子ども時代
+21: エルモンテ カリフォルニア 1940年代 古写真=El Monte California 1940s vintage photograph main street @エルモンテ
+25: ジョン・ラーキン 子ども時代 8歳=John Larkin Scatman John childhood photo age 8 @子ども時代
+39: アメリカ 小学生 1940年代 白黒写真=American elementary school children 1940s black and white photograph @1940年代
+45: アメリカ 教室 1950年 白黒写真 生徒 立つ=1950 classroom student standing reading aloud black and white photograph @教室
+55: アメリカ 住宅街 子どもたち 1940年代 白黒写真=kids street neighborhood Los Angeles 1940s black and white photograph @近所の子ども
+61: エルセリーノ ロサンゼルス 1940年代 住宅 古写真=El Sereno Los Angeles 1940s houses vintage photograph @家の中
+## ピアノとスキャット
+68: デイブ・ブルーベック 1950年代 ピアノ=Dave Brubeck piano 1950s photograph|デイブ・ブルーベック @テレビ/ブルーベック
+72: ピアノ 鍵盤 手 白黒写真=hands on piano keys black and white photograph jazz @鍵盤
+77: エラ・フィッツジェラルド 1950年代=Ella Fitzgerald 1950s singing photograph|エラ・フィッツジェラルド @エラ
+85: ルイ・アームストロング 録音 マイク=Louis Armstrong recording studio microphone photograph|ルイ・アームストロング @アームストロング
+88: エラ・フィッツジェラルド 1940年代 舞台=Ella Fitzgerald 1947 stage Dizzy Gillespie Gottlieb photograph|エラ・フィッツジェラルド 位置=46,28 @スキャット
+94: アメリカ 高校生 1950年代 レコード 白黒写真=1950s American teenagers listening records black and white photograph @高校
+99: 酒場 バー 1950年代 白黒写真=1950s American bar counter bottles black and white photograph @同じ14歳/お酒
+## ジャズピアニスト
+106: ジョン・ラーキン 10代 若い頃=John Larkin Scatman John late teens young photo @18歳
+108: ジョン・ラーキン ジャズピアニスト 1970年代=John Larkin Scatman John 1970s jazz pianist @プロのジャズピアニスト
+113: ロサンゼルス ジャズクラブ 1970年代 写真=Los Angeles jazz club 1970s Lighthouse Cafe Hermosa Beach photograph @近所に住む夫婦
+118: ジョン・ラーキン 眼鏡 ピアノ=John Larkin Scatman John glasses piano jazz @眼鏡
+130: ロサンゼルス 夜 サンセット大通り 1970年代=Sunset Strip Los Angeles night 1970s photograph @お酒/夜の音楽
+138: ウーリッツァー 電気ピアノ 200A=Wurlitzer 200A electric piano photo @演奏の最中/電気ピアノ
+149: ジョン・ラーキン・カルテット 1980年代=John Larkin Quartet 1980s Joe Farrell Bob Harrison @アルバムを録音
+151: ジョー・ファレル サックス奏者=Joe Farrell saxophonist photograph|ジョー・ファレル @ジョー・ファレル
+156: ジョン・ラーキン 1986年 アルバム ジャケット=John Larkin 1986 album Transition vinyl cover @アルバム
+161: ジョー・ファレル サックス 晩年=Joe Farrell saxophone 1970s 1980s photo|ジョー・ファレル @ファレル
+165: ジョン・ラーキン 母 ハリエット 1980年代=John Larkin Scatman John with his mother Harriet @-
+170: 自助グループ 椅子 輪 集会 白黒写真=support group circle chairs meeting hall black and white photograph @話し合う会
+176: ジョン・ラーキン レコード 1986 盤=John Larkin Transition Records LP 1986 discogs @家の中に隠して
+## ジュディ
+186: スキャットマン・ジョン 妻 ジュディ=Scatman John and wife Judy McHugh Larkin|ジュディ 位置=30,45 @女性
+194: スキャットマン・ジョン ジュディ 写真=Scatman John Judy Larkin photo|ジュディ @ジュディ
+201: ロサンゼルス 街 1980年代 ハリウッド大通り=Hollywood Boulevard Los Angeles 1980s street photograph @ロサンゼルス
+## ベルリン
+210: ベルリンの壁 1990年 ブランデンブルク門=Berlin 1990 Brandenburg Gate wall photograph @ベルリン
+222: ヨーロッパセンター ベルリン 1990年 ショッピングモール=Europa-Center Berlin shopping mall interior 1980s 1990s @ショッピングモール
+229: スキャットマン・ジョン ピアノ 歌う=Scatman John playing piano singing @飛び入り
+239: ジミー・マクヒュー 作曲家=Jimmy McHugh songwriter composer portrait piano|ジミー・マクヒュー @ジミー・マクヒュー
+246: ジョン・ラーキン ホテル ピアニスト 1990年代=John Larkin hotel pianist mid 1990s Scatman John @仕事
+247: マンフレート・ツェーリンガー アイスバーグ=Manfred Zähringer Iceberg Records Scatman John|ツェーリンガー 位置=22,45 @ツェーリンガー
+254: スキャットマン・ジョン ジュディ 夫婦=Scatman John wife Judy couple photograph|ジュディ 位置=86,42 @満足していない人/ジュディ
+259: カセットテープ 1990年代 録音=cassette tape 1990s recording photograph @テープ
+265: レコード店 1990年代 ジャズ CD=record store 1990s jazz CD shelves photograph @レコード会社
+## 『スキャットマン』
+271: アレクサンドラ・ホテル ロエン ノルウェー=Hotel Alexandra Loen Norway old photo @ノルウェー
+276: ユーロダンス 1990年代 クラブ ダンスフロア=1990s Eurodance rave club dance floor Germany photograph @ダンス音楽
+284: スキャットマン・ジョン 笑顔=Scatman John smiling 1995 @ジョンの返事
+290: BMG アリオラ ハンブルク 録音スタジオ 1990年代=recording studio 1990s mixing console Germany photograph @レコード会社
+296: 記者会見 マイク 1990年代 テレビカメラ=press conference microphones 1990s TV cameras photograph @ラジオやテレビ
+301: 象 大きい 正面 写真=large African elephant walking front photograph @大きな象
+306: スキャットマン・ジョン 真剣 横顔=Scatman John serious portrait 1990s @-
+317: スキャットマン CDシングル ジャケット=Scatman (Ski-Ba-Bop-Ba-Dop-Bop) single cover @歌詞
+329: スキャットマン・ジョン 録音 マイク=Scatman John recording studio microphone @録音
+332: スキャットマン・ジョン 帽子 スーツ 1994年=Scatman John hat suit 1994 promo photo @芸名
+340: スキャットマン ミュージックビデオ 白黒=Scatman John music video black and white 1994 @白黒の映像
+348: スキャットマン・ジョン コンサート 観客=Scatman John live concert crowd 1995 @舞台
+353: マイケル・ジャクソン 1995年=Michael Jackson 1995 photograph|マイケル・ジャクソン @マイケル・ジャクソン
+358: スキャットマン・ジョン インタビュー 1995年=Scatman John interview 1995 @くり返さない
+366: スキャットマン・ジョン 1996年 写真=Scatman John 1996 photo @-
+## 日本
+372: スキャットマン・ジョン 来日 1995年=Scatman John Japan 1995 visit @日本
+375: スキャットマンズ・ワールド アルバム ジャケット=Scatman's World album cover @スキャットマンズ・ワールド
+382: スキャットマン・ジョン 日本 1996年 白い帽子=Scatman John white hat white suit Japan 1996 @人形
+383: 加藤茶 加トちゃんのスキャットマン CD=Cha Kato Scatman CD 1995 @加藤茶 + スキャットウルトラマン CD ジャケット=Scat Ultraman CD cover 1995 @ウルトラマン
+389: スキャットマン・ジョン プッチンプリン CM=Scatman John Glico Pucchin Pudding commercial 1996 @プッチンプリン
+393: スキャットマン・ジョン 日本 テレビ 出演=Scatman John Japanese TV appearance @日本
+399: 巨峰 ぶどう 房=Kyoho grapes bunch photograph @巨峰
+401: Su Su Su Superキ・レ・イ スキャットマン・ジョン CD=Su Su Su Super Ki Re i Scatman John CD cover @日本
+406: スキャットマン・ジョン ステージ 日本 1996年=Scatman John on stage 1996 @-
+408: スキャットマン・ジョン 受賞 ゴールドディスク=Scatman John gold award disc @ゴールドディスク
+413: アニー・グレン ジョン・グレン=Annie Glenn wife of astronaut John Glenn|アニー・グレン @アニー・グレン
+418: スキャットマン・ジョン 授賞 スピーチ=Scatman John award speech National Stuttering Project @授賞
+## 手紙
+422: 伊藤伸二 日本吃音臨床研究会=Shinji Ito stuttering Japan|伊藤伸二 @伊藤伸二
+427: 大阪 1996年 街 新大阪駅=Osaka 1990s Shin-Osaka station photograph @東京へ戻る
+434: 1990年代 パソコン インターネット メール=1990s computer desk internet email photograph @メール
+445: スキャットマン・ジョン 座る 写真=Scatman John sitting photo @-
+453: エブリバディ・ジャム スキャットマン・ジョン ジャケット=Everybody Jam! Scatman John album cover @2枚目のアルバム
+459: 手紙の山 ファンレター=pile of fan letters mail photograph @手紙/山のように
+468: ジーナ・ワゴット 10代 スキャットマン・ジョン=Gina Waggott Scatman John|ジーナ・ワゴット @ジーナ・ワゴット
+477: 1990年代 パソコン チャット ブラウン管=1998 computer CRT monitor internet chat photograph @インターネット
+481: 1990年代 電話機 受話器 家=1990s home telephone handset photograph @電話番号
+## 最期
+490: スキャットマン・ジョン 晩年=Scatman John 1998 last years @-
+493: テイク・ユア・タイム スキャットマン・ジョン ジャケット=Take Your Time Scatman John album cover @テイク・ユア・タイム
+498: スキャットマン・ジョン 帽子なし 穏やか=Scatman John without hat photo @-
+510: ロサンゼルス 夕暮れ 丘 住宅 1990年代=Los Angeles sunset hills photograph @ロサンゼルス
+513: スキャットマン・ジョン 笑う 仲間=Scatman John laughing friends @-
+517: 酒場 バーテンダー カウンター 白黒写真=bartender serving customer bar counter black and white photograph @酒場
+528: マリブ 海 カリフォルニア=Malibu California ocean coast photograph @マリブ
+532: スキャットマン・ジョン 帽子 歌う アップ=Scatman John close up singing hat @あの曲
+534: 1990年代 ワープロ 原稿 古いパソコン=old 1990s laptop computer manuscript photograph @書き上げられなかった本/回顧録
+545: ジーナ・ワゴット 伝記 著者=Gina Waggott author Scatman John biography|ジーナ・ワゴット @ジーナ・ワゴット
+546: スキャットマン・ジョン 伝記 表紙 Gina Waggott=Scatman John: The Remarkable Story of the World's Unlikeliest Popstar book cover @伝記
+549: スキャットマン・ジョン 代表写真=Scatman John best photo performing @ジョン
