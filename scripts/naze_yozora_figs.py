@@ -383,6 +383,94 @@ F.update({
     "fog": fog(), "clear": clear(), "oven": oven(), "dice400": dice400(), "wall_earth": wall_earth(), "eye_x": eye_x(), "noise": noise(), "zodi": zodi(), "probe": probe(), "coin": coin(),
     "sofa": sofa(), "curtain": curtain(), "star_dead": star_dead(),
 })
+# ---- 2026年12月30日の組み直しで足した大きな図 ----
+cor = lambda w, h: f'<path d="M0 0h1v1H0ZM{w-1} {h-1}h1v1h-1Z" fill="#fff" fill-opacity=".02"/>'
+box = lambda w, h, s: (f"-3 -3 {w+6} {h+6}", DEFS + cor(w, h) + s)
+tip = lambda x, y, a, c="#fff", w=6: L("".join(f"M{x} {y}L{x-14*math.cos(a+d):.1f} {y-14*math.sin(a+d):.1f}" for d in (.6, -.6)), c, w)
+AR = lambda x1, y1, x2, y2, c="#fff", w=6: L(f"M{x1} {y1}L{x2} {y2}", c, w) + tip(x2, y2, math.atan2(y2 - y1, x2 - x1), c, w)
+in_ = lambda n, x, y, k: g(x, y, F[n][1], k)
+
+
+def split():
+    """左半分=星でうまった空、右半分=本物の夜空"""
+    q = rnd(4)
+    s = '<clipPath id="sp"><rect width="380" height="200" rx="12"/></clipPath><g clip-path="url(#sp)">' + R(0, 0, 190, 200, "#FFE88A", 0, "")
+    s += "".join(CI(i * 22 + (j % 2) * 11 - 2, j * 21 + 2, 13, "url(#sun)", "") for j in range(11) for i in range(9)) + R(190, 0, 190, 200, NAVY, 0, "")
+    s += "".join(CI(q.uniform(200, 372), q.uniform(8, 192), q.choice((1.6, 2.2, 3.2)), "#FFF6CF", "") for _ in range(34))
+    return box(380, 200, s + "</g>" + R(0, 0, 380, 200, "none", 12, W3) + L("M190 0V200", "#fff", 6))
+
+
+def mailway():
+    """手紙。近所は着いた、外国はまだ途中"""
+    ev = lambda x, y: g(x, y, R(0, 0, 34, 24, "#FFFDF4", 3, 'stroke="#2B2B33" stroke-width="2.5"') + L("M2 3L17 14L32 3", INK, 2.5), 1)
+    hs = lambda x, y, c: g(x, y, R(4, 22, 40, 30, "#F4E3C6", 0, 'stroke="#2B2B33" stroke-width="2.5"') + P("M-2 24L24 2L50 24Z", c, 'stroke="#2B2B33" stroke-width="2.5"') + R(18, 34, 12, 18, "#8A5A36", 0, ""))
+    s = g(0, 74, R(26, 44, 12, 40, "#8A5A36", 0, "") + R(0, 0, 64, 46, "#5C8FE6", 10, W2) + R(8, 20, 48, 5, INK, 2, "") + R(60, -10, 6, 30, "#C9CDD6", 0, "") + R(60, -14, 24, 14, "#F0424E", 2, ""))
+    s += L("M92 40H330M92 104H330M92 168H330", "#ffffff55", 3)
+    s += hs(140, 14, "#E8504A") + ev(94, 28) + hs(256, 78, "#4E8FB3") + ev(164, 92) + hs(334, 142, "#6E9A55") + ev(268, 156)
+    s += AR(136, 40, 134, 40, YE) if False else ""
+    return box(388, 200, s + AR(160, 104, 142, 104, YE) + AR(264, 168, 246, 168, YE) + L("M100 62l7 8l14 -18", "#7CE08A", 6))
+
+
+def cells1000():
+    s = ""
+    for i in range(1000):
+        x, y = i % 50 * 7.6, i // 50 * 9.6
+        s += R(round(x, 1), round(y, 1), 5.6, 7.4, "#6C7280" if i != 524 else YE, 1, "")
+    return box(380, 192, s + CI(24 * 7.6 + 2.8, 10 * 9.6 + 3.7, 15, "none", f'stroke="{YE}" stroke-width="4"'))
+
+
+def siren():
+    """遠ざかる救急車。うしろへのびる波は間が広い"""
+    s = "".join(f'<path d="M{128+i*22} 44Q{146+i*22} 78 {128+i*22} 112" stroke="{c}" stroke-width="5" fill="none" stroke-linecap="round"/>' for i, c in ()) 
+    car = R(30, 44, 92, 52, "#fff", 6, 'stroke="#2B2B33" stroke-width="2.5"') + P("M30 60H10Q0 72 0 96H30Z", "#fff", 'stroke="#2B2B33" stroke-width="2.5"') + R(8, 66, 18, 14, "#8FD0F2", 2, "") + R(66, 54, 10, 32, "#F0424E", 0, "") + R(55, 65, 32, 10, "#F0424E", 0, "") + R(56, 34, 22, 10, "#F0424E", 3, "") + CI(28, 98, 12, INK, W2) + CI(96, 98, 12, INK, W2)
+    s += g(20, 20, car)
+    s += "".join(f'<path d="M{x} {76-h}Q{x+h*.55} 76 {x} {76+h}" stroke="#FF8A7A" stroke-width="6" fill="none" stroke-linecap="round"/>' for x, h in ((158, 20), (192, 32), (230, 44), (272, 56)))
+    ear = g(330, 40, P("M22 0Q50 0 48 26Q46 40 36 48Q32 66 18 66Q6 62 6 48V24Q6 4 22 0Z", "#F2C9A4", W2) + L("M16 26Q16 12 26 12Q36 14 34 26Q30 36 22 36", "#C98A6A", 4))
+    return box(384, 136, s + ear + L("M4 134H380", "#fff", 5))
+
+
+def lookback():
+    """目から遠くへ。星、銀河、そして始まりの光の壁"""
+    q = rnd(6)
+    s = R(0, 0, 384, 150, NAVY, 12, W3) + '<clipPath id="lb"><rect width="384" height="150" rx="12"/></clipPath><g clip-path="url(#lb)">'
+    s += "".join(CI(q.uniform(330, 384), q.uniform(0, 150), q.uniform(10, 24), c, 'opacity=".85"') for c in ("#FF9A5C", "#FFD27A", "#E8504A") * 14) + "</g>"
+    s += f'<path d="M70 75H322" stroke="{YE}" stroke-width="5" stroke-dasharray="12 8" fill="none"/>' + eye(8, 56, .95) + sun(140, 75, 11) + galaxy(240, 75, .8)
+    return box(384, 150, s)
+
+
+def far80():
+    s = L("M30 70H350", "#ffffff66", 4) + sun(26, 70, 20) + earth(92, 70, 16) + g(306, 24, probe()[1], .8)
+    q = rnd(9)
+    s += "".join(CI(q.uniform(50, 170), q.uniform(24, 116), q.choice((1.6, 2.4)), "#FFE9A8", 'opacity=".9"') for _ in range(60))
+    return box(400, 140, s)
+
+
+def coin23():
+    """23m先の1円玉"""
+    man = CI(20, 14, 13, "#F2C9A4", W2) + P("M4 78Q2 32 20 32Q38 32 36 78Z", "#4F7FB0", W2) + R(8, 76, 10, 36, "#33405E", 2, W2) + R(22, 76, 10, 36, "#33405E", 2, W2)
+    s = g(0, 6, man) + L("M0 124H380", "#fff", 5) + f'<path d="M52 24H336" stroke="{YE}" stroke-width="4" stroke-dasharray="10 8" fill="none"/>'
+    return box(384, 130, s + g(346, 8, coin()[1], .27) + CI(362, 24, 24, "none", f'stroke="{YE}" stroke-width="4"'))
+
+
+def pool3(step):
+    return tap(step == 0, 1.75)
+
+
+def sum2():
+    """2つの理由が合わさって夜は暗い"""
+    s = g(10, 0, tap(False)[1], .74) + g(236, 6, eye_x()[1], .94) + L("M80 122Q80 150 180 164M300 122Q300 150 200 164", "#fff", 6) + tip(190, 172, math.pi / 2, "#fff", 6) + L("M190 156V172", "#fff", 6)
+    return box(384, 176, s)
+
+
+def dirty():
+    """アンテナの中のハト"""
+    s = P("M70 30L210 0V150L70 118Z", "#C9CDD6", W2) + P("M210 0H232V150H210Z", "#9AA3B2", W2) + R(20, 52, 52, 46, "#8D94A1", 4, W2) + L("M100 122V186M176 144V186M80 188H200", "#8D94A1", 9)
+    d = lambda x, y, k: g(x, y, P("M0 26Q14 -4 40 6Q52 -4 60 8L70 14L58 18Q56 44 30 46L4 52Q10 40 0 26Z", "#fff", 'stroke="#2B2B33" stroke-width="2.5"') + CI(53, 10, 2.4, INK, ""), k)
+    q = rnd(5)
+    return box(250, 194, s + d(96, 58, .8) + d(146, 78, .8) + "".join(CI(q.uniform(90, 200), q.uniform(100, 120), 4, "#F3EEDC", "") for _ in range(12)))
+
+
+F.update({"split": split(), "mailway": mailway(), "cells1000": cells1000(), "siren": siren(), "lookback": lookback(), "far80": far80(), "coin23": coin23(), "pool0": pool3(0), "pool1": pool3(1), "sum2": sum2(), "dirty": dirty()})
 if __name__ == "__main__":
     import sys
     F["japan1"], F["japan2"] = japan(Path(sys.argv[2]), False), japan(Path(sys.argv[2]), True)
