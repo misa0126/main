@@ -372,5 +372,85 @@ F.update({
     "road1": road(), "road0": road(False), "drop": drop(), "bonnet": bonnet(), "fence": fence(), "cat": fence(False), "noren": noren(),
     "camx": one(R(0, 22, 130, 84, "#4B5563", 12) + R(40, 6, 48, 22, "#4B5563", 6) + CI(65, 64, 31, "#DDEBF5") + CI(65, 64, 20, "#2F4F6F", "") + CI(58, 57, 6, "#fff", "") + CI(112, 38, 5, RD, "") + CROSS(65, 60, 44), "-3 2 136 108"),
 })
+# ---- 2026年12月30日の組み直しで足した大きな図 ----
+cor = lambda w, h: f'<path d="M0 0h1v1H0ZM{w-1} {h-1}h1v1h-1Z" fill="#fff" fill-opacity=".02"/>'
+box = lambda w, h, s: (f"-3 -3 {w+6} {h+6}", cor(w, h) + s)
+AR = lambda x1, y1, x2, y2, c="#fff", w=6: L(f"M{x1} {y1}L{x2} {y2}" + "".join(f"M{x2} {y2}L{x2-13*math.cos(math.atan2(y2-y1,x2-x1)+d):.1f} {y2-13*math.sin(math.atan2(y2-y1,x2-x1)+d):.1f}" for d in (.6, -.6)), c, w)
+
+
+def exit_():
+    """線の出口を拡大した断面。細胞の列がとぎれ、線が集まって外へ出る。380×220"""
+    s = R(0, 60, 380, 24, "#FFF3D6", 0, "")
+    cells_ = [x for x in range(4, 372, 24) if not 150 < x < 212]
+    s += "".join(R(x, 92, 18, 62, "#E8776A", 8) + CI(x + 9, 108, 5, "#8E2430", "") + L(f"M{x+9} 90V74", NERVE, 3) for x in cells_)
+    s += R(0, 162, 158, 22, "#C94B4B", 5) + R(222, 162, 158, 22, "#C94B4B", 5)
+    for i in range(6):
+        s += f'<path d="M0 {60+i*4}H{128+i*4}Q{166+i*4} {62+i*3} {168+i*4} {110+i*2}V218" stroke="{NERVE}" stroke-width="3.4" fill="none"/>'
+        s += f'<path d="M380 {60+i*4}H{252-i*4}Q{214-i*4} {62+i*3} {212-i*4} {110+i*2}V218" stroke="{NERVE}" stroke-width="3.4" fill="none"/>'
+    s += "".join(AR(x, 4, x, 44, "#FFE27A") for x in (50, 190, 330))
+    return box(380, 220, s + f'<rect x="153" y="88" width="74" height="70" rx="12" fill="none" stroke="{RD}" stroke-width="5" stroke-dasharray="10 7"/>')
+
+
+def conv():
+    """別々の道から、似た形の目にたどり着く。380×220"""
+    s = L("M190 214V188M190 188Q60 186 60 120M190 188Q320 186 320 120", "#8E97A8", 7) + CI(190, 206, 9, "#8E97A8")
+    s += g(24, 60, guy("#4F7FB0", HAIR), .7)
+    s += g(286, 62, P("M4 34Q4 0 36 0Q68 0 68 34V46H4Z", "#FF7F50") + "".join(L(f"M{12+i*12} 44Q{4+i*16} 62 {12+i*14} 72", "#FF7F50", 9) for i in range(5)) + CI(24, 28, 6, INK, "") + CI(48, 28, 6, INK, ""))
+    s += AR(84, 62, 138, 40) + AR(286, 62, 242, 40)
+    return box(380, 220, s + g(150, 4, eye(), .84))
+
+
+def both():
+    """左右の穴が別の場所にあるので、両目ならどちらかが見ている"""
+    h = lambda x, c: f'<circle cx="{x}" cy="66" r="15" fill="#15151B" fill-opacity=".72" stroke="{c}" stroke-width="4" stroke-dasharray="7 5"/>'
+    return view(h(56, RD) + h(144, RD))
+
+
+def tiles(step):
+    """知らせのます目。0=まん中だけ知らせなし 1=まわりの青でぬる 2=線つきで知らせなし 3=線をつなぐ"""
+    s = ""
+    for r in range(5):
+        for c in range(9):
+            hole = 3 <= c <= 5 and 1 <= r <= 3
+            col = "#3F9ADF" if step < 2 else NAVY
+            if hole and step in (0, 2):
+                col = "#15151B"
+            s += R(c * 42, r * 42, 38, 38, col, 4, "")
+            if step >= 2 and r == 2 and not (hole and step == 2):
+                s += R(c * 42, r * 42 + 14, 38, 10, "#fff" if not hole else Y, 0, "")
+    s += f'<rect x="122" y="38" width="130" height="130" rx="8" fill="none" stroke="{RD if step in (0,2) else Y}" stroke-width="5" stroke-dasharray="{"0" if step in (0,2) else "11 8"}"/>'
+    if step == 1:
+        s += AR(92, 103, 146, 103, Y) + AR(282, 103, 228, 103, Y) + AR(187, 14, 187, 62, Y) + AR(187, 194, 187, 144, Y)
+    return box(374, 206, s)
+
+
+def cellrow(on):
+    """大脳の細胞の列。まん中が盲点の係"""
+    f = lambda i: g(i * 76, 0, neuron(i != 2 or on)[1].replace(Y, B if i != 2 else Y), .5)
+    s = "".join(g(0, 46, f(i)) for i in range(5)) + f'<rect x="146" y="34" width="86" height="92" rx="12" fill="none" stroke="{RD if not on else Y}" stroke-width="5"/>'
+    return box(380, 130, s)
+
+
+def silent():
+    """穴は『見えていない』と言えない"""
+    s = CI(80, 110, 72, "#15151B", f'stroke="{RD}" stroke-width="7"') + P("M176 24H372V112H208L172 132L184 100H176Z", "#FFFDF4")
+    return box(378, 190, s + T(274, 78, "見えない！", 32, "#30343D") + L("M200 34L350 104M350 34L200 104", RD, 11))
+
+
+def drawer():
+    """目と耳からの知らせが、脳の絵かきへ。380×220"""
+    s = g(0, 14, eye(), .9) + g(16, 128, P("M30 0Q66 0 64 34Q62 52 48 62Q44 84 24 84Q8 80 8 60V30Q8 4 30 0Z", SKIN) + L("M20 34Q20 16 34 16Q48 18 46 34Q40 46 30 46", "#C98A6A", 5))
+    s += AR(104, 48, 160, 84, B) + AR(104, 168, 160, 138, B)
+    return box(380, 222, s + g(176, 44, painter()[1], .64))
+
+
+def fade(early):
+    """見える世界。そのままだと減り続ける / 早く薬を使うと減り方がゆるやか(形だけ)"""
+    s = L("M8 2V196H378", "#fff", 5) + L("M12 14C120 40 210 130 362 186", RD, 9)
+    return box(382, 200, s + (L("M12 14C110 30 230 54 362 64", B, 9) if early else ""))
+
+
+F.update({"fade0": fade(0), "fade1": fade(1), "exit": exit_(), "conv": conv(), "both": both(), "tile0": tiles(0), "tile1": tiles(1), "tile2": tiles(2), "tile3": tiles(3), "cellrow0": cellrow(False), "cellrow1": cellrow(True),
+          "silent": silent(), "drawer": drawer(), "crowd9": crowd(10, 5, [i for i in range(10) if i != 7]), "eyeL": two(False, False)})
 if __name__ == "__main__":
     os_.main()
