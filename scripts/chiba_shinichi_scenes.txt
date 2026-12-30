@@ -1,0 +1,121 @@
+# 千葉真一 区切り表(行番号は chiba_shinichi.txt の空行を除いた行)
+# 人物の生涯解説なので写真だけ(図解なし)。1つの話のまとまりに1枚。主人公の写真には名前を付けない。
+# 役の話は役の姿の写真、作品そのものの話はポスター。同じ写真は3回まで。
+# 台本で名前を言わない人(体育の先生、組合の委員長、再婚した女性など)の写真は使わない。最期の話(500〜508)は静かな写真だけ。
+
+## オープニング
+1: ロープウェイ 昭和40年代 写真=Japanese ropeway 1960s photo @ロープウェイ/車の上
+10: タイムズスクエア 映画館 1974年 写真=Times Square movie theater 1974 @ニューヨーク
+20: 千葉真一 俳優 写真=Sonny Chiba portrait @千葉真一
+
+## 第1章
+21: 福岡市 昭和10年代 白黒写真=Fukuoka city 1930s photo @福岡市
+25: 日本海軍 空母 着艦 零戦 白黒写真=Japanese aircraft carrier landing 1940s photo @飛行隊/飛行機
+33: 君津 昭和 古写真 海岸=Kimitsu Chiba old photo coast @君津
+36: 昭和20年 復員兵 駅 白黒写真=demobilized Japanese soldiers 1945 @1945年
+41: 新聞配達 少年 昭和20年代 白黒写真=newspaper delivery boy Japan 1950s @新聞配達
+44: 千葉真一 少年時代 野球=Sonny Chiba childhood baseball @君津中学校
+47: ヘルシンキオリンピック 1952 体操 日本 竹本正男=1952 Helsinki Olympics gymnastics Japan @ヘルシンキ
+55: 木更津第一高校 旧校舎 古写真=Kisarazu Daiichi High School old building @木更津第一高校
+62: 千葉真一 体操 高校時代=Sonny Chiba gymnast high school @全国
+66: 日本体育大学 昭和30年代 写真=Nippon Sport Science University 1950s @日本体育大学
+68: 山下治広 跳馬 東京オリンピック=Haruhiro Yamashita vault 1964 Olympics|山下治広 @山下治広
+73: 工事現場 昭和30年代 労働者 白黒写真=construction workers Japan 1950s @借金/土木工事
+77: 跳馬 体操 昭和30年代 白黒写真=gymnastics vault 1950s black and white @跳馬
+
+## 第2章
+87: 代々木駅 昭和30年代 写真=Yoyogi Station 1950s @代々木駅
+95: 東映ニューフェイス 第6期 千葉真一=Toei New Face 1959 Sonny Chiba @1959年
+100: 東映東京撮影所 昭和30年代 写真=Toei Tokyo studio 1950s @撮影所
+105: 千葉真一 東映 若い頃 白黒写真=young Sonny Chiba Toei 1960 @俳優になる
+110: 新 七色仮面 千葉真一=Shin Nanairo Kamen Sonny Chiba @七色仮面
+121: アラーの使者 千葉真一=Allah no Shisha Sonny Chiba @アラーの使者
+127: 高倉健 若い頃 東映 スーツ=Ken Takakura young suit 1960|高倉健 @高倉健
+136: 千葉治郎 矢吹二朗 俳優 千葉真一 弟=Jiro Chiba actor brother|満穂 @養う/弟
+142: 質屋 昭和30年代 白黒写真=Japanese pawnshop 1950s @腕時計/質屋
+146: 千葉真一 1960年代 東映 映画 写真=Sonny Chiba 1960s Toei film @曲がったこと
+158: 高倉健 1960年代 ポートレート=Ken Takakura 1960s portrait|高倉健 @健さん
+
+## 第3章
+167: 深作欣二 監督 写真=Kinji Fukasaku director|深作欣二 @深作欣二
+169: 風来坊探偵 赤い谷の惨劇 ポスター=Wandering Detective Tragedy in Red Valley poster @赤い谷の惨劇
+176: カミカゼ野郎 真昼の決斗 ポスター=Kamikaze Yaro 1966 poster @カミカゼ野郎
+181: 高倉健 千葉真一 共演=Ken Takakura Sonny Chiba|高倉健 位置=31,66 @健さん
+190: キイハンター テレビ DVD=Key Hunter TV series 1968 DVD @テレビ
+194: キイハンター 千葉真一 風間洋介=Key Hunter Sonny Chiba @風間洋介
+202: キイハンター 出演者 丹波哲郎 野際陽子 千葉真一=Key Hunter cast @視聴率
+207: 野際陽子 キイハンター=Yoko Nogiwa Key Hunter|野際陽子 @野際陽子
+210: 千葉真一 ブロマイド 1970年=Sonny Chiba bromide 1970 @ブロマイド
+212: ジャッキー・チェン 若い頃=young Jackie Chan 1970s|ジャッキー・チェン @ジャッキー・チェン
+213: 千葉真一 1971年 写真=Sonny Chiba 1971 @お父さん/実家
+
+## 第4章
+219: 千葉真一 アクション スタント 撮影=Sonny Chiba stunt filming @スタントマン
+224: ジャパンアクションクラブ JAC 千葉真一 1970年代 稽古=Japan Action Club 1970s training @ジャパンアクションクラブ/養成所
+233: 志穂美悦子 若い頃 アクション=Etsuko Shihomi 1970s|志穂美悦子 @志穂美悦子
+240: 野際陽子 若い頃 写真=Yoko Nogiwa young actress|野際陽子 @野際陽子
+249: 千葉真一 野際陽子 スキー 夫婦=Sonny Chiba Yoko Nogiwa couple|野際陽子 位置=38,95 @スキー
+252: 日本暗殺秘録 ポスター 千葉真一=Memoir of Japanese Assassinations 1969 poster @日本暗殺秘録/曲がり角
+255: 丹波哲郎 1970年 写真=Tetsuro Tamba 1970|丹波哲郎 @丹波哲郎/キイハンター
+260: 千葉真一 野際陽子 結婚 エーゲ海 1973=Sonny Chiba Yoko Nogiwa wedding 1973|野際陽子 位置=40,50 @エーゲ海
+263: 仁義なき戦い 広島死闘篇 ポスター=Battles Without Honor and Humanity Deadly Fight in Hiroshima poster @広島死闘篇/映画のほう
+267: 大友勝利 千葉真一 広島死闘篇=Sonny Chiba Katsutoshi Otomo @大友勝利
+271: 北大路欣也 広島死闘篇 山中=Kinya Kitaoji 1973|北大路欣也 @北大路欣也
+276: 千葉真一 大友勝利 サングラス=Sonny Chiba Otomo sunglasses Hiroshima @演じ方/サングラス
+280: 映画館 1973年 東映 封切館 写真=Japanese Toei cinema 1970s @映画館
+288: 千葉真一 仁義なき戦い 大友 帽子=Sonny Chiba Deadly Fight in Hiroshima still @大友勝利
+
+## 第5章
+291: 激突! 殺人拳 千葉真一 剣琢磨=The Street Fighter Sonny Chiba Terry Tsurugi @空手の達人
+293: 激突! 殺人拳 ポスター 1974=Gekitotsu Satsujinken 1974 poster @殺人拳
+294: ブルース・リー 1973 写真=Bruce Lee 1973 portrait|ブルース・リー @ブルース・リー
+300: 大山倍達 千葉真一 極真空手=Mas Oyama Sonny Chiba|大山倍達 位置=70,70 @大山倍達/空手
+302: The Street Fighter 1974 US poster Sonny Chiba=The Street Fighter 1974 US movie poster @アメリカの映画会社
+310: Sonny Chiba Street Fighter fight scene=Sonny Chiba Street Fighter still X rated @激しい/暴力
+318: セントラルパーク 1970年代 写真=Central Park New York 1970s photo @ニューヨーク
+327: ゴッドファーザー コッポラ 1975 写真=Francis Ford Coppola 1970s|コッポラ @大きな話/コッポラ
+332: 岡田茂 東映 社長 写真=Shigeru Okada Toei president|岡田茂 @岡田茂
+337: 東映 本社 銀座 昭和 写真=Toei headquarters Ginza 1970s @映画会社
+344: 千葉真一 極真空手 ハワイ 1977=Sonny Chiba Kyokushin karate Hawaii 1977 @極真空手
+353: 柳生一族の陰謀 ポスター 1978=Shogun's Samurai 1978 poster @時代劇/日本で世界
+357: 千葉真一 柳生十兵衛=Sonny Chiba Yagyu Jubei @木刀
+362: 戦国自衛隊 ポスター 1979=G.I. Samurai 1979 poster @戦国自衛隊
+368: 千葉真一 戦国自衛隊 伊庭=Sonny Chiba G.I. Samurai Iba @アクション監督
+372: 真田広之 戦国自衛隊 武田勝頼 1979=Hiroyuki Sanada 1979 G.I. Samurai|真田広之 @弟子
+382: 忍者武芸帖 百地三太夫 ポスター=Shogun's Ninja 1980 poster @百地三太夫
+384: サーカス 空中ブランコ 昭和 写真=circus trapeze Japan 1970s @サーカス
+389: 真田広之 百地三太夫 1980 若い頃=Hiroyuki Sanada 1980 Shogun's Ninja|真田広之 @真田
+391: 大葉健二 宇宙刑事ギャバン=Kenji Ohba Space Sheriff Gavan|大葉健二 @大葉健二/弟子が主役
+395: 影の軍団 服部半蔵 千葉真一=Shadow Warriors Hattori Hanzo Sonny Chiba @影の軍団
+
+## 第6章
+398: 千葉真一 1980年代 写真=Sonny Chiba 1980s portrait @お金のこと
+401: 野際陽子 1980年代 女優 写真=Yoko Nogiwa 1980s|野際陽子 @2人とも/野際
+406: 前田満穂 千葉治郎 インタビュー=Mitsuho Maeda Jiro Chiba interview|満穂 @満穂
+411: リメインズ 美しき勇者たち ポスター 1990=Yellow Fangs Remains 1990 poster @監督/リメインズ
+415: 真田広之 リメインズ 美しき勇者たち=Hiroyuki Sanada Yellow Fangs 1990|真田広之 @熊
+419: 千葉真一 監督 1990年=Sonny Chiba director 1990 @2億円
+422: 日光江戸村 1990年代 写真=Nikko Edomura 1990s @日光江戸村
+427: エイセス 大空の誓い ポスター 1992=Aces Iron Eagle III poster @エイセス
+431: ロサンゼルス 1990年代 街並み 写真=Los Angeles 1990s street photo @ロサンゼルス
+434: 千葉真一 野際陽子 離婚会見 1994=Sonny Chiba Yoko Nogiwa divorce press conference 1994|野際陽子 位置=76,70 @離婚
+
+## 第7章
+441: ハリウッドサイン 1990年代 写真=Hollywood sign 1990s photo @アメリカ
+446: Sonny Chiba 1990s actor=Sonny Chiba 1990s @サニー・千葉
+454: 千葉真一 新田真剣佑 眞栄田郷敦 子供の頃=Sonny Chiba sons Mackenyu Gordon childhood|真剣佑・郷敦 @真剣佑
+456: 風雲 ストームライダーズ 千葉真一 雄覇=The Storm Riders Sonny Chiba Lord Conqueror @ストームライダーズ
+460: クエンティン・タランティーノ 2003=Quentin Tarantino 2003|クエンティン・タランティーノ @タランティーノ/男がハリウッド
+467: キル・ビル 服部半蔵 千葉真一=Kill Bill Hattori Hanzo Sonny Chiba @キル・ビル
+472: ユマ・サーマン 千葉真一 キル・ビル 刀=Uma Thurman Sonny Chiba Kill Bill sword|ユマ・サーマン @ユマ・サーマン
+476: サミュエル・L・ジャクソン 写真=Samuel L. Jackson portrait|サミュエル・L・ジャクソン @サミュエル
+478: 千葉真一 キアヌ・リーブス 2015=Sonny Chiba Keanu Reeves 2015|キアヌ・リーブス 位置=42,60 @キアヌ
+483: 千葉真一 卒業証書 日本体育大学 2013=Sonny Chiba graduation diploma 2013 @卒業証書
+488: 千葉真一 真剣佑 郷敦 真瀬樹里 60周年=Sonny Chiba children 60th anniversary|真瀬樹里・真剣佑・郷敦 @子どもたち
+495: 新田真剣佑 るろうに剣心 最終章 雪代縁=Mackenyu Rurouni Kenshin The Final Enishi|新田真剣佑 @るろうに剣心
+497: 千葉真一 晩年 写真=Sonny Chiba late years @82歳
+500: 千葉真一 2020年 2021年 写真=Sonny Chiba 2020 @感染
+509: 真田広之 2021年 写真=Hiroyuki Sanada 2021 portrait|真田広之 @真田広之
+513: SHOGUN 将軍 2024 ポスター=Shogun 2024 FX poster @SHOGUN
+516: 真田広之 エミー賞 2024 主演男優賞=Hiroyuki Sanada Emmy Awards 2024|真田広之 @主演男優賞
+519: 千葉真一 笑顔 ポートレート=Sonny Chiba smile portrait @千葉
