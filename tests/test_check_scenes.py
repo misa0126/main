@@ -161,6 +161,23 @@ class PageIdTest(unittest.TestCase):
         self.assertNotEqual(base, page_id("## a\n1: 将棋\n4: 熱=fever\n"))
 
 
+class LayoutNoteTest(unittest.TestCase):
+    def table(self, screens, body):
+        rows = ["1: 下地 壁=wall @-"]
+        for n in range(screens):
+            rows += [f"~{n * 9 + 2}: 消す 全部 @-"] + [f"~{n * 9 + 3}: {b} @-" for b in body]
+        return "## a\n" + "\n".join(rows) + "\n"
+
+    def test_repeated_layouts(self):
+        from material_collector.check_scenes import layout_note
+
+        two_rows = [f"絵 物{i} 位置={x},{y}" for i, (x, y) in enumerate(((30, 20), (66, 20), (30, 51), (66, 51)))]
+        self.assertIn("30回続いている", layout_note(self.table(30, two_rows)))
+        self.assertIsNone(layout_note(self.table(30, two_rows + ["グラフ 値=0,1 位置=50,30"])))  # グラフのある画面は数えない
+        self.assertIsNone(layout_note(self.table(30, ["絵 大きな図 位置=48,28"] + ["文字「名前」 位置=70,20"] * 3)))
+        self.assertIsNone(layout_note(self.table(3, two_rows)))  # 図解の少ない回は見ない
+
+
 class PreviousVersionsTest(unittest.TestCase):
     def test_previous_versions_list_old_ids_and_keywords(self):
         from material_collector.html_sheet import page_ids, previous_versions

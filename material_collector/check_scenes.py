@@ -18,6 +18,7 @@
   - 名前テロップ(|名前)を付けた人の名前を、その写真が出るまでに誰も言っていない(「誰？」となる)
   - 写真の下の文字(説明)を使っている(写真の画面は名前だけにする)
   - 図解の回で、画面を全部消す回数が 35〜45回から外れている(1本40回前後にそろえる)
+  - 図解の回で、同じ並べ方の画面(絵+名前を上下2段・左右に絵2つ)が何画面も続いている
   - 図解の文字に、1行で入るのに改行がある / 図解の画面が文字だけで、絵・図がない
   (区切りの長さは見ない。話が変わる所なら1セリフで変えてよく、同じ話題なら何セリフ続いてもよい。ユーザーの希望)
 """
@@ -260,6 +261,55 @@ def wipe_note(script_text: str, table_text: str) -> str | None:
     return "\n".join(notes) or None
 
 
+PICS = ("絵", "棒人間", "玉", "円グラフ", "時計", "水そう", "湖")
+CHARTS = ("棒", "グラフ", "線", "円グラフ", "時計")
+
+
+def layout_note(table_text: str) -> str | None:
+    """図解の回で、同じ並べ方の画面が続くときに知らせる
+
+    ユーザーの指摘(2026年12月30日、壁すりぬけの作り直しで「同じ構図の繰り返しじゃない？」)。28画面のうち23画面が、
+    「絵+下に名前」を上下2段に並べた形だった。消す回数と重なりだけを見ていて気づけなかった。
+    """
+    screens: list[tuple[int, list[tuple[str, float, float]]]] = []
+    items: list[tuple[str, float, float]] = []
+    total = 0
+    for row in table_text.splitlines():
+        m = re.match(r"(~?)(\d+):\s*(.*)", row)
+        if not m:
+            continue
+        kind = re.split(r"[\s「]", m[3], maxsplit=1)[0]
+        if not m[1] or re.match(r"消す(\s+全部)?\s*(@|$)", m[3]):
+            items = []
+            screens.append((int(m[2]), items))
+        elif screens and kind not in ("消す", "薄く", "暗く", "戻す"):
+            pos = re.search(r"位置=([\d.]+),([\d.]+)", m[3])
+            items.append((kind, float(pos[1]), float(pos[2])) if pos else (kind, 50.0, 30.0))
+            total += 1
+    if total < 100:
+        return None
+
+    def shape(items: list[tuple[str, float, float]]) -> str:
+        pics = [(x, y) for kind, x, y in items if kind in PICS]
+        if any(kind in CHARTS for kind, _, _ in items):
+            return ""
+        if sum(y <= 30 for _, y in pics) >= 2 and sum(y >= 43 for _, y in pics) >= 2:
+            return "上下2段に絵+名前"
+        if len(pics) == 2 and abs(pics[0][0] - pics[1][0]) >= 20 and abs(pics[0][1] - pics[1][1]) <= 6:
+            return "左右に絵2つ"
+        return ""
+
+    notes, run = [], []
+    for at, name in [(at, shape(items)) for at, items in screens if items] + [(0, "")]:
+        if run and name != run[0][1]:
+            if run[0][1] and len(run) >= 3:
+                notes.append(f"⚠ 「{run[0][1]}」の画面が{len(run)}回続いている({'・'.join(str(a) for a, _ in run)}行)。"
+                             "大きな図を育てる・表・縦の流れ・グラフ・棒・写真1枚などに変える")
+            run = []
+        run.append((at, name))
+    return "\n".join(notes) or None
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="区切り表の画像の切り替えが、台本の話とずれていないか確かめる")
     parser.add_argument("script", type=Path)
@@ -303,8 +353,11 @@ def main(argv: list[str] | None = None) -> int:
     wipes = wipe_note(args.script.read_text(encoding="utf-8"), args.table.read_text(encoding="utf-8"))
     if wipes:
         print(wipes)
+    layout = layout_note(args.table.read_text(encoding="utf-8"))
+    if layout:
+        print(layout)
     print(f"\n画像{len(images)}枚のうち、直したほうがよさそうな所があるのは{len(flagged)}枚です。")
-    return 1 if flagged or notes or ending or opening or rough or title or chapter or wipes else 0
+    return 1 if flagged or notes or ending or opening or rough or title or chapter or wipes or layout else 0
 
 
 if __name__ == "__main__":

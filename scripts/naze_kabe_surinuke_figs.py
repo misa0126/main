@@ -320,6 +320,55 @@ foil0 = "".join(circ(150 + c * 26, 20 + 30 * r + (c % 2) * 15, 12, GOLD, 'stroke
 batsu = "".join(f'<path d="M8 8L52 52M52 8L8 52" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/>' for c, w in ((INK, 18), (RD, 12)))
 plate = f'<rect x="4" y="4" width="152" height="72" rx="6" fill="#FFFDF2" stroke="{RD}" stroke-width="6"/><text x="80" y="58" font-family="Noto Sans CJK JP" font-weight="900" font-size="52" text-anchor="middle" fill="#E8303A">満席</text>'
 
+# 組み直し(2026年12月30日「同じ構図の繰り返しじゃない？」)で足した、画面を広く使う絵
+def zoomwall():
+    """壁を虫めがねで見ると原子が並んでいる"""
+    dots = "".join(circ(214 + c * 30 + (r % 2) * 15, 14 + r * 26, 12, GY, 'stroke="#fff" stroke-width="2"') for r in range(8) for c in range(-1, 8))
+    s = g(0, 6, bricks(150, 180)) + f'<path d="M96 96L196 40M96 96L196 150" stroke="#fff" stroke-width="3" stroke-dasharray="7 6"/>' + circ(96, 96, 9, "none", 'stroke="#fff" stroke-width="4"')
+    s += f'<clipPath id="z"><circle cx="300" cy="96" r="88"/></clipPath><circle cx="300" cy="96" r="88" fill="#26364C"/><g clip-path="url(#z)">{dots}</g>'
+    return s + f'<circle cx="300" cy="96" r="88" fill="none" stroke="{INK}" stroke-width="14"/><circle cx="300" cy="96" r="88" fill="none" stroke="#fff" stroke-width="8"/>'
+
+
+def hair():
+    """髪の毛1本の太さに、原子がずらりと並ぶ"""
+    s = f'<rect x="0" y="0" width="640" height="150" fill="#6B4630"/><path d="M0 0V150M640 0V150" stroke="#fff" stroke-width="6"/>'
+    s += "".join(f'<path d="M{x} 0V150" stroke="{c}" stroke-width="{w}" opacity=".6"/>' for x, c, w in ((60, "#8A6044", 16), (150, "#4E3020", 8), (250, "#8A6044", 10), (380, "#4E3020", 12), (470, "#8A6044", 18), (585, "#4E3020", 8)))
+    return s + "".join(circ(8 + i * 12, 75, 6, Y, f'stroke="{INK}" stroke-width="1.5"') for i in range(53))
+
+
+def scale():
+    """マイナス82個とプラス82個分がつり合う天びん"""
+    s = f'<path d="M200 40V196M150 200H250" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M60 40H340" stroke="#fff" stroke-width="10" stroke-linecap="round"/>' + circ(200, 40, 12, Y)
+    for x in (60, 340):
+        s += f'<path d="M{x} 40L{x-56} 140M{x} 40L{x+56} 140" stroke="#fff" stroke-width="3"/><path d="M{x-62} 140H{x+62}Q{x+50} 172 {x} 172Q{x-50} 172 {x-62} 140Z" fill="#8C919C" {W}/>'
+    s += "".join(el(60 + dx, y, 12) for dx, y in ((-36, 127), (-12, 127), (12, 127), (36, 127), (-24, 106), (0, 106), (24, 106), (-12, 85), (12, 85)))
+    return s + nuc(340, 104, 34)
+
+
+def shrink():
+    """点線がいまの石、まん中が席の決まりのない石"""
+    p = "M14 96Q0 60 34 34Q74 2 122 22Q172 34 170 84Q168 118 120 122H50Q22 122 14 96Z"
+    s = f'<path d="{p}" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/>'
+    s += "".join(arrow(*a, RD, 5) for a in ((24, 70, 62, 72), (160, 72, 122, 72), (90, 22, 90, 50), (90, 118, 90, 92)))
+    return s + g(74, 60, stone(), .19)
+
+
+def fall():
+    """外の席の電子が、いっせいに内側へ落ちる"""
+    s = stands((0, 0, 0))
+    for x, y in ((60, 60), (200, 50), (330, 62), (610, 62), (740, 50), (880, 60)):
+        s += arrow(x, y, 470 + (x - 470) * .24, 176 - abs(x - 470) * .02, RD, 7)
+    for x, y in ((60, 60), (200, 50), (330, 62), (610, 62), (740, 50), (880, 60)):
+        s += el(x, y - 14, 17)
+    return s + "".join(el(470 + dx, y, 15) for dx, y in ((-58, 190), (-29, 190), (0, 190), (29, 190), (58, 190), (-43, 166), (-14, 166), (14, 166), (43, 166)))
+
+
+# 3枚を重ねてもずれないように、見えない点で大きさをそろえる
+FCOR = '<path d="M11 1H14M351 189H354" stroke="#fff" stroke-width="2" opacity=".03"/>'
+foil_ar = "".join(arrow(20, y, 340, y, "#fff", 5) for y in (33, 153)) + arrow(20, 78, 340, 78, "#fff", 5)
+foil_rd = f'<path d="M20 108H164L34 134" stroke="{INK}" stroke-width="11" fill="none" stroke-linejoin="round"/>' + arrow(164, 108, 34, 134, RD, 7) + f'<path d="M20 108H164" stroke="{RD}" stroke-width="7" stroke-linecap="round"/>'
+
+
 grid = lambda f, n, dx, dy, per: "".join(g((i % per) * dx, i // per * dy, f) for i in range(n))
 FIG = {
     "push": ("-30 -4 268 188", push), "foil0": ("66 0 220 190", foil0), "batsu": ("-4 -4 68 68", batsu), "plate": ("0 0 160 80", plate),
@@ -342,6 +391,8 @@ FIG = {
     "tunnel": ("6 2 240 160", tunnel()), "nu": ("4 0 274 170", nu()), "alpha": ("-4 -4 250 128", alpha()), "feet": ("-44 -4 228 206", feet()),
     "ring10": ("-84 -84 168 168", rings(10)), "ring11": ("-120 -120 240 240", rings(11)), "suit": ("-6 0 152 140", suit()), "tansu": ("-4 -4 128 140", tansu()), "tansu_s": ("-4 -4 128 140", sign_full()), "electron": ("-20 -20 40 40", el(0, 0, 17)), "nucleus": ("-20 -20 40 40", nuc(0, 0, 17)),
 }
+FIG.update({"zoomwall": ("-4 0 396 194", zoomwall()), "hair": ("-4 0 648 150", hair()), "scale": ("-8 20 416 190", scale()), "shrink": ("0 6 178 122", shrink()),
+            "fall": ("0 10 940 226", fall()), "foil_b": ("10 0 345 190", FCOR + foil0), "foil_ar": ("10 0 345 190", FCOR + foil_ar), "foil_rd": ("10 0 345 190", FCOR + foil_rd)})
 FIG = {k: (vb, DEF + s) for k, (vb, s) in FIG.items()}
 
 if __name__ == "__main__":
