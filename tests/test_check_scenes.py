@@ -83,7 +83,7 @@ class ZukaiNotesTest(unittest.TestCase):
 
     def test_text_only_screen(self):
         found = self.notes("1: 下地 死海=Dead Sea @死海\n~1: 文字「死海 【約30％】」 位置=50,60 @死海\n")
-        self.assertEqual(found, [])  # 文字だけの画面でもよい(2026年12月30日)
+        self.assertEqual(found, [])  # 1画面だけなら知らせない。多いときは text_only_note が知らせる(2026年12月30日)
 
     def test_good_screen(self):
         self.assertEqual(self.notes("1: 下地 死海=Dead Sea @死海\n~1: 湖 位置=48,40 幅=60 高さ=28 出口 水位=80 塩=60\n~1: 文字「死海 【約30％】」 位置=50,62 @死海\n"), [])
@@ -166,6 +166,14 @@ class LayoutNoteTest(unittest.TestCase):
         self.assertIsNone(layout_note(self.table(30, two_rows + ["グラフ 値=0,1 位置=50,30"])))  # グラフのある画面は数えない
         self.assertIsNone(layout_note(self.table(30, ["絵 大きな図 位置=48,28"] + ["文字「名前」 位置=70,20"] * 3)))
         self.assertIsNone(layout_note(self.table(3, two_rows)))  # 図解の少ない回は見ない
+
+    def test_text_only_screens(self):
+        from material_collector.check_scenes import text_only_note
+
+        words = [f"文字「名前{i}」 位置=48,{10 + i}" for i in range(4)] + ["矢印 → 位置=50,30"]
+        self.assertIn("30画面のうち30画面", text_only_note(self.table(30, words)))
+        self.assertIsNone(text_only_note(self.table(30, words + ["絵 物 位置=30,20"])))
+        self.assertIsNone(text_only_note(self.table(3, words)))  # 図解の少ない回は見ない
 
     def test_short_screens(self):
         from material_collector.check_scenes import short_screens_note

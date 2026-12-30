@@ -435,11 +435,13 @@ def make_background(kind: str):
     return Image.fromarray(np.clip(img, 0, 255).astype("uint8"), "RGB")
 
 
-def mute_photo(img):
+def mute_photo(img, target: float = 85.0):
     """図解の下に敷く写真(「下地 〇〇」)を、るーいのゆっくり科学のように暗くして少しぼかす。
     ユーザーの希望(2026年12月18日、るーいの5本を見て「背景は画面の作りを適用する(大きさは今の枠のまま)」「全部るーい風にして」)。
     るーいの背景は、章の話に合う写真の色を残したまま、明るさを255のうち40〜70くらいまで落とし、少しぼかしたもの(白い文字が
-    どこに置いても読める)。ざらつき・コントラストを下げる加工はしない。画像は 1920×1080 にまん中で切り取る
+    どこに置いても読める)。
+    2026年12月30日、るーい30本・デルタ102本の396コマを測ったら、背景の明るさは真ん中の値で110〜119あり、前の42は暗すぎた
+    (白い文字は黒いふちが付くので85でも読める)。何の写真か分かるくらいのぼかしにする。ざらつき・コントラストを下げる加工はしない。画像は 1920×1080 にまん中で切り取る
     (画像リストが下地の枠 1498×775 に切り取って置く)。"""
     import numpy as np
     from PIL import Image, ImageEnhance, ImageFilter, ImageOps
@@ -449,13 +451,14 @@ def mute_photo(img):
     sat = np.asarray(img.convert("HSV"), dtype="float32")[..., 1].mean() / 255
     if sat > 0.55:  # 色の強すぎる写真だけ少し落とす(るーいの背景は色が残っている)
         img = ImageEnhance.Color(img).enhance(0.55 / sat)
-    img = img.filter(ImageFilter.GaussianBlur(13))
+    img = img.filter(ImageFilter.GaussianBlur(7))
     arr = np.asarray(img, dtype="float32")
     lum = arr @ np.array([0.299, 0.587, 0.114], dtype="float32")
-    arr = arr * float(np.clip(42.0 / max(float(lum.mean()), 1), 0.25, 1.0))  # 平均の明るさを42くらいに(暗い写真はそのまま)
-    hi = float(np.percentile(lum, 98)) * float(np.clip(42.0 / max(float(lum.mean()), 1), 0.25, 1.0))
-    if hi > 95:  # 明るい空・光の所だけ残っていると白い文字が読めないので、明るい所を抑える
-        arr = np.where(arr > 80, 80 + (arr - 80) * 0.3, arr)
+    arr = arr * float(np.clip(target / max(float(lum.mean()), 1), 0.25, 1.6))  # 平均の明るさを target くらいに
+    hi = float(np.percentile(lum, 98)) * float(np.clip(target / max(float(lum.mean()), 1), 0.25, 1.6))
+    if hi > 150:  # 明るい空・光の所だけ残っていると白い文字が読めないので、明るい所を抑える
+        arr = np.where(arr > 130, 130 + (arr - 130) * 0.3, arr)
+    arr = arr * 0.75 + min(target, 90.0) * 0.25  # 真っ黒につぶれる所をなくす(参考の背景はコントラストが弱い)
     yy, xx = np.mgrid[0:h, 0:w]
     vignette = np.clip(1 - 0.35 * (((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2), 0, 1)[..., None]
     arr = arr * (0.75 + 0.25 * vignette)

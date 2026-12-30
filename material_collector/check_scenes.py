@@ -20,6 +20,7 @@
   - 図解の回で、後ろの画像の区切りが多すぎる(1つの章に1枚)
   - 図解の回で、同じ並べ方の画面(絵を横に並べて下に名前)が何画面も続く・半分を超えている
   - 図解の文字に、1行で入るのに改行がある
+  - 図解の回で、絵のない文字だけの画面が15%を超えている
   (区切りの長さは見ない。話が変わる所なら1セリフで変えてよく、同じ話題なら何セリフ続いてもよい。ユーザーの希望)
 """
 
@@ -331,6 +332,35 @@ def layout_note(table_text: str) -> str | None:
     return "\n".join(notes) or None
 
 
+def text_only_note(table_text: str) -> str | None:
+    """図解の回で、絵のない文字だけの画面が多いときに知らせる
+
+    ユーザーの指摘(2026年12月30日「こんな文字だけじゃなくない？」)。るーい・デルタの396コマでは、文字だけは約12%だった
+    (docs/rui_delta_gamen.md)。短い流れ・式・題は文字だけでよいので、0枚にはしない。矢印・線だけでは絵に数えない。
+    """
+    screens: list[tuple[int, list[str]]] = []
+    total = 0
+    for row in table_text.splitlines():
+        m = re.match(r"(~?)(\d+):\s*(.*)", row)
+        if not m:
+            continue
+        kind = re.split(r"[\s「]", m[3], maxsplit=1)[0]
+        if not m[1] or re.match(r"消す(\s+全部)?\s*(@|$)", m[3]):
+            photo = not m[1] and not re.match(r"(下地|図解の背景)", m[3])
+            screens.append((int(m[2]), ["写真"] if photo else []))
+        elif screens and kind not in ("消す", "薄く", "暗く", "戻す"):
+            screens[-1][1].append(kind)
+            total += 1
+    if total < 100:
+        return None
+    used = [(at, kinds) for at, kinds in screens if kinds]
+    bare = [at for at, kinds in used if not set(kinds) & {"写真", *PICS, *CHARTS} - {"線"}]
+    if len(bare) * 100 > len(used) * 15:
+        return (f"⚠ 絵のない、文字だけの画面が{len(used)}画面のうち{len(bare)}画面({'・'.join(map(str, bare))}行)。"
+                "名前には絵を付ける(文字だけは15%まで)")
+    return None
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="区切り表の画像の切り替えが、台本の話とずれていないか確かめる")
     parser.add_argument("script", type=Path)
@@ -374,6 +404,9 @@ def main(argv: list[str] | None = None) -> int:
     wipes = scene_count_note(args.script.read_text(encoding="utf-8"), args.table.read_text(encoding="utf-8"))
     if wipes:
         print(wipes)
+    bare = text_only_note(args.table.read_text(encoding="utf-8"))
+    if bare:
+        print(bare)
     layout = layout_note(args.table.read_text(encoding="utf-8"))
     if layout:
         print(layout)

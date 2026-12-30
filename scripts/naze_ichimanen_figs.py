@@ -408,6 +408,11 @@ def hand():
     return ("0 10 330 156", g(54, 70, man(0, 0, 1.4, *HAND)) + g(112, 46, note(), .42) + AR(114, 100, 196, 100, YE, 7) + g(262, 70, man(0, 0, 1.4, "M0 26L-12 60M0 26L12 60", "M0 6L24 22M0 6L-26 0")))
 
 
+def payr():
+    """預かり証をそのまま支払いにわたす"""
+    return ("0 10 330 156", g(54, 70, man(0, 0, 1.4, *HAND)) + g(134, 28, receipt()[1], .48) + AR(114, 108, 196, 108, YE, 7) + g(262, 70, man(0, 0, 1.4, "M0 26L-12 60M0 26L12 60", "M0 6L24 22M0 6L-26 0")))
+
+
 def circle2():
     s = ic("bread", 156, 0, 2.6) + g(14, 140, flour()[1], .7) + suit(352, 184, 1.05)
     s += L("M140 60Q70 80 60 126", YE, 8) + tip(60, 126, 1.75, YE, 8) + L("M112 204H296", YE, 8) + tip(296, 204, 0, YE, 8) + L("M356 130Q340 76 256 58", YE, 8) + tip(256, 58, 3.4, YE, 8)
@@ -517,7 +522,7 @@ F.update({
 })
 F.update({
     "suit": ("-40 -40 100 110", suit(0, 0, 1)), "nobacking": nobacking(), "vs300": vs300(), "priest": priest(), "priest2": priest2(), "cig7": prices(7), "cig2": prices(2), "cig30": prices(30),
-    "smoke": smoke(), "payc": payc(), "hand": hand(), "circle2": circle2(), "believe": believe(), "head1": head1(), "train3": train3(), "robber": robber(), "phone": phone(), "crowd2": crowd2(),
+    "smoke": smoke(), "payc": payc(), "payr": payr(), "hand": hand(), "circle2": circle2(), "believe": believe(), "head1": head1(), "train3": train3(), "robber": robber(), "phone": phone(), "crowd2": crowd2(),
     "tilt": tilt(), "pile2": pile2(), "watch": watch(), "fake": fake(), "law": law(), "pc": stonechain(),
     "xnote": crossed(note(), 5, 28, .7), "xgold": crossed(goldtag()[1].split('<path d="M134 44')[0], 13, 22, .46), "xstamp": crossed(stamp()[1], 4, 22, .58),
 })
