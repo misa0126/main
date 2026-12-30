@@ -2000,6 +2000,8 @@ const ZK_WHO = {
 };
 function zkActor(o, BH, k, A) {
   let P = ZK_POSES[o.pose] || ZK_POSES["立つ"];
+  const paper = o.pose === "新聞を読む" && o.rot == null, bed = o.pose === "寝る" && o.rot == null;
+  if (paper) P = Object.assign({}, ZK_POSES["立つ"], { arms: [[[-0.2, 0.44], [-0.17, 0.4]], [[0.2, 0.44], [0.17, 0.4]]], face: "ふつう", hold: "新聞" });
   if (o.joints) {
     const J = o.joints, u = p => [p[0] / 100, p[1] / 100]; P = Object.assign({}, P);
     if (J.head) { P.headAt = u(J.head); P.neck = [P.headAt[0] * 0.8, P.headAt[1] + ZK_STICK_HEAD]; }
@@ -2024,9 +2026,10 @@ function zkActor(o, BH, k, A) {
   const ps = [P.neck[0] * 0.8 + P.hip[0] * 0.2, P.neck[1] + (P.hip[1] - P.neck[1]) * 0.2];
   const arms = P.arms.map((a, i) => {
     const front = P.side ? null : a[1][0] >= ps[0], s = P.side ? at(0.31, 0) : sh[front ? 1 : 0], up = a[1][1] < ps[1] - 0.03;
-    if (up && !P.handFront && !P.side && a[1][1] < 0.12) { const g = a[1][0] >= ps[0] ? 1 : -1, ea = E.arm || 0; return Object.assign([s, [s[0] + g * 0.2, s[1] - 0.02 + ea * 0.4], [s[0] + g * 0.33, s[1] - 0.24 + a[1][1] * 0.5 + ea]], { up }); }
-    const m = q => { const dy = q[1] - ps[1]; return [s[0] + (q[0] - ps[0]) * (up && !P.handFront ? 1.18 : 0.86) + (i === 0 ? (E.reach || 0) : 0), s[1] + dy * 0.8 + (E.arm || 0)]; };
-    return Object.assign([s, ...a.map(m)], { up });
+    if (up && !P.handFront && !P.side && a[1][1] < 0.12) { const g = a[1][0] >= ps[0] ? 1 : -1, ea = E.arm || 0; return Object.assign([s, [s[0] + g * 0.17, s[1] + 0.0 + ea * 0.4], [s[0] + g * 0.235, s[1] - 0.17 + a[1][1] * 0.4 + ea]], { up }); }
+    const m = q => { const dy = q[1] - ps[1]; return [s[0] + (q[0] - ps[0]) * 0.86 + (i === 0 ? (E.reach || 0) : 0), s[1] + dy * 0.8 + (E.arm || 0)]; };
+    const [el, hd] = a.map(m), L = Math.hypot(hd[0] - s[0], hd[1] - s[1]), M = 0.27 + (i === 0 ? (E.reach || 0) : 0), z = L > M ? M / L : 1, sc = q => [s[0] + (q[0] - s[0]) * z, s[1] + (q[1] - s[1]) * z];
+    return Object.assign([s, sc(el), sc(hd)], { up });
   });
   const quad = p => { const q = p.map(pt); return [q[0], [q[1][0] * 1.35 - (q[0][0] + q[2][0]) * 0.175, q[1][1] * 1.35 - (q[0][1] + q[2][1]) * 0.175], q[2]]; };
   const on = (q, t) => [0, 1].map(i => (1 - t) * (1 - t) * q[0][i] + 2 * t * (1 - t) * q[1][i] + t * t * q[2][i]);
@@ -2076,27 +2079,42 @@ function zkActor(o, BH, k, A) {
     }
   };
   const hold = o.hold || P.hold, fr = i => P.side ? i === 0 : arms[i].up || P.handFront || !(o.who && Math.abs(arms[i][2][0] - HC[0]) > 0.2) || i === 0;
+  const over = i => arms[i].up || (P.handFront && i === 0);
   if (hold === "袋" || hold === "荷物") zkProp(ctx, hold, [-0.27 * Hh, 0.34 * Hh], Hh, ol, INK, rot, flip);
+  if (bed) {
+    shape([X(-0.62, 0.27), X(1.1, 0.27), X(1.1, 0.35), X(-0.62, 0.35)], "#F4F1EA");
+    ctx.beginPath(); ctx.moveTo(...X(-0.46, 0.27)); ctx.quadraticCurveTo(...X(-0.56, 0.1), ...X(-0.4, 0.12)); ctx.lineTo(...X(0.16, 0.14)); ctx.quadraticCurveTo(...X(0.3, 0.14), ...X(0.26, 0.27)); ctx.closePath(); paint("#FFFFFF");
+  }
+  if (!bed) {
   arms.forEach((a, i) => { if (!fr(i)) arm(a); });
   if (P.side) { leg(legs[1]); leg(legs[0]); } else legs.forEach(leg);
   if (P.seat) shape([X(0.62, -0.2), X(0.62, 0.12), X(0.67, 0.12), X(0.67, -0.2)], "#C99A5B");
   torso();
   if (P.seat) legs.forEach(l => { tube([X(0.55, 0.02), pt([l[1][0] * 0.6, l[1][1] - 0.01]), pt([l[1][0] + 0.02, l[1][1] + 0.01])], 0, 1, 0.13, 0.1, W.dress); });
-  const over = i => arms[i].up || (P.handFront && i === 0);
   arms.forEach((a, i) => { if (fr(i) && !over(i)) arm(a); });
+  }
   if (hold === "縄") zkProp(ctx, hold, X(0.36, 0), Hh, ol, INK, rot, flip);
   // 頭: 立ち絵の顔。体を横にしても、顔は起こして見せる
   const s = Hh * 0.0022, H = ZK_HEADS[o.who], [hx, hy] = pt(HC);
-  ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if ((P.lie || Math.abs(rot) > 1) && flip) ctx.scale(-1, 1);
+  const lying = Math.abs(rot) > 1;
+  ctx.save(); ctx.translate(hx, hy); if (lying) ctx.rotate(-0.3); else ctx.rotate(-rot);
   ctx.translate(0, 0.25 * Hh); ctx.rotate(((E.tilt || 0) + (A && A.walk && k > 0 ? Math.sin((k - 1) / A.n * 4 * Math.PI) * 1.6 : 0)) * Math.PI / 180);
   ctx.scale(s * W.face, s); ctx.translate(-W.c[0], -W.chin);
   if (H) { ctx.imageSmoothingQuality = "high"; ctx.drawImage(H, 0, 0); }
   zkWhoFace(ctx, W, k === "目" ? "まばたき:" + (o.face || P.face) : o.face || P.face);
   ctx.restore();
   arms.forEach((a, i) => { if (over(i)) arm(a); });
-  if (hold && !["袋", "荷物", "縄"].includes(hold)) zkProp(ctx, hold, pt(arms[0][2]), Hh, ol, INK, rot, flip);
-  const mark = o.mark || P.mark, still = A && A.walk && k === 0;
-  if (mark && !(still && !o.mark)) { ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if (flip) ctx.scale(-1, 1); ctx.translate((flip ? -1 : 1) * Hh * 0.4, -Hh * 0.22); zkMarkDraw(ctx, mark, Hh * 0.2, ol * 1.5, INK); ctx.restore(); }
+  if (paper) { zkProp(ctx, hold, X(0.47, 0), Hh * 0.86, ol, INK, rot, flip); arms.forEach(a => ball(pt(a[2]), 0.036, SK)); }
+  else if (hold && !["袋", "荷物", "縄"].includes(hold)) zkProp(ctx, hold, pt(arms[0][2]), Hh, ol, INK, rot, flip);
+  if (bed) {
+    // かけ布団(体の向きのまま描く: a=頭から足へ、b=横)。息に合わせて少しふくらむ
+    const p = 1 + (1 - sq) * 1.5, q = (a, b) => X(a, b * p), T = -0.14, D = 0.27;
+    ctx.beginPath(); ctx.moveTo(...q(0.27, D)); ctx.lineTo(...q(0.98, D)); ctx.quadraticCurveTo(...q(1.03, D), ...q(1.03, 0.08)); ctx.quadraticCurveTo(...q(1.03, T * 0.8), ...q(0.88, T * 0.78)); ctx.quadraticCurveTo(...q(0.62, T * 1.12), ...q(0.4, T)); ctx.quadraticCurveTo(...q(0.27, T), ...q(0.27, T * 0.6)); ctx.closePath(); paint(o.who === "霊夢" ? "#E9807E" : "#8E9BD0");
+    ctx.beginPath(); ctx.moveTo(...q(0.27, D)); ctx.lineTo(...q(0.39, D)); ctx.quadraticCurveTo(...q(0.43, 0), ...q(0.4, T)); ctx.quadraticCurveTo(...q(0.27, T), ...q(0.27, T * 0.6)); ctx.closePath(); paint("#FFFFFF");
+    ctx.strokeStyle = "rgba(60,30,60,0.3)"; ctx.lineWidth = ol * 1.4; for (const [a, b, c1, d] of [[0.56, -0.12, 0.6, 0.02], [0.76, -0.1, 0.79, 0.04]]) { ctx.beginPath(); ctx.moveTo(...q(a, b)); ctx.quadraticCurveTo(...q(a + 0.05, (b + d) / 2), ...q(c1, d)); ctx.stroke(); }
+  }
+  const mark = o.mark || P.mark || (bed ? "Zz" : null), still = A && A.walk && k === 0;
+  if (mark && !(still && !o.mark)) { ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if (flip) ctx.scale(-1, 1); ctx.translate((flip ? -1 : 1) * Hh * (bed ? 0.1 : 0.4), -Hh * (bed ? 0.62 : 0.22)); zkMarkDraw(ctx, mark, Hh * 0.2, ol * 1.5, INK); ctx.restore(); }
   // 暗い背景にも沈まないように、まわりに細い白いふちとうすい影
   const t = zkCanvas(c.width, c.height), q = t.getContext("2d"), e = Math.max(1.5, Hh * 0.012);
   for (let i = 0; i < 20; i++) q.drawImage(c, Math.cos(i * Math.PI / 10) * e, Math.sin(i * Math.PI / 10) * e);
