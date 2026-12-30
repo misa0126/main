@@ -117,6 +117,34 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class WipeCountTest(unittest.TestCase):
+    """図解の回の、画面を全部消す回数(1本40回前後)"""
+
+    SCRIPT = "\n".join(f"魔理沙「セリフ{i}」" for i in range(1, 301))
+
+    def note(self, wipes, drawn=150, scenes=1, wipe="消す 全部"):
+        from material_collector.check_scenes import wipe_note
+
+        rows = [f"{i + 1}: 下地 森{i}=forest @-" for i in range(scenes)]
+        rows += [f"~{n}: 文字「あ」 @-" for n in range(101, 101 + drawn)]
+        rows += [f"~{n}: {wipe} @-" for n in range(101, 101 + wipes)]
+        return wipe_note(self.SCRIPT, "## a\n" + "\n".join(rows) + "\n")
+
+    def test_count(self):
+        for n in (35, 40, 45):
+            self.assertIsNone(self.note(n))
+        self.assertIn("46回", self.note(46))
+        self.assertIn("34回", self.note(34))
+        self.assertIsNone(self.note(40, wipe="消す"))
+        # 種類や言葉を選んで消すのは数えない
+        self.assertIn("0回", self.note(40, wipe="消す 文字"))
+        self.assertIn("0回", self.note(40, wipe="消す「あ」"))
+
+    def test_scenes_and_few_figures(self):
+        self.assertIn("区切りが16個", self.note(40, scenes=16))
+        self.assertIsNone(self.note(5, drawn=50))
+
+
 class PageIdTest(unittest.TestCase):
     def test_captions_triggers_and_memos_do_not_change_page_id(self):
         import json

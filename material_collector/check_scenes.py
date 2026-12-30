@@ -17,6 +17,7 @@
   - きっかけ(@)が書いていない
   - 名前テロップ(|名前)を付けた人の名前を、その写真が出るまでに誰も言っていない(「誰？」となる)
   - 写真の下の文字(説明)を使っている(写真の画面は名前だけにする)
+  - 図解の回で、画面を全部消す回数が 35〜45回から外れている(1本40回前後にそろえる)
   - 図解の文字に、1行で入るのに改行がある / 図解の画面が文字だけで、絵・図がない
   (区切りの長さは見ない。話が変わる所なら1セリフで変えてよく、同じ話題なら何セリフ続いてもよい。ユーザーの希望)
 """
@@ -226,6 +227,39 @@ def chapter_card_note(table_text: str) -> str | None:
     return f"⚠ 章のカードは使わない。{'・'.join(lines)}行目の「印」を消す" if lines else None
 
 
+WIPE_MIN, WIPE_MAX = 35, 45  # 図解の回で、画面を全部消す回数(1本)
+MAX_SCENES = 15  # 後ろの画像の区切りの数(1つの章に1枚)
+
+
+def wipe_note(script_text: str, table_text: str) -> str | None:
+    """図解の回で、画面を全部消す回数が多すぎる・少なすぎるときに知らせる
+
+    ユーザーの希望(2026年12月30日)。苗字の回が19回、クジャクの回が66回と、回ごとにばらついていたので「40回前後にそろえる」。
+    図解が少ない回(人物の生涯解説、物語のチャンネルなど)と、短い台本は見ない。
+    """
+    segments = parse_scene_table(table_text)
+    shapes = [ov for seg in segments for ov in seg["shapes"]]
+    drawn = sum(ov["kind"] not in ("消す", "薄く", "暗く", "戻す") for ov in shapes) + sum(1 for seg in segments for ov in seg["overlay"] if ov)
+    lines = _script_rows(script_text)
+    if drawn < 100 or not lines or lines[-1]["utt"] + 1 < 200:
+        return None
+    wipes = sorted({
+        ov["at"] for ov in shapes
+        if ov["kind"] == "消す" and not ov.get("match") and (not ov.get("targets") or "全部" in ov["targets"])
+    })
+    notes = []
+    if len(wipes) > WIPE_MAX:
+        # すぐ前の入れかえから間が短い所ほど、消さずに書き足せる見込みがある
+        gaps = sorted((lines[b - 1]["utt"] - lines[a - 1]["utt"], b) for a, b in zip(wipes, wipes[1:]))
+        near = "・".join(str(n) for n in sorted(n for _, n in gaps[: len(wipes) - WIPE_MAX + 5]))
+        notes.append(f"⚠ 画面を全部消す所が{len(wipes)}回。{WIPE_MIN}〜{WIPE_MAX}回に減らす(消さずに書き足す)。間が短い所: {near}行")
+    elif len(wipes) < WIPE_MIN:
+        notes.append(f"⚠ 画面を全部消す所が{len(wipes)}回。{WIPE_MIN}〜{WIPE_MAX}回が目安(話が変わる所で消して、次の図にする)")
+    if len(segments) > MAX_SCENES:
+        notes.append(f"⚠ 後ろの画像の区切りが{len(segments)}個。1つの章に1枚にして、{MAX_SCENES}個までにする")
+    return "\n".join(notes) or None
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="区切り表の画像の切り替えが、台本の話とずれていないか確かめる")
     parser.add_argument("script", type=Path)
@@ -266,8 +300,11 @@ def main(argv: list[str] | None = None) -> int:
     chapter = chapter_card_note(args.table.read_text(encoding="utf-8"))
     if chapter:
         print(chapter)
+    wipes = wipe_note(args.script.read_text(encoding="utf-8"), args.table.read_text(encoding="utf-8"))
+    if wipes:
+        print(wipes)
     print(f"\n画像{len(images)}枚のうち、直したほうがよさそうな所があるのは{len(flagged)}枚です。")
-    return 1 if flagged or notes or ending or opening or rough or title or chapter else 0
+    return 1 if flagged or notes or ending or opening or rough or title or chapter or wipes else 0
 
 
 if __name__ == "__main__":
