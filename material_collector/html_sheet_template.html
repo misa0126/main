@@ -1899,8 +1899,8 @@ function zkStick(o, BH, phase) {
   // まるい人: 大きい丸い頭・もちのような体・短くて太い手足・点の目(ユーザーの希望。2026年12月22日「もっとまるっこく親しみやすいほうがいい」「表情もなんかきもい」)
   const rot = (o.rot != null ? o.rot : P.rot != null ? P.rot : P.lie ? 90 : 0) * Math.PI / 180;
   const ol = Math.max(2, Hh * 0.018), hr = Hh * ZK_STICK_HEAD, walk = zkWalks(o), LIMB = Hh * 0.125, BODY = Hh * 0.25;
-  const c = zkCanvas(Hh * 2.3, Hh * 2.3), ctx = c.getContext("2d");
-  const skin = "#FFFDF7", fill = o.tint || o.color ? zkColor(o.tint || o.color, "白") : skin, INK = "#2E2A36", flip = o.facing === "左";
+  const c = zkCanvas(Hh * 2.3, Hh * 2.3), ctx = c.getContext("2d"), W = ZK_WHO[o.who];
+  const skin = W ? W.skin : "#FFFDF7", fill = W ? W.dress : o.tint || o.color ? zkColor(o.tint || o.color, "白") : skin, INK = "#2E2A36", flip = o.facing === "左";
   ctx.translate(c.width / 2, c.height / 2);
   if (flip) ctx.scale(-1, 1);
   ctx.rotate(rot); ctx.translate(0, -Hh * 0.5);
@@ -1921,26 +1921,81 @@ function zkStick(o, BH, phase) {
   const layer = (list, w, col) => { line(list, w + ol * 2, INK); line(list, w, col); };
   if (hold === "袋" || hold === "荷物") zkProp(ctx, hold, [-0.24 * Hh, 0.32 * Hh], Hh, ol, INK, rot, flip);
   // うすい影をまとめて付けてから、奥から順に描く
-  ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = Hh * 0.05; ctx.shadowOffsetY = Hh * 0.015;
+  ctx.save(); if (!W) { ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = Hh * 0.05; ctx.shadowOffsetY = Hh * 0.015; }
   line([...legs, ...arms], LIMB + ol * 2, INK); line(body, BODY + ol * 2, INK); head(hr + ol, INK); ctx.restore();
   if (P.seat) layer([[[-0.12, 0.8], [0.3, 0.8]]], LIMB * 0.7, "#C99A5B");
   // 体と手足は1つのかたまりにぬる(中に線を入れない)
   line([...legs, ...arms], LIMB, fill); line(body, BODY, fill);
+  // 手の先(そでから出た手)
+  const tip = a => { const q = pt(a[a.length - 1]); ctx.beginPath(); ctx.arc(q[0], q[1], LIMB * 0.44, 0, 7); ctx.strokeStyle = INK; ctx.lineWidth = ol * 2; ctx.stroke(); ctx.fillStyle = skin; ctx.fill(); };
+  if (W) {
+    // 霊夢・魔理沙: 足 → スカート → 体 → そで の順に描き、髪・リボン・帽子を足す
+    const [bx, by] = bodyEnd, ux = bodyEnd[0] - N[0], uy = bodyEnd[1] - N[1], ul = Math.hypot(ux, uy) || 1, U = [ux / ul, uy / ul], V = [-U[1], U[0]];
+    const at = (a, b) => [(bx + U[0] * a + V[0] * b) * Hh, (by + U[1] * a + V[1] * b) * Hh];
+    const poly = (pts, col) => { ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = ol * 2; ctx.lineJoin = "round"; ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q)); ctx.closePath(); ctx.stroke(); ctx.fill(); };
+    layer(legs, LIMB, W.leg); layer(body, BODY, W.dress);
+    poly([at(-0.14, -0.1), at(-0.14, 0.1), at(0.12, 0.2), at(0.12, -0.2)], W.dress);
+    if (W.apron) poly([at(-0.12, -0.055), at(-0.12, 0.055), at(0.08, 0.11), at(0.08, -0.11)], W.apron);
+    else { ctx.strokeStyle = "#fff"; ctx.lineWidth = Hh * 0.022; ctx.beginPath(); ctx.moveTo(...at(0.088, -0.18)); ctx.lineTo(...at(0.088, 0.18)); ctx.stroke(); }
+    layer(arms, LIMB * 0.84, W.sleeve); arms.forEach(tip);
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); zkWhoBack(ctx, o.who, hr, ol, INK); ctx.restore();
+  }
   head(hr + ol, INK); head(hr, skin);
   // 顔は、体を横にしても正面を向ける(寝ている人・浮く人の表情も読めるように)
-  ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if (P.lie && flip) ctx.scale(-1, 1); zkFace(ctx, o.face || P.face, hr, INK); ctx.restore();
-  if (P.handFront) { const f = [arms[0]]; line(f, LIMB + ol * 2, INK); line(f, LIMB, fill); line(body, BODY - ol, fill); }
+  ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if (P.lie && flip) ctx.scale(-1, 1); zkFace(ctx, o.face || P.face, hr, INK); if (W) zkWhoFront(ctx, o.who, hr, ol, INK); ctx.restore();
+  if (P.handFront) { const f = [arms[0]]; const lw = W ? LIMB * 0.84 : LIMB; line(f, lw + ol * 2, INK); line(f, lw, W ? W.sleeve : fill); if (W) tip(arms[0]); else line(body, BODY - ol, fill); }
   if (hold && hold !== "袋" && hold !== "荷物") zkProp(ctx, hold, hold === "縄" ? [0, 0.38 * Hh] : hand, Hh, ol, INK, rot, flip);
+  if (W) { // 暗い背景に帽子・髪が沈まないように、まわりに白いふちを付ける
+    const m = zkCanvas(c.width, c.height), q = m.getContext("2d"), e = Math.max(2, Hh * 0.014);
+    for (let k = 0; k < 20; k++) q.drawImage(c, Math.cos(k * Math.PI / 10) * e, Math.sin(k * Math.PI / 10) * e);
+    q.globalCompositeOperation = "source-in"; q.fillStyle = "#fff"; q.fillRect(0, 0, m.width, m.height);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "destination-over"; ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = Hh * 0.05; ctx.shadowOffsetY = Hh * 0.015; ctx.drawImage(m, 0, 0); ctx.restore();
+  }
   // 汗・怒りの印・！・？・電球(頭の横に。いつもまっすぐ)
   const mark = o.mark || P.mark;
-  if (mark) { ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if (flip) ctx.scale(-1, 1); ctx.translate((flip ? -1 : 1) * hr * 1.4, -hr * 0.9); zkMarkDraw(ctx, mark, hr * 0.8, ol, INK); ctx.restore(); }
+  if (mark) { ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if (flip) ctx.scale(-1, 1); ctx.translate((flip ? -1 : 1) * hr * (W ? 1.75 : 1.4), -hr * 0.9); zkMarkDraw(ctx, mark, hr * 0.8, ol, INK); ctx.restore(); }
   // 歩く・走るは2コマを入れかえるので、2コマとも同じ大きさに切る
-  if (walk) { const t = zkCanvas(Hh * (hold ? 1.5 : 1.2), Hh * 1.5); t.getContext("2d").drawImage(c, (t.width - c.width) / 2, (t.height - c.height) / 2); return { c: t, ax: 0.5, ay: 0.5 }; }
+  if (walk) { const t = zkCanvas(Hh * (hold || W ? 1.5 : 1.2), Hh * (W ? 2.1 : 1.5)); t.getContext("2d").drawImage(c, (t.width - c.width) / 2, (t.height - c.height) / 2); return { c: t, ax: 0.5, ay: 0.5 }; }
   // まわりの空いた所を切り取る(枠の端に寄せたとき、見えない余白で押し戻されないように)
   const d = ctx.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
   for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   const t = zkCanvas(x1 - x0 + 1, y1 - y0 + 1); t.getContext("2d").drawImage(c, -x0, -y0);
   return { c: t, ax: (c.width / 2 - x0) / t.width, ay: (c.height / 2 - y0) / t.height };
+}
+// だれ=霊夢・魔理沙: まるい人に、リボン・髪・帽子・服を付ける(ユーザーの希望。2026年12月30日「棒人間を霊夢と魔理沙に出来ない？」)
+const ZK_WHO = {
+  "霊夢": { skin: "#FFEBDD", dress: "#D8433F", leg: "#FFEBDD", sleeve: "#FFFFFF" },
+  "魔理沙": { skin: "#FFEBDD", dress: "#4A4A5C", leg: "#FFEBDD", sleeve: "#FFFFFF", apron: "#FFFFFF" },
+};
+function zkWhoPath(ctx, r, ol, INK, d, col, w = 2) {
+  ctx.save(); ctx.scale(r / 100, r / 100); const p = new Path2D(d); ctx.lineJoin = ctx.lineCap = "round";
+  if (w) { ctx.strokeStyle = INK; ctx.lineWidth = ol * w * 100 / r; ctx.stroke(p); } ctx.fillStyle = col; ctx.fill(p); ctx.restore();
+}
+// 頭の後ろ(後ろ髪・リボン)。頭の半径=100
+function zkWhoBack(ctx, who, r, ol, INK) {
+  const D = (d, col, w) => zkWhoPath(ctx, r, ol, INK, d, col, w);
+  if (who === "霊夢") {
+    for (const k of [-1, 1]) {
+      const f = (d) => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => `${k * x} ${y}`);
+      D(f("M0 -92C50 -140 120 -164 158 -150C172 -110 166 -56 144 -14C110 -30 50 -56 0 -92Z"), "#FFFFFF"); D(f("M0 -94C50 -134 108 -150 138 -140C148 -108 144 -66 130 -32C100 -44 48 -64 0 -94Z"), "#D8433F", 0);
+    }
+    D("M-112 -20C-120 40 -112 90 -92 112C-70 118 -52 104 -44 88H44C52 104 70 118 92 112C112 90 120 40 112 -20Z", "#4A3F3D");
+  } else D("M-114 -20C-128 40 -126 88 -112 108C-92 118 -70 108 -56 92H56C70 108 92 118 112 108C126 88 128 40 114 -20Z", "#F6CF4E");
+}
+// 頭の前(前髪・髪かざり・帽子)
+function zkWhoFront(ctx, who, r, ol, INK) {
+  const D = (d, col, w) => zkWhoPath(ctx, r, ol, INK, d, col, w);
+  if (who === "霊夢") {
+    D("M-110 14C-118 -64 -66 -108 0 -108C66 -108 118 -64 110 14C100 6 92 -6 88 -22C80 -14 72 -10 62 -8C60 -18 56 -26 50 -32C42 -20 32 -14 20 -12C18 -20 14 -28 8 -34C0 -20 -12 -14 -24 -12C-26 -20 -30 -28 -36 -34C-44 -20 -54 -10 -66 -6C-70 -12 -76 -18 -86 -24C-92 -6 -100 6 -110 14Z", "#4A3F3D");
+    for (const k of [-1, 1]) { const x = k * 104; D(`M${x - 17} 22H${x + 17}V74H${x - 17}Z`, "#D8433F"); D(`M${x - 17} 22H${x + 17}V32H${x - 17}ZM${x - 17} 64H${x + 17}V74H${x - 17}Z`, "#FFFFFF", 0); }
+  } else {
+    D("M-110 24C-116 -40 -80 -84 0 -84C80 -84 116 -40 110 24C100 12 92 2 86 -14C78 -8 68 -6 58 -6C56 -16 52 -24 46 -30C38 -18 26 -12 14 -10C12 -18 8 -26 2 -32C-6 -18 -18 -12 -30 -10C-32 -18 -36 -26 -42 -30C-50 -16 -60 -8 -74 -4C-78 -10 -82 -14 -88 -18C-94 0 -102 14 -110 24Z", "#F6CF4E");
+    D("M92 30C112 40 114 60 100 76C112 88 108 106 94 116C78 106 76 90 86 76C74 60 78 42 92 30Z", "#F6CF4E"); D("M92 92L74 82V104ZM96 92L114 82V104Z", "#FFFFFF");
+    D("M-152 -34C-120 -78 -60 -92 0 -92C60 -92 120 -78 152 -34C110 -52 60 -62 0 -62C-60 -62 -110 -52 -152 -34Z", "#4A4A5C");
+    D("M-84 -80C-60 -130 -30 -186 10 -204C40 -200 70 -186 96 -160C82 -158 72 -154 66 -146C74 -124 82 -102 86 -80C40 -94 -40 -94 -84 -80Z", "#4A4A5C");
+    D("M-84 -80C-80 -90 -76 -98 -72 -106C-30 -118 40 -118 78 -106C82 -98 84 -90 86 -80C40 -94 -40 -94 -84 -80Z", "#FFFFFF", 0);
+    D("M-6 -100C-30 -132 -62 -138 -76 -128C-80 -106 -76 -86 -66 -72C-44 -76 -20 -84 -6 -100ZM6 -100C30 -132 62 -138 76 -128C80 -106 76 -86 66 -72C44 -76 20 -84 6 -100Z", "#FFFFFF"); D("M-12 -110H12V-88H-12Z", "#FFFFFF");
+  }
 }
 // まるい人の顔(r=頭の半径。真ん中が0,0)。点の目・小さい口・うすいほおだけ。白目・歯・舌・青ざめた色は描かない(ユーザーの指摘「表情もなんかきもい」)
 function zkFace(ctx, face, r, INK) {

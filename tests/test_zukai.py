@@ -112,6 +112,7 @@ class OverlayTest(unittest.TestCase):
     def test_note_stick_and_water(self):
         o = parse_overlay(1, "説明「1年に【約1m】低下」 強調=赤 @低下")
         self.assertEqual((o["kind"], o["text"]), ("説明", "1年に【約1m】低下"))
+        self.assertEqual(parse_overlay(1, "棒人間 驚く だれ=霊夢 位置=49,30 @あ")["who"], "霊夢")
         o = parse_overlay(1, "棒人間 沈む 位置=32,38 大 手=-12,55/12,55 持つ=新聞 顔=焦る @真水")
         self.assertEqual((o["pose"], o["face"], o["size"]), ("沈む", "焦る", "大"))
         self.assertIn("新聞", o.values())
