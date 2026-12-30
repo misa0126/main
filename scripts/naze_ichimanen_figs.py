@@ -85,7 +85,7 @@ def iraq():
     d = "M" + "L".join("%.1f %.1f" % pt(p) for p in r) + "Z"
     y = (37.6 - 35.3) * 31
     s = f'<defs><clipPath id="q"><path d="{d}"/></clipPath></defs>' + P(d, "#8D97B5", "") + f'<g clip-path="url(#q)"><path d="M110 -5H230V{y+14:.0f}L196 {y+12:.0f}L165 {y-14:.0f}L128 {y-34:.0f}Z" fill="{YE}"/></g>' + P(d, "none", W3)
-    return ("-6 -6 284 272", s + T(163, 40, "北", 30) + T(166, 150, "南", 40, "#fff", extra='stroke="#1A1A22" stroke-width="6" paint-order="stroke"'))
+    return ("-6 -6 284 272", s + T(160, 42, "北", 30, "#fff", extra='stroke="#1A1A22" stroke-width="6" paint-order="stroke"') + T(166, 150, "南", 40, "#fff", extra='stroke="#1A1A22" stroke-width="6" paint-order="stroke"'))
 
 
 def yapmap():
@@ -155,13 +155,13 @@ def person(a, x, y, c, fall=False):
 def ring(down=False):
     """後ろの人のひざに座る輪(上から順に並べた輪。中心を向く足もと)"""
     n, s = 12, ""
-    cs = [YE, "#7FB6E8", "#9AD6A0", "#F2A65A"]
+    cs = ["#fff"] * 4
     q = random.Random(6)
     for i in range(n):
         t = 2 * math.pi * i / n
         r = 104 if not down else 104 + q.uniform(-26, 22)
         a = math.degrees(t) + (0 if not down else q.uniform(-95, 95))
-        s += person(a, 150 + r * 1.28 * math.sin(t), 140 - r * math.cos(t), cs[i % 4] if not down else "#A7AFC0", down)
+        s += person(a, 150 + r * 1.28 * math.sin(t), 140 - r * math.cos(t), cs[i % 4] if not down else "#fff", down)
     c = "次の人が" if not down else "次の人は？"
     st = 'stroke="#1A1A22" stroke-width="6" paint-order="stroke"'
     return ("-40 -14 380 308", s + T(150, 136 if not down else 150, c, 28, YE if not down else PK, extra=st) + (T(150, 170, "受け取る", 28, YE, extra=st) if not down else ""))
@@ -342,6 +342,163 @@ def net():
     return ("-2 -14 496 220", s + g(206, 76, note(), .46))
 
 
+# ---- 試し(2026年12月30日「No.15で試して」): 文字だけの画面をなくし、人は白い人にそろえた ----
+X = lambda x, y, r, w=11: L(f"M{x-r} {y-r}L{x+r} {y+r}M{x+r} {y-r}L{x-r} {y+r}", INK, w + 7) + L(f"M{x-r} {y-r}L{x+r} {y+r}M{x+r} {y-r}L{x-r} {y+r}", PK, w)
+SIT = "M0 26L22 30L24 58M0 26L18 34L18 60"
+WALK = "M0 26L-18 56M0 26L16 40L18 60"
+
+
+def suit(x, y, k):
+    """社員(白い人にネクタイとかばん)"""
+    return g(x, y, man(0, 0, 1, *HAND) + P("M-4 6H4L7 24L0 32L-7 24Z", "#D9303F", K2) + R(18, 24, 30, 22, "#A9713F", 3, K2) + L("M27 24Q33 14 39 24", INK, 3), k)
+
+
+def nobacking():
+    """北のお札の後ろ盾: 政府・銀行の親玉・法律が、どれもない"""
+    s = ""
+    for i, (a, t) in enumerate((("classical-building", "政府"), ("bank", "銀行の親玉"), ("scroll", "法律"))):
+        x = 70 + i * 190
+        s += g(x - 48, 0, ic(a, 0, 0, 3), 1) + X(x, 50, 44) + T(x, 136, t, 27, "#fff", extra='stroke="#1A1A22" stroke-width="6" paint-order="stroke"')
+    return ("-10 -6 540 152", s)
+
+
+def vs300():
+    """古い1枚と、新しい300枚(本当に300枚描く)"""
+    t = "".join(R(262 + (i % 20) * 21, (i // 20) * 15.4, 19, 12, ["#BFE3D0", "#A9D6BF"][(i + i // 20) % 2], 1, 'stroke="#2F6B54" stroke-width="1.6"') for i in range(300))
+    return ("-6 -6 692 242", g(0, 66, old()) + T(231, 134, "＝", 50, "#fff") + t)
+
+
+def bankx():
+    return ("-6 -6 212 178", R(8, 158, 184, 12, "#5A6072", 3, K2) + ic("bank", 20, -8, 5))
+
+
+def priest():
+    """チーズ1缶とたばこ5本を持って収容所を1周した神父さん"""
+    robe = lambda x: g(x, 96, man(0, 0, 1.2, *HAND) + P("M-14 4H14L22 52H-22Z", "#3A3D4B", K2) + R(-8, 4, 16, 6, "#fff", 2, "") + L("M0 18V34M-6 24H6", YE, 3.5))
+    ci = lambda x, y: "".join(g(x, y + i * 13, CIG, .8) for i in range(5))
+    s = robe(50) + ic("cheese-wedge", 88, 50, 1.6) + ci(92, 104)
+    s += L("M178 60Q250 -34 322 60", YE, 7) + tip(322, 60, 1, YE, 7) + T(250, 92, "収容所を1周", 24, "#fff", extra='stroke="#1A1A22" stroke-width="6" paint-order="stroke"')
+    return ("4 -4 344 180", s)
+
+
+def priest2():
+    ci = "".join(g(62, 104 + i * 13, CIG, .8) for i in range(5))
+    return ("-6 -4 266 180", ic("cheese-wedge", 58, 50, 1.6) + ci + g(130, 60, parcel()[1], .8))
+
+
+def prices(n):
+    """たばこの本数をそのまま並べる(30本ぶんの幅にそろえる)"""
+    one = R(0, 0, 11, 56, "#fff", 2.5, K2) + R(0, 40, 11, 16, "#E0A25C", 2.5, K2)
+    return ("-3 -3 486 62", "".join(g(i * 16, 0, one) for i in range(n)) + R(0, 0, 480, 56, "none", 0, 'opacity="0"'))
+
+
+def smoke():
+    s = g(60, 70, man(0, 0, 1.4, "M0 26L-12 60M0 26L12 60", "M0 6L-24 22M0 6L20 -2")) + g(84, 48, f'<g transform="rotate(-8)">{CIG}</g>', 1) + CI(152, 45, 6, "#F2683A", "")
+    return ("10 -14 170 184", s + "".join(L(f"M{x} 32q-9 -10 0 -18t0 -16", "#C9CDD6", 5) for x in (150, 166)))
+
+
+def payc():
+    """しわくちゃのたばこを渡す"""
+    bad = P("M0 3L16 0L32 5L50 1L66 4L64 14L48 12L30 16L14 11L1 14Z", "#CDBE9E", K2) + P("M0 3L16 0L17 11L1 14Z", "#A9713F", K2)
+    return ("0 10 330 156", g(54, 70, man(0, 0, 1.4, *HAND)) + g(108, 56, bad, 1.1) + AR(108, 96, 198, 96, YE, 7) + g(262, 70, man(0, 0, 1.4, "M0 26L-12 60M0 26L12 60", "M0 6L24 22M0 6L-26 0")))
+
+
+def hand():
+    """知らない人から知らない人へお札をわたす"""
+    return ("0 10 330 156", g(54, 70, man(0, 0, 1.4, *HAND)) + g(112, 46, note(), .42) + AR(114, 100, 196, 100, YE, 7) + g(262, 70, man(0, 0, 1.4, "M0 26L-12 60M0 26L12 60", "M0 6L24 22M0 6L-26 0")))
+
+
+def circle2():
+    s = ic("bread", 156, 0, 2.6) + g(14, 140, flour()[1], .7) + suit(352, 184, 1.05)
+    s += L("M140 60Q70 80 60 126", YE, 8) + tip(60, 126, 1.75, YE, 8) + L("M112 204H296", YE, 8) + tip(296, 204, 0, YE, 8) + L("M356 130Q340 76 256 58", YE, 8) + tip(256, 58, 3.4, YE, 8)
+    st = 'stroke="#1A1A22" stroke-width="5" paint-order="stroke"'
+    s += g(162, 116, note(), .42) + T(198, 104, "パン屋", 21, "#fff", extra=st) + T(56, 262, "小麦粉の会社", 21, "#fff", extra=st) + T(356, 272, "社員", 21, "#fff", extra=st)
+    return ("-12 -4 434 284", s)
+
+
+def believe():
+    """みんながお札を思いうかべる"""
+    s = ""
+    for i in range(3):
+        x = i * 164
+        s += g(x + 66, 158, man(0, 0, 1.05, *STAND)) + EL(x + 66, 44, 74, 46, "#fff", K2) + CI(x + 66, 102, 7, "#fff", K2) + g(x + 18, 22, note(), .48)
+    return ("-14 -6 488 234", s)
+
+
+def head1():
+    return ("-14 -6 168 240", g(66, 158, man(0, 0, 1.05, *STAND)) + EL(66, 44, 74, 46, "#fff", K2) + CI(66, 102, 7, "#fff", K2) + g(18, 22, note(), .48))
+
+
+def train3():
+    """通学電車の座席で話す3人(学生服のえり)"""
+    s = R(0, 0, 360, 190, "#3F7F6E", 12, W3) + "".join(R(18 + i * 114, 18, 98, 74, "#BFE6F5", 8, K2) for i in range(3)) + R(14, 128, 332, 46, "#C0463E", 8, K2)
+    s += "".join(L(f"M{x} 0V22", "#C9CDD6", 4) + CI(x, 30, 9, "none", 'stroke="#fff" stroke-width="5"') for x in (122, 238))
+    H = "M-19 2Q-27 -38 0 -38Q27 -38 19 2L15 -2Q20 -20 6 -25Q-8 -18 -17 -18Q-18 -8 -15 -2Z"
+    for x, f in ((70, "M-5 -6Q0 1 5 -6Z"), (180, "M-4 -5Q0 -1 4 -5"), (290, "M-5 -6Q0 1 5 -6Z")):
+        s += g(x, 104, man(0, 0, 1.25, "M0 26L-8 58M0 26L8 58", "M0 6L-20 22M0 6L20 22", f) + P("M-13 6L0 20L13 6L13 30H-13Z", "#2B3A67", K2) + P("M-4 18H4L6 30H-6Z", "#D9303F", "") + P(H, "#3A2E28", K2), 1)
+    return ("-6 -6 372 202", s)
+
+
+def robber():
+    s = g(80, 78, man(0, 0, 1.5, WALK, "M0 6L-26 0M0 6L22 16") + R(-20, -24, 40, 15, INK, 5, "") + CI(-7, -16, 3, "#fff", "") + CI(7, -16, 3, "#fff", ""))
+    return ("-14 10 176 170", s + ic("money-bag", -14, 26, 2) + L("M126 60H152M130 84H156M126 108H152", "#fff", 5))
+
+
+def phone():
+    s = g(64, 84, man(0, 0, 1.5, *STAND)) + g(84, 40, f'<g transform="rotate(14)">{ic("telephone-receiver", 0, 0, 1.5)}</g>')
+    return ("10 26 130 164", s)
+
+
+def crowd2():
+    """窓口にあふれる白い人たち"""
+    s = R(0, 0, 470, 84, "#4A5578", 6, W3) + "".join(R(24 + i * 150, 22, 118, 46, "#DDF1FA", 4, K2) + R(18 + i * 150, 66, 130, 12, "#A9713F", 3, K2) for i in range(3))
+    q = random.Random(4)
+    for r, y in enumerate((112, 140, 168)):
+        for i in range(9 + r % 2):
+            x = 22 + i * 50 + q.uniform(-7, 7) - (r % 2) * 20
+            s += g(x, y, man(0, 0, .82, "M0 26L-8 50M0 26L8 50", "M0 6L-16 -12M0 6L16 -12" if q.random() < .4 else "M0 6L-18 22M0 6L18 22", "M-4 -4Q0 -8 4 -4"))
+    return ("-6 -4 482 220", s)
+
+
+def tilt():
+    """信じておろしに行く人に押されて、健康な信用金庫がかたむく"""
+    s = EL(170, 176, 150, 9, "#3A3D4B") + f'<g transform="rotate(13 220 170)">{ic("bank", 128, 14, 5)}</g>'
+    s += "".join(g(24 + i * 38, 118 + (i % 2) * 6, man(0, 0, .85, WALK, "M0 6L20 -2M0 6L18 8", "M-4 -4Q0 -8 4 -4")) for i in range(3))
+    return ("-4 -4 330 192", s)
+
+
+def pile2():
+    """高さ1メートル・幅5メートルの札束と、同じ縮尺の人"""
+    b = lambda x, y: R(x, y, 40, 17, "#EADFC0", 2, K2) + R(x + 15, y, 10, 17, "#fff", 0, 'stroke="#9A8A60" stroke-width="1"')
+    s = "".join(b(i * 41, 111 - r * 18) for r in range(4) for i in range(9)) + g(424, 64, man(0, 0, 1.12, *HAND))
+    st = 'stroke="#1A1A22" stroke-width="6" paint-order="stroke"'
+    s += L("M0 146H368M0 138V154M368 138V154", YE, 5) + L("M-16 56V128M-24 56H-8M-24 128H-8", YE, 5) + T(184, 184, "幅5メートル", 27, YE, extra=st) + T(74, 42, "高さ1メートル", 27, YE, extra=st)
+    return ("-32 10 496 184", s)
+
+
+def watch():
+    s = "".join(g(6 + i * 9, 40 + i * 16, note(), .56) for i in range(3)) + ic("magnifying-glass-tilted-left", 62, 0, 2.6)
+    return ("-4 -4 158 140", s)
+
+
+def fake():
+    s = g(0, 26, note(), .72) + g(94, 36, ic("sparkles", 0, 0, 1.4)) + g(88, 72, ic("shield", 0, 0, 2))
+    return ("-4 -4 158 140", s)
+
+
+def law():
+    return ("-4 -4 158 140", ic("balance-scale", 12, 0, 4))
+
+
+def crossed(body, x, y, k):
+    """紙・金庫・はんこ に✕"""
+    return ("0 0 150 120", g(x, y, body, k) + X(75, 60, 40, 10))
+
+
+def stonechain():
+    return ("-4 -4 158 138", ic("desktop-computer", 6, -4, 4.2) + R(28, 22, 84, 44, "#1C5F8C", 3, "") + T(70, 54, "−1万円", 21, "#fff"))
+
+
 F = os_.FIG
 F.clear()
 F.update({
@@ -357,6 +514,12 @@ F.update({
     "note_drop": note_drop(), "cloak": cloak(), "cloak_no": cloak_no(), "swap": swap(), "stone_man": stone_man(), "owner": owner(), "sunk2": sunk2(), "heads": heads(), "leaf1": leaf1(),
     "mismatch": mismatch(), "pass": pas(), "bread_note": bread_note(), "circle": circle(), "crowd": crowd(), "letgo": letgo(), "pizza2": pizza2(), "balloon": balloon(),
     "recycle": recycle(), "three": three(), "net": net(),
+})
+F.update({
+    "suit": ("-40 -40 100 110", suit(0, 0, 1)), "nobacking": nobacking(), "vs300": vs300(), "priest": priest(), "priest2": priest2(), "cig7": prices(7), "cig2": prices(2), "cig30": prices(30),
+    "smoke": smoke(), "payc": payc(), "hand": hand(), "circle2": circle2(), "believe": believe(), "head1": head1(), "train3": train3(), "robber": robber(), "phone": phone(), "crowd2": crowd2(),
+    "tilt": tilt(), "pile2": pile2(), "watch": watch(), "fake": fake(), "law": law(), "pc": stonechain(),
+    "xnote": crossed(note(), 5, 28, .7), "xgold": crossed(goldtag()[1].split('<path d="M134 44')[0], 13, 22, .46), "xstamp": crossed(stamp()[1], 4, 22, .58),
 })
 if __name__ == "__main__":
     os_.main()
