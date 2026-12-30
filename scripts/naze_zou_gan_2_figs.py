@@ -1,7 +1,7 @@
 """ゾウとがんの回(2回目)の自作の絵。区切り表の「自作=名前」の番号に入れる。
 PYTHONPATH=. python scripts/naze_zou_gan_2_figs.py scripts/naze_zou_gan_2_scenes.txt <作業フォルダ>
 色: 薄赤=傷・がん、水色(青)=見張り番、オレンジ=人間とみかん。前の版 naze_zou_gan_figs.py の部品に、みかん箱・細胞100個・ゾウの図を足した"""
-import importlib.util, random, re
+import importlib.util, math, random, re
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("z1", Path(__file__).with_name("naze_zou_gan_figs.py"))
@@ -56,7 +56,7 @@ def mikan(x, y, c="#FF9B2E", mold=0, band=False):
     return f'<g transform="translate({x} {y})">{s}</g>'
 
 
-def box(kind):
+def mbox(kind):
     """上の開いた段ボール箱。0=空 1=1個だけ傷んだ 2=カビだらけ 3=傷んだ1個を捨てた 4=手当て"""
     s = f'<path d="M8 46L-10 22L34 14L46 46ZM182 46L200 22L156 14L144 46Z" fill="#C98F55" {W}/><rect x="8" y="22" width="174" height="60" fill="#6B4424"/>'
     pos = [(30 + i * 32.5, 34) for i in range(5)] + [(30 + i * 32.5, 60) for i in range(5)]
@@ -122,8 +122,239 @@ F.update({
     "cells12": z.grid([C] * 12, 4), "cells12d": z.grid([DIE if i in (1, 4, 6, 11) else C for i in range(12)], 4),
     "vs100": vs100(), "ele20": ele20(), "ele_cells": ele_cells(), "ele_gone": ele_gone(), "tube": tube(), "fixed": fixed(), "grow": grow(), "sizes": sizes(),
     "dish3": dish(3), "dish7": dish(7), "dish15": dish(15), "lif8a": lif8(False), "lif8b": lif8(True),
-    **{f"mikan{k}": box(k) for k in range(5)},
+    **{f"mikan{k}": mbox(k) for k in range(5)},
 })
+# ---- 2026年12月30日の組み直しで足した大きな図 ----
+CI = lambda x, y, r, c, st=W: f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" {st}/>'
+R = lambda x, y, w, h, c, r=0, st=W: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{c}" {st}/>'
+P = lambda d, c, st=W: f'<path d="{d}" fill="{c}" {st}/>'
+L = lambda d, c="#fff", w=5, x="": f'<path d="{d}" stroke="{c}" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round" {x}/>'
+T = lambda x, y, t, s, c="#fff": f'<text x="{x}" y="{y}" font-family="Noto Sans JP, Noto Sans CJK JP" font-weight="900" font-size="{s}" text-anchor="middle" fill="{c}">{t}</text>'
+box = lambda w, h, s: (f"-3 -3 {w+6} {h+6}", f'<path d="M0 0h1v1H0ZM{w-1} {h-1}h1v1h-1Z" fill="#fff" fill-opacity=".02"/>' + s)
+tip = lambda x, y, a, c="#fff", w=6: L("".join(f"M{x} {y}L{x-14*math.cos(a+d):.1f} {y-14*math.sin(a+d):.1f}" for d in (.6, -.6)), c, w)
+AR = lambda x1, y1, x2, y2, c="#fff", w=6: L(f"M{x1} {y1}L{x2} {y2}", c, w) + tip(x2, y2, math.atan2(y2 - y1, x2 - x1), c, w)
+YE, RE, BL, GR = "#FFE45C", "#FF6B6B", "#7FE0FF", "#7D8694"
+CROSS = lambda x, y, r, w=9: L(f"M{x-r} {y-r}L{x+r} {y+r}M{x+r} {y-r}L{x-r} {y+r}", RE, w)
+
+
+def ic(name, x, y, k, flip=False, op=1):
+    from material_collector.flat_icon import icons
+    t = f"translate({x+32*k} {y}) scale({-k} {k})" if flip else f"translate({x} {y}) scale({k})"
+    return f'<g transform="{t}" opacity="{op}">{icons()[name]["body"]}</g>'
+
+
+def man_cells():
+    q, d = random.Random(3), ""
+    for j in range(24):
+        for i in range(12):
+            x, y = i * 9 + (j % 2) * 4.5 - 2, j * 9 - 2
+            d += CI(x, y, 4.3, q.choice(("#F8DDB0", "#FFD08A", "#F3C08C")), "") + CI(x, y, 1.7, NUC2, "")
+    b = "M50 4A25 25 0 1 1 49.9 4ZM22 60H78Q96 62 96 82V140H80V94H76V208H54V150H46V208H24V94H20V140H4V82Q4 62 22 60Z"
+    return box(100, 212, f'<defs><clipPath id="m"><path d="{b}"/></clipPath></defs><g clip-path="url(#m)"><rect width="100" height="212" fill="#B9763A"/>{d}</g><path d="{b}" fill="none" {W3}/>')
+
+
+NUC2 = "#D99A5B"
+
+
+def copy2():
+    b = z.blueprint()
+    return box(330, 176, g(0, 40, b, 1.2) + AR(136, 74, 190, 44) + AR(136, 102, 190, 132) + g(208, 0, b, 1.05) + g(208, 92, b, 1.05))
+
+
+def tall10():
+    s = L("M0 212H210", "#fff", 5) + g(18, 48, z.man("#C9CDD6"), 1.57) + g(112, 24, z.man(), 1.8)
+    return box(212, 214, s + L("M8 48H200M100 24H200", YE, 3, 'stroke-dasharray="8 7"') + L("M200 26V46", YE, 6) + T(172, 18, "10cm", 22, YE))
+
+
+def scat(mode):
+    q = random.Random(4)
+    s = L("M10 4V196H330", "#fff", 5)
+    for i in range(26 if mode != "263" else 90):
+        x = 26 + (i * 11.4 if mode != "263" else q.random() * 290)
+        y = {"dog": 176 - (x - 20) * .48, "all": 118, "263": 142 - (x - 20) * .2}[mode] + q.uniform(-1, 1) * {"dog": 16, "all": 48, "263": 34}[mode]
+        s += CI(round(x), round(y), 6 if mode != "263" else 4.5, {"dog": "#FFB04D", "all": BL, "263": "#C9CDD6"}[mode], "")
+    ln = {"dog": "M20 178L322 32", "all": "M20 118H322", "263": "M20 144L322 82"}[mode]
+    s += L(ln, RE if mode != "all" else BL, 5)
+    s += T(292, 224, "体の重さ", 24) + T(56, 22, "がん", 24)
+    return box(336, 232, s)
+
+
+def same_diff():
+    s = R(0, 0, 200, 150, "#23304A", 16, W3) + R(220, 0, 200, 150, "#23304A", 16, W3)
+    s += ic("dog", 14, 82, 1.6) + ic("dog", 66, 60, 2.3) + ic("dog", 132, 40, 2) .replace("scale(2)", "scale(2.9)").replace("translate(132 40)", "translate(108 42)")
+    return box(420, 150, s + ic("mouse", 234, 92, 1.3) + ic("dog", 276, 66, 2.1) + ic("elephant", 334, 44, 2.7))
+
+
+def zoo_row():
+    s, x = L("M0 152H440", "#fff", 5), 4
+    for n, k in (("mouse", .7), ("rabbit", 1), ("dog", 1.5), ("kangaroo", 2), ("lion", 2.3), ("horse", 2.8), ("elephant", 4.4)):
+        s += ic(n, x, 151 - 30.5 * k, k); x += 32 * k + 1
+    return box(440, 156, s)
+
+
+def rays():
+    s = ic("radioactive", 0, 44, 3) + "".join(L(f"M112 {70+i*18}q9 -10 18 0t18 0t18 0t18 0", YE, 5) + tip(190, 70 + i * 18, 0, YE, 5) for i in range(4))
+    for i in range(16):
+        s += g(212 + i % 4 * 46, i // 4 * 46, BAD if i in (1, 4, 6, 7, 9, 10, 12, 15) else C, .82)
+    return box(394, 184, s)
+
+
+def fork():
+    s = g(0, 62, BAD, 1.7) + AR(100, 84, 146, 48, RE) + AR(100, 128, 146, 160, BL)
+    return box(290, 208, s + g(158, -8, z.tumor(), .84) + g(168, 124, DIE, 1.4))
+
+
+def bad_face():
+    s = CI(60, 60, 56, "#FFC2BC", W3) + L("M84 10L72 30L90 38L78 54", INK, 5) + CI(42, 56, 5, INK, "") + CI(72, 62, 5, INK, "") + L("M44 80Q56 90 70 82", INK, 4)
+    return box(120, 120, s + '<ellipse cx="32" cy="70" rx="7" ry="4" fill="#FF8F8F"/><ellipse cx="82" cy="78" rx="7" ry="4" fill="#FF8F8F"/>')
+
+
+def scale80():
+    s = P("M20 92H240L258 176H2Z", "#8E97A6", W3) + R(8, 80, 244, 16, "#C9CDD6", 8) + R(74, 108, 112, 50, "#1B2340", 8) + T(130, 146, "80g", 38, YE)
+    return box(262, 180, s + mikan(130, 40).replace("translate(130 40)", "translate(130 40) scale(2.3)"))
+
+
+def watch():
+    s = R(0, 20, 200, 160, "#2F6FC4", 8, W3) + g(0, 20, z.blueprint(True), 2)
+    s += L("M186 128L236 176", "#6B4424", 16) + f'<circle cx="150" cy="92" r="50" fill="#fff" fill-opacity=".18" stroke="#fff" stroke-width="9"/>'
+    return box(400, 200, s + g(226, 8, z.guard(), 2.7))
+
+
+def cleanup():
+    s = g(116, 62, DIE, 1.3)
+    for i, (x, y) in enumerate(((0, 54), (60, -4), (156, -4), (222, 54), (156, 118), (60, 118))):
+        a = math.atan2(100 - (y + 38), 156 - (x + 38))
+        cx, cy = x + 38, y + 38
+        m = f'<path d="M{cx} {cy}L{cx+46*math.cos(a-.42):.1f} {cy+46*math.sin(a-.42):.1f}L{cx+46*math.cos(a+.42):.1f} {cy+46*math.sin(a+.42):.1f}Z" fill="#7A4B22"/>'
+        s += CI(cx, cy, 36, "#F8DDB0", W3) + m + CI(cx - 4, cy - 18, 4.5, INK, "")
+    return box(298, 194, s)
+
+
+def sunburn():
+    s = ic("sun", 0, -4, 2.6) + "".join(L(f"M{70+i*52} {34+i*4}L{98+i*50} {74}", YE, 5) + tip(98 + i * 50, 74, .95, YE, 5) for i in range(4))
+    s += R(0, 84, 330, 116, "#E89A7C", 10, W3)
+    for i in range(18):
+        s += g(10 + i % 6 * 52, 92 + i // 6 * 35, DIE if i in (1, 3, 4, 8) else (BAD if i in (0, 2, 5) else C), .62)
+    return box(330, 200, s)
+
+
+def surround():
+    s = CI(140, 100, 38, "#F8DDB0", W3) + CI(140, 100, 17, NUC2, "") + L("M140 74L134 86L144 92", RE, 5)
+    for i in range(10):
+        a = i * math.pi / 5 - math.pi / 2
+        s += g(round(140 + 112 * math.cos(a) - 22), round(100 + 78 * math.sin(a) - 26), z.guard(), .74)
+    return box(280, 206, s)
+
+
+def guard_push():
+    return box(130, 118, g(26, 0, z.guard(), 1.65) + L("M50 88L12 62", "#fff", 21) + L("M50 88L12 62", "#3F7FD9", 14) + CI(10, 60, 9, "#FFE8CC"))
+
+
+def gate():
+    s = "".join(g(i % 5 * 44, i // 5 * 42, z.guard(), .66) for i in range(20))
+    return box(396, 170, s + AR(232, 84, 274, 84) + g(278, 18, z.zombie_dna()[1], 1.25))
+
+
+def stairs():
+    s = ""
+    for x, n, c in ((0, 5.5, "#6E9ED6"), (112, 14, "#4F86CC"), (224, 19, YE)):
+        s += R(x, 160 - n * 8, 108, n * 8, c, 3)
+    return box(332, 162, s)
+
+
+def ele_one():
+    return box(290, 206, g(0, 0, ele(), 1.5) + g(248, 142, z.guard(), .72) + L("M0 204H290"))
+
+
+def life():
+    s = L("M6 104H420", "#fff", 7) + tip(426, 104, 0, "#fff", 7)
+    s += CI(12, 104, 11, "#fff") + CI(262, 104, 13, YE) + CROSS(130, 104, 17)
+    return box(430, 130, s + g(0, 60, ele(), .24) + g(90, 26, ele(), .5) + g(196, 0, ele(), .64) + g(312, 62, ele(), .22))
+
+
+def survive():
+    s = L("M0 152H440")
+    for i in range(4):
+        x, live = i * 112, i == 2
+        s += f'<g opacity="{1 if live else .38}">' + g(x, 74, ele(), .56) + "</g>"
+        s += "".join(g(x - 2 + j % 4 * 24, 8 + j // 4 * 30, z.guard(), .4) for j in range(8)) if live else CROSS(x + 46, 112, 30)
+    return box(440, 154, s)
+
+
+def paper():
+    s = P("M0 0H250L290 40V206H0Z", "#F6F2E6", W3) + P("M250 0V40H290Z", "#CFC8B4", "")
+    s += T(145, 72, "ピートのパラドックスの", 23, INK) + T(145, 108, "証拠はない", 34, "#D8343A") + L("M30 136H260M30 158H260M30 180H190", "#B9B3A2", 6)
+    return box(290, 206, s)
+
+
+def two_lines():
+    s = L("M10 4V196H340", "#fff", 5) + T(292, 226, "体の大きさ", 24)
+    return box(346, 234, s + L("M20 184Q120 168 200 96T300 8", RE, 6, 'stroke-dasharray="13 10"') + L("M20 184Q160 178 322 142", BL, 8))
+
+
+def guards_few():
+    s = "".join(f'<g opacity=".5">{g(i%7*62, i//7*70, z.guard("#6E86A8", "sleep"), .94)}</g>' if i not in (3, 10) else g(i % 7 * 62 - 4, i // 7 * 70 - 4, z.guard(), 1.06) for i in range(20))
+    return box(434, 212, s)
+
+
+def mouse_guards():
+    s = ic("mouse", 74, 22, 4.6)
+    for x, y in ((0, 0), (0, 74), (0, 146), (232, 0), (232, 74), (232, 146), (84, 156), (150, 156)):
+        s += g(x, y, z.guard(), .86)
+    return box(286, 212, s)
+
+
+def onoff():
+    s = g(0, 20, z.guard("#6E86A8", "sleep"), 2.2) + T(140, 36, "Z", 34) + T(164, 18, "z", 24) + AR(172, 96, 222, 96)
+    return box(420, 176, s + g(240, 0, z.guard(), 2.5) + g(372, 116, BAD, .95))
+
+
+def hawk():
+    return box(330, 190, ic("eagle", 0, -10, 4.2, True) + L("M150 96Q190 132 226 142", RE, 6, 'stroke-dasharray="12 9"') + tip(230, 143, .3, RE) + ic("mouse", 246, 112, 2.4) + L("M0 188H330"))
+
+
+def ele_lion():
+    return box(380, 188, g(0, 10, ele(), 1.3) + ic("lion", 288, 98, 2.8) + AR(276, 128, 236, 128, RE) + CROSS(256, 128, 16, 7) + L("M0 187H380"))
+
+
+def smoke():
+    s = ic("cigarette", 0, 60, 4) + L("M118 90Q146 74 150 100T196 92", "#9AA1AD", 17) + L("M108 64Q140 40 156 62T204 52", "#C9CDD6", 14)
+    return box(370, 190, s + g(216, 10, z.guard(GR, "down"), 2.5) + z.crack(262, 142, 2.2))
+
+
+def find():
+    s = "".join(g(i % 6 * 52, i // 6 * 52, BAD if i == 15 else C) for i in range(24))
+    s += L("M212 166L262 214", "#6B4424", 17) + '<circle cx="180" cy="130" r="46" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-width="9"/>'
+    return box(312, 220, s + g(144, 94, BAD, 1.45))
+
+
+def raise_():
+    s = g(140, 60, z.guard(GR, "down"), 1.7, 78) + ic("pill", 150, 24, 2.2) + AR(156, 124, 212, 124, YE)
+    return box(380, 172, s + g(232, 4, z.guard(), 2.35))
+
+
+def p77():
+    s = "".join(g(i % 13 * 27, i // 13 * 36, z.man("#7FE0FF" if i < 15 else "#8B93A0").replace("stroke-width=\"2.5\"", "stroke-width=\"4\""), .32) for i in range(77))
+    return box(342, 212, s)
+
+
+def ele_pill():
+    s = P("M90 0H190V180H90A90 90 0 0 1 90 0Z", "#FF6B6B", "") + P("M190 0H290A90 90 0 0 1 290 180H190Z", "#FFF3D6", "") + P("M90 0H290A90 90 0 0 1 290 180H90A90 90 0 0 1 90 0Z", "none", W3)
+    return box(380, 180, s + g(112, 28, ele(), .95))
+
+
+def mikan_guard():
+    return box(310, 180, g(14, 0, box_(1)[1], 1.05) + g(196, 14, z.guard("#D8443E"), 1.9))
+
+
+box_ = globals()["mbox"]
+F.update({
+    "man_cells": man_cells(), "copy2": copy2(), "tall10": tall10(), "scat_dog": scat("dog"), "scat_all": scat("all"), "scat_263": scat("263"), "same_diff": same_diff(), "zoo_row": zoo_row(), "rays": rays(), "fork": fork(),
+    "bad_face": bad_face(), "scale80": scale80(), "watch": watch(), "cleanup": cleanup(), "sunburn": sunburn(), "surround": surround(), "guard_push": guard_push(), "gate": gate(), "stairs": stairs(), "ele_one": ele_one(),
+    "life": life(), "survive": survive(), "paper": paper(), "two_lines": two_lines(), "guards_few": guards_few(), "mouse_guards": mouse_guards(), "onoff": onoff(), "hawk": hawk(), "ele_lion": ele_lion(), "smoke": smoke(),
+    "find": find(), "raise": raise_(), "p77": p77(), "ele_pill": ele_pill(), "mikan_guard": mikan_guard(),
+})
+
 if __name__ == "__main__":
     os_.main()
 
