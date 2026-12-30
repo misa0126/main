@@ -223,5 +223,190 @@ F.update({
     "grandpa": (S1, my.grandpa()), "chimp": ("-2 -4 64 100", chimp(True)), "chimp_y": ("-2 -4 64 100", chimp()), "aphid": ("-12 2 96 66", aphid()), "larva": ("0 10 116 54", larva()), "stuck": stuck(), "gall": gall(), "clones": clones(), "teach": teach(),
 })
 os_.MAPS = {}
+
+# ---- 2026年12月30日の組み直しで足した大きな図 ----
+import math
+W3 = 'stroke="#fff" stroke-width="4"'
+cor = lambda w, h: f'<path d="M0 0h1v1H0ZM{w-1} {h-1}h1v1h-1Z" fill="#fff" fill-opacity=".02"/>'
+box = lambda w, h, s: (f"-3 -3 {w+6} {h+6}", cor(w, h) + s)
+tip = lambda x, y, a, c="#fff", w=6: L("".join(f"M{x} {y}L{x-14*math.cos(a+d):.1f} {y-14*math.sin(a+d):.1f}" for d in (.6, -.6)), c, w)
+AR = lambda x1, y1, x2, y2, c="#fff", w=6: L(f"M{x1} {y1}L{x2} {y2}", c, w) + tip(x2, y2, math.atan2(y2 - y1, x2 - x1), c, w)
+
+
+def pie(x, y, r, p, c=YE):
+    a = 2 * math.pi * p - math.pi / 2
+    body = CI(x, y, r, c, "") if p >= 1 else CI(x, y, r, "#6C7280", "") + P(f"M{x} {y}V{y-r}A{r} {r} 0 {int(p>.5)} 1 {x+r*math.cos(a):.1f} {y+r*math.sin(a):.1f}Z", c, "")
+    return body + CI(x, y, r, "none", W3)
+
+
+def stages():
+    s = L("M0 118H360", "#ffffff88", 5) + g(10, 48, kid("#E0A24A", girl=True), .62) + g(92, 10, holding(mom())) + g(196, 10, mom(c="#6E9A55")) + g(300, 10, granny())
+    return box(364, 122, s + AR(54, 66, 78, 66) + AR(158, 66, 182, 66) + AR(262, 66, 286, 66))
+
+
+def tv_remote():
+    s = L("M60 4L84 28L112 4", "#C9CDD6", 5) + R(0, 26, 170, 104, "#4A5468", 10, W3) + R(12, 38, 126, 80, "#8FD0F2", 6, "") + sun_(75, 70) + P("M12 104Q50 84 90 100Q120 90 138 100V118H12Z", "#7DB56A", "") + CI(154, 54, 6, "#C9CDD6", "") + CI(154, 74, 6, "#C9CDD6", "") + L("M34 130V140M136 130V140", "#C9CDD6", 8)
+    r = R(0, 0, 40, 104, "#3A3F4C", 9, W3) + CI(20, 16, 7, "#F0424E", "") + "".join(CI(10 + i % 3 * 10, 38 + i // 3 * 14, 3.6, "#C9CDD6", "") for i in range(12)) + L("M-4 60L12 54L22 68L44 58", "#fff", 4)
+    return box(260, 146, s + g(212, 30, r) + L("M206 18L214 28M232 8V22M256 18L248 28", PK, 6))
+
+
+def sun_(x, y):
+    return CI(x, y, 14, YE, "")
+
+
+def spread():
+    """よく産む体が広まる。3世代の木"""
+    n = lambda x, y, c, k: g(x - 25 * k, y, kid(c), k)
+    s = L("M190 50L70 74M190 50V74M190 50L310 74", "#fff", 4) + "".join(L(f"M{x} 124L{x-36} 146M{x} 124V146M{x} 124L{x+36} 146", "#fff", 4) for x in (70, 190, 310))
+    s += n(190, 0, YE, .5) + "".join(n(x, 74, YE, .48) for x in (70, 190, 310)) + "".join(n(x + d, 146, YE, .4) for x in (70, 190, 310) for d in (-36, 0, 36))
+    return box(380, 190, s)
+
+
+def hump():
+    """大人が亡くなる年の山。72歳がいちばん高い"""
+    pts = [(x, 150 - (118 * math.exp(-((x - 288) / 44) ** 2) + 84 * math.exp(-(x / 26) ** 2) + 9)) for x in range(0, 381, 4)]
+    d = "M" + "L".join(f"{x} {y:.1f}" for x, y in pts)
+    return box(384, 156, P(d + "L380 150L0 150Z", "#7FE0FF", 'opacity=".22"') + L(d, YE, 6) + L("M0 152H380", "#fff", 5) + L("M288 28V150", YE, 3))
+
+
+def rel():
+    """母がとる食べ物が多いほど子が育つ"""
+    q = random.Random(2)
+    s = L("M10 0V150H300", "#fff", 5) + L("M26 132L286 18", YE, 6)
+    return box(304, 156, s + "".join(CI(30 + i * 16, 130 - i * 7 + q.uniform(-16, 16), 6, BL, "") for i in range(16)))
+
+
+def busy():
+    """赤ちゃんで手いっぱいの母と、おなかをすかせた上の子"""
+    k = hungry()[1]
+    s = L("M0 124H230", "#ffffff88", 5) + g(30, 0, holding(mom()), 1.18) + g(140, 38, k, .82) + T(200, 40, "ぐう", 22, PK) + L("M196 48L188 56", PK, 4)
+    return box(236, 128, s)
+
+
+def feed():
+    s = L("M0 124H250", "#ffffff88", 5) + g(24, 4, granny(), 1.14) + g(176, 42, kid("#E0A24A"), .78) + L("M72 62L104 66", "#8E5FA8", 13) + potato(100, 46, 1.1) + AR(150, 62, 170, 62, YE)
+    return box(250, 128, s)
+
+
+def genetree():
+    s = L("M170 52V74M170 118L104 140M170 118L236 140", "#fff", 5) + g(98, 0, granny(), .5) + pie(170, 27, 26, 1) + g(98, 72, kid("#E0A24A"), .46) + pie(170, 96, 22, .5) + pie(104, 164, 22, .25) + pie(236, 164, 22, .25) + g(52, 142, kid("#4F7FB0"), .42) + g(268, 142, kid("#6E9A55", girl=True), .42)
+    return box(320, 192, s)
+
+
+def bills():
+    n = lambda w, t: R(0, 0, w, 62, "#CFE3C4", 4, 'stroke="#2B2B33" stroke-width="3"') + R(7, 7, w - 14, 48, "none", 2, 'stroke="#6E9A55" stroke-width="2.5"') + T(w / 2, 43, t, 32, "#33522B")
+    s = g(0, 44, n(140, "1枚")) + R(156, 62, 28, 7, "#fff", 2, "") + R(156, 80, 28, 7, "#fff", 2, "") + g(204, 4, n(100, "半額")) + g(204, 84, n(100, "半額"))
+    return box(308, 150, s)
+
+
+def lever():
+    """産む → 助ける の切りかえレバー"""
+    s = R(20, 96, 260, 54, "#4A5468", 12, W3) + R(60, 112, 180, 14, "#23262F", 7, "") + L("M150 119L222 34", "#C9CDD6", 14) + CI(226, 28, 20, YE, W2) + L("M150 119L78 34", "#ffffff44", 10) + f'<path d="M96 20Q150 -10 196 14" stroke="{YE}" stroke-width="6" fill="none"/>' + tip(196, 14, .5, YE)
+    return box(300, 156, s)
+
+
+def register():
+    s = P("M0 14Q70 -6 130 14Q190 -6 260 14V146Q190 128 130 148Q70 128 0 146Z", "#F6E8C6", 'stroke="#7A4B2C" stroke-width="5"') + L("M130 14V148", "#B8996A", 4)
+    s += "".join(T(64, 50 + i * 34, t, 24, INK) for i, t in enumerate(("誕生", "結婚", "死")))
+    return box(260, 152, s + L("M152 42Q196 34 240 42M152 62Q196 54 240 62M152 82Q196 74 240 82M152 102Q196 94 240 102M152 122Q196 114 216 118", "#8C7650", 4))
+
+
+def steps():
+    """長く生きた分だけ孫が増える階段"""
+    s = ""
+    for i in range(4):
+        x, h = i * 92, 26 + i * 34
+        s += R(x, 176 - h, 90, h, (YE if i else "#C9CDD6"), 3, "")
+        for j in range(i * 2):
+            s += g(x + 6 + j * (78 / max(1, i * 2)), 176 - h - 36, kid(KC_[j % 4], girl=j % 2 == 1), .33)
+        s += T(x + 45, 168, ("50歳", "60歳", "70歳", "80歳")[i], 22, INK)
+    return box(366, 180, s)
+
+
+KC_ = ("#E0A24A", "#6E9A55", "#4F7FB0", "#C65B6E")
+
+
+def fade75():
+    s = '<defs><linearGradient id="f75"><stop offset="0" stop-color="#FFE45C"/><stop offset=".62" stop-color="#FFE45C"/><stop offset=".82" stop-color="#FFE45C" stop-opacity=".25"/><stop offset="1" stop-color="#FFE45C" stop-opacity="0"/></linearGradient></defs>'
+    return box(380, 118, s + f'<rect x="0" y="62" width="380" height="40" fill="url(#f75)"/>' + L("M0 110H380M262 50V116", "#fff", 5) + g(30, 0, granny(), .55) + g(74, 18, kid(), .4) + g(330, 0, granny(stick=True), .55))
+
+
+def helped():
+    s = L("M0 124H200", "#ffffff88", 5) + g(20, 6, mom(c="#6E9A55"), 1.12) + g(94, 10, granny(stick=True), 1.1) + L("M64 64L98 68", SKIN, 9)
+    return box(200, 128, s)
+
+
+def fight():
+    """1つの鍋を2人の母が引っぱる"""
+    s = g(114, 44, pot()[1], .9) + g(20, 14, holding(mom(c="#6E9A55")), 1.1) + g(282, 14, holding(granny()), 1.1)
+    return box(364, 134, s + L("M74 78H112M286 78H250", SKIN, 10) + L("M96 10L108 26M182 0V18M268 10L256 26", PK, 7))
+
+
+def orcafam():
+    s = g(90, 20, orca(30), 1.15) + g(0, 116, orca(48), 1) + g(214, 118, orca(30), .9)
+    return box(410, 220, s)
+
+
+def share():
+    s = g(0, 40, orca(30), .95) + g(198, 70, salmon_half()[1], .34) + AR(214, 118, 262, 118, YE)
+    return box(480, 170, s + g(276, 46, orca(48), .95))
+
+
+def pods():
+    """自分の群れとよその群れ"""
+    c = lambda x, col: f'<ellipse cx="{x}" cy="86" rx="104" ry="84" fill="#1D3E66" opacity=".75"/><ellipse cx="{x}" cy="86" rx="104" ry="84" fill="none" stroke="{col}" stroke-width="5"/>'
+    s = c(106, "#fff") + c(330, "#fff")
+    s += g(30, 24, orca(30), .52) + g(96, 60, orca(30), .46) + g(112, 108, orca(30), .3) + CI(142, 124, 32, "none", f'stroke="{PK}" stroke-width="5"')
+    s += g(262, 24, orca(30), .52) + g(326, 60, orca(30), .46) + g(296, 112, orca(30), .3) + CI(326, 128, 32, "none", f'stroke="{YE}" stroke-width="5"')
+    return box(436, 174, s)
+
+
+def seapot():
+    s = P("M0 40Q20 28 40 40T80 40T120 40T160 40T200 40T240 40T280 40T320 40T360 40T400 40V210H0Z", "#1D5E8F", 'opacity=".85"') + L("M0 40Q20 28 40 40T80 40T120 40T160 40T200 40T240 40T280 40T320 40T360 40T400 40", "#fff", 5)
+    s += g(134, 80, pot()[1], .92) + g(2, 66, orca(30), .62) + f'<g transform="translate(398 66) scale(-.62 .62)">{orca(30)}</g>'
+    return box(400, 212, s)
+
+
+def five():
+    w = lambda c, t: P("M0 30Q20 0 70 4Q120 6 150 30L176 14L170 34L180 50L148 40Q110 58 50 54Q8 52 0 30Z", c, W2) + CI(24, 26, 3, INK if c != "#23262F" else "#fff", "") + t
+    b = ("#23262F", "#F3F5F8", "#C9CDD6", "#7D8AA0", "#5C6B80")
+    s = g(0, 0, orca(30), .8) + g(200, 14, w("#F3F5F8", ""), .92) + g(0, 100, w("#C9CDD6", L("M0 30L-50 20", "#fff", 6)), .8) + g(170, 100, w("#7D8AA0", ""), .8) + g(90, 162, w("#5C6B80", ""), .8)
+    return ("-44 -14 424 224", s)
+
+
+def cycle():
+    """おばあさん → 孫が多く残る → 長生きが増える → くり返し"""
+    s = g(10, 58, granny(), .86) + "".join(g(150 + i * 32, 0, kid(KC_[i], girl=i % 2 == 1), .5) for i in range(3)) + "".join(g(290 + i * 36, 62, granny(c=c), .76) for i, c in enumerate(("#8E5FA8", "#4F7FB0", "#C98A5E")))
+    a = lambda d, x, y, t: f'<path d="{d}" stroke="{YE}" stroke-width="7" fill="none" stroke-linecap="round"/>' + tip(x, y, t, YE, 7)
+    return box(404, 214, s + a("M62 54Q90 18 136 18", 136, 18, 0) + a("M262 18Q312 20 330 50", 330, 50, 1.1) + a("M326 158Q190 236 62 160", 62, 160, math.pi + .55))
+
+
+def leave():
+    s = "".join(P(f"M{x} 40Q{x+4} -6 {x+34} 2Q{x+64} -4 {x+66} 40Q{x+58} 66 {x+34} 62Q{x+8} 66 {x} 40Z", c, "") + R(x + 26, 56, 14, 66, WOOD, 0, "") for x, c in ((0, "#4E7F45"), (60, "#5E9550"), (296, "#4E7F45"), (350, "#5E9550")))
+    return box(416, 146, L("M0 140H416", "#ffffff88", 5) + s + g(40, 46, chimp(True), .96) + g(224, 52, chimp(), .9) + AR(124, 96, 206, 96, "#fff", 7) + AR(286, 96, 326, 96, "#fff", 7))
+
+
+def gallin():
+    """こぶの中。敵の幼虫が入ってきた"""
+    s = P("M20 110Q-10 30 80 10Q190 -14 246 50Q286 120 220 166Q120 204 52 166Q26 146 20 110Z", "#8A7238", W3) + P("M40 108Q18 46 92 30Q182 12 226 62Q258 116 204 148Q120 180 68 150Q46 136 40 108Z", "#4A3B1E", "") + P("M232 84L286 74V118L236 116Z", "#4A3B1E", "")
+    s += "".join(g(x, y, aphid(), .56) for x, y in ((56, 60), (110, 34), (70, 108), (126, 118), (118, 74))) + g(196, 66, larva(), .9)
+    return box(330, 190, s)
+
+
+def scale():
+    """天びん。助けるほうが重い"""
+    s = L("M190 10V178M130 180H250", "#C9CDD6", 10) + L("M60 26L320 66", "#C9CDD6", 9) + CI(190, 46, 9, YE, "") + L("M60 26L22 100M60 26L98 100M320 66L272 140M320 66L368 140", "#fff", 3)
+    s += P("M10 100H110Q100 122 60 122Q20 122 10 100Z", "#8D94A1", W2) + P("M260 140H380Q370 164 320 164Q270 164 260 140Z", "#8D94A1", W2)
+    return box(384, 186, s + g(42, 58, baby(), .9) + g(280, 72, granny(), .64) + g(318, 82, kid(), .54) + g(344, 88, kid("#4F7FB0"), .48))
+
+
+def longlife():
+    """産む時間のあとに足された長い時間"""
+    s = R(0, 70, 150, 50, BL, 0, W2) + R(162, 70, 208, 50, YE, 0, W2) + T(75, 104, "産む", 30, INK) + T(266, 104, "助ける", 30, INK)
+    return box(372, 124, s + g(48, 0, holding(mom()), .62) + g(222, 0, granny(), .62) + g(262, 22, kid(), .42) + g(290, 26, kid("#6E9A55", girl=True), .38))
+
+
+F.update({n: globals()[n]() for n in "stages tv_remote spread hump rel busy feed genetree bills lever register steps fade75 helped fight orcafam share pods seapot five cycle leave gallin scale longlife".split()})
+F.update({"aphid_goo": ("-12 2 96 66", aphid(goo=True))})
 if __name__ == "__main__":
     os_.main()
