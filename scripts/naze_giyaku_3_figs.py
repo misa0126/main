@@ -253,6 +253,101 @@ def glass():
     return ("-6 -6 102 134", s + L("M22 52L27 98", "#fff", 5))
 
 
+# ---- 組み直し(2026年12月30日)で足した、1画面に1つの大きな図 ----
+ic, tip, man = ji.ic, ji.tip, ji.man
+AR = lambda x1, y1, x2, y2, c="#fff", w=7: L(f"M{x1} {y1}L{x2} {y2}", c, w) + tip(x2, y2, __import__("math").atan2(y2 - y1, x2 - x1), c, w)
+pic = lambda k, x, y, z: g(x, y, os_.FIG_[k][1], z)
+pill = lambda x, y, k=1, c="#fff": g(x, y, f'<ellipse cx="0" cy="8" rx="26" ry="17" fill="#DDE1E8" {K2}/><ellipse rx="26" ry="17" fill="{c}" {K2}/>', k)
+
+
+def eraser():
+    s = pill(44, 60, 1.6) + AR(100, 62, 132, 62) + "".join(CI(x, y, 13, YE, K2) for x, y in ((170, 36), (206, 66), (166, 92)))
+    s += L("M152 20L222 108M222 20L152 108", PK, 11)
+    return ("-6 6 330 120", s + g(276, 64, f'<rect x="-30" y="-15" width="60" height="30" rx="15" fill="{PK}" {K2}/><path d="M0 -15V15" stroke="{INK}" stroke-width="3"/>', 1.1, -28))
+
+
+def scales(tilt):
+    d = 22 if tilt else 0
+    s = R(154, 26, 12, 136, "#C9CDD6", 4, K2) + P("M114 172Q160 142 206 172Z", "#C9CDD6", K2) + L(f"M50 {46-d}L270 {46+d}", "#2B2B33", 13) + L(f"M50 {46-d}L270 {46+d}", "#C9CDD6", 8) + CI(160, 44, 11, YE, K2)
+    for x, y, c, t in ((50, 46 - d, YE, "塩水"), (270, 46 + d, BL, "モルヒネ")):
+        s += L(f"M{x} {y}L{x-42} {y+62}M{x} {y}L{x+42} {y+62}", "#fff", 3) + P(f"M{x-52} {y+62}H{x+52}Q{x+42} {y+88} {x} {y+88}Q{x-42} {y+88} {x-52} {y+62}Z", "#fff", K2)
+        s += P(f"M{x} {y+16}Q{x+18} {y+36} {x+18} {y+46}A18 18 0 0 1 {x-18} {y+46}Q{x-18} {y+36} {x} {y+16}Z", c, K2) + T(x, y + 82, t, 17, INK)
+    return ("-10 6 340 172", s)
+
+
+def four():
+    f = lambda x, on: g(x, 0, CI(30, 30, 21, SKIN, K2) + P("M8 24Q8 2 30 2Q52 2 52 24Q30 16 8 24Z", "#6B7A4A", K2) + CI(23, 32, 2.6, INK, "") + CI(37, 32, 2.6, INK, "") + L("M23 41Q30 46 37 41" if on else "M23 44Q30 39 37 44", INK, 3) + P("M0 104V78Q2 54 30 54Q58 54 60 78V104Z", "#7F8F58" if on else "#6A7080", K2) + R(-2, 74, 64, 13, "#fff", 3, K2), 1)
+    s = "".join(f(i * 76, i < 3) for i in range(4))
+    return ("-6 -8 300 142", s + "".join(L(f"M{20+i*76} 118L{28+i*76} 127L{44+i*76} 110", YE, 7) for i in range(3)))
+
+
+def ankle():
+    s = P("M40 0H92V66Q92 92 130 98Q160 104 160 124H40Z", SKIN, K2) + CI(66, 92, 27, PK, 'opacity=".55"') + "".join(L(d, PK, 7) for d in ("M20 70L4 60", "M18 94H-2", "M24 118L8 130"))
+    s += R(28, 124, 152, 11, "#8D94A1", 3, W2) + g(94, 52, ic("adhesive-bandage", -14, -14, 1.5)) 
+    return ("-10 -6 200 148", s)
+
+
+def calm():
+    s = g(20, 0, os_.FIG_["alarm"][1], .9) + AR(186, 66, 214, 66) + ic("adhesive-bandage", 226, 18, 3) + AR(334, 66, 362, 66) + g(372, 0, os_.FIG_["alarm_off"][1], .9)
+    return ("-8 0 534 136", s)
+
+
+def teate():
+    s = P("M0 40H130Q176 40 180 80V150H128V92H0Z", SKIN, K2) + CI(150, 62, 24, PK, 'opacity=".55"') + R(118, 104, 72, 50, "#5B7FB8", 6, K2)
+    s += g(150, -8, ic("raised-hand", 0, 0, 2.6), 1, 0) + "".join(L(d, YE, 6) for d in ("M120 20L108 6", "M104 34H88", "M244 20L256 6"))
+    return ("-6 -16 276 176", s)
+
+
+def fire_quiet():
+    return ("0 -4 320 140", ic("fire", 0, 0, 4) + g(150, 0, os_.FIG_["alarm_off"][1], .95) + L("M176 20L278 122", PK, 9))
+
+
+def knob():
+    import math
+    s = CI(100, 90, 58, "#3B4766", W3) + CI(100, 90, 42, "#5B6A92", W2) + L("M100 90L72 60", YE, 10)
+    for i in range(11):
+        a = math.radians(-220 + i * 26)
+        s += L(f"M{100+72*math.cos(a):.0f} {90+72*math.sin(a):.0f}L{100+84*math.cos(a):.0f} {90+84*math.sin(a):.0f}", YE if i < 5 else "#8D94A1", 7)
+    return ("0 0 200 160", s + T(34, 156, "小", 24, "#fff") + T(166, 156, "大", 24, "#fff"))
+
+
+def half():
+    f = lambda x, on: g(x, 0, CI(22, 22, 20, "#fff" if on else "#7D8694", K2) + CI(15, 22, 2.4, INK, "") + CI(29, 22, 2.4, INK, "") + L("M15 30Q22 35 29 30" if on else "M15 32Q22 28 29 32", INK, 2.6) + P("M-2 92V68Q0 46 22 46Q44 46 46 68V92Z", "#fff" if on else "#7D8694", K2) + (g(22, 72, f'<ellipse rx="13" ry="8" fill="{YE}" {K2}/>') if on else ""))
+    return ("-8 -4 464 102", "".join(f(i * 57, i < 4) for i in range(8)))
+
+
+def lots():
+    f = lambda x, y, c: g(x, y, CI(0, 0, 11, c, K2) + P("M-15 32Q-15 14 0 14Q15 14 15 32Z", c, K2))
+    s = "".join(f(110 + i * 34, 14, "#fff") for i in range(4)) + R(126, 60, 70, 48, "#A9713F", 6, W2) + R(142, 56, 38, 9, INK, 4, "") + T(161, 94, "くじ", 24, "#fff")
+    s += AR(120, 100, 84, 122) + AR(202, 100, 238, 122)
+    s += "".join(f(14 + i * 34, 142, BL) for i in range(3)) + "".join(f(242 + i * 34, 142, YE) for i in range(3))
+    return ("-8 -4 340 184", s)
+
+
+def blind():
+    f = lambda x, w: g(x, 0, P("M-6 130V98Q-4 66 40 66Q84 66 86 98V130Z", "#fff" if w else "#7FA8D8", K2) + CI(40, 36, 31, SKIN, K2) + P("M10 32Q8 2 40 2Q72 2 70 32Q56 16 40 18Q24 16 10 32Z", "#4A3A2E", "") + R(8, 28, 64, 17, NAVY, 4, W2) + L("M32 55Q40 59 48 55", INK, 3) + (L("M22 70Q24 96 40 96Q56 96 58 70", "#5B6A92", 5) if w else ""))
+    s = f(10, True) + f(210, False) + pill(160, 92, 1.1) + T(160, 74, "？", 32, YE)
+    return ("-2 -4 304 138", s + T(50, 122, "医者", 19, INK) + T(250, 122, "患者", 19, INK))
+
+
+def natural():
+    s = box(280, 156) + L("M34 14V130H266", "#fff", 5)
+    s += poly([(40 + i * 5.5, 118 - 88 * __import__("math").exp(-((i - 14) / 9) ** 2)) for i in range(41)], PK, 6)
+    s += pill(150, 24, .75) + L("M120 26H128", "#fff", 0) + T(76, 30, "つらさ", 18, PK) + T(236, 150, "日がたつ", 17, "#fff")
+    return ("-4 -4 288 164", s)
+
+
+def ritual():
+    s = g(0, 14, os_.FIG_["bottle_med"][1], .84) + AR(100, 70, 128, 70) + g(142, 14, os_.FIG_["glass"][1], .92) + AR(238, 70, 266, 70) + ic("relieved-face", 280, 16, 3.3)
+    return ("-6 -18 398 156", s)
+
+
+def build2():
+    v, s = os_.FIG_["house_both"]
+    x, y, w, h = map(float, v.split())
+    return (f"{x} {y-4} {w+90} {h+4}", s + g(x + w + 36, y + h - 74, man(0, 0, 1, "M0 26L-12 60M0 26L12 60", "M0 6L-26 -8M0 6L20 20") + R(-40, -22, 22, 14, "#8D94A1", 2, K2) + L("M-29 -8L-24 12", WOOD, 6)))
+
+
 F = os_.FIG
 F.clear()
 F.update({
@@ -264,6 +359,11 @@ F.update({
     "house_both": house(True, True), "house_2": house(True, False), "house_1": house(False, True), "stair": stair(), "pump": pump(), "cut": cut(), "air_n": air(), "dots375": dots(),
     "meter": meter(False), "meter_x": meter(True), "alarm": alarm(True), "alarm_off": alarm(False), "nail_boot": boot(False), "nail_toe": boot(True),
     "trees0": trees(False), "trees1": trees(True), "ume": ume(), "drawer": drawer(), "glass": glass(),
+})
+os_.FIG_ = dict(F)
+F.update({
+    "eraser": eraser(), "scale": scales(False), "scale12": scales(True), "four": four(), "ankle": ankle(), "calm": calm(), "teate": teate(), "fire_quiet": fire_quiet(), "knob": knob(),
+    "half": half(), "lots": lots(), "blind": blind(), "natural": natural(), "ritual": ritual(), "build2": build2(),
 })
 if __name__ == "__main__":
     os_.main()
