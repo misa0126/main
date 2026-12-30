@@ -212,5 +212,89 @@ F.update({
     "honeypot": honeypot(), "tun_ant": tunnel("ants"), "tun3": tunnel("r3"), "tun4": tunnel("r4"), "seven": row("bbbyyyyyyy"),
     "free_mix": row("WWRr", 4), "rooms_full": rooms(False), "rooms_one": rooms(True), "mus_s": muscle(False), "mus_all": muscle(True), "plan": plan(False), "plan2": plan(True),
 })
+# ---- 組み直し(2026年12月30日)で足した、1画面に1つの大きな図 ----
+ic, man = ji.ic, ji.man
+STAND = "M0 26L-12 60M0 26L12 60", "M0 6L-24 22M0 6L24 22"
+ARW = lambda x, y, c="#fff", n=40: L(f"M{x} {y}H{x+n}M{x+n} {y}l-12 -10M{x+n} {y}l-12 10", c, 7)
+
+
+def riddle():
+    return ("-10 -40 300 170", g(0, 10, ant(YE, "rest"), 1.7) + T(236, 104, "？", 100, YE))
+
+
+def team(items):
+    """30匹の巣(6匹×5段)"""
+    vb, s = row(items, 6)
+    _, _, w, h = map(float, vb.split())
+    return (f"-26 -34 {w+36} {h+40}", R(-22, -30, w + 28, h + 32, NAVY, 14, W3) + s)
+
+
+def hundred5():
+    return ("-3 -3 402 202", "".join(R(i % 20 * 20, i // 20 * 40, 16, 34, BL if i in (7, 31, 52, 68, 94) else "#ffffff50", 3, 'stroke="#fff" stroke-width="1"') for i in range(100)))
+
+
+def queen():
+    s = g(0, 40, ant("#fff"), 2) + g(134, 6, ic("crown", 0, 0, 1.6)) + P("M250 30H330V84H290L262 108L268 84H250Z", "#fff", K2) + T(290, 68, "命令", 28, INK) + L("M246 22L336 100M336 22L246 100", PK, 8)
+    return ("-8 -4 356 178", s)
+
+
+def match():
+    """小さな仕事には少し、大仕事には大勢"""
+    s = T(56, 52, "小さな仕事", 24, "#fff") + R(28, 66, 26, 26, "#FFB347", 5, K2) + g(150, 26, ant(BL, load="food"), .8)
+    s += T(56, 150, "大仕事", 24, "#fff") + "".join(R(0 + i % 4 * 28, 164 + i // 4 * 28, 26, 26, "#FFB347", 5, K2) for i in range(8))
+    s += "".join(g(150 + i % 4 * 100, 120 + i // 4 * 62, ant(BL if i < 4 else YE, load="food"), .8) for i in range(8))
+    return ("-12 22 566 214", s)
+
+
+def care_b():
+    return ("-112 -14 424 92", eggs() + g(-88, 8, ant(BL)) + flip(g(-88, 8, ant(BL)), 200))
+
+
+def hedge():
+    s = ic("shield", 0, 0, 4.6) + g(170, 34, ant(YE, "rest"), 1.5)
+    return ("-4 -6 350 160", s)
+
+
+def fire():
+    s = ic("house", 0, 22, 4.6) + ic("fire", 96, 60, 3) + R(230, 20, 118, 150, "#fff", 6, W2) + T(289, 62, "火災", 30, INK) + T(289, 98, "保険", 30, INK) + CI(289, 136, 20, "none", f'stroke="{PK}" stroke-width="5"') + T(289, 144, "済", 22, PK)
+    return ("-4 8 360 172", s)
+
+
+def fat():
+    s = g(0, 0, "") + L("M96 86L70 118M106 88L104 122M118 84L144 118", INK, 13) + L("M96 86L70 118M106 88L104 122M118 84L144 118", "#fff", 7) + L("M168 46Q184 20 204 26M162 40Q166 12 188 8", INK, 11) + L("M168 46Q184 20 204 26M162 40Q166 12 188 8", "#fff", 5)
+    s += E(46, 66, 62, 52, YE) + CI(28, 46, 13, "#fff", 'opacity=".5"') + E(116, 76, 22, 16, YE) + CI(158, 66, 26, YE, K2) + CI(167, 62, 5, INK, "") + L("M164 78Q172 82 178 76", INK, 4)
+    return ("-22 0 236 130", s)
+
+
+def tunback():
+    vb, s = tunnel("r3")
+    return (vb, s + "".join(L(f"M{x+44} 20H{x}M{x} 20l12 -10M{x} 20l12 10", YE, 7) for x in (90, 190)))
+
+
+def layer():
+    s = g(0, 0, ant(PK, "rest"), 1.7) + "".join(E(-24 - i % 4 * 40 - (i // 4) * 20, 98 - i // 4 * 26, 18, 13, "#FFFDF4") for i in range(7))
+    return ("-172 -14 372 132", s)
+
+
+def move():
+    b = lambda x, c: R(x, 0, 190, 130, NAVY, 14, W3) + "".join(g(x + 16 + i % 2 * 86, 16 + i // 2 * 54, ant(c, "rest" if c == PK else "ok"), .7) for i in range(4))
+    return ("-6 -6 540 164", b(0, PK) + b(338, "#fff") + g(222, 30, ant(PK, "run"), .8) + ARW(228, 112, PK, 70))
+
+
+def label2():
+    s = g(70, 90, man(0, 0, 1.5, *STAND)) + g(290, 90, man(0, 0, 1.5, *STAND)) + P("M118 4H242V74H142L112 96L122 74H118Z", "#fff", K2) + T(180, 36, "君は", 25, INK) + T(180, 64, "下の2割", 25, INK)
+    return ("16 -10 330 200", s + L("M106 -4L254 86M254 -4L106 86", PK, 9))
+
+
+def engawa():
+    s = R(0, 116, 380, 22, "#B9824B", 3, W2) + "".join(L(f"M{x} 118V136", "#8A5A34", 3) for x in range(48, 380, 48)) + R(18, 138, 18, 44, "#8A5A34", 0, K2) + R(344, 138, 18, 44, "#8A5A34", 0, K2) + ic("person-in-bed", 110, -10, 4.2) + T(300, 24, "Z", 44, "#fff") + T(334, -4, "z", 32, "#fff")
+    return ("-6 -34 392 222", s)
+
+
+F.update({
+    "riddle": riddle(), "team_b": team("b" * 30), "team_mix": team("bybbyb" "bbybby" "ybbbyb" "bbybbb" "bybbyb"), "team_y": team("y" * 30), "team_mix2": team("yYyyYy" "YyYyyY" "yyYYyy" "yYyyYy" "YyyYyY"), "team_r": team("r" * 30),
+    "hundred5": hundred5(), "queen": queen(), "match": match(), "care_b": care_b(), "care_swap": care("swap"), "hedge": hedge(), "out_top": row("--bbbbbbyy"), "in_top": row("YYbbbbbbyy"), "out_low": row("bbbbbbbb--"),
+    "fire": fire(), "fat": fat(), "tunback": tunback(), "layer": layer(), "move": move(), "label2": label2(), "engawa": engawa(),
+})
 if __name__ == "__main__":
     os_.main()
