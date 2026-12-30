@@ -1919,7 +1919,7 @@ function zkStick(o, BH, phase) {
   const hold = o.hold || P.hold, hand = pt(arms[0][arms[0].length - 1]);
   const head = (r, col) => { ctx.fillStyle = col; ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); ctx.beginPath(); ctx.ellipse(0, 0, r * 1.08, r, 0, 0, Math.PI * 2); ctx.restore(); ctx.fill(); };
   const layer = (list, w, col) => { line(list, w + ol * 2, INK); line(list, w, col); };
-  if (hold === "袋") zkProp(ctx, hold, [-0.24 * Hh, 0.32 * Hh], Hh, ol, INK, rot, flip);
+  if (hold === "袋" || hold === "荷物") zkProp(ctx, hold, [-0.24 * Hh, 0.32 * Hh], Hh, ol, INK, rot, flip);
   // うすい影をまとめて付けてから、奥から順に描く
   ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = Hh * 0.05; ctx.shadowOffsetY = Hh * 0.015;
   line([...legs, ...arms], LIMB + ol * 2, INK); line(body, BODY + ol * 2, INK); head(hr + ol, INK); ctx.restore();
@@ -1930,7 +1930,7 @@ function zkStick(o, BH, phase) {
   // 顔は、体を横にしても正面を向ける(寝ている人・浮く人の表情も読めるように)
   ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if (P.lie && flip) ctx.scale(-1, 1); zkFace(ctx, o.face || P.face, hr, INK); ctx.restore();
   if (P.handFront) { const f = [arms[0]]; line(f, LIMB + ol * 2, INK); line(f, LIMB, fill); line(body, BODY - ol, fill); }
-  if (hold && hold !== "袋") zkProp(ctx, hold, hold === "縄" ? [0, 0.38 * Hh] : hand, Hh, ol, INK, rot, flip);
+  if (hold && hold !== "袋" && hold !== "荷物") zkProp(ctx, hold, hold === "縄" ? [0, 0.38 * Hh] : hand, Hh, ol, INK, rot, flip);
   // 汗・怒りの印・！・？・電球(頭の横に。いつもまっすぐ)
   const mark = o.mark || P.mark;
   if (mark) { ctx.save(); ctx.translate(hx, hy); ctx.rotate(-rot); if (flip) ctx.scale(-1, 1); ctx.translate((flip ? -1 : 1) * hr * 1.4, -hr * 0.9); zkMarkDraw(ctx, mark, hr * 0.8, ol, INK); ctx.restore(); }
@@ -1984,7 +1984,7 @@ function zkProp(ctx, kind, at, H, ol, INK, rot, flip) {
   if (kind === "新聞") { const L = (x, y, w) => { ctx.fillStyle = "#8A8F98"; ctx.fillRect(x * H, y * H, w * H, 0.016 * H); };
     box(-0.24, -0.24, 0.24, 0.32, "#F3F1E7"); box(0, -0.24, 0.24, 0.32, "#E6E3D6"); ctx.fillStyle = INK; ctx.fillRect(-0.21 * H, -0.21 * H, 0.18 * H, 0.05 * H); for (let i = 0; i < 5; i++) { L(-0.21, -0.12 + i * 0.036, 0.18); L(0.03, -0.12 + i * 0.036, 0.18); } ctx.fillStyle = "#6CA8C8"; ctx.fillRect(0.03 * H, -0.21 * H, 0.18 * H, 0.07 * H); }
   else if (kind === "カミソリ") { ctx.rotate(0.5); box(-0.02, -0.02, 0.04, 0.24, "#4FA3E0"); box(-0.08, -0.08, 0.16, 0.06, "#DCE3EA"); }
-  else if (kind === "袋") { ctx.rotate(-0.25); ctx.fillStyle = "#D9B27C"; ctx.beginPath(); ctx.moveTo(-0.07 * H, -0.24 * H); ctx.bezierCurveTo(-0.3 * H, -0.12 * H, -0.28 * H, 0.22 * H, -0.12 * H, 0.23 * H); ctx.lineTo(0.12 * H, 0.23 * H); ctx.bezierCurveTo(0.28 * H, 0.22 * H, 0.3 * H, -0.12 * H, 0.07 * H, -0.24 * H); ctx.closePath(); ctx.fill(); ctx.stroke(); box(-0.09, -0.3, 0.18, 0.07, "#B98B52"); if (flip) ctx.scale(-1, 1); ctx.fillStyle = "#FFF"; ctx.font = `900 ${H * 0.2}px ${zkFamily()}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = ol * 2; ctx.strokeText("塩", 0, 0.03 * H); ctx.fillText("塩", 0, 0.03 * H); }
+  else if (kind === "袋" || kind === "荷物") { ctx.rotate(-0.25); ctx.fillStyle = "#D9B27C"; ctx.beginPath(); ctx.moveTo(-0.07 * H, -0.24 * H); ctx.bezierCurveTo(-0.3 * H, -0.12 * H, -0.28 * H, 0.22 * H, -0.12 * H, 0.23 * H); ctx.lineTo(0.12 * H, 0.23 * H); ctx.bezierCurveTo(0.28 * H, 0.22 * H, 0.3 * H, -0.12 * H, 0.07 * H, -0.24 * H); ctx.closePath(); ctx.fill(); ctx.stroke(); box(-0.09, -0.3, 0.18, 0.07, "#B98B52"); if (flip) ctx.scale(-1, 1); ctx.fillStyle = "#FFF"; ctx.font = `900 ${H * 0.2}px ${zkFamily()}`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = ol * 2; if (kind === "袋") { ctx.strokeText("塩", 0, 0.03 * H); ctx.fillText("塩", 0, 0.03 * H); } }
   else if (kind === "水しぶき") { ctx.fillStyle = "#6CCBFF"; for (const [x, y, q] of [[0.08, 0, 1.2], [0.2, -0.08, 1.5], [0.18, 0.08, 1], [0.32, -0.02, 1.2], [0.3, -0.16, 0.9], [0.42, 0.06, 1], [0.44, -0.1, 0.8]]) { ctx.beginPath(); ctx.ellipse(x * H, y * H, 0.036 * q * H, 0.027 * q * H, -0.3, 0, 7); ctx.fill(); ctx.stroke(); } }
   else if (kind === "本") { box(-0.16, -0.1, 0.16, 0.2, "#F6F4EC"); box(0, -0.1, 0.16, 0.2, "#EAE7DA"); }
   else if (kind === "スマホ") { box(-0.05, -0.1, 0.1, 0.18, "#2B3340"); ctx.fillStyle = "#8FD3FF"; ctx.fillRect(-0.035 * H, -0.08 * H, 0.07 * H, 0.13 * H); }
