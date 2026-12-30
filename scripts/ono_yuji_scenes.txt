@@ -1,0 +1,114 @@
+# 大野雄二 区切り表(行番号は ono_yuji.txt の空行を除いた行)
+# 人物の生涯解説なので写真だけ(図解なし)。1つの話のまとまりに1枚。主人公の写真には名前を付けない。
+# 若い頃の大野の写真は少ないので、その頃の話は話に出てくる場所・物・人・作品の写真にする。同じ写真は3回まで。
+# 本人だけのエピソード(CM・作曲・練習)は、番号ごとに別の本人の写真を当てる。亡くなる所(505〜508)は写真1枚のまま。
+
+## オープニング
+1: ルパン三世 第2シリーズ 赤ジャケット=Lupin the Third Part II red jacket @歌詞/ジャケット/曲
+8: 大野雄二 ピアノ=Yuji Ohno pianist piano @作った男
+
+## 第1章
+21: 熱海温泉 昭和 絵葉書 古写真=Atami hot spring 1940s old postcard @熱海
+24: 熱海 大野屋 ローマ風呂=Atami Onoya Roman bath @ローマ風呂
+27: 真空管ラジオ 昭和20年代=Japanese vacuum tube radio 1940s @ラジオ
+35: バイエル ピアノ教則本 表紙 昭和=Beyer piano method book cover @お姉さん
+44: 小田原城 昭和30年代 古写真=Odawara castle 1950s old photo @小田原
+47: 南里文雄 トランペット=Fumio Nanri trumpet|南里文雄 @南里文雄
+51: 1950年代 日本 モダンジャズ 演奏 白黒写真=Japan modern jazz 1950s live black and white @モダンジャズ
+59: 慶應義塾高校 日吉 校舎 昭和=Keio Senior High School Hiyoshi 1950s @慶應義塾高校
+68: 明石勇 NHKアナウンサー=Isamu Akashi NHK announcer|明石勇 位置=28,48 @明石勇
+75: ジャズ喫茶 昭和30年代 店内 白黒写真=jazz kissa Tokyo 1950s 1960s interior @ジャズ喫茶
+82: ソニー・クラーク ピアニスト=Sonny Clark pianist|ソニー・クラーク @録音機/ソニー・クラーク
+88: 慶應義塾大学 三田 昭和30年代 古写真=Keio University Mita 1960 old photo @慶應義塾大学
+90: 佐藤允彦 ピアニスト=Masahiko Sato jazz pianist|佐藤允彦 @佐藤允彦 + 鈴木宏昌 ピアニスト コルゲン=Hiromasa Suzuki jazz pianist|鈴木宏昌 @鈴木宏昌
+
+## 第2章
+95: 横浜 伊勢佐木町 昭和30年代 夜 白黒写真=Yokohama Isezakicho 1960 night @夏休み/横浜
+99: ボンネットバス 昭和30年代 横浜 白黒写真=Japanese bonnet bus 1960 Yokohama @バス
+108: 桜木町駅 昭和30年代 古写真=Sakuragicho station 1960 old photo @桜木町
+111: 新宿 キャバレー 昭和30年代 白黒写真=Shinjuku cabaret 1960s neon @キャバレー
+116: 藤家虹二 クラリネット=Koji Fujika clarinet|藤家虹二 @藤家虹二
+125: 新宿 歌舞伎町 昭和30年代 白黒写真=Shinjuku Kabukicho 1960s black and white @代役
+131: 白木秀雄 ドラマー=Hideo Shiraki drummer|白木秀雄 @白木秀雄
+133: 日野皓正 1960年代 トランペット=Terumasa Hino 1960s trumpet|日野皓正 @日野皓正
+137: 日野皓正 アローン・アローン・アンド・アローン ジャケット=Terumasa Hino Alone Alone and Alone album cover @トリオ/アローン
+140: 銀座 夜景 昭和40年代 ネオン=Ginza night neon 1960s @銀座
+
+## 第3章
+145: 大野雄二 1960年代 ジャズ 若い頃=Yuji Ohno 1960s jazz pianist @弾くこと
+147: アート・ブレイキー 来日 1960年代=Art Blakey Japan tour 1960s @本場アメリカ
+153: 大野雄二 若い頃 白黒写真=Yuji Ohno young @-
+161: テレビ 茶の間 昭和40年代 家族 白黒写真=Japanese family watching television 1960s @CM
+174: 大野雄二 作曲家 1970年代=Yuji Ohno composer 1970s @-
+185: ビートルズ 来日 1966 日本武道館=The Beatles Budokan 1966 @ビートルズ
+188: パイドパイパーハウス 南青山 レコード店=Pied Piper House record shop Aoyama Tokyo @レコード店
+192: 筒美京平 作曲家=Kyohei Tsutsumi composer|筒美京平 @取り置い/筒美京平
+203: ソニア・ローザ 歌手=Sonia Rosa singer bossa nova|ソニア・ローザ @ソニア・ローザ
+210: きのこの山 たけのこの里 昭和 パッケージ=Kinoko no Yama Takenoko no Sato Meiji 1980 @CM/きのこの山
+216: シタール 楽器=sitar instrument @腕/インド
+223: 石坂浩二 1970年代=Koji Ishizaka actor 1970s|石坂浩二 @再会/石坂浩二
+
+## 第4章
+235: 石立鉄男 気になる嫁さん=Tetsuo Ishidate actor 1970s|石立鉄男 位置=24,61 @石立鉄男
+237: パパと呼ばないで DVD=Papa to Yobanaide drama DVD @パパと呼ばないで + 水もれ甲介 DVD=Mizumore Kosuke drama DVD @水もれ甲介
+239: オープンリール 録音スタジオ 1970年代=recording studio 1970s reel to reel @録音
+249: 角川春樹 1970年代=Haruki Kadokawa 1970s|角川春樹 @大物/角川春樹
+253: 犬神家の一族 1976 ポスター=The Inugamis 1976 movie poster @犬神家の一族
+256: 大野雄二 犬神家の一族 サントラ ジャケット=Yuji Ohno The Inugamis soundtrack album cover @音楽
+261: 市川崑 監督=Kon Ichikawa director|市川崑 @市川崑
+266: 石坂浩二 金田一耕助 犬神家の一族=Koji Ishizaka Kosuke Kindaichi|石坂浩二 @石坂浩二
+269: 市川崑 映画監督 撮影現場 タバコ=Kon Ichikawa film director on set|市川崑 位置=61,75 @映像/市川
+283: 角川映画 シネマコンサート 2018 大野雄二=Kadokawa cinema concert 2018 Yuji Ohno @2018年
+288: ダルシマー 楽器=hammered dulcimer instrument @ダルシマー
+293: 犬神家の一族 1976 湖 スケキヨ 足=The Inugamis 1976 lake legs @大ヒット
+297: 人間の証明 1977 映画 ポスター=Proof of the Man 1977 movie poster @人間の証明 + 野性の証明 1978 映画 ポスター=Never Give Up 1978 Yasei no shomei poster @野性の証明
+299: 佐藤純彌 監督=Junya Sato film director|佐藤純彌 @佐藤純彌
+
+## 第5章
+305: ルパン三世 PART2 DVD ジャケット=Lupin the 3rd Part II DVD cover @ルパン三世/仕事
+312: ルパン三世 PART1 1971 緑ジャケット=Lupin the Third Part I 1971 green jacket @1971年
+314: ルパン三世 峰不二子 第2シリーズ=Lupin and Fujiko Part II 1977 @ルパン
+317: 大野雄二 キーボード 1970年代 レコーディング=Yuji Ohno keyboard recording @音楽
+330: ルパン三世のテーマ レコード 1977 シングル ジャケット=Lupin III theme 1977 single record cover @曲作り/メロディー
+336: 荒野の用心棒 ポスター=A Fistful of Dollars poster @西部劇
+342: 赤坂 昭和50年代 街並み=Akasaka Tokyo 1970s street @赤坂
+346: 学生街 1970年代 大学生 白黒写真=Japanese university students 1970s @大学生
+351: ルパン三世のテーマ ピートマック・ジュニア レコード=Lupin III theme Pete Mac Jr record @歌詞
+363: 大野雄二 五線紙 作曲=Yuji Ohno composing score @書いた
+368: ルパン三世 ルパンVS複製人間 ポスター=The Mystery of Mamo 1978 poster @ルパンVS複製人間
+370: ルパンVS複製人間 キービジュアル=Lupin III Mystery of Mamo key visual @イギリス
+372: 三波春夫 着物=Haruo Minami singer kimono|三波春夫 @三波春夫
+383: 24時間テレビ 1978 第1回=24 Hour Television 1978 Japan @24時間テレビ
+385: 手塚治虫 ベレー帽=Osamu Tezuka beret|手塚治虫 @手塚治虫
+390: ルパン三世 カリオストロの城 ポスター=The Castle of Cagliostro 1979 poster @カリオストロの城
+391: 宮崎駿 1970年代 若い頃=Hayao Miyazaki young 1970s|宮崎駿 @宮崎駿
+394: 炎のたからもの ボビー レコード ジャケット=Honoo no Takaramono Bobby single record @炎のたからもの
+397: カリオストロの城 ルパン クラリス 名場面=Castle of Cagliostro Lupin Clarisse @公開当時
+399: 小さな旅 NHK=Chiisana Tabi NHK @小さな旅/朝の連続
+
+## 第6章
+404: 山田康雄 声優=Yasuo Yamada voice actor|山田康雄 @山田康雄
+411: ルパン三世 Tokyo Transit featuring YASUO YAMADA=Lupin the Third Tokyo Transit Yasuo Yamada CD @アルバム
+418: 大野雄二 1990年代=Yuji Ohno 1990s @大野
+420: 山田康雄 ルパン三世 声優 写真=Yasuo Yamada Lupin voice|山田康雄 @山田
+425: 納谷悟朗 声優=Goro Naya voice actor|納谷悟朗 @納谷悟朗
+428: 栗田貫一 ルパン三世 1990年代=Kanichi Kurita Lupin|栗田貫一 @栗田貫一
+429: 大野雄二 ルパン三世 作曲家 写真=Yuji Ohno Lupin composer @大野
+436: 大野雄二 ライブ ピアノ=Yuji Ohno live piano @Memory of Smile
+
+## 第7章
+442: 大野雄二 ジャズピアニスト=Yuji Ohno jazz @1990年代
+449: 銀座 スウィング ジャズクラブ 店内=Ginza Swing jazz club Tokyo @店
+459: 大野雄二 トリオ 演奏=Yuji Ohno Trio @練習
+462: レッド・ガーランド ピアニスト=Red Garland pianist|レッド・ガーランド @レッド・ガーランド
+467: LUPIN THE THIRD JAZZ 大野雄二トリオ 1999 ジャケット=Lupin the Third Jazz Yuji Ohno Trio album cover @武器/ルパンの曲
+475: Yuji Ohno & Lupintic Five=Yuji Ohno & Lupintic Five band @5人組
+483: ルパン三世 PART4 2015 イタリア ポスター=Lupin the Third Part IV 2015 poster @2015年
+485: Yuji Ohno & Lupintic Six=Yuji Ohno & Lupintic Six band @6人組
+487: 大野雄二 80歳 インタビュー 2021=Yuji Ohno 2021 interview @80歳
+493: ルパン三世 カリオストロの城 シネマコンサート 東京国際フォーラム 2022=Castle of Cagliostro cinema concert Tokyo International Forum @東京国際フォーラム
+496: 大野雄二 2024 ビルボードライブ東京=Yuji Ohno 2024 Billboard Live Tokyo @体調/2024年
+503: 大野雄二 2025=Yuji Ohno 2025 @2026年3月
+509: 大野雄二 では又バイビー 追悼=Yuji Ohno farewell Lupin composer @大野
+518: 大野雄二 お別れの会 ビルボードライブ東京=Yuji Ohno farewell gathering 2026 @お別れの会
+521: 大野雄二 笑顔=Yuji Ohno smile @大野雄二
