@@ -83,7 +83,7 @@ class ZukaiNotesTest(unittest.TestCase):
 
     def test_text_only_screen(self):
         found = self.notes("1: 下地 死海=Dead Sea @死海\n~1: 文字「死海 【約30％】」 位置=50,60 @死海\n")
-        self.assertEqual(found, [])  # 1画面だけなら知らせない。多いときは text_only_note が知らせる(2026年12月30日)
+        self.assertEqual(found, [])  # 1画面だけなら知らせない。文字だけの画面もよい(2026年12月31日)
 
     def test_good_screen(self):
         self.assertEqual(self.notes("1: 下地 死海=Dead Sea @死海\n~1: 湖 位置=48,40 幅=60 高さ=28 出口 水位=80 塩=60\n~1: 文字「死海 【約30％】」 位置=50,62 @死海\n"), [])
@@ -124,13 +124,13 @@ class SceneCountTest(unittest.TestCase):
     def note(self, scenes, drawn=150):
         from material_collector.check_scenes import scene_count_note
 
-        rows = [f"{i + 1}: 下地 森{i}=forest @-" for i in range(scenes)]
+        rows = [f"{i + 1}: 下地 森{i}=forest @-" for i in range(scenes)] + [f"{i + 51}: 写真{i}=photo @-" for i in range(20)]  # 写真は数えない
         rows += [f"~{n}: 文字「あ」 @-" for n in range(101, 101 + drawn)] + [f"~{n}: 消す 全部 @-" for n in range(101, 191)]
         return scene_count_note(self.SCRIPT, "## a\n" + "\n".join(rows) + "\n")
 
     def test_scenes(self):
         self.assertIsNone(self.note(9))
-        self.assertIn("区切りが16個", self.note(16))
+        self.assertIn("下地が16種類", self.note(16))
         self.assertIsNone(self.note(16, drawn=50))
 
 
@@ -167,13 +167,17 @@ class LayoutNoteTest(unittest.TestCase):
         self.assertIsNone(layout_note(self.table(30, ["絵 大きな図 位置=48,28"] + ["文字「名前」 位置=70,20"] * 3)))
         self.assertIsNone(layout_note(self.table(3, two_rows)))  # 図解の少ない回は見ない
 
-    def test_text_only_screens(self):
-        from material_collector.check_scenes import text_only_note
+    def test_pictures(self):
+        from material_collector.check_scenes import picture_note
 
-        words = [f"文字「名前{i}」 位置=48,{10 + i}" for i in range(4)] + ["矢印 → 位置=50,30"]
-        self.assertIn("30画面のうち30画面", text_only_note(self.table(30, words)))
-        self.assertIsNone(text_only_note(self.table(30, words + ["絵 物 位置=30,20"])))
-        self.assertIsNone(text_only_note(self.table(3, words)))  # 図解の少ない回は見ない
+        words = [f"文字「名前{i}」 位置=48,{10 + i}" for i in range(4)]
+        two = ["絵 犬=fluent dog 位置=30,20 高さ=18", "絵 猫=fluent cat 位置=66,20 高さ=18"]
+        self.assertIsNone(picture_note(self.table(30, words)))  # 文字だけの画面はよい
+        self.assertIn("並べただけ", picture_note(self.table(30, two + words)))
+        self.assertNotIn("並べただけ", picture_note(self.table(30, two + words + ["矢印 → 位置=48,20"])))
+        self.assertIn("消してからもう一度", picture_note(self.table(30, two + words)))
+        self.assertIn("大きすぎる", picture_note(self.table(30, ["絵 犬=fluent dog 位置=30,20 高さ=30"] + words)))
+        self.assertIsNone(picture_note(self.table(3, two)))  # 図解の少ない回は見ない
 
     def test_short_screens(self):
         from material_collector.check_scenes import short_screens_note

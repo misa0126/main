@@ -2,6 +2,7 @@
 PYTHONPATH=. python scripts/naze_nodo_2_figs.py scripts/naze_nodo_2_scenes.txt <作業フォルダ>
 色: 水色=空気、オレンジ=食べ物、薄赤=門(声帯)と危険、黄=交差点・答え"""
 import importlib.util
+import re
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("nodo", Path(__file__).with_name("naze_nodo_figs.py"))
@@ -151,7 +152,7 @@ def lift():
 def vowel():
     a = f'<path d="M20 70Q20 14 96 10Q176 6 188 66Q176 128 96 124Q24 124 20 70Z" fill="{B}" {W}/>'
     i = f'<path d="M20 70Q30 48 84 54Q104 56 112 22Q160 4 188 66Q176 128 130 120Q108 84 84 88Q34 90 20 70Z" fill="{B}" {W}/>'
-    return ("6 0 500 180", a + g(290, 0, i) + T(104, 88, "あ", 60, INK) + T(436, 88, "い", 60, INK) + T(104, 166, "広い部屋", 22, "#fff") + T(394, 166, "形を変える", 22, "#fff"))
+    return ("6 0 500 140", a + g(290, 0, i) + T(104, 88, "あ", 60, INK) + T(436, 88, "い", 60, INK))
 
 
 def sandwich():
@@ -173,5 +174,9 @@ F.update({
     "hint": hint(), "gulp": gulp(), "wall": wall(), "pouches": pouches(), "embryo4": embryo4(), "snorkel": snorkel(), "stand2": stand2(), "gate2": gate2(), "lift": lift(),
     "vowel": vowel(), "sandwich": sandwich(), "mochi20": mochi20(),
 })
+# 図の中の小さな字は外す(字幕より小さくなるため。名前は区切り表の「文字」で置く)。値は新しい表示範囲
+NOJI = {"flap": None, "wall": None, "pouches": "0 4 300 428", "embryo4": "-10 -4 494 186", "gate2": "0 8 530 164", "crowd5": "-4 -4 704 138"}
+for _k, _v in NOJI.items():
+    F[_k] = (_v or F[_k][0], re.sub(r"<text.*?</text>", "", F[_k][1], flags=re.S))
 if __name__ == "__main__":
     os_.main()

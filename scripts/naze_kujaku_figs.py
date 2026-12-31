@@ -241,7 +241,7 @@ def choose():
 def len150():
     s = g(0, 14, side(290)[1]) + g(530, 74, man(0, 0, 1.55, *KID))
     s += L("M140 176H436M140 166v20M436 166v20", "#fff", 5) + L("M600 18V172M590 18h20M590 172h20", "#fff", 5)
-    return ("0 0 640 206", s + T(530, 204, "小学6年生", 22, "#fff") + T(288, 204, "飾り羽", 22, "#80FFFF"))
+    return ("0 0 640 206", s)
 
 
 def hunt():
@@ -258,7 +258,7 @@ def lekwalk():
 def tree():
     s = AR(150, 92, 108, 128) + AR(280, 92, 330, 128)
     s += g(140, 0, hen()[1], .56) + g(230, 2, side(110)[1], .54) + g(10, 134, side(150)[1], .6) + g(300, 134, hen()[1], .6)
-    return ("0 -10 500 266", s + T(100, 252, "羽の長い息子", 20, "#80FFFF") + T(352, 252, "長い羽が好きな娘", 20, YE))
+    return ("0 -10 500 246", s)
 
 
 def loop():
@@ -281,13 +281,13 @@ def eaten():
 
 
 def takeoff():
-    up = lambda x, n, t: g(x, 30, side(n)[1], .8) + AR(x + 46, 14, x + 46, -22, YE, 8) + T(x + 100, 186, t, 24, "#fff")
-    return ("0 -40 560 236", GRASS(560, 154) + up(20, 200, "羽あり") + up(340, 0, "羽なし"))
+    up = lambda x, n, t: g(x, 30, side(n)[1], .8) + AR(x + 46, 14, x + 46, -22, YE, 8)
+    return ("0 -40 560 210", GRASS(560, 154) + up(20, 200, "羽あり") + up(340, 0, "羽なし"))
 
 
 def fat():
     s = GRASS(620, 170) + g(0, 14, side(290)[1]) + g(480, 26, store()[1], .95)
-    return ("0 -4 620 194", s + T(538, 92, "脂肪", 26, INK))
+    return ("0 -4 620 194", s)
 
 
 def two_eyes():
@@ -301,7 +301,7 @@ def shake():
 
 def bags():
     s = ic("handbag", 0, 0, 4.4) + g(230, 0, f'<g opacity=".6">' + ic("handbag", 0, 0, 4.4) + "</g>")
-    return ("-4 0 384 186", s + T(70, 178, "本物", 26, YE) + T(300, 178, "千円の偽物", 26, PK))
+    return ("-4 0 384 144", s)
 
 
 def nesting():
@@ -313,7 +313,7 @@ def nesting():
 def surplus():
     s = g(130, 168, fan()[1], .74) + "".join(g(210 + i * 62, 86, hen()[1], .5) for i in range(3))
     s += L("M430 6V190", "#fff", 5) + "".join(g(446 + i * 118, 60, side(44, "#8D94A1")[1], .66) for i in range(3))
-    return ("-10 10 820 196", s + T(618, 196, "選ばれない", 24, PK))
+    return ("-10 10 820 180", s)
 
 
 def cert2():

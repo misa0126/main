@@ -2,6 +2,7 @@
 PYTHONPATH=. python scripts/naze_akachan_kioku_2_figs.py scripts/naze_akachan_kioku_2_scenes.txt <作業フォルダ>
 色: 黄=思い出・ケーキの家、緑=新しい神経・新しい道。部品と多くの絵は前の版 naze_akachan_kioku_figs.py を使い、家の名前と熱気球だけ変える"""
 import importlib.util
+import re
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("ak", Path(__file__).with_name("naze_akachan_kioku_figs.py"))
@@ -128,5 +129,9 @@ def cake5():
 
 F.update({"search": search(), "onefake": onefake(), "mirror": mirror(), "belly": belly(), "look": look(), "grandpa": grandpa(), "trio": trio(), "streets": streets(), "kouji": kouji(),
           "shrink": shrink(), "selfie": selfie(), "zoo_talk": zoo_talk(), "reception": reception(), "learn": learn(), "bedtime": bedtime(), "cake5": cake5()})
+# 図の中の小さな字は外す(字幕より小さくなるため。名前は区切り表の「文字」で置く)。値は新しい表示範囲
+NOJI = {"trio": "-4 -4 504 134", "look": "-6 -6 392 206", "streets": "-6 -6 510 162", "town_route": None, "town_new": None, "town_lost": None, "town_house": None, "town": None}
+for _k, _v in NOJI.items():
+    F[_k] = (_v or F[_k][0], re.sub(r"<text.*?</text>", "", F[_k][1], flags=re.S))
 if __name__ == "__main__":
     ak.os_.main()

@@ -2,7 +2,8 @@
 PYTHONPATH=. python scripts/naze_ichimanen_figs.py scripts/naze_ichimanen_scenes.txt <作業フォルダ>
 色: 黄=値打ち、薄赤=使えない、水色=国。部品は naze_jiyuishi_figs.py、書き出しは naze_osu_figs.py
 naze_ichimanen_geo.json は npm の world-atlas(countries-50m)から Iraq・Philippines・Palau・Micronesia の geometry を抜いたもの"""
-import importlib.util, json, math, random, sys
+import importlib.util
+import re, json, math, random, sys
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("ji", Path(__file__).with_name("naze_jiyuishi_figs.py"))
@@ -96,7 +97,7 @@ def yapmap():
     (ax, ay), (bx, by) = pt(138.1, 9.5), pt(134.5, 7.4)
     s += f'<path d="M{ax:.0f} {ay:.0f}L{bx:.0f} {by:.0f}" stroke="#fff" stroke-width="4" stroke-dasharray="7 6"/>' + CI(ax, ay, 8, YE, K2) + CI(bx, by, 7, "#fff", K2)
     t = lambda x, y, m, z, c="#fff", a="middle": T(x, y, m, z, c, a, 'stroke="#1A1A22" stroke-width="5" paint-order="stroke"')
-    return ("-4 -4 388 228", s + t(ax, ay - 16, "ヤップ島", 25, YE) + t(bx - 14, by + 6, "パラオ", 20, a="end") + t(66, 212, "フィリピン", 17) + t(ax + 8, by + 22, "400キロ以上", 16))
+    return ("-4 -4 388 228", s + t(ax - 36, ay - 16, "ヤップ島", 38, YE) + t(bx - 12, by + 12, "パラオ", 38, a="end"))
 
 
 def stone_body(x=False):
@@ -526,5 +527,9 @@ F.update({
     "tilt": tilt(), "pile2": pile2(), "watch": watch(), "fake": fake(), "law": law(), "pc": stonechain(),
     "xnote": crossed(note(), 5, 28, .7), "xgold": crossed(goldtag()[1].split('<path d="M134 44')[0], 13, 22, .46), "xstamp": crossed(stamp()[1], 4, 22, .58),
 })
+# 図の中の小さな字は外す(字幕より小さくなるため。名前は区切り表の「文字」で置く)。値は新しい表示範囲
+NOJI = {"iraq": None, "owner": "0 -20 460 210", "ring": None, "ring_down": None, "pile2": None, "circle2": "-10 -6 420 240"}
+for _k, _v in NOJI.items():
+    F[_k] = (_v or F[_k][0], re.sub(r"<text.*?</text>", "", F[_k][1], flags=re.S))
 if __name__ == "__main__":
     os_.main()

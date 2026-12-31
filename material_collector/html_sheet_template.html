@@ -2337,7 +2337,8 @@ function refreshPreviews() {
   zkTimer = requestAnimationFrame(() => { zkTimer = null; document.querySelectorAll(".zkwrap").forEach(w => drawPreview(w)); });
 }
 // 「消す」で消えるか(「消す」だけなら見出しのほか全部、「消す 吹き出し」ならその種類だけ)
-const zkClears = (c, o) => c.match && c.match.length ? c.match.some(t => (o.text || o.label || "").includes(t)) : (c.targets || []).includes("全部") ? o.kind !== "印" && o.kind !== "写真" : !o.title && (c.targets && c.targets.length ? c.targets.includes(o.kind) : !["見出し", "印"].includes(o.kind));
+// 「消す 絵「友達への手紙」」なら、その名前(検索ワード)の絵だけ消す。ほかの絵は出したまま書き足せる(2026-12-31「もとのイラストはそのままで追加で増やしたら」)
+const zkClears = (c, o) => c.match && c.match.length ? c.match.some(t => (o.kind === "絵" ? (o.img && o.img.ja) || "" : o.text || o.label || "").includes(t)) : (c.targets || []).includes("全部") ? o.kind !== "印" && o.kind !== "写真" : !o.title && (c.targets && c.targets.length ? c.targets.includes(o.kind) : !["見出し", "印"].includes(o.kind));
 // 「薄く」で薄くなるか(「薄く」だけなら見出しのほか全部、「薄く「脂質」」ならその文字の入った図解、「薄く 絵」ならその種類)
 // ユーザーの希望(2026-12-12、参考の動画で「文字のコントラスト低くなったり」): 前に出した物を薄くして、次の物を目立たせる
 const zkDims = (c, o) => o.title || o.kind === "印" || o.curtain || o.shock ? false : c.match && c.match.length ? c.match.some(t => (o.text || o.label || "").includes(t))

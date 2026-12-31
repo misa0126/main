@@ -236,9 +236,11 @@ def scene_count_note(script_text: str, table_text: str) -> str | None:
     lines = _script_rows(script_text)
     if re.search(r"^~\d+: 絵 ページ ", table_text, re.M):  # 1ページずつ手で組む回は、下地もページごとに変える(2026年12月31日)
         return None
-    if drawn < 100 or not lines or lines[-1]["utt"] + 1 < 200 or len(segments) <= MAX_SCENES:
+    # 写真1枚の区切りは、話に合わせて何枚はさんでもよい。同じ下地に戻るのも1枚と数える(2026年12月31日)
+    backs = {m[1] for m in re.finditer(r"^\d+: 下地 (.+?)=", table_text, re.M)}
+    if drawn < 100 or not lines or lines[-1]["utt"] + 1 < 200 or len(backs) <= MAX_SCENES:
         return None
-    return f"⚠ 後ろの画像の区切りが{len(segments)}個。1つの章に1枚にして、{MAX_SCENES}個までにする"
+    return f"⚠ 下地が{len(backs)}種類。1つの章に1枚にして、{MAX_SCENES}種類までにする"
 
 
 SHORT_SCREEN = 6  # この行数より早く丸ごと替わる画面を「短い画面」と数える
@@ -334,33 +336,61 @@ def layout_note(table_text: str) -> str | None:
     return "\n".join(notes) or None
 
 
-def text_only_note(table_text: str) -> str | None:
-    """図解の回で、絵のない文字だけの画面が多いときに知らせる
+ICON_MAX = 22  # 1つの物の絵(fluent など)の高さの上限(画面の%)
+FIGURE_MAX = 42  # 図そのものを見せる自作の図の高さの上限
 
-    ユーザーの指摘(2026年12月30日「こんな文字だけじゃなくない？」)。るーい・デルタの396コマでは、文字だけは約12%だった
-    (docs/rui_delta_gamen.md)。短い流れ・式・題は文字だけでよいので、0枚にはしない。矢印・線だけでは絵に数えない。
+
+def picture_note(table_text: str) -> str | None:
+    """図解の回で、絵の大きさと使い方がいつもの形から外れている所を知らせる
+
+    ユーザーの希望(2026年12月31日): 回ごとに絵の大きさが変わらないようにする。「イラストを並べて出すだけのやつもやめてほしい、
+    連続で同じ並びで出したり」「同じいらすとなのに一回消して他のイラストを足す行為、もとのイラストはそのままで追加で増やして」
+    「無理してすべてにイラストを付ける必要はない」(だから、文字だけの画面は知らせない)。
     """
-    screens: list[tuple[int, list[str]]] = []
-    total = 0
-    for row in table_text.splitlines():
-        m = re.match(r"(~?)(\d+):\s*(.*)", row)
+    if sum(line.startswith("~") for line in table_text.splitlines()) < 100:
+        return None
+    big, again, rows = [], [], []
+    screens: list[tuple[int, list[tuple[str, str]]]] = []
+    spots: dict[int, set[str]] = {}  # 画面ごとの絵の置き場所(同じ場所で次の絵に替わるのは1つと数える)
+    for line in table_text.splitlines():
+        m = re.match(r"(~?)(\d+):\s*(.*)", line)
         if not m:
             continue
-        kind = re.split(r"[\s「]", m[3], maxsplit=1)[0]
-        if not m[1] or re.match(r"消す(\s+全部)?\s*(@|$)", m[3]):
-            photo = not m[1] and not re.match(r"(下地|図解の背景)", m[3])
-            screens.append((int(m[2]), ["写真"] if photo else []))
+        at, body = int(m[2]), m[3]
+        kind = re.split(r"[\s「]", body, maxsplit=1)[0]
+        if not m[1] or re.match(r"消す(\s+全部)?\s*(@|$)", body):
+            screens.append((at, []))
+        elif kind == "絵" and screens:
+            name = body.split("=", 1)[0].split()[1:]
+            own = re.search(r"自作=(\S+)", body)
+            key = own[1] if own else (re.search(r"=(fluent \S+)", body) or [0, " ".join(name)])[1]
+            height = re.search(r"高さ=([\d.]+)", body)
+            limit = FIGURE_MAX if own or "写真" in name else ICON_MAX
+            if height and float(height[1]) > limit:
+                big.append(at)
+            if len(screens) > 1 and key in {k for w, k in screens[-2][1] if w == "絵"} and key not in {k for w, k in screens[-1][1] if w == "絵"}:
+                again.append(at)
+            screens[-1][1].append(("絵", key))
+            spots.setdefault(len(screens), set()).add((re.search(r"位置=(\S+)", body) or [0, key])[1])
         elif screens and kind not in ("消す", "薄く", "暗く", "戻す"):
-            screens[-1][1].append(kind)
-            total += 1
-    if total < 100:
-        return None
-    used = [(at, kinds) for at, kinds in screens if kinds]
-    bare = [at for at, kinds in used if not set(kinds) & {"写真", *PICS, *CHARTS} - {"線"}]
-    if len(bare) * 100 > len(used) * 15:
-        return (f"⚠ 絵のない、文字だけの画面が{len(used)}画面のうち{len(bare)}画面({'・'.join(map(str, bare))}行)。"
-                "名前には絵を付ける(文字だけは15%まで)")
-    return None
+            screens[-1][1].append((kind, ""))
+    run: list[int] = []
+    for i, (at, items) in enumerate(screens + [(0, [])], 1):
+        kinds = [k for k, _ in items]
+        if len(spots.get(i, ())) + kinds.count("棒人間") >= 2 and set(kinds) <= {"絵", "棒人間", "文字"}:
+            run.append(at)
+            continue
+        if len(run) >= 2:
+            rows.append("・".join(map(str, run)))
+        run = []
+    notes = []
+    if big:
+        notes.append(f"⚠ 絵が大きすぎる({'・'.join(map(str, big))}行)。物の絵は{ICON_MAX}%、図は{FIGURE_MAX}%まで")
+    if again:
+        notes.append(f"⚠ 前の画面と同じ絵を、消してからもう一度出している({'・'.join(map(str, again))}行)。前の絵を残したまま書き足す")
+    if rows:
+        notes.append(f"⚠ 絵と名前を並べただけの画面が続いている({' / '.join(rows)}行)。矢印・線・表・棒でつなぐか、文字だけにする")
+    return "\n".join(notes) or None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -406,7 +436,7 @@ def main(argv: list[str] | None = None) -> int:
     wipes = scene_count_note(args.script.read_text(encoding="utf-8"), args.table.read_text(encoding="utf-8"))
     if wipes:
         print(wipes)
-    bare = text_only_note(args.table.read_text(encoding="utf-8"))
+    bare = picture_note(args.table.read_text(encoding="utf-8"))
     if bare:
         print(bare)
     layout = layout_note(args.table.read_text(encoding="utf-8"))
@@ -416,7 +446,7 @@ def main(argv: list[str] | None = None) -> int:
     if short:
         print(short)
     print(f"\n画像{len(images)}枚のうち、直したほうがよさそうな所があるのは{len(flagged)}枚です。")
-    return 1 if flagged or notes or ending or opening or rough or title or chapter or wipes or layout or short else 0
+    return 1 if flagged or notes or ending or opening or rough or title or chapter or wipes or bare or layout or short else 0
 
 
 if __name__ == "__main__":
