@@ -1725,6 +1725,8 @@ async function ovRender0(o, BW, BH, H) {
     const blob = pasted.get(o.img.no);
     if (!blob) return null;
     const bmp = await createImageBitmap(blob);
+    // 「絵 ページ 〇〇」: 1ページまるごとの手作りの図。画面と同じ大きさの透明な絵を、そのままの場所に重ねる(2026年12月31日)
+    if (zkPage(o)) { const c = zkCanvas(BW, BH); c.getContext("2d").drawImage(bmp, 0, 0, BW, BH); bmp.close && bmp.close(); return { c, ax: 0.5, ay: 0.5, page: true }; }
     // 高さ=: 自作の図など、大きさを画面の高さの%で決める(横は画面の6割まで)
     const [fh, fw] = o.h ? [o.h / 100, 0.6] : ZK_PIC[o.size] || ZK_PIC["中"];
     const s = Math.min(BH * fh / bmp.height, BW * fw / bmp.width), w = bmp.width * s, h = bmp.height * s;
@@ -2259,6 +2261,7 @@ const zkWalks = o => o.kind === "棒人間" && !!o.move && ["歩く", "走る", 
 function zkPlace(o, r, BW, BH) {
   const w = r.c.width, h = r.c.height;
   if (o.kind === "説明") return [50, ZK_NOTE_Y - ZK_NOTE_H / 2];
+  if (r.page) return [50, 50];
   if (r.band) return [50, h / 2 / BH * 100];
   if (o.auto) return [o.pos[0], o.pos[1]];
   // 進み具合の印は、画面の右上の決まった所に置く(下地の枠からはみ出してよい)(見出しにかからないよう、余白を数えずに置く)
@@ -2456,6 +2459,8 @@ function zkInkHit(A, B, BW, BH) {
   for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) { const i = (y * w + x) * 4 + 3; if (da[i] > 190 && db[i] > 190 && ++n > 12) return true; }
   return false;
 }
+// 1ページまるごとの絵か。重なりは、図を書き出す道具(scripts/page_zu/export.js)のほうで調べる
+const zkPage = o => o.kind === "絵" && !!o.img && /^ページ[ 　]/.test(o.img.ja || "");
 async function zkAudit() {
   await zkFontReady;
   // 貼ってある画像を読みこみ終わるまで待つ(待たないと、絵と文字の重なりを見落とす)
@@ -2481,7 +2486,7 @@ async function zkAudit() {
       const dimIx = vis0.map(o => !!o.dimmer).lastIndexOf(true), vis = dimIx >= 0 ? vis0.slice(dimIx) : vis0;
       for (const o of vis) {
         if (o.kind === "説明") { const r = await ovRender(o, BW, BH, H); if (r && r.note < 0.95) out.push(`${seg.start}区切り ${line}行: 説明「${o.text}」 が長くて ${Math.round(r.note * 100)}% に小さくなった(言葉を削る)`); if (!zkAutoCard(seg)) out.push(`${seg.start}区切り ${line}行: 説明「${o.text}」 は、写真1枚だけの区切りに書く`); continue; }
-        if (o.faint || o.curtain || (sh && !o.shock && !o.chapter)) continue;
+        if (zkPage(o) || o.faint || o.curtain || (sh && !o.shock && !o.chapter)) continue;
         let b = cache.get(o);
         if (!b) {
           const r0 = await ovRender(o, BW, BH, H), r = r0 && zkShrink(o, r0, BW, BH);
@@ -3017,7 +3022,7 @@ async function placeIntoYmm4(pickedFile) {
     zkCount++;
     const stem = `zukai_${String(zkCount).padStart(3, "0")}`;
     const path = await zkSave(`${stem}.png`, blob);
-    (window.zkNames = window.zkNames || {})[stem] = [o.kind, o.text || o.label || o.kind]; // 重なりの検査(ymm4_kasanari.py)で使う
+    (window.zkNames = window.zkNames || {})[stem] = [zkPage(o) ? "ページ" : o.kind, o.text || o.label || o.kind]; // 重なりの検査(ymm4_kasanari.py)で使う
     const endAll = p.dimFrom ? p.end : p.start + p.length;
     let lay;
     if (o.dimmer) {

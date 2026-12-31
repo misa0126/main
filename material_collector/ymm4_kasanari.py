@@ -63,6 +63,8 @@ def overlaps(zip_path, names):
                 if item["Frame"] <= frame < item["Frame"] + item["Length"]:
                     name = item["FilePath"].split("\\")[-1]
                     kind, text = names.get(name[:9], ["", name])
+                    if kind == "ページ":  # 1ページまるごとの手作りの図。重なりは書き出す道具のほうで調べる
+                        continue
                     a, t = ink(name), (frame - item["Frame"]) / item["Length"]
                     shown.append((kind, text, a, round(960 + value(item["X"], t) - a.shape[1] / 2), round(540 + value(item["Y"], t) - a.shape[0] / 2)))
             if any(s[0] == "幕" for s in shown):
