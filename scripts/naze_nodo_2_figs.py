@@ -312,5 +312,34 @@ F.update({f"chizu{k}": chizu(k) for k in range(4)} | {"lung1": lung1(), "para": 
 NOJI = {"guard": "-6 -48 292 254", "flap": None, "wall": None, "pouches": "0 4 300 428", "embryo4": "-10 -4 494 186", "gate2": "0 8 530 164", "crowd5": "-4 -4 704 138"}
 for _k, _v in NOJI.items():
     F[_k] = (_v or F[_k][0], re.sub(r"<text.*?</text>", "", F[_k][1], flags=re.S))
+# ---- 90点未満だった画面の描き足し(2026年12月31日) ----
+def saki(k):
+    """0: 気管の先の肺 1: 食道の先の胃"""
+    if k:
+        s = f'<path d="M96 6V44Q92 70 60 74Q20 86 22 138Q28 206 104 208Q184 206 190 134Q192 66 150 58Q128 54 126 6Z" fill="#F0A0A8" {W}/>' + f'<path d="M111 -8V70" stroke="{O}" stroke-width="22" stroke-linecap="round"/><path d="M111 58V96M97 82l14 16 14 -16" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+        return ("14 -22 186 236", s)
+    s = "".join(f'<path d="M{100+d*18} 84Q{100+d*22} 48 {100+d*46} 46Q{100+d*92} 70 {100+d*94} 176Q{100+d*90} 208 {100+d*48} 196Q{100+d*20} 186 {100+d*18} 84Z" fill="#8FD3F2" {W}/>' for d in (-1, 1))
+    return ("-2 -22 204 232", s + LN("M100 -8V74M100 70Q80 82 62 104M100 70Q120 82 138 104M62 104L46 138M62 104L70 146M138 104L154 138M138 104L130 146", B, 13))
+
+
+def nin10():
+    """10人のうち9人が65歳以上(つえをつく人)"""
+    s = ""
+    for i in range(10):
+        c, x = (RD, i * 78) if i < 9 else ("#B8BEC9", i * 78 + 24)
+        s += f'<path d="M{x+6} 104Q{x+2} 56 {x+(22 if i < 9 else 28)} 52Q{x+(46 if i < 9 else 54)} 56 {x+50} 104Z" fill="{c}" {W}/>' + CI(x + (38 if i < 9 else 28), 30, 19, c, W)
+        if i < 9:
+            s += LN(f"M{x+62} 104V64Q{x+60} 56 {x+52} 60", "#C98A4B", 5)
+    return ("-4 4 794 106", s)
+
+
+def naotta():
+    """手術のあと: 2本に分かれて、縫い目が残る"""
+    return ("0 0 110 180", tef_naoshi)
+
+
+tef_naoshi = n.tube("M80 6V176", O, 18) + n.tube("M34 6V176", B, 16) + LN("M34 74V106M27 80h14M27 90h14M27 100h14M80 74V106M73 80h14M73 90h14M73 100h14", INK, 3.5)
+F.update({"saki0": saki(0), "saki1": saki(1), "nin10": nin10(), "naotta": naotta()})
 if __name__ == "__main__":
+    os_.RITTAI = True
     os_.main()

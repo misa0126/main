@@ -226,5 +226,29 @@ F.update({"search": search(), "onefake": onefake(), "mirror": mirror(), "belly":
 NOJI = {"reception": None, "belly": "20 -4 150 208", "trio": "-4 -4 504 134", "look": "-6 -6 392 206", "streets": "-6 -6 510 162", "town_route": None, "town_new": None, "town_lost": None, "town_house": None, "town": None}
 for _k, _v in NOJI.items():
     F[_k] = (_v or F[_k][0], re.sub(r"<text.*?</text>", "", F[_k][1], flags=re.S))
+# ---- 90点未満だった画面の描き足し(2026年12月31日) ----
+def sunaba():
+    """砂場の思い出を思いうかべる大人"""
+    s = BUB(176, 62, 104, 62, 78, 112) + f'<path d="M96 100Q176 84 256 100L240 112Q176 124 112 112Z" fill="#E7C27E" {W}/>' + ic("baby", 132, 26, 2.7)
+    s += f'<path d="M206 62H246L240 98H212Z" fill="{RD}" {W}/>' + LN("M206 62Q226 34 246 62", "#fff", 4)
+    return ("0 -6 290 226", g(48, 136, man(0, 0, 1.35, *STAND)) + s)
+
+
+def fueru():
+    """頭の中の海馬から、新しい神経が生まれる"""
+    s = g(0, 0, F["head"][1], 1.15) + LN("M186 88H246M230 72L246 88L230 104", "#fff", 8)
+    for x, y, k in ((262, 6, .72), (372, 26, .9), (286, 92, .62)):
+        s += g(x, y, F["nerve_new"][1], k)
+    return ("-10 -10 540 200", s)
+
+
+def otona():
+    """大人の頭と、分からない増える量"""
+    s = g(0, 0, F["head"][1], 1.0) + LN("M160 78H204M192 66L204 78L192 90", "#fff", 7) + g(212, 22, F["nerve_new"][1], .74)
+    return ("-10 -6 430 164", s + T(366, 118, "?", 120, Y))
+
+
+F.update({"sunaba": sunaba(), "fueru": fueru(), "otona": otona()})
 if __name__ == "__main__":
+    ak.os_.RITTAI = True
     ak.os_.main()

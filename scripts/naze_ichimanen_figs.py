@@ -604,5 +604,24 @@ F.update({"rock0": rock(0), "rock1": rock(1), "runner": runner(), "who0": who(0)
 NOJI = {"balloon": None, "priest": "0 0 156 190", "iraq": None, "owner": "0 -20 460 210", "ring": None, "ring_down": None, "pile2": None, "circle2": "-10 -6 420 240"}
 for _k, _v in NOJI.items():
     F[_k] = (_v or F[_k][0], re.sub(r"<text.*?</text>", "", F[_k][1], flags=re.S))
+# ---- 90点未満だった画面の描き足し(2026年12月31日) ----
+def kaimono():
+    """古いお札で、まだパンが買える"""
+    s = L("M0 176H520", "#fff", 5) + g(60, 92, man(0, 0, 1.35, *HAND)) + g(110, 50, old(), .56) + AR(238, 76, 300, 76, YE, 8)
+    s += R(320, 112, 180, 64, "#A9713F", 5, K2) + g(410, 58, man(0, 0, 1.35, "M0 26V30", "M0 6L-24 22M0 6L24 22")) + R(312, 104, 196, 14, "#C98F55", 4, K2)
+    s += "".join(P(f"M{x} 104V84Q{x-8} 66 {x+20} 66Q{x+48} 66 {x+40} 84V104Z", "#E9B76A", K2) for x in (326, 454))
+    return ("0 14 520 170", s)
+
+
+def koukan():
+    """たばことチョコレートの取りかえっこ"""
+    c = R(0, 0, 62, 40, "#7A4A2C", 4, K2) + L("M16 2V38M31 2V38M46 2V38M2 20H60", "#4F2D18", 3)
+    s = L("M0 176H520", "#fff", 5) + g(80, 92, man(0, 0, 1.45, *HAND)) + g(440, 92, man(0, 0, 1.45, "M0 26L-12 60M0 26L12 60", "M0 6L24 22M0 6L-26 0"))
+    s += "".join(g(126, 58 + i * 15, CIG, .95) for i in range(3)) + g(334, 62, c)
+    return ("0 14 520 170", s + AR(212, 62, 318, 62, YE, 8) + AR(318, 100, 212, 100, YE, 8))
+
+
+F.update({"kaimono": kaimono(), "koukan": koukan()})
 if __name__ == "__main__":
+    os_.RITTAI = True
     os_.main()

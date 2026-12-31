@@ -11,6 +11,7 @@ os_, P, L, CI, g, T, R, INK = ji.os_, ji.P, ji.L, ji.CI, ji.g, ji.T, ji.R, ji.IN
 YE, PK, BL, NAVY, W2, W3, K2, rnd, box, flip = ji.YE, ji.PK, ji.BL, ji.NAVY, ji.W2, ji.W3, ji.K2, ji.rnd, ji.box, ji.flip
 SOIL, GR = "#8A5E3C", "#9AA0AC"
 E = lambda x, y, a, b, c, k=K2: f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{b}" fill="{c}" {k}/>'
+BATSU = lambda x, y, r: L(f"M{x-r} {y-r}L{x+r} {y+r}M{x+r} {y-r}L{x-r} {y+r}", INK, 19) + L(f"M{x-r} {y-r}L{x+r} {y+r}M{x+r} {y-r}L{x-r} {y+r}", PK, 13)
 
 
 def ant(c, m="ok", load="", dots=False):
@@ -291,7 +292,7 @@ def move():
 
 def label2():
     s = g(70, 90, man(0, 0, 1.5, *STAND)) + g(290, 90, man(0, 0, 1.5, *STAND)) + P("M118 4H242V74H142L112 96L122 74H118Z", "#fff", K2) + T(180, 58, "2割", 48, INK)
-    return ("16 -10 330 200", s + L("M106 -4L254 86M254 -4L106 86", PK, 9))
+    return ("16 -10 330 200", s + BATSU(250, 2, 15))
 
 
 def engawa():
@@ -336,5 +337,56 @@ F.update({
 })
 import re
 F["match"] = ("-12 22 566 214", re.sub(r"<text.*?</text>", "", F["match"][1], flags=re.S))  # 名前は区切り表の「文字」で置く
+# ---- 90点未満だった画面の描き足し(2026年12月31日) ----
+
+
+def toshi(x=False):
+    """つえをつく、ひげのアリ"""
+    s = ant(YE) + P("M66 38Q68 60 80 62Q90 56 90 40Q78 48 66 38Z", "#fff", K2) + L("M66 20Q71 15 76 19M80 19Q85 15 90 20", "#fff", 4) + L("M106 62V30Q106 22 98 24", "#C98A4B", 5)
+    return ("-18 -18 144 86", s + (BATSU(4, 2, 13) if x else ""))
+
+
+def umu(x=False):
+    """卵を産むアリ"""
+    s = ant(YE) + "".join(E(a, b, 8, 6, "#fff") for a, b in ((-14, 58), (4, 58), (-32, 58), (-5, 48), (-23, 48)))
+    return ("-46 -18 172 86", s + (BATSU(4, 2, 13) if x else ""))
+
+
+def ko(c, m="", k=.62):
+    return g(0, 0, ant(c, m or "ok"), k)
+
+
+def ari30():
+    """30匹のうち9匹(3割)が働く"""
+    return ("-8 -10 1000 136", "".join(g(i % 15 * 66, i // 15 * 62, ko(BL if (i % 15) < 4 or i == 4 else GR)) for i in range(30)))
+
+
+def tsuchi10():
+    """掘った土10かたまりのうち7つ"""
+    s = ""
+    for i in range(10):
+        a, b = ("#C98A4B", "#8A5E3C") if i < 7 else ("#6C727E", "#555B67")
+        s += g(i * 98, 0, P("M2 62Q8 22 36 8Q52 0 66 20Q88 34 90 62Z", a, K2) + CI(34, 34, 5, b, "") + CI(56, 44, 6, b, "") + CI(24, 50, 4, b, "") + CI(70, 52, 4, b, ""))
+    return ("-6 -4 990 72", s)
+
+
+def ko_store():
+    """お腹が食料庫になっているかもしれないアリ"""
+    s = g(0, 0, F["fat"][1], 1.0)
+    return (F["fat"][0], s)
+
+
+def kura():
+    """ふくらんだお腹 → 仲間に口うつしで分ける食料庫?"""
+    s = g(0, 0, F["fat"][1]) + L("M262 74H318M302 58L318 74L302 90", "#fff", 7)
+    s += R(344, 8, 132, 126, "#A9713F", 6, K2) + R(354, 18, 112, 106, "#5B3B22", 3, "")
+    for y in (62, 112):
+        s += R(352, y, 116, 7, "#C98F55", 1, K2) + "".join(R(x, y - 30, 26, 30, "#FFB347", 6, K2) + R(x + 3, y - 36, 20, 7, "#F6E7B4", 2, K2) for x in (362, 397, 432))
+    return ("-22 -6 506 146", s)
+
+
+F.update({"toshi": toshi(), "toshi_x": toshi(True), "umu": umu(), "umu_x": umu(True), "ari30": ari30(), "tsuchi10": tsuchi10(), "kura": kura()})
+del ko_store
 if __name__ == "__main__":
+    os_.RITTAI = True
     os_.main()

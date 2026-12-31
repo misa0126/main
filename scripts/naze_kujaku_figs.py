@@ -311,9 +311,9 @@ def nesting():
 
 
 def surplus():
-    s = g(130, 168, sfan(), .74) + "".join(g(210 + i * 62, 86, hen()[1], .5) for i in range(3))
-    s += L("M430 6V190", "#fff", 5) + "".join(g(446 + i * 118, 60, side(44, "#8D94A1")[1], .66) for i in range(3))
-    return ("-10 10 820 180", s)
+    s = g(130, 168, sfan(), .7) + "".join(g(268 + i * 88, 96, hen()[1], .5) for i in range(3))
+    s += L("M548 6V190", "#fff", 5) + "".join(g(566 + i * 92, 96, side(44, "#8D94A1")[1], .5) for i in range(3))
+    return ("-10 10 868 180", s)
 
 
 def cert2():
@@ -596,5 +596,41 @@ F.update({"mark": mark(), "fox": fox(), "lycaon": lycaon(), "leave": leave(), "s
           "mail": mail(), "door": door(), "rain": rain(), "pen": pen(), "long": long_(), "many9": many9(), "kids": kids(), "hunt2": hunt2(), "chick": ("0 8 100 98", chick())})
 F.update({f"fan_{i}": fan_step(i) for i in range(5)})
 F.update({"feather_light": feather_light(), "box_fan": box_fan(), "kata": kata(), "mark1": mark(), "mark2": mark(), "mark3": mark()})
+# ---- 90点未満だった画面の描き足し(2026年12月31日) ----
+HEART = lambda x, y, k=1: g(x, y, P("M0 18C-30 -2 -20 -24 -4 -18Q0 -16 0 -10Q0 -16 4 -18C20 -24 30 -2 0 18Z", PK, W3), k)
+
+
+def erabu3():
+    """メスが、目玉模様のいちばん多いオスへ向かう"""
+    s = GRASS(900, 236) + g(196, 104, FLIP(hen()[1], 0), 1.02) + HEART(150, 56, 1.4)
+    for i, (e, c) in enumerate(((4, "#5E8F7B"), (9, GREEN), (5, "#5E8F7B"))):
+        s += g(330 + i * 220, 236, sfan(e, c), .56 if i != 1 else .82)
+    return ("0 -6 900 258", s)
+
+
+def motemusuko():
+    """お母さん → 長い羽の息子 → 集まるメスたち"""
+    s = GRASS(960, 150) + g(0, 22, hen()[1]) + AR(190, 80, 250, 80) + g(280, 22, side(150)[1])
+    for i in range(3):
+        s += g(610 + i * 116, 44, hen()[1], .8) + HEART(640 + i * 116, 14, 1)
+    return ("0 -10 960 176", s)
+
+
+def jamadate():
+    """羽を引きずるオスと、ほれるメス"""
+    return ("0 -16 640 180", GRASS(640, 146) + g(0, 18, side(250)[1]) + g(470, 18, hen()[1]) + HEART(446, 30, 1.4))
+
+
+def misebi():
+    """高い時計を見せびらかす人と、おどろく2人"""
+    s = L("M0 156H520", "#fff", 5) + g(110, 80, man(0, 0, 1.3, "M0 26L-12 60M0 26L12 60", "M0 6L-24 22M0 6L26 -12"))
+    s += g(152, 0, watch("#C98F2E", GOLD, "#1C2F7A", True)[1], .44) + L("M210 14l20 -8M214 38h22M206 62l18 10M142 20l-16 -8", YE, 6)
+    for x in (360, 450):
+        s += g(x, 88, man(0, 0, 1.15, "M0 26L-12 60M0 26L12 60", "M0 6L-20 -4L-12 -12M0 6L20 -4L12 -12"))
+    return ("0 -14 520 176", s)
+
+
+F.update({"erabu3": erabu3(), "motemusuko": motemusuko(), "jamadate": jamadate(), "misebi": misebi()})
 if __name__ == "__main__":
+    os_.RITTAI = True
     os_.main()
