@@ -402,7 +402,7 @@ def build_sheet(
     return template.replace("__TITLE__", title).replace("/*__DATA__*/null", payload)
 
 
-ZUKAI_FONT = Path(__file__).with_name("zukai_assets") / "NotoSansJP-Black.ttf"
+ZUKAI_FONT = Path(__file__).with_name("zukai_assets") / "CorporateLogoBold.ttf"
 # 図解の文字に使う字体に、いつも入れておく文字(かな・英数字・記号)
 _BASE_CHARS = "".join(chr(c) for c in list(range(0x20, 0x7F)) + list(range(0x3041, 0x3097)) + list(range(0x30A1, 0x30FD)))
 _BASE_CHARS += "、。・ー〜！？（）「」『』【】％※→←↑↓…０１２３４５６７８９＋－×÷＝"

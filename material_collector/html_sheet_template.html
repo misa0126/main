@@ -1206,7 +1206,7 @@ function zkTextBlock(text, px, color, emph, align) {
   const ctx = zkCanvas(1, 1).getContext("2d");
   const lines = zkBalance(text).map(l => {
     const runs = zkRuns(l, px, color, emph);
-    for (const r of runs) { ctx.font = `900 ${r.px}px ${zkFamily()}`; r.w = ctx.measureText(r.t).width + (r.plate ? r.px * 0.7 : 0); }
+    for (const r of runs) { ctx.font = `900 ${r.px}px ${zkFamily()}`; ctx.letterSpacing = (-0.03 * r.px) + "px"; r.w = ctx.measureText(r.t).width + (r.plate ? r.px * 0.7 : 0); }
     // 大きさのちがう切れはしの間は、大きいほうの字の1割あける(【事故】の「事」が前の「の」に重なった。2026年12月14日)
     for (let i = 1; i < runs.length; i++) if (runs[i].px !== runs[i - 1].px || runs[i].plate || runs[i - 1].plate) runs[i].gap = Math.max(runs[i].px, runs[i - 1].px) * 0.1;
     for (const r of runs) r.w += r.gap || 0;
@@ -1223,7 +1223,7 @@ function zkTextBlock(text, px, color, emph, align) {
       const base = y + l.h * 0.88;
       for (const r of l.runs) {
         x += r.gap || 0;
-        c.font = `900 ${r.px}px ${zkFamily()}`; c.fillStyle = r.color; c.textBaseline = "alphabetic";
+        c.font = `900 ${r.px}px ${zkFamily()}`; c.letterSpacing = (-0.03 * r.px) + "px"; c.fillStyle = r.color; c.textBaseline = "alphabetic";
         let tx = x;
         if (r.plate) {
           if (step === 1) { x += r.w - (r.gap || 0); continue; }
