@@ -234,6 +234,8 @@ def scene_count_note(script_text: str, table_text: str) -> str | None:
     shapes = [ov for seg in segments for ov in seg["shapes"]]
     drawn = sum(ov["kind"] not in ("消す", "薄く", "暗く", "戻す") for ov in shapes) + sum(1 for seg in segments for ov in seg["overlay"] if ov)
     lines = _script_rows(script_text)
+    if re.search(r"^~\d+: 絵 ページ ", table_text, re.M):  # 1ページずつ手で組む回は、下地もページごとに変える(2026年12月31日)
+        return None
     if drawn < 100 or not lines or lines[-1]["utt"] + 1 < 200 or len(segments) <= MAX_SCENES:
         return None
     return f"⚠ 後ろの画像の区切りが{len(segments)}個。1つの章に1枚にして、{MAX_SCENES}個までにする"

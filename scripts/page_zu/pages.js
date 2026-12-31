@@ -20,7 +20,7 @@ const AR=(d,c=WH,w=13)=>{const n=d.match(/-?[\d.]+/g).map(Number),[x0,y0,x1,y1]=
  return `<g filter="url(#ts)">${L(d,INK,w+9)}<path d="${H}" fill="${c}" stroke="${INK}" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/>${L(d,c,w)}<path d="${H}" fill="${c}"/></g>`};
 const X=(x,y,r=46,w=20)=>`<g filter="url(#ts)">${L(`M${x-r} ${y-r}L${x+r} ${y+r}M${x+r} ${y-r}L${x-r} ${y+r}`,INK,w+12)}${L(`M${x-r} ${y-r}L${x+r} ${y+r}M${x+r} ${y-r}L${x-r} ${y+r}`,RE,w)}</g>`;
 const NO=(x,y,n,c=YE)=>`<g filter="url(#ts)">${C(x,y,40,c)}${t_(x,y+25,n,68)}</g>`;
-const pic=(f,x,y,w,h,r=0)=>`<g transform="rotate(${r} ${x+w/2} ${y+h/2})" filter="url(#sh)"><rect x="${x-9}" y="${y-9}" width="${w+18}" height="${h+18}" fill="#fff"/><image href="${f}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/></g>`;
+const pic=(f,x,y,w,h,r=0)=>`<g transform="rotate(0)" filter="url(#sh)"><rect x="${x-9}" y="${y-9}" width="${w+18}" height="${h+18}" fill="#fff"/><image href="${f}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/></g>`;
 const coinG=(r)=>C(0,0,r,'url(#gold)')+C(0,0,r*.76,'none',`stroke="#A86A10" stroke-width="5"`)+t_(0,r*.32,'10円',r*.62,'#7A4A08');
 
 // ① お札を真ん中に置いて、まわりから線で書きこむ

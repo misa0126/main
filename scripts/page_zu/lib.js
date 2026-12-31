@@ -8,7 +8,8 @@ const RN=(x,y,w,h,f,r=0,e='')=>R(x,y,w,h,f,r,e);
 const C=(x,y,r,f,e=`stroke="${INK}" stroke-width="5"`)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
 const E_=(x,y,a,b,f,e=`stroke="${INK}" stroke-width="5"`)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${e}/>`;
 const L=(d,c,w,e='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
-const G=(x,y,c,s=1,r=0,e='')=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" ${e}>${c}</g>`;
+const GR=(x,y,c,s=1,r=0,e='')=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" ${e}>${c}</g>`,
+G=(x,y,c,s=1,r=0,e='')=>GR(x,y,c,s,Math.abs(r)>45?90:0,e);
 // 画面の文字。いちばん小さくて 74px(字幕は 66px)
 const T=(x,y,s,z=80,c=WH,a='middle')=>{if(z<74)throw 'small '+s;return `<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" fill="${c}" stroke="#0c0c14" stroke-width="${z*.17}" paint-order="stroke" stroke-linejoin="round" filter="url(#ts)">${s.replace(/\[(.+?)\|(.+?)\]/g,(_,w,k)=>`<tspan fill="${({r:RE,y:YE,b:BL})[k]}">${w}</tspan>`)}</text>`};
 // 物に書いてある字(絵の一部)
@@ -64,7 +65,7 @@ const ticket=(n='38')=>`<g filter="url(#sh)">${P('M-95 -44Q-95 -62 -77 -62H77Q95
 const ingot=()=>P('M-52 24L-34 -24H34L52 24Z','url(#gold)')+PN('M-28 -17H28L32 -8H-32Z','#fff8');
 const ingots=(cols)=>{let s='';cols.forEach((n,i)=>{for(let k=0;k<n;k++)s+=G(i*112+(k%2?10:0),-k*50,ingot())});return s};
 const arrow=(d,c=WH,w=20,m='e')=>L(d,INK,w+12)+L(d,c,w);
-const head=(x,y,r,c=WH,s=1)=>G(x,y,P('M-34 -34L30 0L-34 34Z',c),s,r);
+const head=(x,y,r,c=WH,s=1)=>GR(x,y,P('M-34 -34L30 0L-34 34Z',c),s,r);
 const cloud=(s=1)=>PN('M-90 20Q-110 -14 -70 -24Q-60 -64 -14 -52Q14 -84 50 -50Q96 -54 90 -14Q112 10 80 22Z','#fff');
 const shade=`<rect x="211" y="0" width="1498" height="775" fill="url(#vig)"/>`;
 const photo=(f,dim=.5)=>`<image href="${f}" x="211" y="-34" width="1498" height="843" preserveAspectRatio="xMidYMid slice"/><rect x="211" y="0" width="1498" height="775" fill="#0a0c16" opacity="${dim}"/>${shade}`;
