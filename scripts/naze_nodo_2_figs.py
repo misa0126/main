@@ -3,6 +3,7 @@ PYTHONPATH=. python scripts/naze_nodo_2_figs.py scripts/naze_nodo_2_scenes.txt <
 色: 水色=空気、オレンジ=食べ物、薄赤=門(声帯)と危険、黄=交差点・答え"""
 import importlib.util
 import re
+import sys
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("nodo", Path(__file__).with_name("naze_nodo_figs.py"))
@@ -46,7 +47,9 @@ def tadpole():
 _sp = importlib.util.spec_from_file_location("ji", Path(__file__).with_name("naze_jiyuishi_figs.py"))
 ji = importlib.util.module_from_spec(_sp)
 _sp.loader.exec_module(ji)
-ic, man, g, R, T, CI = ji.ic, ji.man, ji.g, ji.R, ji.T, ji.CI
+sys.path.insert(0, str(Path(__file__).parent))
+import zukai_e  # よその絵柄を混ぜないための、自分で描いた小さい絵
+ic, man, g, R, T, CI = zukai_e.ic, ji.man, ji.g, ji.R, ji.T, ji.CI
 STAND = "M0 26L-12 60M0 26L12 60", "M0 6L-24 22M0 6L24 22"
 LN = lambda d, c="#fff", w=6: f'<path d="{d}" stroke="{c}" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
 
@@ -145,8 +148,8 @@ def gate2():
 
 def lift():
     s = g(130, 96, man(0, 0, 1.4, "M0 26L-20 44L-16 60M0 26L20 44L16 60", "M0 2L-30 -10L-34 -44M0 2L30 -10L34 -44")) + R(66, -34, 128, 62, "#B98552", 5, W) + R(120, -34, 20, 62, "#E6BE8A", 0, "") + T(130, 10, "", 20)
-    s += CI(130, 106, 13, RD, W) + R(212, 40, 80, 44, "#fff", 10, 'stroke="#2B2B33" stroke-width="3"') + T(252, 72, "うっ", 26, INK) + R(60, 180, 140, 10, "#5C6678", 4, "")
-    return ("20 -42 280 236", s)
+    s += CI(130, 106, 13, RD, W) + R(206, 28, 104, 62, "#fff", 14, 'stroke="#2B2B33" stroke-width="3"') + T(258, 76, "うっ", 44, INK) + R(60, 180, 140, 10, "#5C6678", 4, "")
+    return ("56 -42 262 236", s)
 
 
 def vowel():
@@ -164,6 +167,105 @@ def mochi20():
     return ("4 6 560 292", "".join(g((i % 5) * 110, (i // 5) * 70, n.mochi()) for i in range(20)))
 
 
+# ---- 仕掛けと、言葉だけの画面の代わりの絵(2026年12月31日) ----
+EDGE = f'stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"'
+
+
+def chizu(k):
+    """のどの地図。k=0: 交わる所だけ破れて「？」 1: 食べ物の1本道がつながる 2: 上の鼻と下の肺がつながって交わる 3: 門が付く"""
+    s = DEFS + f'<path d="{FACE_}" fill="{SKIN}" {W}/><circle cx="46" cy="72" r="5" fill="{INK}"/>'
+    hole = lambda d, w=17: f'<path d="{d}" stroke="{HOLE}" stroke-width="{w}" fill="none" stroke-linecap="round"/>'
+    if k == 0:
+        s += hole("M24 100Q50 88 74 88") + hole("M36 142Q54 137 72 137") + f'<path d="M100 206V240" stroke="{HOLE}" stroke-width="19"/><path d="M142 206V240" stroke="{HOLE}" stroke-width="17"/>'
+        s += f'<path d="M82 92L104 84L122 92L146 86L162 104L156 126L166 150L158 176L164 196L138 200L120 194L96 202L82 184L88 160L78 138L88 116Z" fill="#20232D" stroke="#fff" stroke-width="4" stroke-dasharray="8 7" stroke-linejoin="round"/>' + T(122, 170, "？", 76, Y)
+        return ("2 -4 186 248", s)
+    if k == 1:
+        return ("2 -4 186 248", s + hole("M36 142Q70 132 104 140Q142 150 142 190V228") + f'<path d="M142 200V240" stroke="{HOLE}" stroke-width="17"/>' + flow(n.FOOD, O, 10))
+    s = head("both", mark=True)
+    if k == 3:
+        s += DOOR
+    return ("2 -4 186 248", s)
+
+
+def lung1():
+    """答えの1枚: 食べ物の道の壁から生えた袋。後ろに淡い光"""
+    s = f'<defs><radialGradient id="hl"><stop offset="0" stop-color="#9BE6FF" stop-opacity=".62"/><stop offset=".5" stop-color="#59C4F0" stop-opacity=".22"/><stop offset="1" stop-color="#59C4F0" stop-opacity="0"/></radialGradient></defs>' + CI(150, 150, 150, "url(#hl)", "")
+    s += tube("M196 60V240", O, 22) + f'<path d="M184 104H160Q148 106 146 120Q104 126 100 168Q98 206 132 206Q170 204 170 160Q170 136 164 124H184Z" fill="{B}" {W}/>'
+    return ("0 0 300 300", s)
+
+
+def para():
+    return ("0 0 230 130", DEFS + tube("M14 38H190", O, 22) + tube("M14 94H190", B, 22) + flow("M30 38H188", "#ffffff", 7) + flow("M30 94H188", "#ffffff", 7))
+
+
+def xroad(patch=False):
+    s = DEFS + tube("M14 30Q110 30 210 106", B, 24) + tube("M14 106Q110 106 210 30", O, 24)
+    if not patch:
+        return ("0 6 230 126", s + CI(118, 68, 30, "none", f'stroke="{Y}" stroke-width="7"'))
+    pt = lambda x, y, a, c: f'<g transform="translate({x} {y}) rotate({a})">' + R(-27, -21, 54, 42, c, 5, EDGE) + LN("M-20 -14H20V14H-20Z", "#fff", 2.5).replace("/>", ' stroke-dasharray="6 5"/>') + "</g>"
+    return ("0 0 230 136", s + pt(116, 68, 0, "#C98A4B") + pt(48, 32, 4, "#6E9B52") + pt(186, 46, -36, "#B8566A") + pt(52, 106, -4, "#4F77A8"))
+
+
+def ring_t(x, y, k=1):
+    """この回の目印: 交わる2本の道の小さい輪"""
+    return g(x, y, CI(0, 0, 30, INK, f'stroke="{Y}" stroke-width="6"') + LN("M-18 -14Q0 -12 18 14", B, 8) + LN("M-18 14Q0 12 18 -14", O, 8), k)
+
+
+def nenpyo(k):
+    """年表。k=1: 肺ができた 2: 陸に上がった"""
+    s = DEFS + flow("M10 150H640", "#ffffff", 7) + ring_t(130, 150) + g(20, 0, fish(gill=True, pouch=2).replace(DEFS, ""), .74)
+    if k == 2:
+        legs = "".join(f'<path d="M{x} 112Q{x-6} 134 {x-18} 142H{x+10}" stroke="#5F8494" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' for x in (96, 190))
+        s += ring_t(490, 150) + g(380, 0, legs + fish(gill=False, pouch=2).replace(DEFS, ""), .74)
+    return ("4 0 660 186", s)
+
+
+def hic():
+    """ひっく: 息を吸ったとたんに、のどの門が閉まる"""
+    s = g(100, 86, man(0, 0, 2.1, *STAND)) + CI(100, 80, 5, INK, "") + R(80, 92, 40, 12, RD, 6, EDGE) + LN("M58 14L42 2M100 4V-14M142 14L158 2", Y, 7)
+    return ("20 -22 262 236", s + R(166, 28, 112, 56, "#fff", 14, EDGE) + T(222, 70, "ひっく", 34, INK))
+
+
+def sedai(k):
+    """5世代の管。少しずつ離すはずが、半分だけ切れた世代で止まる"""
+    s = DEFS
+    for i in range(5):
+        a = tube("M78 10V150", O, 17)
+        if i == 2:
+            a += tube("M32 10V44", B, 17) + tube("M32 108V150", B, 17)
+        else:
+            a += tube("M32 10V150" if i < 2 else f"M{32 - (i - 2) * 10} 10V150", B, 17)
+        if i < 2:
+            a += tube("M40 76H70", B, 17 - i * 8)
+        if k and i == 2:
+            a += LN("M8 52L56 100M56 52L8 100", INK, 16) + LN("M8 52L56 100M56 52L8 100", RD, 10)
+        s += f'<g opacity="{.25 if k and i > 2 else 1}">' + g(i * 128, 0, a) + "</g>"
+    s += "".join(LN(f"M{x} 80h16m0 0l-8 -8m8 8l-8 8", "#fff", 5) for x in (98, 226))
+    return ("4 -4 610 168", s)
+
+
+def kirin():
+    """首の長いキリン。脳から胸まで下りて戻る神経"""
+    C1, C2 = "#F0C25A", "#A8692E"
+    s = "".join(f'<path d="M{x} 236V322" stroke="{INK}" stroke-width="21" stroke-linecap="round"/><path d="M{x} 236V322" stroke="{C1}" stroke-width="16" stroke-linecap="round"/>' for x in (112, 140, 200, 226))
+    s += f'<path d="M98 186L64 52Q30 60 16 48Q14 32 40 26L52 12L62 24Q88 24 94 52L134 172Q210 168 238 188Q250 232 226 252Q160 264 110 246Q92 226 98 186Z" fill="{C1}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>' + LN("M52 14V2M66 20V4", C2, 6) + CI(48, 38, 4.5, INK, "")
+    s += "".join(f'<path d="M{x} {y}l14 -5l9 10l-8 12l-14 -3Z" fill="{C2}"/>' for x, y in ((150, 188), (180, 182), (208, 196), (160, 220), (192, 218), (216, 232)))
+    s += f'<path d="M72 42Q80 60 86 84L118 190Q124 216 112 218Q102 216 100 194L76 88" stroke="{INK}" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M72 42Q80 60 86 84L118 190Q124 216 112 218Q102 216 100 194L76 88" stroke="{Y}" stroke-width="7" fill="none" stroke-linecap="round"/>'
+    s += f'<path d="M112 238l-14 -14q-6 -12 6 -14q6 0 8 6q2 -6 8 -6q12 2 6 14Z" fill="{RD}" {EDGE}/>'
+    return ("4 -6 252 344", s)
+
+
+def heiten():
+    """文字なしのオチ: 胃のほうが先にシャッターを下ろす。外に餅の列"""
+    s = f'<path d="M96 6V44Q92 70 60 74Q20 86 22 138Q28 206 104 208Q184 206 190 134Q192 66 150 58Q128 54 126 6Z" fill="#F0A0A8" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>'
+    s += R(58, 96, 98, 84, "#C9CDD6", 4, EDGE) + LN("M62 110H152M62 124H152M62 138H152M62 152H152M62 166H152", "#8D94A1", 3) + R(96, 170, 22, 8, INK, 3, "")
+    m = n.mochi()
+    s += "".join(g(212 + (i % 4) * 62, 176 - (i // 4) * 40, m, .52) for i in range(12)) + LN("M4 212H470", "#fff", 5)
+    s += LN("M34 60Q26 52 30 42M14 78Q4 74 4 62", Y, 5)
+    return ("-4 0 480 222", s)
+
+
+FACE_ = n.FACE
 F = os_.FIG
 F.update({
     "h_nolid": one(nolid, HB), "h_raise": one(raised, HB), "h_door": one(head("none", extra=DOOR), HB),
@@ -174,8 +276,9 @@ F.update({
     "hint": hint(), "gulp": gulp(), "wall": wall(), "pouches": pouches(), "embryo4": embryo4(), "snorkel": snorkel(), "stand2": stand2(), "gate2": gate2(), "lift": lift(),
     "vowel": vowel(), "sandwich": sandwich(), "mochi20": mochi20(),
 })
+F.update({f"chizu{k}": chizu(k) for k in range(4)} | {"lung1": lung1(), "para": para(), "xroad": xroad(), "patch": xroad(True), "nen1": nenpyo(1), "nen2": nenpyo(2), "hic": hic(), "sedai0": sedai(0), "sedai1": sedai(1), "kirin": kirin(), "heiten": heiten()})
 # 図の中の小さな字は外す(字幕より小さくなるため。名前は区切り表の「文字」で置く)。値は新しい表示範囲
-NOJI = {"flap": None, "wall": None, "pouches": "0 4 300 428", "embryo4": "-10 -4 494 186", "gate2": "0 8 530 164", "crowd5": "-4 -4 704 138"}
+NOJI = {"guard": "-6 -48 292 254", "flap": None, "wall": None, "pouches": "0 4 300 428", "embryo4": "-10 -4 494 186", "gate2": "0 8 530 164", "crowd5": "-4 -4 704 138"}
 for _k, _v in NOJI.items():
     F[_k] = (_v or F[_k][0], re.sub(r"<text.*?</text>", "", F[_k][1], flags=re.S))
 if __name__ == "__main__":

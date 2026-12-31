@@ -213,7 +213,10 @@ F.update({
     "free_mix": row("WWRr", 4), "rooms_full": rooms(False), "rooms_one": rooms(True), "mus_s": muscle(False), "mus_all": muscle(True), "plan": plan(False), "plan2": plan(True),
 })
 # ---- 組み直し(2026年12月30日)で足した、1画面に1つの大きな図 ----
-ic, man = ji.ic, ji.man
+import sys
+sys.path.insert(0, str(Path(__file__).parent))
+import zukai_e  # よその絵柄を混ぜないための、自分で描いた小さい絵
+ic, man = zukai_e.ic, ji.man
 STAND = "M0 26L-12 60M0 26L12 60", "M0 6L-24 22M0 6L24 22"
 ARW = lambda x, y, c="#fff", n=40: L(f"M{x} {y}H{x+n}M{x+n} {y}l-12 -10M{x+n} {y}l-12 10", c, 7)
 
@@ -287,7 +290,7 @@ def move():
 
 
 def label2():
-    s = g(70, 90, man(0, 0, 1.5, *STAND)) + g(290, 90, man(0, 0, 1.5, *STAND)) + P("M118 4H242V74H142L112 96L122 74H118Z", "#fff", K2) + T(180, 36, "君は", 25, INK) + T(180, 64, "下の2割", 25, INK)
+    s = g(70, 90, man(0, 0, 1.5, *STAND)) + g(290, 90, man(0, 0, 1.5, *STAND)) + P("M118 4H242V74H142L112 96L122 74H118Z", "#fff", K2) + T(180, 58, "2割", 48, INK)
     return ("16 -10 330 200", s + L("M106 -4L254 86M254 -4L106 86", PK, 9))
 
 
@@ -296,10 +299,47 @@ def engawa():
     return ("-6 -34 392 222", s)
 
 
+# ---- 仕掛けと、言葉だけの画面の代わりの絵(2026年12月31日) ----
+def wa(k):
+    """卵を囲む6つの席。k=0: 働き者が全部うめ、外で2匹が寝ている(何の役に立つ？) 1: 働き者が3匹疲れて席が空く 2: 寝ていた2匹と予備が入って輪が閉じる"""
+    seat = [(150, 4), (292, 4), (52, 92), (390, 92), (150, 180), (292, 180)]
+    tired = (1, 2, 5) if k else ()
+    s = g(222, 84, eggs(), .62)
+    for i, (x, y) in enumerate(seat):
+        a = ant(BL)
+        if i in tired:
+            a = ant(YE) if k == 2 else ""
+            s += E(x + 48, y + 34, 58, 38, "#ffffff10", 'stroke="#fff" stroke-width="4" stroke-dasharray="9 8"') if k == 1 else ""
+        a = g(x, y, a, .95) if x < 200 else flip(g(x - 95, y, a, .95), 2 * x) if a else ""
+        s += a
+    if k == 0:
+        s += "".join(g(566, y, ant(YE, "rest"), .95) for y in (4, 92, 180)) + T(716, 146, "？", 84, YE)
+    elif k == 1:
+        s += "".join(g(566, y, ant(YE, "rest"), .95) for y in (4, 92, 180))
+    else:
+        s += "".join(g(566, y, ant(BL, "tired"), .95) for y in (4, 92, 180))
+    return ("18 -24 762 294", s + L("M536 -22V236", "#ffffff", 5) + L("M24 262H772", "#fff", 6))
+
+
+def ant1(c, m):
+    """答えの1枚: アリ1匹だけ。後ろに淡い光"""
+    s = '<defs><radialGradient id="hl"><stop offset="0" stop-color="#CFF4FF" stop-opacity=".6"/><stop offset=".5" stop-color="#7FDFFF" stop-opacity=".2"/><stop offset="1" stop-color="#7FDFFF" stop-opacity="0"/></radialGradient></defs>' + CI(150, 150, 150, "url(#hl)", "")
+    return ("0 0 300 300", s + g(68, 108, ant(c, m), 1.6))
+
+
+def engawa2(bad):
+    """文字なしのオチ: 縁側で寝たまま、横の卵がくさっていく"""
+    vb, s = engawa()
+    return ("-6 -34 620 222", s + g(400, 90, eggs(bad), .92) + (L("M438 74q-10 -12 0 -24q10 -12 0 -24M486 66q-10 -12 0 -24q10 -12 0 -24M534 74q-10 -12 0 -24q10 -12 0 -24", "#A9C27A", 6) if bad else ""))
+
+
+F.update({"wa0": wa(0), "wa1": wa(1), "wa2": wa(2), "ant1": ant1(BL, "ok"), "ant1t": ant1(BL, "tired"), "engawa1": engawa2(False), "engawa2": engawa2(True)})
 F.update({
     "riddle": riddle(), "team_b": team("b" * 30), "team_mix": team("bybbyb" "bbybby" "ybbbyb" "bbybbb" "bybbyb"), "team_y": team("y" * 30), "team_mix2": team("yYyyYy" "YyYyyY" "yyYYyy" "yYyyYy" "YyyYyY"), "team_r": team("r" * 30),
     "hundred5": hundred5(), "queen": queen(), "match": match(), "care_b": care_b(), "care_bad": care_bad(), "care_swap": care("swap"), "hedge": hedge(), "out_top": row("--bbbbbbyy"), "in_top": row("YYbbbbbbyy"), "out_low": row("bbbbbbbb--"),
     "fire": fire(), "fat": fat(), "tunback": tunback(), "layer": layer(), "move": move(), "label2": label2(), "engawa": engawa(),
 })
+import re
+F["match"] = ("-12 22 566 214", re.sub(r"<text.*?</text>", "", F["match"][1], flags=re.S))  # 名前は区切り表の「文字」で置く
 if __name__ == "__main__":
     os_.main()

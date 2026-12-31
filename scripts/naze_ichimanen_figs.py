@@ -219,7 +219,9 @@ def shred():
 
 
 # ---- 組み直し(2026年12月30日)で足した、1画面に1つの大きな図 ----
-ic, tip, man = ji.ic, ji.tip, ji.man
+sys.path.insert(0, str(Path(__file__).parent))
+import zukai_e  # よその絵柄を混ぜないための、自分で描いた小さい絵
+ic, tip, man = zukai_e.ic, ji.tip, ji.man
 AR = lambda x1, y1, x2, y2, c="#fff", w=7: L(f"M{x1} {y1}L{x2} {y2}", c, w) + tip(x2, y2, math.atan2(y2 - y1, x2 - x1), c, w)
 DOT = 'stroke-dasharray="8 8"'
 HAND = "M0 26L-12 60M0 26L12 60", "M0 6L-24 22M0 6L26 0"
@@ -505,6 +507,76 @@ def stonechain():
     return ("-4 -4 158 138", ic("desktop-computer", 6, -4, 4.2) + R(28, 22, 84, 44, "#1C5F8C", 3, "") + T(70, 54, "−1万円", 21, "#fff"))
 
 
+# ---- 仕掛けと、言葉だけの画面の代わりの絵(2026年12月31日) ----
+def who(k):
+    """k=0: 色のないお札を、影だけの相手に渡す(オープニングの種)。k=1: 影の正体は、次に受け取ってくれる人"""
+    st = 'stroke="#fff" stroke-width="3" stroke-dasharray="8 7"'
+    s = L("M4 206H556", "#fff", 5) + g(70, 116, man(0, 0, 1.5, *HAND))
+    if k == 0:
+        s += g(142, 78, R(0, 0, 200, 92, "#5A6072", 5, st), .62) + AR(286, 106, 356, 106, "#C9CDD6")
+        s += g(446, 116, man(0, 0, 1.5, *STAND).replace("#fff", "#14161F").replace(CI(-7, -16, 2.4, INK, ""), "").replace(CI(7, -16, 2.4, INK, ""), ""))
+        return ("0 -46 560 256", s + EL(446, -4, 78, 40, "none", st) + T(446, 16, "？", 58, YE))
+    s += g(142, 78, note(), .62) + AR(286, 106, 356, 106, YE) + g(446, 116, man(0, 0, 1.5, *STAND)) + EL(446, -4, 78, 40, "#fff", K2) + CI(446, 47, 7, "#fff", K2) + g(398, -26, note(), .47)
+    return ("0 -46 560 256", s)
+
+
+def cig1():
+    """答えの1枚: たばこ1本だけ。後ろに淡い光"""
+    s = '<defs><radialGradient id="hl"><stop offset="0" stop-color="#FFF3A0" stop-opacity=".7"/><stop offset=".45" stop-color="#FFE45C" stop-opacity=".26"/><stop offset="1" stop-color="#FFE45C" stop-opacity="0"/></radialGradient></defs>' + CI(150, 150, 150, "url(#hl)", "")
+    return ("0 0 300 300", s + g(66, 134, R(0, 0, 168, 32, "#fff", 4, K2) + R(0, 0, 50, 32, "#E0A25C", 4, K2)))
+
+
+def want(x, y, inner):
+    return EL(x, y, 50, 40, "#fff", K2) + inner
+
+
+def mismatch2():
+    """チーズを持ってジャムが欲しい人と、ジャムは持っているがチーズはいらない人"""
+    j, ch = jar("#C2334A", "ジャム")[1], ic("cheese-wedge", 0, 0, 1.6)
+    s = g(70, 150, man(0, 0, 1.25, *HAND)) + g(108, 136, ch) + want(70, 44, g(46, 12, j, .46)) + CI(70, 98, 7, "#fff", K2)
+    s += g(390, 150, man(0, 0, 1.25, "M0 26L-12 60M0 26L12 60", "M0 6L-26 0M0 6L24 22")) + g(302, 122, j, .46) + want(390, 44, ic("cheese-wedge", 364, 18, 1.6) + L("M366 20L414 68M414 20L366 68", PK, 9)) + CI(390, 98, 7, "#fff", K2)
+    return ("10 0 440 232", s + L("M212 142L246 176M246 142L212 176", PK, 12))
+
+
+def tel(n):
+    """電話で話が変わっていく3人。だんだん青ざめる"""
+    face = ("M-5 -4Q0 -1 5 -4", "M-5 -3H5", "M-6 -1Q0 -9 6 -1")[n]
+    return ("8 24 112 170", g(64, 84, man(0, 0, 1.5, *STAND, face)) + g(84, 40, f'<g transform="rotate(14)">{ic("telephone-receiver", 0, 0, 1.3)}</g>') + (P("M34 34Q24 50 34 54Q44 50 34 34Z", BL, K2) if n else ""))
+
+
+def paper():
+    return ("-4 -4 178 138", R(0, 0, 170, 130, "#F4F1E6", 3, K2) + R(12, 12, 146, 26, INK, 0, "") + R(12, 50, 64, 50, "#B9BEC7", 0, "") + L("M88 54H158M88 70H158M88 86H158M12 114H158", "#8D94A1", 5) + g(18, 60, P("M8 0H72L84 30H-4Z", "#F2C230", K2), .62))
+
+
+def flat_balloon():
+    return ("-4 -4 128 150", P("M58 20Q92 14 88 46Q84 72 62 78Q34 74 30 48Q28 22 58 20Z", "#C98A4B", K2) + L("M44 34q8 8 2 18M66 32q-6 12 4 22", "#8A5A34", 4) + P("M62 78l-8 10h16Z", "#C98A4B", K2) + L("M62 88q-10 16 2 28t-2 26", "#fff", 4) + L("M104 30l10 -8M106 48h14M102 66l10 8", "#C9CDD6", 5))
+
+
+def eyes3():
+    s = "".join(g(6 + i * 9, 50 + i * 16, note(), .56) for i in range(3)) + P("M20 26Q75 -26 130 26Q75 74 20 26Z", "#fff", K2) + CI(75, 25, 20, BL, K2) + CI(75, 25, 9, INK, "")
+    return ("-4 -8 158 154", s)
+
+
+def holo():
+    return ("-4 -8 158 154", g(0, 34, note(), .72) + g(98, 40, "".join(R(0, i * 10, 26, 10, c, 0, "") for i, c in enumerate((BL, YE, PK, "#8CCB5E", BL))) + R(0, 0, 26, 50, "none", 2, K2)) + ic("magnifying-glass-tilted-left", 84, 26, 1.9))
+
+
+def lawbook():
+    return ("-4 -8 158 154", R(22, 4, 104, 132, "#2F6DA8", 6, K2) + R(22, 4, 16, 132, "#1C4A78", 4, K2) + T(82, 64, "法", 44, "#fff") + R(50, 86, 64, 30, "#EADFC0", 3, K2) + T(82, 108, "お札", 20, "#5B4327"))
+
+
+def rock(k):
+    """文字なしのオチ: 裏の石を自慢する人 → バツ印をつけられる"""
+    s = L("M4 188H420", "#5E8E4E", 8) + g(236, 24, stone_body(k == 1))
+    if k == 0:
+        return ("0 0 424 196", s + g(110, 98, man(0, 0, 1.45, "M0 26L-12 60M0 26L12 60", "M0 6L-24 22M0 6L30 -8", "M-6 -5Q0 3 7 -7") + L("M-13 -25L-3 -21M13 -25L3 -21", INK, 2.5)) + L("M228 34L212 20M404 34L418 20", YE, 7))
+    return ("0 0 424 196", s + g(110, 98, man(0, 0, 1.45, "M0 26L-12 60M0 26L12 60", "M0 6L-22 -8L-16 -20M0 6L22 -8L16 -20", "M-5 0Q0 -9 5 0")) + P("M66 42Q56 58 66 62Q76 58 66 42Z", BL, K2) + P("M158 50Q148 66 158 70Q168 66 158 50Z", BL, K2))
+
+
+def runner():
+    return ("0 0 150 160", g(80, 60, man(0, 0, 1.45, WALK, "M0 6L-24 0M0 6L22 16", "M-4 -2Q0 -8 4 -2")) + L("M4 50H26M0 76H24M8 102H28", "#fff", 5) + P("M110 20Q102 34 110 38Q118 34 110 20Z", BL, K2))
+
+
 F = os_.FIG
 F.clear()
 F.update({
@@ -527,8 +599,9 @@ F.update({
     "tilt": tilt(), "pile2": pile2(), "watch": watch(), "fake": fake(), "law": law(), "pc": stonechain(),
     "xnote": crossed(note(), 5, 28, .7), "xgold": crossed(goldtag()[1].split('<path d="M134 44')[0], 13, 22, .46), "xstamp": crossed(stamp()[1], 4, 22, .58),
 })
+F.update({"rock0": rock(0), "rock1": rock(1), "runner": runner(), "who0": who(0), "who1": who(1), "cig1": cig1(), "mismatch2": mismatch2(), "tel0": tel(0), "tel1": tel(1), "tel2": tel(2), "paper": paper(), "flat_balloon": flat_balloon(), "eyes3": eyes3(), "holo": holo(), "lawbook": lawbook()})
 # 図の中の小さな字は外す(字幕より小さくなるため。名前は区切り表の「文字」で置く)。値は新しい表示範囲
-NOJI = {"iraq": None, "owner": "0 -20 460 210", "ring": None, "ring_down": None, "pile2": None, "circle2": "-10 -6 420 240"}
+NOJI = {"balloon": None, "priest": "0 0 156 190", "iraq": None, "owner": "0 -20 460 210", "ring": None, "ring_down": None, "pile2": None, "circle2": "-10 -6 420 240"}
 for _k, _v in NOJI.items():
     F[_k] = (_v or F[_k][0], re.sub(r"<text.*?</text>", "", F[_k][1], flags=re.S))
 if __name__ == "__main__":

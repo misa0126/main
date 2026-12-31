@@ -3,6 +3,7 @@ PYTHONPATH=. python scripts/naze_akachan_kioku_2_figs.py scripts/naze_akachan_ki
 色: 黄=思い出・ケーキの家、緑=新しい神経・新しい道。部品と多くの絵は前の版 naze_akachan_kioku_figs.py を使い、家の名前と熱気球だけ変える"""
 import importlib.util
 import re
+import sys
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("ak", Path(__file__).with_name("naze_akachan_kioku_figs.py"))
@@ -11,7 +12,7 @@ spec.loader.exec_module(ak)
 F, W, INK, g, SK = ak.os_.FIG, ak.W, ak.INK, ak.g, ak.SK
 for k in [k for k in F if k.startswith("town")]:
     vb, s = F[k]
-    F[k] = (vb, s.replace("思い出の家", "ケーキの家"))
+    F[k] = (vb, re.sub(r"<text.*?</text>", "", s, flags=re.S))
 
 
 def balloon():
@@ -30,7 +31,9 @@ F["people20"] = ("-3 -3 404 132", "".join(g(i % 10 * 40, i // 10 * 70, ak.PERSON
 _sp = importlib.util.spec_from_file_location("ji", Path(__file__).with_name("naze_jiyuishi_figs.py"))
 ji = importlib.util.module_from_spec(_sp)
 _sp.loader.exec_module(ji)
-ic, man, R, T, CI = ji.ic, ji.man, ji.R, ji.T, ji.CI
+sys.path.insert(0, str(Path(__file__).parent))
+import zukai_e  # よその絵柄を混ぜないための、自分で描いた小さい絵
+ic, man, R, T, CI = zukai_e.ic, ji.man, ji.R, ji.T, ji.CI
 Y, RD, GN, B = ak.Y, ak.RD, "#7ED67E", "#5CC8F5"
 STAND = "M0 26L-12 60M0 26L12 60", "M0 6L-24 22M0 6L24 22"
 LN = lambda d, c="#fff", w=6: f'<path d="{d}" stroke="{c}" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -57,7 +60,7 @@ def mirror():
 
 
 def belly():
-    s = ic("pregnant-woman", 0, 0, 6.2) + BUB(280, 56, 82, 48, 170, 60) + T(280, 50, "同じ文章を", 24, INK) + T(280, 80, "何週間も", 24, INK)
+    s = ic("pregnant-woman", 0, 0, 6.2) + T(280, 50, "同じ文章を", 24, INK) + T(280, 80, "何週間も", 24, INK)
     return ("20 -4 350 208", s)
 
 
@@ -85,7 +88,7 @@ def streets():
 def kouji():
     cone = '<path d="M20 0L38 60H2Z" fill="#FF8A3D"/><path d="M13 24H27L31 38H9Z" fill="#fff"/><rect x="-6" y="58" width="52" height="10" rx="3" fill="#D86A20"/>'
     s = R(0, 0, 360, 190, "#2F4A3E", 10, W) + LN("M0 96H128", "#7C8696", 40) + LN("M232 96H360", "#7C8696", 40) + LN("M14 96H108", Y, 7) + R(128, 60, 104, 72, "#8A6A4B", 6, W) + "".join(CI(x, y, 7, "#6B4F36", "") for x, y in ((150, 84), (186, 104), (212, 80)))
-    s += g(124, 26, cone, .8) + g(202, 96, cone, .8) + g(256, 34, ic("house", 0, 0, 2.6)) + f'<path d="M128 14H232L228 40H132Z" fill="{Y}" {W}/>' + T(180, 35, "工事中", 21, INK)
+    s += g(124, 26, cone, .8) + g(202, 96, cone, .8) + g(256, 34, ic("house", 0, 0, 2.6)) + f'<path d="M128 14H232L228 40H132Z" fill="{Y}" {W}/>' + T(180, 37, "工事中", 29, INK)
     return ("-6 -6 372 202", s)
 
 
@@ -100,8 +103,8 @@ def selfie():
 
 
 def zoo_talk():
-    s = g(60, 146, man(0, 0, 1.45, *STAND)) + g(316, 170, man(0, 0, 1, *STAND)) + BUB(96, 26, 98, 34, 70, 82) + T(96, 35, "何を見た？", 26, INK) + BUB(290, 58, 66, 46, 312, 124) + ic("elephant", 254, 22, 2.2)
-    return ("-10 -14 380 254", s)
+    s = g(60, 146, man(0, 0, 1.45, *STAND)) + g(316, 170, man(0, 0, 1, *STAND)) + BUB(98, 22, 118, 40, 70, 88) + T(98, 36, "何を見た？", 40, INK) + BUB(300, 62, 72, 48, 316, 128) + ic("elephant", 264, 26, 2.2)
+    return ("-24 -22 400 262", s)
 
 
 def reception():
@@ -112,25 +115,115 @@ def reception():
 
 def learn():
     s = ic("baby", 130, 62, 4.6)
-    for x, y, t in ((58, 40, "歩き方"), (342, 40, "言葉"), (200, 14, "人の顔")):
-        s += R(x - 56, y - 26, 112, 44, "#fff", 12, W) + T(x, y + 5, t, 25, INK)
-    return ("-6 -18 412 232", s + LN("M80 64L128 96M128 96l-4 -17M128 96l-17 0M320 64L276 96M276 96l4 -17M276 96l17 0", Y, 7))
+    for x, y, t in ((40, 50, "歩き方"), (360, 50, "言葉"), (200, 8, "人の顔")):
+        s += R(x - 74, y - 34, 148, 58, "#fff", 12, W) + T(x, y + 9, t, 40, INK)
+    return ("-24 -28 460 242", s + LN("M70 86L118 112M118 112l-6 -16M118 112l-17 2M330 86L282 112M282 112l6 -16M282 112l17 2", Y, 7))
 
 
 def bedtime():
     s = R(0, 110, 230, 60, "#5D8FCB", 14, W) + R(-8, 66, 16, 118, "#8A5A34", 4, W) + R(222, 96, 14, 88, "#8A5A34", 4, W) + R(12, 90, 66, 32, "#fff", 12, W) + ic("baby", 18, 58, 1.8) + g(292, 122, man(0, 0, 1.3, "M0 26L-26 34L-26 60M0 26L-14 38L-12 60", "M0 6L-28 16M0 6L20 22"))
-    return ("-14 -46 366 246", s + BUB(176, 8, 92, 44, 262, 62) + T(176, 2, "今日の", 25, INK) + T(176, 32, "出来事", 25, INK))
+    return ("-14 -54 366 254", s + BUB(170, 2, 112, 52, 262, 62) + T(170, -6, "今日の", 38, INK) + T(170, 36, "出来事", 38, INK))
 
 
 def cake5():
-    s = R(0, 0, 230, 190, "#fff", 4, 'stroke="#B8C2D0" stroke-width="2"') + R(14, 14, 202, 142, "#F4D9A6", 0, "") + ic("birthday-cake", 66, 38, 3.1) + T(115, 180, "1歳？", 23, "#7B8794")
-    return ("-6 -6 262 214", s + LN("M86 172H144", RD, 5) + CI(204, 158, 34, RD, W) + T(204, 168, "5歳", 28, "#fff"))
+    s = R(0, 0, 230, 190, "#fff", 4, 'stroke="#B8C2D0" stroke-width="2"') + R(14, 14, 202, 142, "#F4D9A6", 0, "") + g(56, 42, cake(5), 1.18) 
+    return ("-6 -6 270 220", s + CI(212, 160, 44, RD, W) + T(212, 175, "5歳", 40, "#fff"))
 
 
+# ---- 仕掛けと、言葉だけの画面の代わりの絵(2026年12月31日) ----
+def machi(k):
+    """アルバムの左のページに入る小さな町(188×150)。k=1: ケーキの家への道 2: 緑の新しい道が増える 3・4: 道が切れて、家は残る"""
+    road = lambda d, c, w: LN(d, c, w)
+    s = R(0, 0, 188, 150, "#2C4438", 5, W) + road("M26 118V72H100V34H150M100 72V132M26 72V22H62", "#7C8696", 15)
+    if k == 1:
+        s += road("M26 112V72H100V38H140", Y, 7)
+    else:
+        s += road("M60 22V52H132V72M62 72V104H140V132", "#55C46A", 11)
+    if k >= 3:
+        s += road("M14 96H62M132 72H172V104M100 104V72M80 22H112V12M156 132H174", "#55C46A", 11) + road("M26 112V72H62V100", Y, 7) + LN("M88 42L112 66M112 42L88 66", INK, 15) + LN("M88 42L112 66M112 42L88 66", RD, 9)
+    s += R(8, 110, 36, 28, "#FFF3D6", 3, W) + P_("M4 112H48L42 98H10Z", "#E08A3C") + g(128, 6, P_("M2 24L24 4L46 24Z", "#D8752E") + R(7, 24, 34, 24, "#FFF3D6", 0, W) + R(19, 32, 11, 16, "#8A5A34", 0, ""))
+    return s
+
+
+def arubamu(k):
+    """アルバム。左=1歳のページ、右=5歳の砂場。k=0: 写真がなく「？」 1〜3: 白いページの中身は、育っていく町だった 4: 光る"""
+    s = ""
+    s += f'<path d="M4 12Q118 -14 230 12Q342 -14 456 12V262Q342 238 230 264Q118 238 4 262Z" fill="#8A3F42" {W}/><path d="M16 14Q124 -6 228 20V250Q124 228 16 250Z" fill="#FFFDF4"/><path d="M444 14Q336 -6 232 20V250Q336 228 444 250Z" fill="#FFFDF4"/>'
+    if k == 0:
+        s += R(28, 34, 188, 150, "#EDE7D8", 4, 'stroke="#A79C86" stroke-width="3.5" stroke-dasharray="9 8"') + T(122, 138, "？", 84, "#A79C86")
+    else:
+        s += g(28, 34, machi(k))
+    s += T(122, 222, "1歳", 34, INK) + R(248, 34, 188, 150, "#fff", 3, 'stroke="#B8C2D0" stroke-width="2.5"') + R(257, 43, 170, 132, "#BFE3F5", 0, "") + P_("M257 142Q340 116 427 142V175H257Z", "#E3C48D") + CI(310, 130, 22, "#8A5A34", W) + P_("M352 112H396L390 152H358Z", "#5CC8F5") + LN("M354 112Q374 82 394 112", RD, 4.5) + T(342, 222, "5歳", 34, INK)
+    if k == 4:
+        s += R(23, 29, 198, 160, "none", 9, f'stroke="#FFE45C" stroke-width="9"') + "".join(P_(f"M{x} {y-16}L{x+5} {y-5}L{x+16} {y}L{x+5} {y+5}L{x} {y+16}L{x-5} {y+5}L{x-16} {y}L{x-5} {y-5}Z", "#FFE45C") for x, y in ((44, 212), (202, 212), (60, 204), (186, 204)))
+    return ("-6 -14 472 290", s)
+
+
+P_ = lambda d, c: f'<path d="{d}" fill="{c}" {W}/>'
+
+
+def cake(n):
+    """ろうそく n 本のケーキ(100×86)"""
+    s = "".join(R(50 - (n - 1) * 8 + i * 16 - 3.5, 12, 7, 24, ("#FF8082", "#80D8FF")[i % 2], 2, W) + f'<path d="M{50 - (n - 1) * 8 + i * 16} -4q6 8 0 13q-6 -5 0 -13Z" fill="#FFC83D"/>' for i in range(n))
+    return s + R(8, 34, 84, 46, "#A9713F", 6, W) + P_("M6 44Q6 32 18 32H82Q94 32 94 44V52Q88 62 82 53Q76 62 70 53Q63 62 56 53Q50 62 44 53Q37 62 30 53Q24 62 18 53Q12 62 6 52Z", "#FFF8E8") + R(0, 78, 100, 8, "#DDE3EA", 3, W)
+
+
+def cake1():
+    """1歳の誕生日。ケーキをわしづかみ"""
+    s = LN("M10 226H330", "#fff", 6) + g(176, 98, cake(1), 1.46) + ic("baby", 20, 52, 5.4) + LN("M150 172Q178 160 196 150", "#F6CFA8", 17)
+    return ("0 40 340 192", s + "".join(CI(x, y, r, "#fff", W) for x, y, r in ((206, 146, 9), (196, 128, 6), (160, 188, 6))))
+
+
+def house1():
+    """答えの1枚: 道はなくなっても残っている家だけ"""
+    s = '<defs><radialGradient id="hly"><stop offset="0" stop-color="#FFF3A0" stop-opacity=".7"/><stop offset=".5" stop-color="#FFE45C" stop-opacity=".24"/><stop offset="1" stop-color="#FFE45C" stop-opacity="0"/></radialGradient></defs>' + CI(150, 150, 150, "url(#hly)", "")
+    vb, t = F["house_no"]
+    x, y, w, h = map(float, vb.split())
+    z = 150 / h
+    t = F["house_tag"][1]
+    return ("0 0 300 300", s + f'<g transform="translate({150 - w * z / 2:.1f} 74) scale({z:.3f}) translate({-x} {-y})">{t}</g>')
+
+
+def build_():
+    """写真 → 頭の中で、乗っていない熱気球の思い出ができる"""
+    s = g(0, 40, F["balloon_photo"][1], .8) + LN("M184 116H246m0 0l-13 -11m13 11l-13 11", "#fff", 8)
+    return ("-8 -8 560 214", s + g(330, 142, man(0, 0, 1.4, *STAND)) + g(372, 0, F["balloon_think"][1], .84))
+
+
+def slide(k):
+    """同じ思い出の年齢が、大きくなって聞くと後ろへずれる。k=1: 小さいとき 2: 8年後"""
+    s = LN("M10 130H590m0 0l-14 -11m14 11l-14 11", "#fff", 7) + "".join(LN(f"M{x} 120V140", "#fff", 5) for x in range(60, 560, 70))
+    s += g(200, 60, man(0, 0, .8, *STAND)) + CI(200, 130, 15, Y, W)
+    if k == 2:
+        s += g(410, 44, man(0, 0, 1.12, *STAND)) + CI(410, 130, 15, RD, W) + f'<path d="M212 158Q305 206 398 160" stroke="{RD}" stroke-width="7" fill="none" stroke-linecap="round"/>' + LN("M398 160l-17 -1M398 160l-9 14", RD, 7)
+    return ("4 4 594 196", s)
+
+
+def agel(k):
+    """最初の記憶は何歳か。k=1: 5歳の子に聞くと1歳半 2: 大人に聞くと3歳半"""
+    s = LN("M10 190H590m0 0l-14 -11m14 11l-14 11", "#fff", 7) + "".join(LN(f"M{40 + i * 120} 180V200", "#fff", 5) for i in range(5))
+    s += g(220, 62, man(0, 0, .95, *STAND)) + LN("M220 128V160m0 0l-10 -11m10 11l10 -11", Y, 7) + CI(220, 190, 15, Y, W)
+    if k == 2:
+        s += g(460, 48, man(0, 0, 1.4, *STAND)) + LN("M460 140V160m0 0l-10 -11m10 11l10 -11", "#fff", 7) + CI(460, 190, 15, "#fff", W)
+    return ("4 0 594 210", s)
+
+
+def mimi():
+    """音の記憶だけが残っている耳"""
+    s = f'<path d="M150 60Q96 66 94 126Q94 170 124 190Q136 200 136 220Q142 254 172 250Q204 244 202 210Q202 186 222 166Q240 146 236 112Q226 56 150 60Z" fill="{SK}" {W}/>' + LN("M122 130Q120 92 160 90Q204 90 204 126Q204 148 184 160Q170 170 172 190", "#C98F68", 8)
+    return ("0 40 250 222", s + "".join(LN(f"M{66 - i * 24} {120 - i * 14}Q{50 - i * 24} 146 {66 - i * 24} {172 + i * 14}", Y, 8) for i in range(3)))
+
+
+def dakko():
+    s = g(90, 96, man(0, 0, 1.75, "M0 26L-12 60M0 26L12 60", "M0 6L30 24M0 6L-4 30L30 30")) + ic("baby", 104, 96, 2.3)
+    return ("0 0 230 208", s + f'<path d="M196 58q-22 -20 -10 -34q10 -8 18 6q8 -14 18 -6q12 14 -10 34l-8 8Z" fill="{RD}" {W}/>'.replace("M196 58", "M190 60"))
+
+
+F.update({f"al{k}": arubamu(k) for k in range(5)} | {"cake1": cake1(), "house1": house1(), "build": build_(), "slide1": slide(1), "slide2": slide(2), "agel1": agel(1), "agel2": agel(2), "mimi": mimi(), "dakko": dakko()})
 F.update({"search": search(), "onefake": onefake(), "mirror": mirror(), "belly": belly(), "look": look(), "grandpa": grandpa(), "trio": trio(), "streets": streets(), "kouji": kouji(),
           "shrink": shrink(), "selfie": selfie(), "zoo_talk": zoo_talk(), "reception": reception(), "learn": learn(), "bedtime": bedtime(), "cake5": cake5()})
 # 図の中の小さな字は外す(字幕より小さくなるため。名前は区切り表の「文字」で置く)。値は新しい表示範囲
-NOJI = {"trio": "-4 -4 504 134", "look": "-6 -6 392 206", "streets": "-6 -6 510 162", "town_route": None, "town_new": None, "town_lost": None, "town_house": None, "town": None}
+NOJI = {"reception": None, "belly": "20 -4 150 208", "trio": "-4 -4 504 134", "look": "-6 -6 392 206", "streets": "-6 -6 510 162", "town_route": None, "town_new": None, "town_lost": None, "town_house": None, "town": None}
 for _k, _v in NOJI.items():
     F[_k] = (_v or F[_k][0], re.sub(r"<text.*?</text>", "", F[_k][1], flags=re.S))
 if __name__ == "__main__":
