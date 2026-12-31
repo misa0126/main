@@ -57,7 +57,23 @@ def ame_ie():
     return ("-6 -6 306 196",s)
 def sumaho(): return ("-6 -6 112 192",R(0,0,100,180,"#22262F",14,'stroke="#fff" stroke-width="5"')+R(10,20,80,132,"#EAF1F7",4,"")+R(20,46,60,34,"#62C46F",9,"")+T(50,71,"ごめん",17,"#fff")+CI(50,165,6,"#8A95A6",""))
 def kaban(): return ("-6 -34 172 164",L("M46 34Q46 -24 80 -24Q114 -24 114 34","#6B3F22",9)+P("M6 26H154L160 124H0Z","#B4713C",K2)+P("M6 26H154L148 66Q80 88 12 66Z","#C98549",K2)+R(68,62,24,24,"#F2C94C",4,K2))
-V.update({"wid_s":wid(30),"wid_m":wid(84),"wid_l":wid(146),"hako":hako(),"hako_hina":hako(g(42,-18,b("chick"),.95)),
+def hikari(n):
+    """羽の細かい並びに光が入り、青緑だけがはね返る。n=3 で返る矢印まで"""
+    s=R(0,150,520,96,"#33405C",10,'stroke="#fff" stroke-width="5"')+"".join(CI(28+i*51.5,172+j*26,8.5,"#B9C7DE","") for i in range(10) for j in range(3))
+    A=lambda x1,y1,x2,y2,c:L(f"M{x1} {y1}L{x2} {y2}",INK,17)+L(f"M{x1} {y1}L{x2} {y2}",c,10)+k.kj.g(x2,y2,P("M14 0L-12 -15V15Z",c,K2),1,__import__("math").degrees(__import__("math").atan2(y2-y1,x2-x1)))
+    if n>=2:
+        for i,c in enumerate(("#FF8082","#FFFF80")): s+=A(40+i*90,6,146+i*90,212,c)
+        s+=A(220,6,282,132,"#3FE0D0")
+    if n>=3: s+=A(300,132,366,10,"#3FE0D0")
+    return ("-6 -12 532 266",s)
+def fan_seal():
+    from math import cos,sin,radians
+    vb,s=V["fan"];r2=""
+    for r,n,q in ((92,7,10),(130,10,12),(166,13,13)):
+        for i in range(n):
+            a=8+164*i/(n-1);r2+=g(r*cos(radians(a)),-r*1.06*sin(radians(a)),R(-q-1,-q-1,2*q+2,2*q+2,"#F6F6F2",3,'stroke="#2B2B33" stroke-width="2"'),1,90-a)
+    return (vb,s.replace(k.kj.fanbody(),"")+r2+k.kj.fanbody())
+V.update({"hikari1":hikari(1),"hikari2":hikari(2),"hikari3":hikari(3),"fan_seal":fan_seal(),"wid_s":wid(30),"wid_m":wid(84),"wid_l":wid(146),"hako":hako(),"hako_hina":hako(g(42,-18,b("chick"),.95)),
  "kaidan2":kaidan(2),"kaidan5":kaidan(5),"kaidan_stop":kaidan(5,True),"kutsu":kutsu(),"kutsu_kome":kutsu(True),
  "den_a":denchi(5,2,"#6FD07A"),"den_b":denchi(2,2,"#FF8082"),"hina_l":hakari(1),"hina_s":hakari(.62),"nefuda":nefuda(),"hyo":hyo(),"ie":ame_ie(),"sumaho":sumaho(),"kaban":kaban()})
 if __name__=="__main__":
