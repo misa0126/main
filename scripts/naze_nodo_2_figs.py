@@ -265,6 +265,37 @@ def heiten():
     return ("-4 0 480 222", s)
 
 
+# ---- 横顔が続く所の代わりの絵(2026年12月31日) ----
+def kousaten():
+    """上から見た交差点。水色=空気、オレンジ=食べ物。信号はない"""
+    s = '<clipPath id="kz"><rect width="440" height="250" rx="14"/></clipPath><g clip-path="url(#kz)">' + R(0, 0, 440, 250, "#3E6B4C", 0, "") + LN("M-40 60Q210 72 480 228", "#5C6678", 74) + LN("M-40 190Q210 178 480 22", "#5C6678", 74) + "</g>" + R(0, 0, 440, 250, "none", 14, W)
+    s += DEFS + flow("M18 62Q210 72 410 190", B, 15) + flow("M18 188Q210 178 410 60", O, 15) + CI(222, 125, 44, "none", f'stroke="{Y}" stroke-width="9"')
+    s += g(172, 6, R(0, 0, 100, 40, "#20242E", 14, W) + "".join(CI(x, 20, 11, "#5A6070", "") for x in (22, 50, 78))) + LN("M164 0L280 52M280 0L164 52", RD, 9)
+    return ("-6 -8 452 264", s)
+
+
+def iki():
+    """息の波が、飲みこむ瞬間だけ平らになるグラフ"""
+    s = LN("M10 0V170H560", "#fff", 5) + R(216, 6, 128, 160, RD, 6, 'opacity=".28"')
+    s += LN("M20 84Q44 0 68 84T116 84T164 84T216 84", B, 10) + LN("M216 84H344", RD, 12) + LN("M344 84Q368 0 392 84T440 84T488 84T540 84", B, 10)
+    return ("0 -8 568 186", s)
+
+
+def ringo():
+    """りんご。香りが上へのぼる"""
+    s = f'<path d="M100 92Q70 66 38 82Q8 102 20 152Q36 208 76 208Q92 208 100 202Q108 208 124 208Q164 208 180 152Q192 102 162 82Q130 66 100 92Z" fill="#E8484F" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>'
+    s += LN("M100 92Q98 70 108 54", "#8A5A3B", 9) + '<path d="M108 66Q126 40 156 50Q142 76 108 66Z" fill="#7CC96B" stroke="#fff" stroke-width="3"/>' + LN("M46 116Q38 134 46 154", "#FFB9BC", 8)
+    s += LN("M30 60q-14 -16 0 -32t0 -32M66 50q-14 -16 0 -32t0 -32M178 40q-14 -16 0 -32t0 -32", Y, 7)
+    return ("4 -24 196 240", s)
+
+
+def taberu():
+    """餅20個の山と、うれしそうな人"""
+    m = n.mochi()
+    s = "".join(g(150 + (i % 5) * 78, 152 - (i // 5) * 46, m, .68) for i in range(20)) + LN("M0 210H556", "#fff", 5)
+    return ("-6 -14 568 230", s + g(66, 108, man(0, 0, 1.55, "M0 26L-14 46L-14 65M0 26L14 46L14 65", "M0 2L-28 -8L-34 -38M0 2L28 -8L34 -38")))
+
+
 FACE_ = n.FACE
 F = os_.FIG
 F.update({
@@ -276,7 +307,7 @@ F.update({
     "hint": hint(), "gulp": gulp(), "wall": wall(), "pouches": pouches(), "embryo4": embryo4(), "snorkel": snorkel(), "stand2": stand2(), "gate2": gate2(), "lift": lift(),
     "vowel": vowel(), "sandwich": sandwich(), "mochi20": mochi20(),
 })
-F.update({f"chizu{k}": chizu(k) for k in range(4)} | {"lung1": lung1(), "para": para(), "xroad": xroad(), "patch": xroad(True), "nen1": nenpyo(1), "nen2": nenpyo(2), "hic": hic(), "sedai0": sedai(0), "sedai1": sedai(1), "kirin": kirin(), "heiten": heiten()})
+F.update({f"chizu{k}": chizu(k) for k in range(4)} | {"lung1": lung1(), "para": para(), "xroad": xroad(), "patch": xroad(True), "nen1": nenpyo(1), "nen2": nenpyo(2), "hic": hic(), "sedai0": sedai(0), "sedai1": sedai(1), "kirin": kirin(), "heiten": heiten(), "kousaten": kousaten(), "iki": iki(), "ringo": ringo(), "taberu": taberu()})
 # 図の中の小さな字は外す(字幕より小さくなるため。名前は区切り表の「文字」で置く)。値は新しい表示範囲
 NOJI = {"guard": "-6 -48 292 254", "flap": None, "wall": None, "pouches": "0 4 300 428", "embryo4": "-10 -4 494 186", "gate2": "0 8 530 164", "crowd5": "-4 -4 704 138"}
 for _k, _v in NOJI.items():

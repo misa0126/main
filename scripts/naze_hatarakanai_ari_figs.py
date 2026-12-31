@@ -301,24 +301,19 @@ def engawa():
 
 # ---- 仕掛けと、言葉だけの画面の代わりの絵(2026年12月31日) ----
 def wa(k):
-    """卵を囲む6つの席。k=0: 働き者が全部うめ、外で2匹が寝ている(何の役に立つ？) 1: 働き者が3匹疲れて席が空く 2: 寝ていた2匹と予備が入って輪が閉じる"""
-    seat = [(150, 4), (292, 4), (52, 92), (390, 92), (150, 180), (292, 180)]
-    tired = (1, 2, 5) if k else ()
-    s = g(222, 84, eggs(), .62)
-    for i, (x, y) in enumerate(seat):
-        a = ant(BL)
-        if i in tired:
-            a = ant(YE) if k == 2 else ""
-            s += E(x + 48, y + 34, 58, 38, "#ffffff10", 'stroke="#fff" stroke-width="4" stroke-dasharray="9 8"') if k == 1 else ""
-        a = g(x, y, a, .95) if x < 200 else flip(g(x - 95, y, a, .95), 2 * x) if a else ""
-        s += a
+    """卵を囲む4つの席。k=0: 働き者が全部うめ、外で2匹が寝ている(何の役に立つ？) 1: 働き者が2匹疲れて席が空く 2: 寝ていた2匹が入って輪が閉じる"""
+    s = g(127, 62, eggs(), .62)
+    for i, (x, y) in enumerate(((-8, -8), (252, -8), (-8, 100), (252, 100))):
+        out = k and i in (1, 2)
+        if out and k == 1:
+            s += E(x + 64, y + 42, 66, 44, "#ffffff10", 'stroke="#fff" stroke-width="4" stroke-dasharray="10 8"')
+        else:
+            a = ant(YE if out else BL)
+            s += g(x, y, a, 1.28) if i in (0, 2) else flip(g(x, y, a, 1.28), 2 * x + 128)
+    s += "".join(g(424, y, ant(*((BL, "tired") if k == 2 else (YE, "rest"))), 1.28) for y in (-8, 100))
     if k == 0:
-        s += "".join(g(566, y, ant(YE, "rest"), .95) for y in (4, 92, 180)) + T(716, 146, "？", 84, YE)
-    elif k == 1:
-        s += "".join(g(566, y, ant(YE, "rest"), .95) for y in (4, 92, 180))
-    else:
-        s += "".join(g(566, y, ant(BL, "tired"), .95) for y in (4, 92, 180))
-    return ("18 -24 762 294", s + L("M536 -22V236", "#ffffff", 5) + L("M24 262H772", "#fff", 6))
+        s += T(632, 134, "？", 96, YE)
+    return ("-20 -20 712 222", s + L("M402 -16V178", "#ffffff", 5) + L("M-12 196H684", "#fff", 6))
 
 
 def ant1(c, m):
