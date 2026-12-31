@@ -15,7 +15,7 @@ def hako(naka=""):
     return ("0 -30 280 212",s)
 def kaidan(n,stop=False):
     """羽の段と好みの段を交互に上る"""
-    s="";C=("#4FB7E6","#F2C94C")
+    s="";C=("#4FB7E6","#F49AC2")
     for i in range(n):
         x,h=i*108,46+i*44
         s+=R(x,250-h,108,h,C[i%2],0,K2)
@@ -73,6 +73,9 @@ def fan_seal():
         for i in range(n):
             a=8+164*i/(n-1);r2+=g(r*cos(radians(a)),-r*1.06*sin(radians(a)),R(-q-1,-q-1,2*q+2,2*q+2,"#F6F6F2",3,'stroke="#2B2B33" stroke-width="2"'),1,90-a)
     return (vb,s.replace(k.kj.fanbody(),"")+r2+k.kj.fanbody())
+def _hanten(v):
+    x,y,w,h=map(float,v[0].split());return (v[0],f'<g transform="translate({2*x+w} 0) scale(-1 1)">{v[1]}</g>')
+V["hencamr"]=_hanten(V["hencam"])
 V.update({"hikari1":hikari(1),"hikari2":hikari(2),"hikari3":hikari(3),"fan_seal":fan_seal(),"wid_s":wid(30),"wid_m":wid(84),"wid_l":wid(146),"hako":hako(),"hako_hina":hako(g(42,-18,b("chick"),.95)),
  "kaidan2":kaidan(2),"kaidan5":kaidan(5),"kaidan_stop":kaidan(5,True),"kutsu":kutsu(),"kutsu_kome":kutsu(True),
  "den_a":denchi(5,2,"#6FD07A"),"den_b":denchi(2,2,"#FF8082"),"hina_l":hakari(1),"hina_s":hakari(.62),"nefuda":nefuda(),"hyo":hyo(),"ie":ame_ie(),"sumaho":sumaho(),"kaban":kaban()})
