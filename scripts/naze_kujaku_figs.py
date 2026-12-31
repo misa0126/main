@@ -529,6 +529,54 @@ def hunt2():
 
 
 
+# ---- 仕掛け(2026年12月31日「編集センスがいいとコメントがくる動画に」): 1本に3か所だけ ----
+def fan_step(k):
+    """まとめで目玉が1列ずつ埋まっていく羽。0 = 全部空っぽ、1〜3 = その列まで埋まった羽(前の絵に重ねて置く)、4 = 完成のきらめき"""
+    VB, s = "-190 -206 380 250", ""
+    if k < 4:
+        s = P("M0 0L-176 -6Q-184 -190 0 -196Q184 -190 176 -6Z", GREEN, K2) + "".join(L(f"M0 0L{170*cos(radians(a)):.0f} {-188*sin(radians(a)):.0f}", LIME, 2.5) for a in range(4, 180, 9))
+    for row, (r, n, q) in enumerate(((92, 7, 10), (130, 10, 12), (166, 13, 13))):
+        if k < 4:
+            s += "".join(spot(r * cos(radians(a)), -r * 1.06 * sin(radians(a)), q, 90 - a, row >= k) for a in (8 + 164 * i / (n - 1) for i in range(n)))
+    if k == 4:
+        st = lambda x, y, r: P(f"M{x} {y-r}Q{x} {y} {x+r} {y}Q{x} {y} {x} {y+r}Q{x} {y} {x-r} {y}Q{x} {y} {x} {y-r}Z", YE, "")
+        return (VB, st(-164, -172, 26) + st(166, -170, 26) + st(-134, -192, 12) + st(136, -194, 12))
+    return (VB, s + fanbody())
+
+
+def feather_light():
+    """答えの1枚: 羽だけ。後ろに淡い光"""
+    v, f = feather()
+    x, y, w, h = map(float, v.split())
+    cx, cy = x + w / 2, y + 52
+    s = '<defs><radialGradient id="hl"><stop offset="0" stop-color="#FFF3A0" stop-opacity=".75"/><stop offset=".45" stop-color="#FFE45C" stop-opacity=".28"/><stop offset="1" stop-color="#FFE45C" stop-opacity="0"/></radialGradient></defs>' + CI(f"{cx:.0f}", f"{cy:.0f}", 150, "url(#hl)", "")
+    return (f"{cx-150:.0f} {cy-150:.0f} 300 {h+110:.0f}", s + f)
+
+
+def box_fan():
+    """羽のかわりに段ボールを広げた、得意げなクジャク"""
+    def bx(x, y, w, h, a):
+        return f"<g transform='translate({x:.0f} {y:.0f}) rotate({a:.0f})'>" + R(-w/2, -h/2, w, h, "#C98F55", 3, K2) + R(-w*.1, -h/2+2, w*.2, h-4, "#E2C48A", 0, "") + R(w*.16, h*.08, w*.24, h*.26, "#fff", 1, "") + "</g>"
+    s = ""
+    for r, n, w, h in ((158, 9, 58, 48), (108, 6, 54, 46), (64, 4, 46, 40)):
+        s += "".join(bx(r * cos(radians(a)), -r * sin(radians(a)), w, h, 90 - a) for a in (10 + 160 * i / (n - 1) for i in range(n)))
+    s += fanbody()
+    # どや顔: 半分とじた目と、上がったまゆ
+    s += P("M-11.5 -108H-1V-102H-11.5Z", BODY, "") + P("M1 -108H11.5V-102H1Z", BODY, "") + L("M-12 -102H-1M1 -102H12", INK, 2.5) + L("M-13 -110L-3 -107M13 -112L3 -108", INK, 2.5)
+    return ("-200 -196 400 240", s)
+
+
+def kata():
+    """羽が抜けてすっきりしたクジャクと、きちんと重ねた羽"""
+    v, f = feather()
+    x, y, w, h = map(float, v.split())
+    sx, sy, sw, sh = map(float, side(0)[0].split())
+    k = .62
+    pile = "".join(f"<g transform='translate({sw+24+h*k:.0f} {sh-w*k-8-i*16:.0f}) rotate(90) scale({k})'>{g(-x, -y, f)}</g>" for i in range(3))
+    return (f"0 0 {sw+32+h*k:.0f} {sh+8:.0f}", g(-sx, -sy, side(0)[1]) + pile)
+
+
+
 F = os_.FIG
 F.clear()
 F.update({
@@ -546,5 +594,7 @@ F.update({"africa": africa(), "eurasia": eurasia(), "ruler": ruler(), "groups8":
 F.update({"hikari_ok": lattice(), "hikari_ng": lattice(False), "hencam_r": mirror(hencam()), "hen_r": mirror(hen())})
 F.update({"mark": mark(), "fox": fox(), "lycaon": lycaon(), "leave": leave(), "seesaw": seesaw(), "coin1": coin1(), "coin12": coin12(), "bag1": bag1(), "bag8": bag8(), "scissors": scissors(),
           "mail": mail(), "door": door(), "rain": rain(), "pen": pen(), "long": long_(), "many9": many9(), "kids": kids(), "hunt2": hunt2(), "chick": ("0 8 100 98", chick())})
+F.update({f"fan_{i}": fan_step(i) for i in range(5)})
+F.update({"feather_light": feather_light(), "box_fan": box_fan(), "kata": kata(), "mark1": mark(), "mark2": mark(), "mark3": mark()})
 if __name__ == "__main__":
     os_.main()
