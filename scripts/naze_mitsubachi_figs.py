@@ -491,5 +491,93 @@ F.update({
     "batsu": box(44, 44, L("M5 5L39 39M39 5L5 39", "#fff", 13) + L("M5 5L39 39M39 5L5 39", RD, 8)),
     "bearhead": box(120, 110, bearhead()),
 })
+# ---- 2026年12月31日の組み直し: 人はふつうの棒人間。仕掛けの絵(hiro = 1匹だけの明かりが巣ぜんたいに広がる) ----
+spec2 = importlib.util.spec_from_file_location("naze_tomodachi_figs", Path(__file__).with_name("naze_tomodachi_figs.py"))
+to = importlib.util.module_from_spec(spec2)
+spec2.loader.exec_module(to)
+bo, W4, UP, SAD = to.bo, to.W4, to.UP, to.SAD
+hito = lambda c="#fff", face=to.OK: bo(26, 42, 1.12, c, face)
+
+
+def town(idle):
+    s = "".join(g(i * 66, 0, bo(26, 44, 1.05, RD if i in idle else "#fff", "M-5 -4H5" if i in idle else to.OK, "M0 6L-15 14L-4 -2M0 6L15 14L4 -2" if i in idle else "M0 6L-17 22M0 6L20 14") + ("" if i in idle else L("M47 34L53 96", "#A9713C", 4) + P("M46 92L62 90L64 106H47Z", "#D9B54A", W4))) for i in range(6))
+    return ("-4 2 398 110", s)
+
+
+def people(n, per, part):
+    rows = math.ceil(n / per)
+    return (f"-4 0 {per*78+4} {rows*112}", "".join(g(i % per * 78, i // per * 112, with_rec(hito(), part)) for i in range(n)))
+
+
+def fam(step):
+    """両親から半分ずつもらう。1=両親と自分 2=妹も"""
+    OR = "#FFB347"
+    rc = lambda a, b: R(0, 0, 60, 74, "#FFFDF4", 6) + "".join(L(f"M10 {11+i*7.6:.1f}H50", (a if i < 4 else b), 4.4) for i in range(8))
+    s = g(66, 0, hito(B), .84) + g(116, 14, rc(B, B), .74) + g(220, 0, hito(OR), .84) + g(270, 14, rc(OR, OR), .74)
+    s += L("M190 52V104M98 122V104H" + ("282V122" if step > 1 else "190"), "#fff", 4)
+    s += g(62, 124, hito(), .9) + g(116, 138, rc(B, OR), .84) + ((g(246, 124, hito(), .9) + g(300, 138, rc(B, OR), .84)) if step > 1 else "")
+    return box(380, 228, s)
+
+
+def copies():
+    pts = [(190 + 150 * math.cos(a), 112 + 82 * math.sin(a)) for a in [i * math.pi / 4 + math.pi / 8 for i in range(8)]]
+    s = "".join(L(f"M190 112L{x:.0f} {y:.0f}", "#fff", 3).replace("/>", ' stroke-dasharray="7 7"/>', 1) for x, y in pts)
+    s += "".join(g(x - 21, y - 26, recipe(p), .7) for (x, y), p in zip(pts, (.5, .5, .25, .5, .5, .25, .5, .125)))
+    return box(380, 226, s + CI(190, 112, 46, "#2B3038", 'stroke="#fff" stroke-width="3"') + to.GH(190, 104, 1.05))
+
+
+def hiro(k):
+    """0: 暗やみに倒れた1匹 1: 明かりが広がって巣が見える 2: みんなが同じ印(黄色い光)を持っている"""
+    s = R(0, 0, 420, 236, "#22305C", 16, 'stroke="#fff" stroke-width="4"')
+    q = '<defs><radialGradient id="ha"><stop offset="0" stop-color="#FFF3A8" stop-opacity=".95"/><stop offset=".5" stop-color="#FFE45C" stop-opacity=".45"/><stop offset="1" stop-color="#FFE45C" stop-opacity="0"/></radialGradient></defs>'
+    if k:
+        s += "".join(R(210 - w / 2, y, w, 44, HONEY if i % 2 else "#E09A2E", 20) for i, (y, w) in enumerate(((8, 180), (44, 290), (80, 370), (116, 390), (152, 340), (186, 230))))
+        for i in range(32):
+            x, y = 40 + i % 8 * 45, 24 + i // 8 * 48
+            if i in (27, 28) or (i // 8 == 0 and i % 8 in (0, 1, 6, 7)) or (i // 8 == 3 and i % 8 in (0, 7)) or i in (19, 20):
+                continue
+            s += (CI(x + 13, y + 13, 25, "url(#ha)", "") if k == 2 else "") + g(x, y, bee(), .36)
+        s += (CI(212, 158, 50, "url(#ha)", "") if k == 2 else "") + g(168, 126, dead(gray=k == 1), .78)
+    else:
+        s += P("M170 0H250L318 190H102Z", "#5A6FA8", "") + E(210, 176, 108, 40, "#FFF3C4", 0, "") + g(168, 126, dead(), .78)
+    return ("-4 -4 428 244", q + s)
+
+
+def jumyo():
+    """参加しなかったハチと、参加したハチの残りの寿命(4つの目盛り)"""
+    s = ""
+    for r, n in ((0, 4), (1, 1)):
+        y = r * 92
+        s += g(4, y + 6, bee("#D9B25A", old=True) if r else bee(), .7) + R(104, y + 6, 236, 58, "#2B3038", 10, 'stroke="#fff" stroke-width="4"') + R(341, y + 22, 9, 26, "#fff", 3, "")
+        s += "".join(R(112 + i * 56, y + 14, 50, 42, RD if r else B, 5, "") for i in range(n))
+    return ("0 0 356 162", s)
+
+
+def arm_card():
+    """刺された所に残った針を、カードで横にこする"""
+    s = P("M0 60Q90 44 210 62V130Q90 142 0 126Z", SKIN, W4) + CI(96, 66, 17, "#FF9E8C", 'opacity=".8"')
+    s += g(82, 14, L("M14 44L10 24", STEEL, 5) + E(8, 14, 9, 12, POISON, -14))
+    s += '<g>' + R(132, 10, 74, 48, B, 6, W4) + R(132, 20, 74, 9, "#1F4E6B", 0, "") + "</g>" + L("M124 6H84M96 -6L84 6L96 18", "#fff", 6)
+    return ("-4 -10 220 150", s)
+
+
+def pudi(k):
+    """文字なしのオチ。0: 空のプリンと、自分のレシピを指さす人 1: 針で留めた請求書"""
+    cup = P("M196 170H254L246 214H204Z", "#EAF3FA", W4) + P("M200 192H250L246 214H204Z", "#8A4B22", "") + L("M262 212L292 168", "#C9CED8", 6)
+    s = L("M4 216H420", "#A9713F", 10) + cup
+    if not k:
+        s += bo(80, 118, 1.6, "#fff", "M-7 -7Q0 5 7 -7Z", "M0 6L-17 22M0 6L34 -4") + g(144, 64, recipe(), 1)
+    else:
+        s += bo(80, 118, 1.6, "#fff", "M-5 -4Q0 -10 5 -4", UP)
+        s += R(306, 84, 92, 122, "#FFFDF4", 6, W4) + T(352, 176, "¥", 58, INK) + L("M320 192H384", "#C6CAD3", 6)
+        s += g(332, -12, needle(), .72) + g(318, -8, "", 1)
+    return ("0 -16 424 240", s + L("M0 -14H1M420 -14H421", "#ffffff10", 2))
+
+
+F.update({f"hiro{k}": hiro(k) for k in range(3)} | {"town1": town((4,)), "town4": town((1, 2, 4, 5)), "me_gone": ("-2 -2 84 116", to.GH(26, 42, 1.12) + g(40, 40, f'<g opacity=".4">{recipe()}</g>', .62)),
+    "sis10": people(10, 5, .5), "bro2": people(2, 2, .5), "cousin8": people(8, 4, 1 / 8), "fam1": fam(1), "fam2": fam(2), "copies": copies(), "jumyo": jumyo(), "arm_card": arm_card(),
+    "pudi0": pudi(0), "pudi1": pudi(1), "bee_mark": F["bee"], "queen_vs": ("-26 -2 300 80", bee(queen=True) + g(132, 0, FLIP(bee(queen=True), 110))),
+    "rec_hikari": ("0 0 300 300", '<defs><radialGradient id="hr"><stop offset="0" stop-color="#FFF3A8" stop-opacity=".7"/><stop offset=".5" stop-color="#FFE45C" stop-opacity=".22"/><stop offset="1" stop-color="#FFE45C" stop-opacity="0"/></radialGradient></defs>' + CI(150, 150, 150, "url(#hr)", "") + g(93, 80, recipe(), 1.9)),
+    "arm": ("-3 -3 196 74", arm()[1].replace("#4F7FB0", "#fff"))})
 if __name__ == "__main__":
     os_.main()

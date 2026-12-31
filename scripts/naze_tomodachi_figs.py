@@ -180,6 +180,215 @@ os_.FIG.update({
     "home1": home(1), "home3": home(3), "kids4": kids4(), "even": even(), "students": many([ppl(i) for i in range(4)]), "pick": pick(), "friends5": many([sue(), ppl(1), ppl(2), sue(), ppl(3)]),
     "clique": clique(), "spread": spread(), "phone": phone(), "klass": klass(), "homeme": home(1), "pair": many([ME, sue()]),
 })
+# ---- 組み直し(2026年12月31日): 人は全部ふつうの棒人間、よその絵柄を混ぜない。色=黄は人気者 ----
+import sys
+sys.path.insert(0, str(Path(__file__).parent))
+import zukai_e
+W4 = f'stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"'
+PK = RD
+SAD, OK, UP = "M-5 -2Q0 -8 5 -2", "M-5 -6Q0 0 5 -6", "M0 6L-20 -14M0 6L20 -14"
+
+
+def bo(x, y, k=1, c="#fff", face=OK, arm="M0 6L-17 22M0 6L17 22", op=1):
+    """棒人間(頭のまん中が (x, y-14*k)、足もとが y+58*k)"""
+    d = "M0 26L-10 56M0 26L10 56" + arm + "M0 4V28"
+    return f'<g opacity="{op}">' + g(x, y, L(d, INK, 16) + L(d, c, 11) + CI(0, -14, 20, c, W4) + (CI(-7, -16, 2.6, INK, "") + CI(7, -16, 2.6, INK, "") + L(face, INK, 2.8) if face else ""), k) + "</g>"
+
+
+def num(x, y, n, c="#fff", r=19):
+    return CI(x, y, r, c, W4) + T(x, y + r * .48, n, r * 1.4, INK)
+
+
+crown = lambda x, y, k=1: g(x, y, P("M-18 0L-22 -24L-9 -12L0 -28L9 -12L22 -24L18 0Z", Y, W4), k)
+GH = lambda x, y, k=1: g(x, y, f'<path d="M-20 -14a20 20 0 1 1 40 0a20 20 0 1 1 -40 0M0 6V28M0 28L-10 56M0 28L10 56M0 8L-17 22M0 8L17 22" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round"/>', k)
+
+
+def kachi(k):
+    """負けた5人と、その上の勝った人。0: 5人とも「？」 1: 5人とも同じ顔(黄色い王冠) 2: 本当は1人だけ"""
+    xs = [60 + i * 135 for i in range(5)]
+    s = "".join(L(f"M{x} 214L{x if k < 2 else 330} 142", PK if k < 2 else Y, 6) for x in xs) + "".join(bo(x, 251, 1, RD, SAD) for x in xs)
+    for i, x in enumerate(xs):
+        if k == 0:
+            s += bo(x, 72, 1, "#5F6B8C", "") + T(x, 72, "？", 34, Y)
+        elif k == 1 or i == 2:
+            s += bo(x, 72, 1, Y)
+        else:
+            s += GH(x, 72)
+        s += crown(x, 38) if k == 1 or (k == 2 and i == 2) else ""
+    return ("-6 4 672 318", s + L("M0 316H660", "#fff", 5) + L("M0 8H1", "#ffffff10", 4))
+
+
+N2 = {"ベティ": (50, 70, 1), "スー": (190, 130, 4), "アリス": (360, 52, 4), "ジェーン": (520, 80, 2), "デール": (400, 190, 3), "パム": (180, 262, 3), "キャロル": (360, 290, 2), "ティナ": (530, 256, 1)}
+
+
+def net2(mode):
+    """8人のつながり。名前は台本で言う3人だけ。name / num=友達の人数 / win=勝ち負け"""
+    s = "".join(L("M%d %dL%d %d" % (N2[a][:2] + N2[b][:2]), "#fff", 5) for a, b in EDGES)
+    for n, (x, y, k) in N2.items():
+        c = {"win": Y if k == 4 else ("#C9CED8" if n == "キャロル" else RD)}.get(mode, Y if k == 4 and mode == "num" else "#fff")
+        s += CI(x, y, 28, c, W4) + CI(x - 9, y - 4, 3.4, INK, "") + CI(x + 9, y - 4, 3.4, INK, "") + L(f"M{x-7} {y+13}Q{x} {y+5} {x+7} {y+13}" if c == RD else f"M{x-7} {y+8}Q{x} {y+16} {x+7} {y+8}", INK, 3.4)
+    for n, (x, y, k) in N2.items():
+        s += num(x + 30, y - 24, k, Y if k == 4 else "#fff", 19) if mode == "num" else ""
+        if n in ("ベティ", "スー", "アリス"):
+            dx, dy = {"ベティ": (6, 62), "スー": (-66, 44), "アリス": (-94, 6)}[n]
+            s += T(x + dx, y + dy, n, 38, Y if k == 4 else "#fff", "middle", f'stroke="{INK}" stroke-width="7" paint-order="stroke"')
+    return ("-14 -12 588 336", s)
+
+
+def san(k):
+    """友達3人の友達の数。k=1: 真ん中の人に印"""
+    s = R(98, 6, 84, 176, B, 16, 'opacity=".55"') if k else ""
+    return ("0 0 280 186", s + "".join(bo(x, 98, 1.3, Y if n == 9 and not k else "#fff") + num(x + 30, 46, n, Y if n == 9 and not k else "#fff") for x, n in ((44, 2), (134, 4), (224, 9))))
+
+
+def cards():
+    """4人の友達リスト。どれにもスーがいる"""
+    s = ""
+    for i in range(4):
+        t = R(0, 0, 140, 132, "#FFFDF4", 10, W4) + CI(28, 26, 13, "#C6CAD3", W4) + L("M52 26H118", "#C6CAD3", 9)
+        s += g(i * 160, 0, t + R(12, 50, 116, 48, Y, 8, "") + T(70, 86, "スー", 38, INK) + (L("M24 114H104", "#D8D2C0", 7) if i else ""))
+    return ("-4 -4 628 140", s)
+
+
+def card1():
+    return ("-4 -4 148 140", R(0, 0, 140, 132, "#FFFDF4", 10, W4) + CI(28, 26, 13, "#C6CAD3", W4) + L("M52 26H118", "#C6CAD3", 9) + R(12, 50, 116, 48, B, 8, "") + T(70, 84, "ベティ", 32, INK))
+
+
+def link2():
+    """線を1本えらぶと、その先に人気者"""
+    pts = [(math.cos(a) * 150, math.sin(a) * 96) for a in (-2.6, -1.9, -1.2, -.4, .5, 1.3, 2.0, 2.8)]
+    s = "".join(L(f"M0 0L{x:.0f} {y:.0f}", Y if i == 3 else "#fff", 10 if i == 3 else 4) for i, (x, y) in enumerate(pts)) + "".join(CI(x, y, 20, "#fff", W4) + CI(x - 6, y - 3, 2.6, INK, "") + CI(x + 6, y - 3, 2.6, INK, "") + L(f"M{x-5:.0f} {y+6:.0f}Q{x:.0f} {y+11:.0f} {x+5:.0f} {y+6:.0f}", INK, 2.6) for x, y in pts)
+    return ("-176 -124 352 248", s + CI(0, 0, 36, Y, W4) + CI(-11, -5, 4, INK, "") + CI(11, -5, 4, INK, "") + L("M-9 10Q0 20 9 10", INK, 4))
+
+
+def meibo2():
+    s = R(0, 0, 210, 236, "#FFFDF4", 10, W4) + T(105, 44, "名簿", 36, INK)
+    for i in range(4):
+        y = 62 + i * 42
+        s += (R(10, y, 190, 38, B, 8, "") if i == 2 else "") + CI(34, y + 19, 12, "#9AA3B2", "") + L(f"M60 {y+19}H{(178, 150, 168, 140)[i]}", INK if i == 2 else "#C6CAD3", 7)
+    return ("-4 -4 218 244", s)
+
+
+def sue1():
+    s = '<defs><radialGradient id="hs"><stop offset="0" stop-color="#FFF3A8" stop-opacity=".6"/><stop offset=".5" stop-color="#FFE45C" stop-opacity=".2"/><stop offset="1" stop-color="#FFE45C" stop-opacity="0"/></radialGradient></defs>' + CI(150, 150, 150, "url(#hs)", "")
+    return ("0 0 300 300", s + bo(150, 144, 1.9, Y) + crown(150, 80, 1.5))
+
+
+def omoi():
+    """自分のほうが友達が多いと思っている人"""
+    s = P("M120 60Q112 10 172 14Q196 -14 244 6Q300 0 304 46Q328 88 280 104Q250 128 206 112Q148 124 140 92Q116 86 120 60Z", "#fff", W4) + CI(116, 112, 10, "#fff", W4) + CI(98, 130, 6, "#fff", W4)
+    s += bo(184, 66, .78, Y) + crown(184, 40, .8) + "".join(bo(x, 76, .56, "#C9CED8") for x in (232, 268))
+    return ("0 -12 326 262", s + bo(62, 164, 1.45))
+
+
+def bars(big=False):
+    h = (40, 48, 36, 44, 150, 42) if big else (92, 98, 90, 96, 98, 92)
+    return ("0 0 262 160", "".join(R(8 + i * 42, 152 - v, 30, v, Y if v > 120 else "#C9CED8", 4, W4) for i, v in enumerate(h)) + L("M2 154H260", "#fff", 5))
+
+
+def crowd():
+    """降りてきた110人。10人だけ水色"""
+    s = "".join(g(i % 22 * 26, i // 22 * 34, CI(11, 8, 8, B if i >= 100 else RD, "") + P("M1 31Q1 18 11 18Q21 18 21 31Z", B if i >= 100 else RD, "")) for i in range(110))
+    return ("-2 -2 574 174", s)
+
+
+def car2(full):
+    c = RD if full else B
+    s = L("M120 -2L100 -26H150", "#fff", 5) + R(0, 0, 250, 112, c, 14, W4) + R(0, 78, 250, 8, "#fff", 0, "") + R(10, 14, 230, 56, "#FFF6DA", 6, "")
+    ppl_ = [(24 + i * 25, 40 + (i % 2) * 8) for i in range(9)] if full else [(104, 44)]
+    s += "".join(CI(x, y, 14, "#fff", W4) + CI(x - 5, y - 2, 2, INK, "") + CI(x + 5, y - 2, 2, INK, "") + L(f"M{x-4} {y+(7 if full else 4)}Q{x} {y+(3 if full else 8)} {x+4} {y+(7 if full else 4)}", INK, 2.2) + R(x - 14, y + 13, 28, max(1, 57 - y), "#fff", 4, "") for x, y in ppl_)
+    s += "".join(L(f"M{x} 14V70", c, 5) for x in (67, 125, 183))
+    return ("-4 -30 258 166", s + "".join(CI(x, 114, 15, "#3A3F4C", W4) + CI(x, 114, 5, GY, "") for x in (52, 198)))
+
+
+def gaps2(people=False):
+    """通った時刻の線。短い間隔が多く、1つだけ長い"""
+    xs = (30, 76, 120, 170, 214, 640, 686, 732, 776, 824)
+    s = P("M236 78H619V108H236Z", Y, 'opacity=".5"') + L("M4 110H850", "#fff", 5)
+    s += "".join(g(x - 20, 56, R(0, 0, 40, 34, RD if x == 640 else B, 6, W4) + R(6, 6, 28, 12, "#FFF6DA", 2, "") + CI(11, 38, 6, "#3A3F4C", W4) + CI(29, 38, 6, "#3A3F4C", W4)) for x in xs)
+    s += L("M242 132H612M256 122L242 132L256 142M598 122L612 132L598 142", Y, 5) + L("M170 124V140M214 124V140M170 132H214", B, 5) + T(427, 180, "11分", 44, Y) + T(192, 180, "12秒", 44, B)
+    if people:
+        s += "".join(bo(262 + i * 42, 66, .72) for i in range(9)) + bo(192, 20, .55)
+    return ("0 -12 854 202", s)
+
+
+def home2(n):
+    s = P("M12 74V170H224V74L118 10Z", "#F6E7CC", W4) + L("M4 80L118 8L232 80", INK, 17) + L("M4 80L118 8L232 80", "#A9713F", 12)
+    return ("-6 -4 248 180", s + "".join(bo(118 - (n - 1) * 32 + i * 64, 114, .92) for i in range(n)))
+
+
+def kids():
+    s = ""
+    for i, k in enumerate((1, 3, 3, 3)):
+        s += bo(34 + i * 142, 60, 1.05) + P(f"M{66+i*142} 44l-12 10l14 4Z", "#fff", W4) + R(64 + i * 142, 6, 56, 56, "#fff", 12, W4) + T(92 + i * 142, 50, k, 44, "#D9303F" if k == 3 else "#1F7FB0")
+    return ("4 0 560 126", s)
+
+
+def hub2(n=9):
+    pts = [(math.cos(2 * math.pi * i / n - 1.2) * 170, math.sin(2 * math.pi * i / n - 1.2) * 108) for i in range(n)]
+    s = "".join(L(f"M0 0L{x:.0f} {y:.0f}", Y, 5) for x, y in pts)
+    for i, (x, y) in enumerate(pts):
+        ill = i in (1, 4, 7)
+        s += CI(x, y, 24, "#8FE07A" if ill else "#fff", W4) + CI(x - 7, y - 3, 3, INK, "") + CI(x + 7, y - 3, 3, INK, "") + L(f"M{x-6:.0f} {y+(11 if ill else 7):.0f}Q{x:.0f} {y+(5 if ill else 13):.0f} {x+6:.0f} {y+(11 if ill else 7):.0f}", INK, 3)
+    return ("-200 -138 400 276", s + CI(0, 0, 44, Y, W4) + CI(-13, -6, 5, INK, "") + CI(13, -6, 5, INK, "") + L("M-11 12Q0 24 11 12", INK, 5))
+
+
+def gyo(cs, on=()):
+    n = len(cs)
+    return (f"0 0 {n*56+4} 116", "".join((R(i * 56 + 2, 2, 54, 112, B, 12, 'opacity=".5"') if i in on else "") + bo(30 + i * 56, 48, .98, c) for i, c in enumerate(cs)))
+
+
+def waku(on):
+    """20人のうち、ワクチンを打つ人だけ色"""
+    s = "".join(bo(28 + i % 7 * 48, 40 + i // 7 * 88, .72, (RD if len(on) > 6 else Y) if i in on else "#7C8494") for i in range(20) )
+    return ("4 4 340 260", s)
+
+
+def ten(e, pts, hot, lit=()):
+    s = "".join(L("M%d %dL%d %d" % (pts[a] + pts[b]), Y if (a, b) in lit else "#fff", 8 if (a, b) in lit else 4) for a, b in e)
+    return s + "".join(CI(x, y, 21, Y if i in hot else "#fff", W4) + CI(x - 6, y - 3, 2.8, INK, "") + CI(x + 6, y - 3, 2.8, INK, "") + L(f"M{x-5} {y+6}Q{x} {y+11} {x+5} {y+6}", INK, 2.8) for i, (x, y) in enumerate(pts))
+
+
+def clique2():
+    pts = [(120, 60), (200, 60), (120, 140), (200, 140), (40, 30), (290, 30), (40, 180), (290, 180)]
+    e = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3), (0, 4), (1, 5), (2, 6), (3, 7)]
+    return ("10 0 310 210", ten(e, pts, (0, 1, 2, 3), e[:6]))
+
+
+def spread2():
+    pts = [(50, 45), (120, 95), (200, 40), (285, 90), (60, 165), (170, 170), (285, 180), (285, 24)]
+    e = [(0, 1), (1, 2), (1, 4), (1, 5), (2, 7), (3, 7), (3, 6), (5, 6), (2, 3)]
+    return ("20 0 296 208", ten(e, pts, (0, 5, 3), ((0, 1), (3, 7), (3, 6), (5, 6), (2, 3), (1, 5))))
+
+
+def phone2():
+    s = R(0, 0, 200, 300, INK, 24, 'stroke="#fff" stroke-width="5"') + R(14, 26, 172, 248, "#3A4154", 8, "")
+    for i in range(6):
+        x, y = 57 + i % 2 * 86, 70 + i // 2 * 80
+        s += R(x - 37, y - 36, 74, 72, "#DDE4EE", 8, "") + (CI(x, y, 26, Y, W4) + CI(x - 8, y - 4, 3.4, INK, "") + CI(x + 8, y - 4, 3.4, INK, "") + L(f"M{x-7} {y+8}Q{x} {y+16} {x+7} {y+8}", INK, 3.4))
+    return ("-5 -5 210 310", s)
+
+
+def futari():
+    return ("0 0 250 220", bo(74, 84, 1.7, "#fff", OK, "M0 6L-17 22M0 6L26 12") + bo(170, 84, 1.7, Y, OK, "M0 6L17 22M0 6L-26 12"))
+
+
+def yobu(k):
+    """文字なしのオチ: 1人が4回呼ぶ → 数えてみると友達は1人"""
+    s = bo(70, 130, 1.8, "#fff", "M-6 -8Q0 6 6 -8Z", UP) + bo(470, 130, 1.8, Y, OK if not k else "M-5 -4H5", "M0 6L-17 22M0 6L17 22" if not k else UP)
+    for i in range(4):
+        x, y = 158 + (i % 2) * 118, 26 + (i // 2) * 84
+        s += P(f"M{x} {y+44}l-22 18l34 -12Z", "#fff", W4) + R(x - 6, y, 102, 56, "#fff", 18, W4) + g(x + 45, y + 32, CI(0, -6, 13, Y, W4) + P("M-17 20Q-17 7 0 7Q17 7 17 20Z", Y, W4))
+    return ("8 0 566 240", s + (crown(470, 72, 1.5) if not k else num(532, 74, 1, "#fff", 28) + f'<g transform="rotate(28 420 214)">{crown(420, 222, 1.2)}</g>') + L("M12 236H568", "#fff", 5) + L("M568 4H569", "#ffffff10", 2))
+
+
+F = os_.FIG
+F.update({f"kachi{k}": kachi(k) for k in range(3)} | {"net_a": net2("name"), "net_n": net2("num"), "net_r": net2("win"), "san0": san(0), "san1": san(1), "cards": cards(), "card1": card1(),
+    "link2": link2(), "meibo2": meibo2(), "sue1": sue1(), "omoi": omoi(), "even2": bars(), "big2": bars(True), "crowd": crowd(), "full2": car2(True), "empty2": car2(False), "gaps_a": gaps2(), "gaps_b": gaps2(True),
+    "iek1": home2(1), "iek3": home2(3), "kids": kids(), "hub2": hub2(), "pick2": gyo(["#fff"] * 5, (1, 3)), "yobareta": gyo([Y, "#fff", Y, "#fff", Y]), "waku20": waku(range(20)), "waku5": waku((3, 5, 8, 12, 17)),
+    "clique2": clique2(), "spread2": spread2(), "phone2": phone2(), "futari": futari(), "yobu0": yobu(0), "yobu1": yobu(1),
+    "me1": ("0 0 90 170", bo(42, 60, 1.6)), "me3n": ("0 0 104 170", bo(42, 60, 1.6) + num(80, 24, 3)), "san": ("0 0 300 170", "".join(bo(44 + i * 100, 60, 1.6) for i in range(3))),
+    "zero2": ("0 0 104 170", bo(42, 60, 1.6, B, SAD) + num(80, 24, 0))})
 os_.MAPS = {}
 if __name__ == "__main__":
     os_.main()
