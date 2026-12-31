@@ -374,6 +374,29 @@ def males10():
     return ("0 34 960 74", s + f'<rect x="1" y="38" width="90" height="67" rx="8" fill="none" stroke="{YE}" stroke-width="5"/>')
 
 
+# ---- 仕組みの絵(2026年12月31日「すっきり直す」。表を減らして、起きていることをそのまま描く) ----
+def lattice(ok=True):
+    """羽の中の細かい粒。整って並ぶと青緑の光がそろってはね返り、乱れると散ってにぶくなる"""
+    import random
+    q = random.Random(4)
+    s = R(0, 130, 400, 120, "#3B2F52", 10, W3)
+    for i in range(11):
+        for j in range(4):
+            dx, dy = (0, 0) if ok else (q.uniform(-13, 13), q.uniform(-9, 9))
+            s += CI(25 + i * 35 + dx, 150 + j * 27 + dy, 9, "#C9A8F0", 'stroke="#2B2B33" stroke-width="1.5"')
+    for i in range(2):
+        x = 100 + i * 190
+        s += AR(x - 84, 12, x - 6, 116, "#fff", 9)
+        ex, ey = (x + 84, 12) if ok else ((x + 34, 34), (x + 96, 72))[i]
+        s += AR(x + 8, 116, ex, ey, TEAL if ok else "#7D9391", 12 if ok else 6)
+    return ("-6 -4 412 260", s)
+
+
+def mirror(f, w=186):
+    return (f[0], g(w, 0, f"<g transform='scale(-1 1)'>{f[1]}</g>"))
+
+
+
 F = os_.FIG
 F.clear()
 F.update({
@@ -388,5 +411,6 @@ F.update({
     "two_eyes": two_eyes(), "shake": shake(), "bags": bags(), "nesting": nesting(), "surplus": surplus(), "cert2": cert2(),
 })
 F.update({"africa": africa(), "eurasia": eurasia(), "ruler": ruler(), "groups8": groups8(), "males10": males10(), "eye_fine": eye("#2FF0E6", "#2238B8", "#F2B848", GLOW)})
+F.update({"hikari_ok": lattice(), "hikari_ng": lattice(False), "hencam_r": mirror(hencam()), "hen_r": mirror(hen())})
 if __name__ == "__main__":
     os_.main()
