@@ -1,5 +1,5 @@
 // 部品。座標は 1920x1080。絵の枠は x211-1709 y0-775
-const INK='#1a1a26',YE='#FFE45C',RE='#FF7A7D',BL='#7FEBFF',WH='#fff';
+const INK='#1a1a26',YE='#FFFF80',RE='#FF8082',BL='#80FFFF',WH='#fff';
 const el=(n,a,c='')=>`<${n} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(' ')}>${c}</${n}>`;
 const P=(d,f,e='')=>`<path d="${d}" fill="${f}" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" ${e}/>`;
 const PN=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
@@ -19,6 +19,7 @@ const rg=(id,...st)=>`<radialGradient id="${id}">${st.map(([o,c,a=1])=>`<stop of
 const DEFS=`<defs>
 <filter id="ts" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".75"/></filter>
 <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".55"/></filter>
+<filter id="wf" x="-15%" y="-15%" width="130%" height="135%"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="linear" slope="8" intercept="-6.5"/></feComponentTransfer><feMorphology in="a" operator="dilate" radius="5" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="gl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="22"/></filter>
 <filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 -.02"/></filter>
 <filter id="gray"><feColorMatrix type="saturate" values=".12"/><feComponentTransfer><feFuncR type="linear" slope=".72"/><feFuncG type="linear" slope=".72"/><feFuncB type="linear" slope=".76"/></feComponentTransfer></filter>

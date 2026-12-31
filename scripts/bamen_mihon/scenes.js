@@ -2,7 +2,7 @@ const RT={};ROWS.forEach(r=>RT[r[0]]=r[1]);const rt=(r,a=0)=>(RT[r]??RT[r-1])+a;
 const SC=[],EL={};let cur;
 const scene=(f,t,bg)=>{cur={f:rt(f)-(f>1?.15:0),t:t?rt(t)-.15:END,bg,els:[]};SC.push(cur)};
 // a(id,絵,行,秒,動き) 動き: fade pop slam draw up none
-const a=(id,m,row,at=.1,fx='fade',o={})=>{const e={id,m,t:row==null?-1:rt(row,at),fx,k:[],o};cur.els.push(e);EL[id]=e;return e};
+const a=(id,m,row,at=.1,fx='fade',o={})=>{const e={id,m,t:row==null?-1:rt(row,at),fx,k:[],o:{...o,w:o.w??(!/#ts|#spot/.test(m)&&!['A_1','A_2','C_w','C_f1','D_q','J_sh','J_dk','J_ln','F_d','F_s','T_1','I_p'].includes(id))}};cur.els.push(e);EL[id]=e;return e};
 const k=(id,row,at,dur,p,ez='io')=>EL[id].k.push({t:rt(row,at),dur,p,ez});
 const off=(id,row,at=.05)=>k(id,row,at,.3,{o:0});
 // ===== 1 お札の値札
@@ -39,7 +39,7 @@ ${P('M1000 540Q1100 420 1260 440Q1400 380 1500 470Q1640 480 1720 540V640H980Z','
 ${PN('M211 1390Q500 1320 760 1372Q1000 1410 1240 1362Q1500 1320 1709 1380V1600H211Z','#B79F70')}${PN('M211 1440Q560 1390 960 1440Q1400 1470 1709 1420V1600H211Z','#967F55')}
 ${[[470,1390],[520,1400],[1370,1385],[1430,1392]].map(([x,y],i)=>L(`M${x} ${y}q-30 -50 0 -100t0 -100t0 -${60+i*15}`,'#1F6B4E',16)).join('')}${G(620,1395,P('M-60 0Q-50 -60 0 -56Q56 -60 66 0Z','#6D6A6A'))}${G(1250,1390,P('M-50 0Q-40 -44 6 -46Q50 -40 54 0Z','#5D5B60'))}`;
 scene(10,13,'');
-a('C_w',sea+G(620,548,boat+G(-55,0,person({c:'#C46A3A',leg:'#8a4a2a'}),.5)),null,0,'none');
+a('C_w',sea+`<rect x="211" y="-60" width="1498" height="1660" fill="#0a0c20" opacity=".3"/>`+G(620,548,boat+G(-55,0,person({c:'#C46A3A',leg:'#8a4a2a'}),.5)),null,0,'none');
 k('C_w',11,.1,2,{y:-770});
 a('C_gl',C(960,550,330,'url(#spot)',''),11,2);k('C_gl',11,2.4,.1,{});
 a('C_f1',fish('#F2A541')+G(-90,46,fish('#F2A541'),.7),11,1.4,'fade',{x:480,y:330});k('C_f1',11,1.4,8,{x:760},'lin');
@@ -56,14 +56,16 @@ a('D_w0',P('M530 520H1390Q1410 520 1410 540V800H510V540Q510 520 530 520Z','#5a2d
 a('D_t0',T(960,120,'ただの[紙|b]で なぜ買える？',96),13,.8);off('D_t0',14);
 a('D_t',T(960,120,'[値打ち|y]は どこにある？',108),14,.6);
 // ===== 5 題
-scene(16,19,`<rect x="211" y="0" width="1498" height="775" fill="#E9DDBE"/><rect x="211" y="0" width="1498" height="775" fill="url(#vig)" opacity=".35"/>`+`<rect x="211" y="0" width="1498" height="775" filter="url(#gr)" opacity=".6"/>`);
-a('T_1',`<text x="960" y="345" font-size="122" text-anchor="middle" fill="#2a2320">なぜただの紙切れで</text><text x="960" y="510" font-size="122" text-anchor="middle" fill="#2a2320">1万円の物が買えるのか？</text>`,16,1.6,'slam',{cx:960,cy:400});
+scene(16,19,`<rect x="211" y="0" width="1498" height="775" fill="#5A4B33"/><rect x="211" y="0" width="1498" height="775" filter="url(#gr)" opacity=".8"/>${shade}`);
+a('T_1',T(960,345,'なぜただの紙切れで',118)+T(960,510,'1万円の物が買えるのか？',118),16,1.6,'slam',{cx:960,cy:400});
 // ===== 6 印刷局から日本銀行へ
 const ground=(c,y=640)=>`<rect x="211" y="${y}" width="1498" height="${775-y}" fill="${c}"/><rect x="211" y="${y}" width="1498" height="8" fill="#0003"/>`;
 const bankB=`${P('M-250 -250L0 -365L250 -250Z','url(#roof)')}${R(-232,-250,464,34,'#EFE7D6')}${R(-215,-216,430,196,'#D9CDB6')}${[-180,-108,-36,36,108,180].map(x=>R(x-19,-216,38,196,'#F7F1E3',3)+RN(x+4,-213,12,190,'#0002')).join('')}${R(-250,-22,500,24,'#CFC2A8')}`;
 const fact=`${R(120,-400,54,170,'#9C5B45')}${P('M-250 0V-190L-130 -262V-190L-10 -262V-190L110 -262V-190H250V0Z','#C7785A')}${[-205,-95,15,125].map(x=>R(x,-150,74,62,'#FFE9A8',4)).join('')}${R(150,-84,100,84,'#3b3f52',4)}`;
 const smBill=G(0,0,bill(),.24);
-scene(19,22,`<rect x="211" y="0" width="1498" height="775" fill="url(#day)"/><g opacity=".85">${G(960,110,cloud(),1.1)}${G(300,330,cloud(),.8)}${G(1000,330,cloud(),.6)}</g>${PN('M211 560Q480 430 800 540Q1100 420 1400 530Q1600 460 1709 540V660H211Z','#7FB69A')}${ground('#8D9A78',600)}`);
+const line=(y,x1=300,x2=1620,c='#9FC49A')=>L(`M${x1} ${y}H${x2}`,c,10);
+scene(19,22,photo('bg_bank.jpg',.12));
+a('E_gr',line(604,300,1610),20,.05,'fade',{w:false});
 a('E_f',fact,20,.1,'up',{x:560,y:600,s:.95});a('E_b',bankB,20,1.6,'up',{x:1330,y:600,s:1});
 a('E_c',`${R(-170,-16,340,32,'#4A5063',16)}${[-140,-70,0,70,140].map(x=>C(x,0,10,'#C2C9D4')).join('')}`,20,.4,'fade',{x:950,y:590});
 [0,1,2].forEach(i=>{a('E_n'+i,smBill,20,.8+i*1.1,'fade',{x:800,y:530});k('E_n'+i,20,.8+i*1.1,1.7,{x:1100},'lin');k('E_n'+i,20,2.3+i*1.1,.25,{o:0})});
@@ -90,9 +92,9 @@ const coins=(n)=>{let s=L(`M0 0V${n*26+14}`,'#8B5E3A',8);for(let i=0;i<n;i++)s+=
 const slip=`<g filter="url(#sh)">${P('M-52 -68H52V68H-52Z','#F8F0D8')}${t_(0,26,'証',78,'#B3202B')}</g>`;
 const stall=`${R(-130,-120,260,120,'url(#wood)',4)}${P('M-160 -330H160L186 -262H-186Z','#D9584A')}${[-120,-40,40,120].map(x=>PN(`M${x-20} -328H${x+20}L${x+25} -264H${x-23}Z`,'#fff')).join('')}${L('M-140 -262V-120M140 -262V-120','#7C4B26',14)}`;
 const fruits=[[-90,0],[-40,0],[10,0],[60,0],[-65,-40],[-15,-40],[35,-40],[-40,-78],[10,-78]].map(([x,y])=>C(x+8,y,25,y%80?'#F08A35':'#E8574A')).join('');
-const china=`<rect x="211" y="0" width="1498" height="775" fill="url(#sky)"/>${PN('M211 420Q380 240 560 380Q700 200 900 390Q1160 250 1360 400Q1560 280 1709 420V700H211Z','#4A4070','opacity=".7"')}${ground('#B08D62',655)}
-${R(900,250,590,420,'url(#wall)')}${R(1200,268,274,396,'#4A3324')}${RN(1200,268,274,396,'url(#vault)',0,'opacity=".55"')}${R(1186,250,26,420,'#7C4B26')}${R(890,250,24,420,'#7C4B26')}${R(1476,250,24,420,'#7C4B26')}${tile(880,256,630)}${[930,1160].map(x=>L(`M${x} 262V290`,INK,5)+E_(x,318,26,32,'#E8483A')+PN(`M${x-12} 348h24v14h-24z`,YE)).join('')}`;
-scene(25,31,china);
+const shop=`${R(900,250,590,420,'url(#wall)')}${R(1200,268,274,396,'#4A3324')}${RN(1200,268,274,396,'url(#vault)',0,'opacity=".55"')}${R(1186,250,26,420,'#7C4B26')}${R(890,250,24,420,'#7C4B26')}${R(1476,250,24,420,'#7C4B26')}${tile(880,256,630)}${[930,1160].map(x=>L(`M${x} 262V290`,INK,5)+E_(x,318,26,32,'#E8483A')+PN(`M${x-12} 348h24v14h-24z`,YE)).join('')}`;
+scene(25,31,photo('bg_china.jpg',.12));
+a('G_gr',line(706,330,1600),null,0,'none',{w:false});a('G_sh',G(0,30,shop),null,0,'none');
 a('G_st',G(430,690,stall)+G(420,548,fruits,.9),null,0,'none');
 a('G_me',person({c:'#5B8F5A',robe:1,hat:HAT.cn}),null,0,'none',{x:440,y:560,s:.0001});
 a('G_cl',person({c:'#A63D3D',robe:1,flip:1,arm:'give',hat:HAT.cn}),null,0,'none',{x:1125,y:690});
@@ -100,23 +102,21 @@ a('G_ct',R(960,560,110,130,'url(#wood)',4)+R(945,545,140,22,'#8B5E3A',4),null,0,
 a('G_man',person({c:'#3C6EA8',robe:1,arm:'both',f:'sad',flip:1}),null,0,'none',{x:720,y:705});
 a('G_man2',person({c:'#3C6EA8',robe:1,arm:'give',f:'smile'}),29,1.3,'none',{x:830,y:705});
 k('G_man',29,.2,1.1,{x:830});k('G_man',29,1.3,.01,{o:0});
-a('G_c',G(-44,0,coins(6))+G(44,0,coins(6)),null,0,'none',{x:620,y:540});k('G_c',29,.2,1.1,{x:890,y:500});k('G_c',29,1.7,1.1,{x:1340,y:490});
-a('G_c2',G(1270,535,coins(5),.95)+G(1410,535,coins(5),.95),29,2.6);
+a('G_c',G(-44,0,coins(6))+G(44,0,coins(6)),null,0,'none',{x:620,y:540});k('G_c',29,.2,1.1,{x:890,y:500});k('G_c',29,1.7,1.1,{x:1340,y:505});
+a('G_c2',G(1270,555,coins(5),.95)+G(1410,555,coins(5),.95),29,2.6);
 a('G_sl',slip,29,2.7,'pop',{x:965,y:480});k('G_sl',29,3.3,.7,{x:940,y:480});
 a('G_man3',person({c:'#3C6EA8',robe:1,arm:'give',flip:1}),30,.6,'none',{x:830,y:705});k('G_man2',30,.6,.01,{o:0});k('G_man3',30,.7,1,{x:690});k('G_sl',30,.6,.1,{x:712});k('G_sl',30,.7,1,{x:566,y:505});
 a('G_t1',T(800,110,'約[千年前|y]の中国',96),26,.3);off('G_t1',29);
 a('G_t0',T(800,110,'お札は[預かり証|y]だった',92),25,1.6);off('G_t0',26);
 a('G_t2',T(690,345,'[鉄のお金|r]',88),26,2);off('G_t2',29);
-a('G_t3',T(1340,460,'お金',80),29,2.6);
+a('G_t3',T(1340,475,'お金',80),29,2.6);
 a('G_t4',T(820,110,'店に[あずける|y]',100),29,.4);off('G_t4',30);
 a('G_t5',T(820,110,'紙が[お金|y]になった',100),30,1.8);
 // ===== 9 伊勢
-const noren=`${[0,1,2,3].map(i=>P(`M${i*118} 0H${i*118+112}V120Q${i*118+56} 130 ${i*118} 120Z`,'#2B4A7D')).join('')}${t_(232,98,'伊勢',96,'#fff','letter-spacing="24"')}`;
-scene(31,33,`<rect x="211" y="0" width="1498" height="775" fill="url(#wall)"/>${[211,560,1360,1660].map(x=>R(x,0,34,700,'url(#wood)',0)).join('')}${[270,1420].map(x=>R(x,220,220,300,'#FFF8E4')+L(`M${x+73} 222V518M${x+146} 222V518M${x+2} 320H${x+218}M${x+2} 420H${x+218}`,'#8B5E3A',7)).join('')}${ground('#A87B4C',640)}${R(211,0,1498,30,'url(#wood)',0)}${G(728,175,noren)}`);
-a('H_m',person({c:'#4F4A78',robe:1,arm:'give',flip:1,hat:HAT.topknot}),31,.1,'fade',{x:1220,y:720,s:1.1});
-a('H_c',person({c:'#7C8C4A',robe:1,arm:'give',hat:HAT.topknot}),31,.3,'fade',{x:680,y:720,s:1.1});
-a('H_s',slip,31,2.6,'pop',{x:1080,y:535,s:1.15});k('H_s',31,3.6,1.1,{x:850});
-a('H_t',T(960,115,'江戸時代の初め',92),31,.3);off('H_t',31,3.4);a('H_t2',T(960,115,'[銀の預かり証|y]がおつり',92),31,3.7);
+scene(31,33,photo('bg_ise.jpg',.12));
+a('H_p',`<g filter="url(#sh)">${R(-88,-350,176,712,'#fff',4,'')}<image href="hagaki.jpg" x="-80" y="-342" width="160" height="696" preserveAspectRatio="xMidYMid slice"/></g>`,31,.2,'fade',{x:600,y:385,w:false});
+a('H_t',T(1080,190,'[江戸時代|y]の初め',96),31,.6);a('H_t1',T(1080,360,'伊勢の商人',96),31,1.6);
+a('H_t2',T(1080,560,'[銀の預かり証|y]を',96)+T(1080,680,'おつり代わりに',96),31,2.8);
 // ===== 10 十円札(本物の写真)
 scene(33,37,photo('bg_bank.jpg',.15));
 a('I_p',`<g filter="url(#sh)">${R(585,150,750,466,'#fff',6,'')}<image href="ten.jpg" x="600" y="165" width="720" height="433"/></g>`,33,.4);
@@ -126,7 +126,8 @@ a('I_t3',T(960,105,'お札は[引換券|y]だった',104),36,.3,'pop',{cx:960,cy
 // ===== 11 銀行とコート預かり所の断面図
 const room=(x,w)=>`${R(x,478,w,262,'url(#vault)',8)}${RN(x+8,486,w-16,60,'#0004')}`;
 const brick=(()=>{let s='';for(let r=0;r<8;r++)for(let c=0;c<15;c++)s+=RN(200+c*110+(r%2)*55,462+r*40,102,33,'#fff',5,'opacity=".045"');return s})();
-scene(37,null,`<rect x="211" y="0" width="1498" height="775" fill="#2F4A73"/><rect x="211" y="0" width="1498" height="450" fill="url(#day)" opacity=".55"/><rect x="211" y="440" width="1498" height="335" fill="url(#soil)"/>${brick}<rect x="211" y="436" width="1498" height="22" fill="#D9C8A4" stroke="${INK}" stroke-width="4"/>`);
+scene(37,null,photo('bg_bank.jpg',.05)+`<rect x="211" y="440" width="1498" height="335" fill="#000" opacity=".45"/>`);
+a('J_gr',line(445,300,1620,'#D9C8A4'),null,0,'none',{w:false});
 const sm=.82;
 a('J_bw',`${R(336,150,560,286,'#EADFC6')}${[352,560,846].map(x=>R(x,150,34,286,'#F9F3E4',3)+RN(x+20,152,11,282,'#0002')).join('')}${P('M310 150L616 40L922 150Z','url(#roof)')}`+room(345,540),null,0,'none');
 a('J_in',G(422,712,ingots([4,4,4,4])),null,0,'none');
@@ -152,7 +153,7 @@ a('J_qq',T(612,650,'今も金がある？',78),40,.6);off('J_qq',41);
 a('J_sh',`<clipPath id="shc"><rect x="349" y="482" width="532" height="254"/></clipPath><g clip-path="url(#shc)"><g id="J_shin">${Array.from({length:7},(_,i)=>R(349,482+i*37,532,37,'url(#iron)',0)).join('')}</g></g>`,41,.5,'up',{fy:-260,clip:1});
 a('J_y',T(615,640,'[1931年|r] 停止',88),41,1.2);off('J_y',42);k('J_in',40,.5,.4,{o:.3});k('J_in',41,1.4,.1,{o:0});k('J_ig',41,.3,.4,{o:0});
 k('J_sh',42,.2,.7,{dy:-262});
-a('J_v0',T(615,640,'金は[1粒もない|r]',84),42,2.4);
+a('J_v0',T(615,640,'金は[1粒もない|r]',77),42,2.4);
 a('J_n2',smBill,42,.5,'fade',{x:645,y:335,s:.85});k('J_n2',42,1.3,.8,{x:690});k('J_n2',42,2.2,.3,{o:0});
 a('J_n3',G(0,0,bill({f:'url(#newp)',c:'#1F6B50'}),.205),43,.2,'pop',{x:690,y:335});k('J_n3',43,.7,.8,{x:645});
 a('J_t3',T(615,112,'出るのは[別のお札|y]',76),43,.4);off('J_t3',45);

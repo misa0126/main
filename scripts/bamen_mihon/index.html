@@ -4,7 +4,7 @@ svg{position:absolute;left:0;top:0;font-family:N}#sub{position:absolute;left:0;r
 <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#3b4a78,#141a30)"></div><svg id="v" width="1920" height="1080" viewBox="0 0 1920 1080"></svg><div id="bar"></div><img class="f" id="fr_" style="left:6px;transform:none"><img class="f" id="fm_" style="right:-14px;width:350px"><div id="sub"></div>
 <script src="lib.js"></script><script src="rows.js"></script><script src="scenes.js"></script><script>
 const v=document.getElementById('v');
-v.innerHTML=DEFS+'<g clip-path="url(#fr)">'+SC.map((s,i)=>`<g id="s${i}"><g>${s.bg}</g>${s.els.map(e=>`<g id="${e.id}">${e.m}</g>`).join('')}</g>`).join('')+'</g>';
+v.innerHTML=DEFS+'<g clip-path="url(#fr)">'+SC.map((s,i)=>`<g id="s${i}"><g>${s.bg}</g>${s.els.map(e=>`<g id="${e.id}">${e.o.w?`<g filter="url(#wf)">${e.m}</g>`:e.m}</g>`).join('')}</g>`).join('')+'</g>';
 const ez={io:u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,lin:u=>u,out:u=>1-Math.pow(1-u,3),back:u=>1+2.2*Math.pow(u-1,3)+1.2*Math.pow(u-1,2)};
 const cl=u=>Math.max(0,Math.min(1,u));
 const face={r:{4:'驚き',9:'驚き',12:'焦り',13:'焦り',18:'笑顔',22:'焦り',27:'驚き',28:'焦り',36:'驚き',44:'焦り',48:'驚き'},m:{7:'にやり',8:'にやり',11:'にやり',15:'にやり',16:'笑顔',45:'にやり'}};
