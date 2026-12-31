@@ -177,6 +177,9 @@ MAPS = {"map_sk": lambda p, n: region(p, n, 134.5, 34.2, 9, (), SK, (("四国", 
         "map_mg": lambda p, n: region(p, n, 38, -17, 40, ("Madagascar",), (), (("マダガスカル", 46.7, -19),))}
 
 
+RITTAI = False
+
+
 def main():
     rows = numbered_keywords(Path(sys.argv[1]).read_text(encoding="utf-8"))
     out = Path(sys.argv[2]) / "選んだ画像"
@@ -203,6 +206,9 @@ await p.setContent('<body style="margin:0;background:transparent">'+j.svg);await
         (Path(t) / "j.json").write_text(json.dumps(jobs), encoding="utf-8")
         (Path(t) / "r.js").write_text(js, encoding="utf-8")
         subprocess.run(["node", f"{t}/r.js", f"{t}/j.json"], check=True)
+    if RITTAI:  # 面ごとに影を入れて立体感を出す(rittai.py)
+        from material_collector.rittai import shiage
+        shiage(j["path"] for j in jobs)
     for j in jobs:
         im = Image.open(j["path"]).convert("RGBA")
         im.crop(im.getbbox()).save(j["path"])

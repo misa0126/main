@@ -390,5 +390,25 @@ F.update({f"kachi{k}": kachi(k) for k in range(3)} | {"net_a": net2("name"), "ne
     "me1": ("0 0 90 170", bo(42, 60, 1.6)), "me3n": ("0 0 104 170", bo(42, 60, 1.6) + num(80, 24, 3)), "san": ("0 0 300 170", "".join(bo(44 + i * 100, 60, 1.6) for i in range(3))),
     "zero2": ("0 0 104 170", bo(42, 60, 1.6, B, SAD) + num(80, 24, 0))})
 os_.MAPS = {}
+
+def kokuban0():
+    """4・3・2・1 は並ぶが、0 の段は空っぽの黒板"""
+    s = R(0, 0, 300, 176, "#2F6B4F", 8, 'stroke="#A9743F" stroke-width="9"')
+    for i, (n, c) in enumerate(((4, 8), (3, 6), (2, 4), (1, 2))):
+        s += "".join(T(26 + j * 24, 36 + i * 30, n, 26, (Y, "#fff", "#fff", B)[i]) for j in range(c))
+    return ("-8 -8 316 192", s + f'<rect x="12" y="138" width="276" height="28" rx="6" fill="none" stroke="{RD}" stroke-width="4" stroke-dasharray="9 7"/>')
+
+
+def mienai():
+    """光の当たる所の人気者2人と、まわりの見えない人たち"""
+    s = '<defs><radialGradient id="mg"><stop offset="0" stop-color="#FFF3A8" stop-opacity=".6"/><stop offset="1" stop-color="#FFE45C" stop-opacity="0"/></radialGradient></defs>' + E_(270, 60, 120, 84)
+    s += "".join(bo(x, 60, 1.05, Y) + crown(x, 24, .8) for x in (240, 300))
+    return ("0 -20 540 150", s + "".join(GH(x, 60, 1.05) for x in (30, 90, 150, 390, 450, 510)))
+
+
+E_ = lambda x, y, a, b: f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{b}" fill="url(#mg)"/>'
+_v, _b = omoi()
+F.update({"kokuban0": kokuban0(), "mienai": mienai(), "omoi3": ("0 -12 1010 262", "".join(g(i * 340, 0, _b) for i in range(3)))})
 if __name__ == "__main__":
+    os_.RITTAI = True
     os_.main()

@@ -103,5 +103,27 @@ F["neutrons"] = ("-92 -84 184 168", F["neutrons"][1])
 F["fog_gap"] = ("0 0 240 180", F["fog"][1] + bo(120, 78, 1.55))
 F.update({f"fuda{k}": fuda(k) for k in range(3)} | {"hikari": hikari(), "globe": ("-2 -2 124 124", globe()), "cars1": cars(0), "cars0": cars(1), "nuke0": nuke(0), "nuke1": nuke(1), "tobu": tobu(0),
     "futon0": futon(0), "futon1": futon(1), "kigu": kigu(), "hito8": hito8()})
+
+def michi(n):
+    """満席の壁と、通ろうとする3つ(体・ニュートリノ・金の膜の粒)。n本目まで出す"""
+    s = R(150, 0, 74, 236, "#8C4B3A", 8, W4) + "".join(R(156, 6 + i * 56.5, 62, 53, "#FFF6DA", 6, "") + isu(157, 8 + i * 56.5, 1) for i in range(4))
+    s += g(76, 12, ka.hand(), .62) + L("M48 38H10M24 24L10 38L24 52", RD, 7)
+    if n > 1:
+        s += L("M46 118H330M314 102L330 118L314 134", GN, 6) + CI(38, 118, 12, Y, W4)
+    if n > 2:
+        s += L("M56 196H330M314 180L330 196L314 212", GN, 6) + CI(36, 196, 19, N, W4) + L("M27 196H45M36 187V205", INK, 5)
+    return ("0 -4 350 244", s + L("M1 -2H2M348 238H349", "#ffffff10", 2))
+
+
+def suiso():
+    """粒をつかまえる水そう"""
+    s = P("M0 30V130Q0 152 80 152Q160 152 160 130V30Z", "#3E7FC0", W4) + E2(80, 30, 80, 20, "#8ED3F5") + "".join(CI(x, y, 7, "#F2C14E", "") for x in (16, 144) for y in (62, 88, 114))
+    s += L("M52 -14L104 118", Y, 6) + P("M104 86L112 106L133 104L118 119L128 138L108 129L92 142L94 121L76 112L97 107Z", "#FFF3A8", "")
+    return ("-6 -20 172 180", s)
+
+
+E2 = lambda x, y, a, b, c: f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{b}" fill="{c}" {W4}/>'
+F.update({f"michi{k}": michi(k) for k in (1, 2, 3)} | {"suiso": suiso()})
 if __name__ == "__main__":
+    os_.RITTAI = True
     os_.main()

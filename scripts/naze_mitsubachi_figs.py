@@ -579,5 +579,33 @@ F.update({f"hiro{k}": hiro(k) for k in range(3)} | {"town1": town((4,)), "town4"
     "pudi0": pudi(0), "pudi1": pudi(1), "bee_mark": F["bee"], "queen_vs": ("-26 -2 300 80", bee(queen=True) + g(132, 0, FLIP(bee(queen=True), 110))),
     "rec_hikari": ("0 0 300 300", '<defs><radialGradient id="hr"><stop offset="0" stop-color="#FFF3A8" stop-opacity=".7"/><stop offset=".5" stop-color="#FFE45C" stop-opacity=".22"/><stop offset="1" stop-color="#FFE45C" stop-opacity="0"/></radialGradient></defs>' + CI(150, 150, 150, "url(#hr)", "") + g(93, 80, recipe(), 1.9)),
     "arm": ("-3 -3 196 74", arm()[1].replace("#4F7FB0", "#fff"))})
+
+def hiro_b(k):
+    """仕掛けの2・3枚目(ハチを大きくした版)"""
+    s = R(0, 0, 420, 236, "#22305C", 16, 'stroke="#fff" stroke-width="4"')
+    q = '<defs><radialGradient id="ha"><stop offset="0" stop-color="#FFF9CF" stop-opacity="1"/><stop offset=".55" stop-color="#FFE45C" stop-opacity=".6"/><stop offset="1" stop-color="#FFE45C" stop-opacity="0"/></radialGradient></defs>'
+    s += "".join(R(210 - w / 2, y, w, 56, HONEY if i % 2 else "#D98F26", 26) for i, (y, w) in enumerate(((6, 220), (52, 370), (98, 402), (144, 372), (178, 250))))
+    for x, y in ((122, 6), (222, 6), (38, 60), (132, 60), (226, 60), (316, 60), (24, 116), (326, 116), (52, 168), (300, 168)):
+        s += (CI(x + 32, y + 26, 44, "url(#ha)", "") if k == 2 else "") + g(x, y, bee(), .66)
+    s += (CI(212, 150, 74, "url(#ha)", "") if k == 2 else "") + g(146, 104, dead(gray=k == 1), 1.14)
+    return ("-4 -4 428 244", q + s)
+
+
+def hitor():
+    """レシピと、そのレシピで作られた体"""
+    return ("0 0 330 170", g(0, 8, recipe(), 1.75) + L("M150 84H206M190 68L206 84L190 100", "#fff", 7) + to.bo(278, 62, 1.6))
+
+
+def ushi(k):
+    """0: 牛 1: 食べてしまった牛(ステーキ)"""
+    a = g(0, 24, cow(), 1.3)
+    if k:
+        a = f'<g opacity=".38">{a}</g>' + L("M172 86H226M210 70L226 86L210 102", "#fff", 7)
+        a += E(322, 104, 84, 34, "#F4F6FA") + E(322, 100, 62, 23, "#DDE3EC", 0, "") + P("M276 90Q288 64 326 70Q368 68 370 92Q366 114 330 112Q286 116 276 90Z", "#9A5236") + P("M292 90Q300 78 322 82Q318 98 300 100Z", "#F3DCC0", "")
+    return ("-4 0 416 150", a + L("M-2 2H-1M410 148H411", "#ffffff10", 2))
+
+
+F.update({"ushi0": ushi(0), "ushi1": ushi(1), "hiro1": hiro_b(1), "hiro2": hiro_b(2), "hitor": hitor()})
 if __name__ == "__main__":
+    os_.RITTAI = True
     os_.main()
