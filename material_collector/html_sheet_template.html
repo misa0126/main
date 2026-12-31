@@ -182,7 +182,7 @@ Claude に画像を選んで保存してもらったときは、右上の「<b>�
       <button type="button" id="layoutReset">元に戻す</button>
     </div>
     <div class="row" style="margin-top:8px">
-      <label><input type="checkbox" id="fadeOn"> 画像と名前にフェードイン・フェードアウトを付ける</label>
+      <label><input type="checkbox" id="fadeOn"> <span id="fadeWhat">画像と名前</span>にフェードイン・フェードアウトを付ける</label>
       <label>時間 <input type="number" id="fadeSec" step="0.1" min="0.1" max="5" style="width:60px">秒</label>
     </div>
     <div class="row" style="margin-top:8px">
@@ -986,7 +986,7 @@ const WIDE = !!DATA.wide;
 // 画面全体(1920×1080)に下地の写真を敷き、図解も画面全体に置く。字幕と霊夢・魔理沙はその上に出る(YMM4ではキャラより下のレイヤーに置く)
 const FIT_W_DEFAULT = WIDE ? 100 : 62;
 const ZK_PREVIEW = WIDE ? { w: 1920, h: 1080 } : { w: 1190, h: 745 };  // 画像の枠(図解の回は画面全体)
-const LAYOUT_KEY = WIDE ? "ymm4-layout-zukai-full" : "ymm4-layout";
+const LAYOUT_KEY = WIDE ? "ymm4-layout-zukai-162" : "ymm4-layout";
 const ZK_FONT = DATA.zkFont ? "ZKFont" : null;
 const ZK_FONT_DEFAULT = "";
 const ZK_HEADS = {};
@@ -2813,6 +2813,10 @@ async function placeIntoYmm4(pickedFile) {
   const kept = items.filter(i => !((i.$type === IMAGE_TYPE && i.Remark === REMARK) || ((i.$type === TEXT_TYPE || i.$type === IMAGE_TYPE) && i.Remark === CAPTION_REMARK) || ((i.$type === IMAGE_TYPE || i.$type === TEXT_TYPE) && i.Remark === ZK_REMARK)));
   const layer = Math.max(timeline.MaxLayer || 0, ...kept.map(i => i.Layer || 0), ...labels.filter(l => l.Label !== "画像" && l.Label !== "名前" && l.Label !== "図解").map(l => l.Layer || 0)) + 1;
   const L = readLayout();
+  // 図解の回: ダイアログのYは写真・下地の真ん中の位置(-162)。図解も下地とずれないよう、同じだけ上へ動かす
+  // (ユーザーの希望。2026年12月31日「画像と背景用の画像はフェードイン、アウトなしで同じ列に並べてほしい あと少しずれてるからｙは-162で」)
+  const picY = L.y;
+  if (WIDE) L.y = picY - Math.round(-H / 2 + H * ZK_PANEL.h / 200);
   const added = [], captions = [], missing = [];
   const font = (voices.find(v => v.Font) || {}).Font || "メイリオ";
   // タイトルコールの題のカードが出たら、その前の画像・図解はそこで終わりにする(題が消えたあとに戻ってこない)。
@@ -2845,7 +2849,7 @@ async function placeIntoYmm4(pickedFile) {
     else if (sub) await writeFile(sub, name, blob);
     else zipFiles.push({ name: `${subName}/${name}`, data: new Uint8Array(await blob.arrayBuffer()) });
     // 登場・退場のフェード(ユーザーがいつも付けている映像エフェクト「フェードイン・フェードアウト」と同じ設定)
-    const fade = () => shape && L.fadeOn ? [{
+    const fade = (pic = false) => shape && L.fadeOn && !(WIDE && pic) ? [{
       $type: "YukkuriMovieMaker.Project.Effects.InOutFadeEffect, YukkuriMovieMaker",
       Value: 0.0, IsInEffect: true, IsOutEffect: true, EffectTimeSeconds: L.fadeSec, EasingType: "Linear", EasingMode: "Out", IsEnabled: true, Remark: "",
     }] : [];
@@ -2853,7 +2857,7 @@ async function placeIntoYmm4(pickedFile) {
     // 図解の回(画面全体)で、下地でもカードでもない写真(並べる写真など)は、字幕と霊夢・魔理沙をよけた上の所に収める
     const inner = WIDE && !zkCover(p.img) && !p.card;
     const boxW = W * L.fitW / 100 * (inner ? 0.78 : 1), boxH = H * L.fitH / 100 * (inner ? 0.66 : 1), cols = p.cols || 1;
-    const colW = boxW / cols, dx = Math.round(-boxW / 2 + colW * ((p.col || 0) + 0.5)), dy = inner ? -Math.round(H * 0.12) : 0;
+    const colW = boxW / cols, dx = Math.round(-boxW / 2 + colW * ((p.col || 0) + 0.5)), dy = 0;
     const fitW = cols > 1 ? colW * 0.96 : colW;
     let zoom = 100, bmpW = 0, bmpH = 0;
     // 図解の下地・背景は、画像の枠いっぱいに広げる(図解の位置が枠に合うように)
@@ -2861,7 +2865,7 @@ async function placeIntoYmm4(pickedFile) {
     try { const bmp = await createImageBitmap(blob); bmpW = bmp.width; bmpH = bmp.height; zoom = Math.round(pick(fitW / bmp.width, boxH / bmp.height) * 1000) / 10; bmp.close(); } catch (e) {}
     // 写真1枚だけの区切りの後ろ: 左右・上下に流す(12%大きくして±5%)か、寄る・引く(102%⇔116%)。黒いふちは出ない
     if (panel) zoom = 100;
-    let X = animated(L.x + dx, shape), Y = animated(L.y + (panel ? Math.round(-H / 2 + H * ZK_PANEL.h / 200) : dy), shape), Z = animated(zoom, shape);
+    let X = animated(L.x + dx, shape), Y = animated(WIDE ? picY : L.y + dy, shape), Z = animated(zoom, shape);
     if (p.auto) {
       const m = zkMove(p.img.no), zb = Math.round(zoom * 1.12 * 10) / 10, ax = Math.round(W * 0.05), ay = Math.round(H * 0.05);
       if (m === "左へ") { X = moving(L.x + ax, L.x - ax, shape); Z = animated(zb, shape); }
@@ -2874,7 +2878,7 @@ async function placeIntoYmm4(pickedFile) {
     const item = {
       $type: IMAGE_TYPE, FilePath: `${folderPath}\\${subName}\\${name}`,
       X, Y, Opacity: animated(100, shape), Zoom: Z, Rotation: animated(0, shape),
-      FadeIn: 0, FadeOut: 0, Blend: "Normal", IsInverted: false, IsAlwaysOnTop: false, VideoEffects: fade(), Group: 0,
+      FadeIn: 0, FadeOut: 0, Blend: "Normal", IsInverted: false, IsAlwaysOnTop: false, VideoEffects: fade(true), Group: 0,
       Frame: p.start, Layer: layer, Length: p.length, PlaybackRate: 100, ContentOffset: "00:00:00", IsLocked: false, IsHidden: false,
     };
     if (shape) Object.assign(item, { Z: animated(0, shape), IsClippingWithObjectAbove: false, IsZOrderEnabled: false, KeyFrames: { Frames: [], Count: 0 }, Remark: REMARK });
@@ -2891,7 +2895,7 @@ async function placeIntoYmm4(pickedFile) {
         capY = Math.round(L.y - H * L.fitH / 200 + H * L.fitH / 100 * foot.y / 100 - H * 0.022);
       } else if (p.img.capPos && bmpW && bmpH) {
         const dw = bmpW * zoom / 100, dh = bmpH * zoom / 100;
-        const left = L.x + dx - dw / 2, top = L.y - dh / 2;
+        const left = L.x + dx - dw / 2, top = (WIDE ? picY : L.y) - dh / 2;
         capX = Math.round(left + dw * p.img.capPos[0] / 100);
         capY = Math.round(Math.min(top + dh - 4, Math.max(top + size + 4, top + dh * p.img.capPos[1] / 100)));
       }
@@ -3019,6 +3023,11 @@ async function placeIntoYmm4(pickedFile) {
     if (!r) { if (o.img) zkMissing.push(o.img); continue; }
     const [px, py] = zkPlace(o, r, BW, BH);
     let x = L.x - BW / 2 + BW * px / 100, y = L.y - BH / 2 + BH * py / 100;
+    // 画面全体をおおう幕などは動かさない(下にすき間を作らない)
+    if (WIDE && r.c.height >= H * 0.95) y -= L.y;
+    // 写真のカードは、下地と同じ列・同じ高さに、フェードなしで並べる
+    const onBase = WIDE && o.kind === "写真" && o.auto;
+    if (onBase) y = picY;
     const blob = await new Promise(res => r.c.toBlob(res, "image/png"));
     zkCount++;
     const stem = `zukai_${String(zkCount).padStart(3, "0")}`;
@@ -3026,7 +3035,8 @@ async function placeIntoYmm4(pickedFile) {
     (window.zkNames = window.zkNames || {})[stem] = [zkPage(o) ? "ページ" : o.kind, o.text || o.label || o.kind]; // 重なりの検査(ymm4_kasanari.py)で使う
     const endAll = p.dimFrom ? p.end : p.start + p.length;
     let lay;
-    if (o.dimmer) {
+    if (onBase) lay = layer;
+    else if (o.dimmer) {
       if (zkDimLay == null) { zkDimLay = zkEnds.length; zkEnds.push(Infinity); }
       lay = zkLayer0 + zkDimLay;
     } else if (o.overDim) {
@@ -3040,9 +3050,9 @@ async function placeIntoYmm4(pickedFile) {
       lay = zkLayer0 + zkBadgeLay;
     } else lay = takeLayer(p.start, endAll);
     // 区切りをまたいで続く進み具合の印は、ふわっと消えたり出たりしない
-    const noFade = o.kind === "印";
+    const noFade = o.kind === "印" || (WIDE && o.kind === "写真");
     const parts = p.dimFrom
-      ? [{ start: p.start, length: p.length, op: 100, fi: true, fo: false }, { start: p.dimFrom, length: p.end - p.dimFrom, op: Math.round(ZK_DIM * 100), fi: false, fo: true }]
+      ? [{ start: p.start, length: p.length, op: 100, fi: !noFade, fo: false }, { start: p.dimFrom, length: p.end - p.dimFrom, op: Math.round(ZK_DIM * 100), fi: false, fo: !noFade }]
       : [{ start: p.start, length: p.length, op: 100, fi: !noFade, fo: !noFade }];
     // 出てくるときの動き(ユーザーの希望。2026年12月14日「動くイラストだったり伸びる→だったり」)
     // 矢印・棒・線は根元から伸びる(少しずつ長くした画像を数コマ続けて置く)。文字・吹き出し・絵は、ぽんと大きくなって出る。
@@ -3191,7 +3201,7 @@ async function placeIntoYmm4(pickedFile) {
   if (showZipButton) showZipButton();
 }
 // 画像の位置と大きさ(このブラウザに覚えておく)
-const LAYOUT_DEFAULT = { x: 0, y: WIDE ? 0 : -166, fitW: FIT_W_DEFAULT, fitH: WIDE ? 100 : 69, capSize: 52, capX: 0, capY: 190, capBorder: 4, capOn: true, fadeOn: true, fadeSec: 0.2, zkFont: ZK_FONT_DEFAULT };
+const LAYOUT_DEFAULT = { x: 0, y: WIDE ? -162 : -166, fitW: FIT_W_DEFAULT, fitH: WIDE ? 100 : 69, capSize: 52, capX: 0, capY: 190, capBorder: 4, capOn: true, fadeOn: true, fadeSec: 0.2, zkFont: ZK_FONT_DEFAULT };
 const LAYOUT_FIELDS = { x: "posX", y: "posY", fitW: "fitW", fitH: "fitH", capSize: "capSize", capX: "capX", capY: "capY", capBorder: "capBorder", fadeSec: "fadeSec" };
 function readLayout() {
   const L = {};
@@ -3218,6 +3228,8 @@ function showLayout(L) {
 {
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(LAYOUT_KEY) || "{}"); } catch (e) {}
+  // 図解の回はYの数え方が変わったので、前の設定からはY以外だけ引き継ぐ
+  if (WIDE && !Object.keys(saved).length) try { saved = JSON.parse(localStorage.getItem("ymm4-layout-zukai-full") || "{}"); delete saved.y; } catch (e) {}
   // 名前のテロップのチェックが、前に別の画像リストで外したまま残っていることがあったので、一度だけ入れ直す(2026-11-14)
   try {
     if (saved.capOn === false && !localStorage.getItem("ymm4-capon-reset")) {
@@ -3226,6 +3238,7 @@ function showLayout(L) {
     }
     localStorage.setItem("ymm4-capon-reset", "1");
   } catch (e) {}
+  if (WIDE) document.getElementById("fadeWhat").textContent = "図解と名前";
   showLayout(Object.assign({}, LAYOUT_DEFAULT, saved));
   for (const id of [...Object.values(LAYOUT_FIELDS), "capOn", "fadeOn", "zkFont"]) document.getElementById(id).addEventListener("change", () => {
     const L = readLayout(); showLayout(L);
