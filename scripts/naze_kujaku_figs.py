@@ -250,7 +250,7 @@ def hunt():
 
 
 def lekwalk():
-    b = fan()[1]
+    b = sfan()
     s = "".join(g(x, 118, b, .56) for x in (110, 340, 570)) + L("M60 246H640", "#fff", 0) + "".join(CI(x, 214, 4, YE, "") for x in range(180, 640, 26))
     return ("0 0 680 250", s + g(40, 152, g(170, 0, "<g transform='scale(-1 1)'>" + hen()[1] + "</g>"), .56))
 
@@ -311,7 +311,7 @@ def nesting():
 
 
 def surplus():
-    s = g(130, 168, fan()[1], .74) + "".join(g(210 + i * 62, 86, hen()[1], .5) for i in range(3))
+    s = g(130, 168, sfan(), .74) + "".join(g(210 + i * 62, 86, hen()[1], .5) for i in range(3))
     s += L("M430 6V190", "#fff", 5) + "".join(g(446 + i * 118, 60, side(44, "#8D94A1")[1], .66) for i in range(3))
     return ("-10 10 820 180", s)
 
@@ -369,7 +369,7 @@ def groups8():
 
 
 def males10():
-    f = fan()[1]
+    f = sfan(5)
     s = "".join(g(46 + i * 96, 92, f, .24) for i in range(10))
     return ("0 34 960 74", s + f'<rect x="1" y="38" width="90" height="67" rx="8" fill="none" stroke="{YE}" stroke-width="5"/>')
 
@@ -397,6 +397,138 @@ def mirror(f, w=186):
 
 
 
+# ---- 絵柄をそろえる(2026年12月31日「センスを30点あげて統一感だして」) ----
+# 線は K2(同じ太さの黒)、色は BODY・GREEN・TEAL・GOLD・BROWN・CREAM・黄・薄赤だけ。よその絵柄(fluent)は使わない。
+# 年表やグラフの印は目玉模様でそろえる
+FLIP = lambda s, w: f"<g transform='translate({w} 0) scale(-1 1)'>{s}</g>"
+
+
+def sfan(eyes=7, c=GREEN, body=True):
+    """小さく並べる用の、目玉が1列だけの広げた羽"""
+    s = P("M0 0L-176 -6Q-184 -190 0 -196Q184 -190 176 -6Z", c, K2) + "".join(L(f"M0 0L{172*cos(radians(a)):.0f} {-188*sin(radians(a)):.0f}", LIME, 5) for a in range(18, 170, 24))
+    s += "".join(spot(142 * cos(radians(a)), -152 * sin(radians(a)), 24, 90 - a) for a in [12 + 156 * i / (eyes - 1) for i in range(eyes)])
+    return s + (fanbody() if body else "")
+
+
+def mark():
+    return ("-24 -27 48 54", spot(0, 0, 21))
+
+
+def quad(c, ear, belly, tail, patch=""):
+    """横向きの犬の仲間(左向き)。キツネとリカオンを同じ形で描く"""
+    lg = lambda x, d: P(f"M{x} 92L{x+d} 150H{x+d+13}L{x+18} 92Z", c, K2)
+    s = tail + lg(76, -8) + lg(96, 2) + lg(162, 0) + lg(180, 8)
+    s += P("M56 62Q80 48 130 52Q186 48 204 64Q212 92 196 106Q150 104 112 108Q74 110 62 94Z", c, K2) + P("M70 92Q110 104 180 100Q150 108 112 108Q80 110 70 92Z", belly, "")
+    s += patch + P("M50 26L58 -2L74 22Z", ear, K2) + P("M66 26L80 2L88 32Z", ear, K2) + P("M74 70Q92 60 88 36Q84 16 58 18Q44 20 36 36L6 48Q4 58 16 60L44 62Q58 74 74 70Z", c, K2) + P("M6 48Q4 58 16 60L44 62Q34 50 6 48Z", belly, "")
+    return s + CI(8, 50, 5, INK, "") + CI(48, 38, 4, INK, "")
+
+
+def fox():
+    return ("-4 -10 296 166", FLIP(quad("#E8874A", "#C96A30", "#FFF6E8", P("M196 66Q236 40 270 62Q290 80 284 104Q250 112 220 98Q200 90 196 66Z", "#E8874A", K2) + P("M262 58Q290 76 284 104Q270 108 258 104Q274 84 262 58Z", "#FFF6E8", "")), 288))
+
+
+def lycaon():
+    q = "".join(EL(x, y, a, b, col, "") for x, y, a, b, col in ((104, 68, 18, 10, "#2B2B33"), (140, 80, 16, 12, "#F3E6CF"), (174, 66, 18, 9, "#2B2B33"), (186, 88, 9, 10, "#D29A3A"), (118, 92, 12, 7, "#F3E6CF")))
+    return ("-4 -10 266 166", quad("#A9794F", "#2B2B33", "#6B4A2E", P("M196 62Q230 60 250 92Q256 104 248 110Q226 100 198 78Z", "#F3E6CF", K2), q))
+
+
+def chick(k=1.0):
+    return L("M44 78V98M60 78V98M44 98l-9 3M44 98l7 3M60 98l-9 3M60 98l7 3", "#D8B98A", 5) + P("M34 44Q30 78 56 82Q86 82 92 50Q78 56 64 46Z", "#E2C48A", K2) + P("M56 58Q72 52 82 62Q72 74 58 68Z", BROWN, K2) + CI(36, 34, 20, "#E2C48A", K2) + P("M18 32L4 38L20 42Z", "#E9C46A", K2) + CI(31, 32, 3.5, INK, "")
+
+
+def leave():
+    """メスだけが残って育て、オスは去る"""
+    s = GRASS(800, 196) + g(-4, 24, nesting()[1]) + g(368, 106, chick(), .92) + g(446, 112, chick(), .86)
+    return ("0 0 800 214", s + g(556, 44, FLIP(side(110)[1], 250), .98))
+
+
+def seesaw():
+    s = P("M200 104L168 176H232Z", "#8D94A1", K2) + L("M36 74L364 134", INK, 17) + L("M36 74L364 134", CREAM, 12)
+    s += P("M52 68L60 26H104L116 80Z", PK, K2) + CI(82, 18, 10, "none", f'stroke="{PK}" stroke-width="7"')
+    h = "M0 34C-52 -4 -34 -46 0 -22C34 -46 52 -4 0 34Z"
+    return ("20 0 370 182", s + g(312, 86, P(h, YE, K2), 1.35))
+
+
+def coins(n):
+    s = "".join(P(f"M4 {-i*13}V{-i*13+13}Q44 {-i*13+31} 84 {-i*13+13}V{-i*13}Z", GOLD, K2) + EL(44, -i * 13, 40, 12, "#F2C230") for i in range(n))
+    return s
+
+
+def coin1():
+    return ("0 -14 88 46", coins(1))
+
+
+def coin12():
+    return ("0 -160 88 192", coins(12))
+
+
+def bag(c="#C98F55", d="#A9713F"):
+    return P("M34 44Q34 4 64 4Q94 4 94 44", "none", 'stroke="#2B2B33" stroke-width="13"') + P("M34 44Q34 4 64 4Q94 4 94 44", "none", f'stroke="{d}" stroke-width="8"') + P("M10 40H118L126 118Q126 126 118 126H10Q2 126 2 118Z", c, K2) + P("M10 40H118L121 70Q64 90 7 70Z", d, K2) + R(54, 66, 20, 20, YE, 4, K2)
+
+
+def bag1():
+    s = "".join(L(f"M{64+92*cos(radians(a)):.0f} {66-92*sin(radians(a)):.0f}L{64+112*cos(radians(a)):.0f} {66-112*sin(radians(a)):.0f}", YE, 8) for a in range(0, 181, 30))
+    return ("-54 -50 236 182", s + bag())
+
+
+def bag8():
+    b = bag("#9AA0AB", "#7A808C")
+    return ("-4 -4 640 278", "".join(g(i % 4 * 166, i // 4 * 142, b) for i in range(8)))
+
+
+def scissors():
+    s = P("M44 74L118 6Q124 14 118 22L58 88Z", "#DDE2EA", K2) + P("M88 74L14 6Q8 14 14 22L74 88Z", "#C3CAD6", K2) + CI(66, 60, 5, INK, "")
+    return ("0 0 132 136", s + "".join(CI(x, 106, 19, "none", 'stroke="#2B2B33" stroke-width="15"') + CI(x, 106, 19, "none", f'stroke="{PK}" stroke-width="10"') for x in (36, 96)))
+
+
+def mail():
+    return ("-4 -4 108 78", R(0, 0, 100, 70, "#fff", 5, K2) + L("M3 5L50 42L97 5", INK, 4))
+
+
+def door():
+    return ("-6 -6 122 112", P("M0 48L55 0L110 48V54H0Z", PK, K2) + R(12, 52, 86, 50, CREAM, 0, K2) + R(43, 64, 26, 38, BROWN, 2, K2) + CI(63, 84, 3, YE, ""))
+
+
+def rain():
+    s = L("M56 40V96Q56 108 68 104", INK, 9) + L("M56 40V96Q56 108 68 104", BROWN, 5) + P("M4 56Q8 12 56 10Q104 12 108 56Q96 46 84 56Q70 46 56 56Q42 46 28 56Q16 46 4 56Z", BODY, K2)
+    return ("-22 -16 156 130", s + L("M-8 4l-8 20M20 -10l-7 17M96 -10l-7 17M122 6l-8 20M-6 58l-8 20M124 60l-8 20", TEAL, 6))
+
+
+def pen():
+    s = R(0, 40, 76, 62, "#fff", 4, K2) + L("M12 58H60M12 72H60M12 86H40", "#9AA0AB", 4)
+    return ("-4 -6 124 114", s + P("M50 88L56 68L102 10L116 22L70 80Z", YE, K2) + P("M50 88L56 68L70 80Z", CREAM, K2))
+
+
+def long_():
+    """長い羽: 横に物差し"""
+    return ("0 -4 130 262", g(0, 0, feather()[1]) + L("M116 4V248M106 4h20M106 248h20", "#fff", 5))
+
+
+def many9():
+    return ("-4 -4 200 214", "".join(g(32 + i % 3 * 64, 34 + i // 3 * 70, spot(0, 0, 27)) for i in range(9)))
+
+
+def ape(k, tail):
+    """目玉の大きさ → ヒナの大きさ"""
+    return g(60 * 1, 150 - 62 * k, spot(0, 0, 50 * k)) + AR(130, 150 - 62 * k, 176, 150 - 62 * k, "#fff", 8) + g(192, 150 - 101 * 1.5 * k, chick(), 1.5 * k)
+
+
+def kids():
+    return ("0 -10 860 170", ape(.5, 0) + g(430, 0, ape(1, 0)))
+
+
+def gz(k):
+    """跳ねる高さのちがうガゼル"""
+    f = gazelle()[1].split('<ellipse cx="124.0"')[0]
+    return g(0, -k, f) + EL(124, 176, 62, 8, "#00000066", "")
+
+
+def hunt2():
+    s = GRASS(1080, 178) + g(20, 0, gz(110)) + g(420, 0, gz(6)) + g(790, 26, lycaon()[1]) + AR(778, 88, 676, 88, PK, 10)
+    return ("0 -146 1084 340", s)
+
+
+
 F = os_.FIG
 F.clear()
 F.update({
@@ -412,5 +544,7 @@ F.update({
 })
 F.update({"africa": africa(), "eurasia": eurasia(), "ruler": ruler(), "groups8": groups8(), "males10": males10(), "eye_fine": eye("#2FF0E6", "#2238B8", "#F2B848", GLOW)})
 F.update({"hikari_ok": lattice(), "hikari_ng": lattice(False), "hencam_r": mirror(hencam()), "hen_r": mirror(hen())})
+F.update({"mark": mark(), "fox": fox(), "lycaon": lycaon(), "leave": leave(), "seesaw": seesaw(), "coin1": coin1(), "coin12": coin12(), "bag1": bag1(), "bag8": bag8(), "scissors": scissors(),
+          "mail": mail(), "door": door(), "rain": rain(), "pen": pen(), "long": long_(), "many9": many9(), "kids": kids(), "hunt2": hunt2(), "chick": ("0 8 100 98", chick())})
 if __name__ == "__main__":
     os_.main()
