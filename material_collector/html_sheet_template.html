@@ -1078,7 +1078,7 @@ function zkExpand(seg, list) {
       continue;
     }
     if (o.kind === "印") {
-      // 章の始まり: 古い紙のカード(下地の枠いっぱい)の真ん中に、白い文字で章のタイトルを1行。そのセリフのあいだだけ出す
+      // 題のカード: 暗くした下地の写真(下地の枠いっぱい)の真ん中に、白い文字で章のタイトルを1行。そのセリフのあいだだけ出す
       // (るーいの「食の時間」「ブラックホールが時間と空間を入れ替える理由」。2026年12月18日)
       // 折り返して2行のセリフは、そのセリフが終わるまで(次の行までにすると、YMM4で長さが0になって出なかった。2026年12月23日)
       let until = o.at + 1;
@@ -1094,7 +1094,7 @@ function zkExpand(seg, list) {
         do n++; while (n <= LINE_U.length && !isUttStart(n));
         if (hit) { until = n; break; }
       }
-      out.push({ kind: "幕", at: o.at, ord: 950, until, pos: [50, ZK_PANEL.h / 2], size: "中", src: "幕", trigger: "-", curtain: true, paper: true });
+      out.push({ kind: "幕", at: o.at, ord: 950, until, pos: [50, ZK_PANEL.h / 2], size: "中", src: "幕", trigger: "-", curtain: true, paper: true, bg: (seg.images || []).find(zkCover) || null });
       out.push(Object.assign({}, o, { kind: "文字", text, ord: 951, until, chapter: true, pos: [50, ZK_PANEL.h / 2], size: "特大", align: "center", box: null }, bang ? { bang: true, shake: true } : {}));
       continue;
     }
@@ -1325,6 +1325,12 @@ async function ovRender0(o, BW, BH, H) {
   const k = H / 1080, sc = ZK_SCALE[o.size] || 1;
   const pxOf = kind => ZK_TEXT_PX[kind] * sc * k;
   // 衝撃の後ろの暗い幕(下地の枠いっぱい。ほかの図解を隠す)
+  // 題のカード: その区切りの下地の写真を暗くして敷く(ユーザーの希望。2026年12月31日「無地の古い紙これやめたい」)。下地の写真がないときだけ紙
+  if (o.kind === "幕" && o.paper && o.bg && pasted.get(o.bg.no)) {
+    const c = await zkPanelCrop(pasted.get(o.bg.no), BW * ZK_PANEL.w / 100, BH * ZK_PANEL.h / 100), ctx = c.getContext("2d");
+    ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.fillRect(0, 0, c.width, c.height);
+    return { c, ax: 0.5, ay: 0, band: true };
+  }
   if (o.kind === "幕" && o.paper) return { c: zkPaper(BW * ZK_PANEL.w / 100, BH * ZK_PANEL.h / 100), ax: 0.5, ay: 0, band: true };
   if (o.kind === "幕" && o.dimmer) {
     const c = zkCanvas(BW * ZK_PANEL.w / 100, BH * ZK_PANEL.h / 100), ctx = c.getContext("2d");
