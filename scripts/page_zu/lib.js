@@ -11,7 +11,7 @@ const L=(d,c,w,e='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${
 const GR=(x,y,c,s=1,r=0,e='')=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" ${e}>${c}</g>`,
 G=(x,y,c,s=1,r=0,e='')=>GR(x,y,c,s,Math.abs(r)>45?90:0,e);
 // 画面の文字。いちばん小さくて 74px(字幕は 66px)
-const T=(x,y,s,z=80,c=WH,a='middle')=>{if(z<74)throw 'small '+s;return `<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" fill="${c}" stroke="#0c0c14" stroke-width="${z*.17}" paint-order="stroke" stroke-linejoin="round" filter="url(#ts)">${s.replace(/\[(.+?)\|(.+?)\]/g,(_,w,k)=>`<tspan fill="${({r:RE,y:YE,b:BL})[k]}">${w}</tspan>`)}</text>`};
+const T=(x,y,s,z=80,c=WH,a='middle')=>{if(z<74)throw 'small '+s;return `<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" fill="${c}" stroke="#0c0c14" stroke-width="${z*.12}" paint-order="stroke" stroke-linejoin="round" filter="url(#ts)">${s.replace(/\[(.+?)\|(.+?)\]/g,(_,w,k)=>`<tspan fill="${({r:RE,y:YE,b:BL})[k]}">${w}</tspan>`)}</text>`};
 // 物に書いてある字(絵の一部)
 const t_=(x,y,s,z,c=INK,e='')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle" fill="${c}" ${e}>${s}</text>`;
 const lg=(id,...st)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${st.map(([o,c,a=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
@@ -20,7 +20,7 @@ const rg=(id,...st)=>`<radialGradient id="${id}">${st.map(([o,c,a=1])=>`<stop of
 const DEFS=`<defs>
 <filter id="ts" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".75"/></filter>
 <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".55"/></filter>
-<filter id="wf" x="-15%" y="-15%" width="130%" height="135%"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="linear" slope="8" intercept="-6.5"/></feComponentTransfer><feMorphology in="a" operator="dilate" radius="5" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="wf" x="-15%" y="-15%" width="130%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="d"/><feFlood flood-color="#0c0c14"/><feComposite in2="d" operator="in" result="w"/><feGaussianBlur in="d" stdDeviation="7" result="b"/><feOffset in="b" dy="6" result="b2"/><feFlood flood-color="#000" flood-opacity=".55"/><feComposite in2="b2" operator="in" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <filter id="gl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="22"/></filter>
 <filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 -.02"/></filter>
 <filter id="gray"><feColorMatrix type="saturate" values=".12"/><feComponentTransfer><feFuncR type="linear" slope=".72"/><feFuncG type="linear" slope=".72"/><feFuncB type="linear" slope=".76"/></feComponentTransfer></filter>

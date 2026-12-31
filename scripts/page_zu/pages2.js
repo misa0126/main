@@ -1,12 +1,22 @@
 // 53〜145行
-const EM=(n,x,y,s=130,r=0,flip=0)=>{if(!EMO[n])throw 'icon '+n;return `<g transform="translate(${x} ${y}) scale(${flip?-s/32:s/32} ${s/32}) translate(-16 -16)">${EMO[n]}</g>`};
+// 人は絵文字の顔にせず、白い人形にそろえる(130が高さの目安)。頭と持ち物だけで見分ける
+const HW=(d,f,w=4)=>`<path d="${d}" fill="${f}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const HTM={man:'',woman:HW('M-31 -14Q-34 -52 0 -52Q34 -52 31 -14Q38 6 28 12Q30 -22 0 -32Q-30 -22 -28 12Q-38 6 -31 -14Z','#4a3328'),girl:HW('M-28 -26Q-24 -52 0 -52Q24 -52 28 -26Q0 -38 -28 -26Z','#6b3f2a')+HW('M-30 -26Q-52 -22 -44 6Q-32 0 -30 -26ZM30 -26Q52 -22 44 6Q32 0 30 -26Z','#6b3f2a'),
+boy:HW('M-29 -22Q-28 -52 0 -52Q28 -52 29 -22Q12 -36 -29 -22Z','#3a2c26'),'old-man':HW('M-14 6Q0 0 14 6Q12 26 0 28Q-12 26 -14 6Z','#d5d8de')+L('M-22 -28L-8 -31M22 -28L8 -31','#c3c7cf',6),'old-woman':HW('M-30 -20Q-28 -50 0 -50Q28 -50 30 -20Q0 -36 -30 -20Z','#cfd3da')+C(0,-54,11,'#cfd3da','stroke="#1a1a26" stroke-width="4"'),
+'man-beard':HW('M-29 -6Q-24 28 0 28Q24 28 29 -6Q14 6 0 4Q-14 6 -29 -6Z','#7a4d2c'),'man-farmer':HW('M-50 -26Q0 -40 50 -26Q30 -34 22 -52Q0 -60 -22 -52Q-30 -34 -50 -26Z','#E3BE6A'),'man-cook':HW('M-26 -34V-48Q-44 -62 -24 -72Q0 -86 24 -72Q44 -62 26 -48V-34Z','#fff'),
+'police-officer':HW('M-34 -30Q-42 -54 0 -58Q42 -54 34 -30Q0 -40 -34 -30Z','#26365E')+C(0,-45,6,'#FFD94A','')};
+HTM['man-office-worker']=HW('M-29 -22Q-28 -52 0 -52Q28 -52 29 -22Q-8 -30 -29 -22Z','#2f2a2a');HTM['woman-office-worker']=HTM.woman;HTM['woman-farmer']=HTM['man-farmer'];
+const HTB={'police-officer':'#3C5796','man-office-worker':'#39415a','woman-office-worker':'#39415a','man-farmer':'#7f9a55','woman-farmer':'#7f9a55'};
+const HITO=(n,x,y,s)=>`<g transform="translate(${x} ${y+s*.02}) scale(${s/112})">${HW('M-40 62Q-42 26 0 24Q42 26 40 62Z',HTB[n]||'#fff')}${/office|police/.test(n)?PN('M-11 25L0 44L11 25Z','#fff')+L('M0 42V58','#D6303C',6):''}${C(0,-14,32,'#fff',`stroke="${INK}" stroke-width="4"`)}${C(-11,-13,3.6,INK,'')}${C(11,-13,3.6,INK,'')}${n=='man-beard'||n=='old-man'?'':L('M-6 0Q0 5 6 0',INK,3.4)}${HTM[n]}</g>`;
+const RUN=(x,y,s)=>{const b='M2 -18L-8 22M-4 -8L-32 6L-40 -12M0 -10L22 8L38 -4M-8 22L18 34L10 60M-8 22L-22 44L-48 42';return `<g transform="translate(${x} ${y}) scale(${s/124})">${L(b,INK,22)}${L(b,'#fff',14)}${C(10,-40,22,'#fff',`stroke="${INK}" stroke-width="4"`)}${C(14,-42,3.4,INK,'')}${C(25,-42,3.4,INK,'')}${E_(21,-31,3.4,5,INK,'')}</g>`};
+const EM=(n,x,y,s=130,r=0,flip=0)=>{if(n in HTM)return HITO(n,x,y,s);if(/running/.test(n))return RUN(x,y,s);if(!EMO[n])throw 'icon '+n;return `<g transform="translate(${x} ${y}) scale(${flip?-s/32:s/32} ${s/32}) translate(-16 -16)">${EMO[n]}</g>`};
 const PH=(d)=>L(d,WH,8),SM=(x,y,s,z,c=INK,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${s}</text>`;
 const paper=(x,y,w,h,r=0,c='#FBF6E4')=>`<g transform="rotate(0)" filter="url(#sh)">${R(x,y,w,h,c,6,'')}</g>`;
 // ⑨ 新聞
 page(53,'新聞','b_yami.jpg','#1c1a16',.45);
 e(54,paper(236,26,700,436,-1)+R(262,48,648,96,INK,0,'')+SM(586,120,'1946年 日本',74,'#fff')+L('M262 160H910',INK,4));
 e(55,SM(440,242,'物の値段',74)+L('M640 250L840 190','#D6303C',14)+P('M826 164L880 176L842 218Z','#D6303C'),0);
-e(57,G(586,344,R(-318,-80,636,190,'#FFF6B0',4)+SM(0,-2,'5円以上のお札',80,'#B3202B')+SM(0,86,'使えなくなる',80),1,-3));
+e(57,G(586,344,R(-318,-66,636,132,'#FFF6B0',4)+SM(-50,28,'5円以上のお札',74,'#B3202B')+X(262,0,30,14),1,-3));
 tx(57,1330,96,'3月の初めまで',78);
 e(59,G(1120,220,oldbill(),.26)+EM('bank',1440,215,170));e(59,AR('M1255 220L1320 220'),0);e(59,AR('M1440 312L1440 352'),0);
 e(59,G(1440,440,newbill(),.24));tx(59,1100,350,'銀行へ',74);
@@ -16,7 +26,7 @@ e(60,X(1440,440,52,20),0);tx(60,925,728,'刷るのが [間に合わない|r]',80
 page(62,'虫めがね','b_bill.jpg','#0c2b3c',.55);
 const b100=(o={})=>bill({f:'url(#oldp)',c:'#5A3D1C',n:'100',k:'百円',b:' ',...o}),seal=(s=1)=>G(0,0,P('M-44 -56H44V56H-44Z','#F7E9E0')+L('M-44 -56H44V56H-44Z','#C22B2B',7,'stroke-dasharray="7 8"')+SM(0,27,'証',74,'#C22B2B'),s);
 e(62,L('M600 440L680 540',INK,54)+L('M600 440L680 540','#9C6B3C',38)+C(470,290,215,'#DDEBF0',`stroke="${INK}" stroke-width="40"`)+C(470,290,215,'none','stroke="#C9CDD6" stroke-width="26"')+G(470,290,seal(2.5)));
-tx(62,935,130,'切手くらいの',76);tx(62,930,230,'[小さな紙|y]',88);
+tx(62,930,190,'[小さな紙|y]',96);
 e(63,G(1400,210,b100(),.52,3));e(63,G(1580,118,seal(.7),1,3));e(63,AR('M860 290Q1000 400 1130 290',YE),0);tx(63,900,440,'貼る',80);
 e(65,G(960,590,b100(),.3)+G(1050,545,seal(.45)));e(65,L('M770 545A46 46 0 1 0 771 545',BL,18),0);
 e(65,`<g filter="url(#gray)">${G(1370,590,b100(),.3)}</g>`);e(65,X(1190,590,42,18),0);
@@ -34,13 +44,13 @@ tx(72,1310,448,'[3週間|r]で 取りかえ',74);
 e(73,`<clipPath id="mq"><path d="${iraq}"/></clipPath><g clip-path="url(#mq)">${PN(north,YE,`stroke="#D6303C" stroke-width="9" stroke-dasharray="18 12"`)}</g>`,0);tx(73,652,158,'北',84);
 tx(74,745,560,'政府の力が [届かない|r]',76);
 [['政府',420],['銀行',640],['法律',860]].forEach(([s,x])=>{tx(77,x,662,s,76,'#C9CDD6');e(77,L(`M${x-84} 636H${x+84}`,RE,16),0)});
-e(78,EM('woman',1130,650,120)+EM('man-farmer',1440,650,120)+G(1285,640,oldbill(),.17)+EM('bread',1285,590,70));tx(78,925,758,'それでも [買い物は 続いた|y]',76);
+e(78,EM('woman',1130,628,100)+EM('man-farmer',1440,628,100)+G(1285,640,oldbill(),.17)+EM('bread',1285,590,70));tx(78,925,758,'それでも [買い物は 続いた|y]',76);
 // ⑫ 300枚ならべる
 page(80,'300枚ならべる','b_bill.jpg','#10341f',.5);
 tx(80,560,96,'古いお札',80,YE);e(80,G(560,262,oldbill(),.56));e(80,AR('M870 330L870 180',YE,18),0);
 tx(81,1360,96,'新しいお札',80,BL);
 const nb=(x,y,k)=>`<g transform="translate(${x} ${y})"><rect width="${k*44}" height="${k*22}" rx="2" fill="#A9DCC5" stroke="#1F6B50" stroke-width="2"/><circle cx="${k*32}" cy="${k*11}" r="${k*6}" fill="#1F6B50"/></g>`;
-e(82,R(1040,440-16,60,16,'#80FFFF',2,'')+R(1160,440-320,60,320,'#80FFFF',2,'')+L('M1010 442H1260',WH,6),0);tx(82,1440,240,'4年で',76);tx(82,1440,350,'[20倍|r]以上',84);
+e(82,R(1040,440-16,60,16,'#80FFFF',2,'')+R(1160,440-320,60,320,'#80FFFF',2,'')+L('M1010 442H1260',WH,6),0);tx(82,1435,300,'[20倍|r]以上',78);
 e(83,EM('locked',830,390,100));tx(83,540,462,'もう 刷れない',76);
 e(84,R(290,16,1330,470,'#0e2a1c',12,'stroke="#fff" stroke-width="6"')+G(420,250,oldbill(),.22)+Array.from({length:300},(_,i)=>nb(640+(i%20)*47,46+(i/20|0)*27.4,1)).join(''),0);
 tx(84,420,142,'1枚',84,YE);e(84,SM(580,285,'＝',90,'#fff'),0);
@@ -78,7 +88,7 @@ e(106,G(960,300,R(-203,-52,406,104,'#FFD94A',10)+SM(0,30,'あの人の物',74),1
 tx(106,925,590,'村のみんなが [覚えておく|y]',80);e(107,L('M560 690L590 720L650 655',BL,18),0);tx(107,990,722,'支払い おわり',84);
 // ⑯ 4コマ
 page(108,'4コマ漫画','b_ise.jpg','#0c1f4a',.6);
-e(108,pic('fur.jpg',272,40,250,250));tx(108,398,382,'ファーネス',74);tx(108,398,474,'の話',74);
+e(108,pic('fur.jpg',272,40,250,250));tx(108,398,382,'ファーネス',74);
 const kx=[606,1132],ky=[20,400],kw=506,kh=364,koma=(i,m)=>{const x=kx[i%2],y=ky[i/2|0],w=i==3?400:kw,h=i>1?352:kh;return `<clipPath id="km${i}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#km${i})">${m(x,y,w,h)}</g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#fff" stroke-width="9"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${INK}" stroke-width="3"/>`};
 e(110,koma(0,(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#F3D48C"/><rect x="${x}" y="${y+270}" width="${w}" height="100" fill="#9BBF6B"/>`+EM('hut',x+180,y+175,240)+EM('man-beard',x+420,y+200,150)),0);tx(110,858,110,'お金持ちの家',74,WH);
 tx(111,858,352,'見た人 [0人|r]',80);
@@ -86,13 +96,13 @@ e(114,koma(1,(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill
 e(115,L('M1395 226L1490 226',INK,8,'stroke-dasharray="26 40"')+EM('scissors',1440,222,90),0);tx(115,1390,356,'いかだを [切る|r]',74);
 e(116,koma(2,(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#sea)"/>`+PN(`M${x} ${y+300}Q${x+260} ${y+260} ${x+w} ${y+300}V${y+400}H${x}Z`,'#B79F70')+G(x+270,y+210,stone(92),1,-14)),0);tx(116,858,480,'海の底',78);
 e(118,koma(3,(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#5B3A2A"/>`+EM('old-man',x+75,y+260,130)+EM('woman',x+200,y+275,130)+EM('man-farmer',x+325,y+260,130)),0);
-tx(121,1332,490,'今も あの家',74);tx(121,1332,580,'の物だ',74,YE);
+tx(121,1332,500,'あの家の物',74,YE);
 tx(123,858,722,'使う力は [同じ|y]',78);
 // ⑰ すごろくの道
 page(124,'すごろく','b_china.jpg','#3b1d0c',.5);
 const road='M330 330H1440Q1590 330 1590 430Q1590 560 1400 560H400';
 e(124,L(road,INK,96)+L(road,'#C9A06A',80)+L(road,'#fff',5,'stroke-dasharray="22 20"'),0);
-e(125,EM('police-officer',330,200,150));tx(125,560,150,'道を',74);tx(125,560,240,'直せ',74);e(125,NO(330,330,'1'),0);
+e(125,EM('police-officer',330,200,150));tx(125,590,215,'道を直せ',74);e(125,NO(330,330,'1'),0);
 tx(126,560,440,'[だれも 動かない|r]',74);
 e(128,G(960,180,stone(120))+X(960,180,78,26));e(128,EM('paintbrush',1100,90,110));e(128,NO(960,330,'2'),0);
 tx(129,1130,450,'政府が もらった',74);
@@ -107,5 +117,5 @@ e(137,G(430,213,`<g>${C(0,0,74,'url(#sea)')}${stone(52)}</g>`)+G(430,378,stone(6
 const maru=(x,y)=>`<g filter="url(#ts)">${C(x,y,42,'none',`stroke="${INK}" stroke-width="28"`)}${C(x,y,42,'none',`stroke="${BL}" stroke-width="17"`)}</g>`;
 e(137,X(772,213,40,17)+maru(1078,213)+maru(772,378)+X(1078,378,40,17),0);
 tx(139,770,560,'石は [何も 変わっていない|b]',76);
-e(140,EM('brain',1460,250,300));tx(140,1460,90,'変わったのは',74);tx(140,1455,446,'頭の中',84,YE);
+e(140,EM('brain',1460,250,300));tx(140,1460,90,'変わった',74);tx(140,1455,446,'頭の中',84,YE);
 e(142,EM('leafy-green',430,650,110));tx(142,700,672,'＝1万円？',78);tx(144,1170,672,'[1人では だめ|r]',84);

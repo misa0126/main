@@ -15,7 +15,7 @@ const shop=`${R(900,250,590,420,'url(#wall)')}${R(1200,268,274,396,'#4A3324')}${
 // 1ページ=1枚の手作りの図。e(行, 絵) を足した順に重ねる
 const PG=[];let pg;const page=(row,name,bg,col,op=.62)=>{pg={row,name,bg,col,op,e:[]};PG.push(pg)};
 const e=(row,m,w=1)=>pg.e.push({row,m:w?`<g filter="url(#wf)">${m}</g>`:m});const tx=(row,...a)=>e(row,T(...a),0);
-const AR=(d,c=WH,w=13)=>{const n=d.match(/-?[\d.]+/g).map(Number),[x0,y0,x1,y1]=n.slice(-4),t=Math.atan2(y1-y0,x1-x0),h=w*2.6;
+const AR=(d,c=WH,w=9)=>{const n=d.match(/-?[\d.]+/g).map(Number),[x0,y0,x1,y1]=n.slice(-4),t=Math.atan2(y1-y0,x1-x0),h=w*3;
  const p=(a,r)=>`${(x1+Math.cos(t+a)*r).toFixed(1)} ${(y1+Math.sin(t+a)*r).toFixed(1)}`,H=`M${p(0,h*.9)}L${p(2.2,h)}L${p(-2.2,h)}Z`;
  return `<g filter="url(#ts)">${L(d,INK,w+9)}<path d="${H}" fill="${c}" stroke="${INK}" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/>${L(d,c,w)}<path d="${H}" fill="${c}"/></g>`};
 const X=(x,y,r=46,w=20)=>`<g filter="url(#ts)">${L(`M${x-r} ${y-r}L${x+r} ${y+r}M${x+r} ${y-r}L${x-r} ${y+r}`,INK,w+12)}${L(`M${x-r} ${y-r}L${x+r} ${y+r}M${x+r} ${y-r}L${x-r} ${y+r}`,RE,w)}</g>`;
