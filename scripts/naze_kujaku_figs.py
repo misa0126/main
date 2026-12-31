@@ -320,6 +320,60 @@ def cert2():
     return ("0 -2 460 200", g(0, 26, hen()[1], 1) + g(190, 10, cert()[1], 1.12))
 
 
+
+# ---- 図の作り込み(2026年12月31日「グラフ・地図・表に情報がぎっしりで」)で足した図。字は区切り表の「文字」で書く ----
+def shapes(extent, hot=(), k=5.0, squash=1.0, tol=.35):
+    """Natural Earth の国の形から自分で描く地図。hot の国だけ黄"""
+    import cartopy.io.shapereader as sr
+    from shapely.geometry import box as sbox
+    w, e, s_, n = extent
+    out, top = "", ""
+    for r in sr.Reader(sr.natural_earth(resolution="110m", category="cultural", name="admin_0_countries")).records():
+        q = r.geometry.buffer(0).intersection(sbox(w, s_, e, n))
+        d = ""
+        for a in getattr(q, "geoms", [q]):
+            if a.geom_type != "Polygon" or a.area < tol:
+                continue
+            d += "M" + "L".join(f"{(x-w)*k*squash:.1f} {(n-y)*k:.1f}" for x, y in a.exterior.coords) + "Z"
+        if not d:
+            continue
+        if r.attributes["NAME"] in hot:
+            top += P(d, YE, 'stroke="#fff" stroke-width="2.5" stroke-linejoin="round"')
+        else:
+            out += P(d, "#6E8296", 'stroke="#C9D3DE" stroke-width="1.2" stroke-linejoin="round"')
+    return (f"-4 -4 {(e-w)*k*squash+8:.0f} {(n-s_)*k+8:.0f}", out + top)
+
+
+def africa():
+    return shapes((-19, 53, -36, 38), ("Kenya",), 4)
+
+
+def eurasia():
+    """イギリス(西の端)と日本(東の端)。伊豆は点で示す"""
+    v, s = shapes((-12, 150, 18, 66), ("United Kingdom", "Japan"), 4, .72)
+    x, y = (138.9 + 12) * 4 * .72, (66 - 34.9) * 4
+    return (v, s + CI(x, y, 7, PK, 'stroke="#fff" stroke-width="3"'))
+
+
+def ruler():
+    """1メートル50の目盛りに、飾り羽と小学6年生を同じ縮尺で並べる"""
+    s = "".join(L(f"M0 {y}H410", "#ffffff66", 2.5) for y in (0, 100, 200)) + L("M0 0V300M0 300H410", "#fff", 5) + "".join(L(f"M-9 {y}H9", "#fff", 5) for y in (0, 100, 200, 300))
+    return ("-14 -10 430 320", s + g(58, 4, feather(250)[1], 1.17) + g(300, 108, man(0, 0, 2.96, *KID)))
+
+
+def groups8():
+    """8羽のオスに、くじ引きでメスを4羽ずつ"""
+    a, h = side(44)[1], hen()[1]
+    s = "".join(g(i * 118, 0, a, .56) + "".join(g(4 + i * 118 + (j % 2) * 46, 92 + (j // 2) * 46, h, .27) for j in range(4)) for i in range(8))
+    return ("0 -12 942 196", s)
+
+
+def males10():
+    f = fan()[1]
+    s = "".join(g(46 + i * 96, 92, f, .24) for i in range(10))
+    return ("0 34 960 74", s + f'<rect x="1" y="38" width="90" height="67" rx="8" fill="none" stroke="{YE}" stroke-width="5"/>')
+
+
 F = os_.FIG
 F.clear()
 F.update({
@@ -333,5 +387,6 @@ F.update({
     "choose": choose(), "len150": len150(), "hunt": hunt(), "lekwalk": lekwalk(), "tree": tree(), "loop": loop(), "race": race(), "eaten": eaten(), "takeoff": takeoff(), "fat": fat(),
     "two_eyes": two_eyes(), "shake": shake(), "bags": bags(), "nesting": nesting(), "surplus": surplus(), "cert2": cert2(),
 })
+F.update({"africa": africa(), "eurasia": eurasia(), "ruler": ruler(), "groups8": groups8(), "males10": males10(), "eye_fine": eye("#2FF0E6", "#2238B8", "#F2B848", GLOW)})
 if __name__ == "__main__":
     os_.main()
