@@ -199,6 +199,12 @@ def num(x, y, n, c="#fff", r=19):
     return CI(x, y, r, c, W4) + T(x, y + r * .48, n, r * 1.4, INK)
 
 
+def rib(x, y, k=1):
+    """人気者のスーの目印(赤いリボン)。(x, y) は頭のまん中、k=1 で頭の半径20"""
+    return g(x - 13 * k, y - 17 * k, P("M0 0L-15 -9V9ZM0 0L15 -9V9Z", "#E8303A", W4) + CI(0, 0, 5, "#E8303A", W4), k * 1.05)
+
+
+sbo = lambda x, y, k=1, **q: bo(x, y, k, Y, **q) + rib(x, y - 14 * k, k)
 crown = lambda x, y, k=1: g(x, y, P("M-18 0L-22 -24L-9 -12L0 -28L9 -12L22 -24L18 0Z", Y, W4), k)
 GH = lambda x, y, k=1: g(x, y, f'<path d="M-20 -14a20 20 0 1 1 40 0a20 20 0 1 1 -40 0M0 6V28M0 28L-10 56M0 28L10 56M0 8L-17 22M0 8L17 22" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round"/>', k)
 
@@ -211,7 +217,7 @@ def kachi(k):
         if k == 0:
             s += bo(x, 72, 1, "#5F6B8C", "") + T(x, 72, "？", 34, Y)
         elif k == 1 or i == 2:
-            s += bo(x, 72, 1, Y)
+            s += sbo(x, 72)
         else:
             s += GH(x, 72)
         s += crown(x, 38) if k == 1 or (k == 2 and i == 2) else ""
@@ -228,6 +234,7 @@ def net2(mode):
         c = {"win": Y if k == 4 else ("#C9CED8" if n == "キャロル" else RD)}.get(mode, Y if k == 4 and mode == "num" else "#fff")
         s += CI(x, y, 28, c, W4) + CI(x - 9, y - 4, 3.4, INK, "") + CI(x + 9, y - 4, 3.4, INK, "") + L(f"M{x-7} {y+13}Q{x} {y+5} {x+7} {y+13}" if c == RD else f"M{x-7} {y+8}Q{x} {y+16} {x+7} {y+8}", INK, 3.4)
     for n, (x, y, k) in N2.items():
+        s += rib(x, y, 1.4) if n == "スー" else ""
         s += num(x + 30, y - 24, k, Y if k == 4 else "#fff", 19) if mode == "num" else ""
         if n in ("ベティ", "スー", "アリス"):
             dx, dy = {"ベティ": (6, 62), "スー": (-66, 44), "アリス": (-94, 6)}[n]
@@ -246,7 +253,7 @@ def cards():
     s = ""
     for i in range(4):
         t = R(0, 0, 140, 132, "#FFFDF4", 10, W4) + CI(28, 26, 13, "#C6CAD3", W4) + L("M52 26H118", "#C6CAD3", 9)
-        s += g(i * 160, 0, t + R(12, 50, 116, 48, Y, 8, "") + T(70, 86, "スー", 38, INK) + (L("M24 114H104", "#D8D2C0", 7) if i else ""))
+        s += g(i * 160, 0, t + R(12, 50, 116, 48, "#FFF1B0", 8, "") + CI(36, 76, 17, Y, W4) + CI(30, 74, 2.4, INK, "") + CI(42, 74, 2.4, INK, "") + L("M31 81Q36 86 41 81", INK, 2.4) + rib(36, 76, .8) + T(90, 87, "スー", 34, INK) + (L("M24 114H104", "#D8D2C0", 7) if i else ""))
     return ("-4 -4 628 140", s)
 
 
@@ -258,7 +265,7 @@ def link2():
     """線を1本えらぶと、その先に人気者"""
     pts = [(math.cos(a) * 150, math.sin(a) * 96) for a in (-2.6, -1.9, -1.2, -.4, .5, 1.3, 2.0, 2.8)]
     s = "".join(L(f"M0 0L{x:.0f} {y:.0f}", Y if i == 3 else "#fff", 10 if i == 3 else 4) for i, (x, y) in enumerate(pts)) + "".join(CI(x, y, 20, "#fff", W4) + CI(x - 6, y - 3, 2.6, INK, "") + CI(x + 6, y - 3, 2.6, INK, "") + L(f"M{x-5:.0f} {y+6:.0f}Q{x:.0f} {y+11:.0f} {x+5:.0f} {y+6:.0f}", INK, 2.6) for x, y in pts)
-    return ("-176 -124 352 248", s + CI(0, 0, 36, Y, W4) + CI(-11, -5, 4, INK, "") + CI(11, -5, 4, INK, "") + L("M-9 10Q0 20 9 10", INK, 4))
+    return ("-176 -124 352 248", s + CI(0, 0, 36, Y, W4) + CI(-11, -5, 4, INK, "") + CI(11, -5, 4, INK, "") + L("M-9 10Q0 20 9 10", INK, 4) + rib(0, 0, 1.8))
 
 
 def meibo2():
@@ -271,7 +278,7 @@ def meibo2():
 
 def sue1():
     s = '<defs><radialGradient id="hs"><stop offset="0" stop-color="#FFF3A8" stop-opacity=".6"/><stop offset=".5" stop-color="#FFE45C" stop-opacity=".2"/><stop offset="1" stop-color="#FFE45C" stop-opacity="0"/></radialGradient></defs>' + CI(150, 150, 150, "url(#hs)", "")
-    return ("0 0 300 300", s + bo(150, 144, 1.9, Y) + crown(150, 80, 1.5))
+    return ("0 0 300 300", s + sbo(150, 144, 1.9) + crown(150, 80, 1.5))
 
 
 def omoi():
@@ -295,8 +302,10 @@ def crowd():
 def car2(full):
     c = RD if full else B
     s = L("M120 -2L100 -26H150", "#fff", 5) + R(0, 0, 250, 112, c, 14, W4) + R(0, 78, 250, 8, "#fff", 0, "") + R(10, 14, 230, 56, "#FFF6DA", 6, "")
+    col = lambda x: (Y if x == 99 else "#fff") if full else B
     ppl_ = [(24 + i * 25, 40 + (i % 2) * 8) for i in range(9)] if full else [(104, 44)]
-    s += "".join(CI(x, y, 14, "#fff", W4) + CI(x - 5, y - 2, 2, INK, "") + CI(x + 5, y - 2, 2, INK, "") + L(f"M{x-4} {y+(7 if full else 4)}Q{x} {y+(3 if full else 8)} {x+4} {y+(7 if full else 4)}", INK, 2.2) + R(x - 14, y + 13, 28, max(1, 57 - y), "#fff", 4, "") for x, y in ppl_)
+    s += "".join(CI(x, y, 14, col(x), W4) + CI(x - 5, y - 2, 2, INK, "") + CI(x + 5, y - 2, 2, INK, "") + L(f"M{x-4} {y+(7 if full else 4)}Q{x} {y+(3 if full else 8)} {x+4} {y+(7 if full else 4)}", INK, 2.2) + R(x - 14, y + 13, 28, max(1, 57 - y), col(x), 4, "") for x, y in ppl_)
+    s += rib(99, 46, .7) if full else ""
     s += "".join(L(f"M{x} 14V70", c, 5) for x in (67, 125, 183))
     return ("-4 -30 258 166", s + "".join(CI(x, 114, 15, "#3A3F4C", W4) + CI(x, 114, 5, GY, "") for x in (52, 198)))
 
@@ -308,13 +317,13 @@ def gaps2(people=False):
     s += "".join(g(x - 20, 56, R(0, 0, 40, 34, RD if x == 640 else B, 6, W4) + R(6, 6, 28, 12, "#FFF6DA", 2, "") + CI(11, 38, 6, "#3A3F4C", W4) + CI(29, 38, 6, "#3A3F4C", W4)) for x in xs)
     s += L("M242 132H612M256 122L242 132L256 142M598 122L612 132L598 142", Y, 5) + L("M170 124V140M214 124V140M170 132H214", B, 5) + T(427, 180, "11分", 44, Y) + T(192, 180, "12秒", 44, B)
     if people:
-        s += "".join(bo(262 + i * 42, 66, .72) for i in range(9)) + bo(192, 20, .55)
+        s += "".join((sbo if i == 4 else bo)(262 + i * 42, 66, .72) for i in range(9)) + bo(192, 20, .55)
     return ("0 -12 854 202", s)
 
 
-def home2(n):
+def home2(n):  # 1人の家の子は、最後に明かす「画面の端にずっといた子」と同じ水色
     s = P("M12 74V170H224V74L118 10Z", "#F6E7CC", W4) + L("M4 80L118 8L232 80", INK, 17) + L("M4 80L118 8L232 80", "#A9713F", 12)
-    return ("-6 -4 248 180", s + "".join(bo(118 - (n - 1) * 32 + i * 64, 114, .92) for i in range(n)))
+    return ("-6 -4 248 180", s + "".join(bo(118 - (n - 1) * 32 + i * 64, 114, .92, "#fff" if n > 1 else B) for i in range(n)))
 
 
 def kids():
@@ -330,7 +339,7 @@ def hub2(n=9):
     for i, (x, y) in enumerate(pts):
         ill = i in (1, 4, 7)
         s += CI(x, y, 24, "#8FE07A" if ill else "#fff", W4) + CI(x - 7, y - 3, 3, INK, "") + CI(x + 7, y - 3, 3, INK, "") + L(f"M{x-6:.0f} {y+(11 if ill else 7):.0f}Q{x:.0f} {y+(5 if ill else 13):.0f} {x+6:.0f} {y+(11 if ill else 7):.0f}", INK, 3)
-    return ("-200 -138 400 276", s + CI(0, 0, 44, Y, W4) + CI(-13, -6, 5, INK, "") + CI(13, -6, 5, INK, "") + L("M-11 12Q0 24 11 12", INK, 5))
+    return ("-200 -138 400 276", s + CI(0, 0, 44, Y, W4) + CI(-13, -6, 5, INK, "") + CI(13, -6, 5, INK, "") + L("M-11 12Q0 24 11 12", INK, 5) + rib(0, 0, 2.2))
 
 
 def gyo(cs, on=()):
@@ -352,7 +361,7 @@ def ten(e, pts, hot, lit=()):
 def clique2():
     pts = [(120, 60), (200, 60), (120, 140), (200, 140), (40, 30), (290, 30), (40, 180), (290, 180)]
     e = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3), (0, 4), (1, 5), (2, 6), (3, 7)]
-    return ("10 0 310 210", ten(e, pts, (0, 1, 2, 3), e[:6]))
+    return ("10 0 310 210", ten(e, pts, (0, 1, 2, 3), e[:6]) + rib(120, 60, 1.05))
 
 
 def spread2():
@@ -370,7 +379,7 @@ def phone2():
 
 
 def futari():
-    return ("0 0 250 220", bo(74, 84, 1.7, "#fff", OK, "M0 6L-17 22M0 6L26 12") + bo(170, 84, 1.7, Y, OK, "M0 6L17 22M0 6L-26 12"))
+    return ("0 0 250 220", bo(74, 84, 1.7, "#fff", OK, "M0 6L-17 22M0 6L26 12") + bo(170, 84, 1.7, B, OK, "M0 6L17 22M0 6L-26 12"))
 
 
 def yobu(k):
@@ -385,7 +394,7 @@ def yobu(k):
 F = os_.FIG
 F.update({f"kachi{k}": kachi(k) for k in range(3)} | {"net_a": net2("name"), "net_n": net2("num"), "net_r": net2("win"), "san0": san(0), "san1": san(1), "cards": cards(), "card1": card1(),
     "link2": link2(), "meibo2": meibo2(), "sue1": sue1(), "omoi": omoi(), "even2": bars(), "big2": bars(True), "crowd": crowd(), "full2": car2(True), "empty2": car2(False), "gaps_a": gaps2(), "gaps_b": gaps2(True),
-    "iek1": home2(1), "iek3": home2(3), "kids": kids(), "hub2": hub2(), "pick2": gyo(["#fff"] * 5, (1, 3)), "yobareta": gyo([Y, "#fff", Y, "#fff", Y]), "waku20": waku(range(20)), "waku5": waku((3, 5, 8, 12, 17)),
+    "iek1": home2(1), "iek3": home2(3), "kids": kids(), "hub2": hub2(), "pick2": gyo(["#fff"] * 5, (1, 3)), "yobareta": (lambda a: (a[0], a[1] + rib(142, 34, .98)))(gyo([Y, "#fff", Y, "#fff", Y])), "waku20": waku(range(20)), "waku5": waku((3, 5, 8, 12, 17)),
     "clique2": clique2(), "spread2": spread2(), "phone2": phone2(), "futari": futari(), "yobu0": yobu(0), "yobu1": yobu(1),
     "me1": ("0 0 90 170", bo(42, 60, 1.6)), "me3n": ("0 0 104 170", bo(42, 60, 1.6) + num(80, 24, 3)), "san": ("0 0 300 170", "".join(bo(44 + i * 100, 60, 1.6) for i in range(3))),
     "zero2": ("0 0 104 170", bo(42, 60, 1.6, B, SAD) + num(80, 24, 0))})
@@ -415,7 +424,7 @@ def chikyu():
     e = ((0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 0), (7, 0), (7, 2), (7, 4), (7, 6), (7, 3), (1, 7), (5, 7))
     b = CI(126, 106, 98, "#3E8FD0", W4) + P("M60 58Q92 20 136 40Q146 66 116 82Q100 112 72 106Q44 92 60 58Z", "#6CBF6A", "") + P("M140 112Q184 94 212 124Q200 168 164 178Q136 156 140 112Z", "#6CBF6A", "")
     b += "".join(L(f"M{ps[x][0]} {ps[x][1]}L{ps[y][0]} {ps[y][1]}", "#fff", 3.5) for x, y in e)
-    return ("0 0 252 214", b + "".join(CI(x, y, 19, Y if k == 7 else "#fff", W4) + CI(x - 6, y - 3, 2.6, INK, "") + CI(x + 6, y - 3, 2.6, INK, "") + L(f"M{x-6} {y+5}Q{x} {y+10} {x+6} {y+5}", INK, 2.6) for k, (x, y) in enumerate(ps)))
+    return ("0 0 252 214", b + "".join(CI(x, y, 19, Y if k == 7 else "#fff", W4) + CI(x - 6, y - 3, 2.6, INK, "") + CI(x + 6, y - 3, 2.6, INK, "") + L(f"M{x-6} {y+5}Q{x} {y+10} {x+6} {y+5}", INK, 2.6) for k, (x, y) in enumerate(ps)) + rib(126, 104, .95))
 
 
 def narabu(n, c):
@@ -431,6 +440,49 @@ def ken():
 
 L = lambda d, c="#fff", w=5, x="": f'<path d="{d}" stroke="{c}" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round" {x}/>'
 F.update({"chikyu": chikyu(), "hito31": narabu(31, B), "hito56": narabu(56, Y), "ken": ken()})
+# ---- 体験の仕掛け(2026年12月31日): 見ている人にも「同じ人気者を何度も数える」をやってもらう ----
+# リボンのスーは、ここまでの13の図(16・17・26・55・65・88・105・146・172・176・209・219・251行)に出ている。
+# 水色の子は、画面の端や空いた電車・1人っ子の家にずっといる(3・13・112・137・146・180・198・209・218行)。261行と281行で明かす
+def hyaku():
+    """100人のうち93人が負け(赤)、7人だけ勝ち(黄)"""
+    s = "".join(g(i % 20 * 34, i // 20 * 43, CI(14, 10, 10, c, W4) + P("M1 38Q1 22 14 22Q27 22 27 38Z", c, W4)) for i in range(100) for c in (Y if i in (8, 31, 47, 55, 72, 86, 93) else RD,))
+    return ("-4 -4 682 222", s)
+
+
+F.update({"hyaku": hyaku(), "ao": ("16 8 52 100", bo(42, 48, 1, B, "M-5 -4H5"))})
+
+
+def scr(n, items, rings, on, c, bg, zoom=2.2, at=(.5, .5)):
+    """この動画の画面から、その子のまわりを切り取った1コマ(300×154)。items=(絵, 横%, 縦%, 高さ%)、rings=(何番目の絵, 絵の中のx, y, 半径)。
+    1つ目の丸のまん中が、コマの at(横, 縦の割合)に来る"""
+    pos = []
+    for k, x, y, h in items:
+        vx, vy, vw, vh = map(float, F[k][0].split())
+        z = h / 71 * 154 / vh * zoom
+        pos.append([(x - 11) / 78 * 300 * zoom - vw * z / 2 - vx * z, y / 71 * 154 * zoom - vh * z / 2 - vy * z, z])
+    i, x, y, _ = rings[0]
+    dx, dy = 300 * at[0] - pos[i][0] - x * pos[i][2], 154 * at[1] - pos[i][1] - y * pos[i][2]
+    s = f'<clipPath id="scr{n}"><rect width="300" height="154" rx="8"/></clipPath><g clip-path="url(#scr{n})">' + R(0, 0, 300, 154, bg, 8, "")
+    s += "".join(f'<g transform="translate({q[0]+dx:.2f} {q[1]+dy:.2f}) scale({q[2]:.4f})">{F[it[0]][1]}</g>' for it, q in zip(items, pos))
+    for i, x, y, r in rings if on else ():
+        X, Y_, r = round(pos[i][0] + dx + x * pos[i][2], 1), round(pos[i][1] + dy + y * pos[i][2], 1), r * pos[i][2]
+        s += CI(X, Y_, round(r, 1), "none", f'stroke="{INK}" stroke-width="13"') + CI(X, Y_, round(r, 1), "none", f'stroke="{c}" stroke-width="7"')
+    return s + "</g>"
+
+
+def wall(ps, on, c, bg):  # 暗い色が多い絵は自動で白く塗られるので、地は明るめにする
+    """スマホの横画面に、この動画の6つの場面"""
+    s = R(-34, -14, 1000, 352, "#E3E9F2", 34, W4)
+    return ("-40 -20 1012 364", s + "".join(g(i % 3 * 316, i // 3 * 170, scr(i, a, b, on, c, bg, *z)) for i, (a, b, *z) in enumerate(ps)))
+
+
+SUE = [([("full2", 30, 18, 20)], [(0, 99, 44, 34)], 2.7, (.42, .52)), ([("chikyu", 50, 24, 38)], [(0, 126, 100, 44)], 1.7, (.5, .5)),
+       ([("net_n", 39.5, 27.5, 41)], [(0, 192, 124, 58)], 2, (.45, .5)), ([("card1", 28, 40, 16), ("cards", 59, 40, 16)], [(1, 36 + i * 160, 74, 34) for i in range(4)], 1.75, (.14, .5)),
+       ([("gaps_b", 50, 32, 29)], [(0, 430, 62, 44)], 2.6, (.5, .5)), ([("hub2", 50, 26, 40)], [(0, 0, 0, 62)], 1.7, (.5, .52))]
+AO = [([("me1", 30, 26, 24), ("san", 68, 26, 24), ("ao", 86, 33, 10)], [(2, 42, 60, 56)], 2.2, (.84, .62)), ([("kachi0", 50, 27, 42), ("ao", 77, 43.5, 9)], [(1, 42, 60, 56)], 2.2, (.82, .7)),
+      ([("omoi", 50, 27, 40), ("ao", 26, 42.5, 9)], [(1, 42, 60, 56)], 2.1, (.16, .72)), ([("full2", 36, 18, 20), ("empty2", 70, 18, 20)], [(1, 104, 46, 38)], 2.3, (.6, .5)),
+      ([("iek1", 30, 18, 22), ("iek3", 70, 18, 22)], [(0, 118, 122, 50)], 1.9, (.3, .62)), ([("hub2", 50, 26, 40), ("ao", 24, 41.5, 9)], [(1, 42, 60, 56)], 2, (.16, .72))]
+F.update({"kabe_s0": wall(SUE, 0, Y, "#3F7294"), "kabe_s1": wall(SUE, 1, "#FF6B6B", "#3F7294"), "kabe_a0": wall(AO, 0, B, "#8A5E4C"), "kabe_a1": wall(AO, 1, "#5CD6FF", "#8A5E4C")})
 if __name__ == "__main__":
     os_.RITTAI = True
     os_.main()
