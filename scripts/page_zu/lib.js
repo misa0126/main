@@ -11,7 +11,9 @@ const L=(d,c,w,e='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${
 const GR=(x,y,c,s=1,r=0,e='')=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" ${e}>${c}</g>`,
 G=(x,y,c,s=1,r=0,e='')=>GR(x,y,c,s,Math.abs(r)>45?90:0,e);
 // 画面の文字。いちばん小さくて 74px(字幕は 66px)
-const T=(x,y,s,z=80,c=WH,a='middle')=>{if(z<74)throw 'small '+s;return `<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" fill="${c}" stroke="#0c0c14" stroke-width="${z*.12}" paint-order="stroke" stroke-linejoin="round" filter="url(#ts)">${s.replace(/\[(.+?)\|(.+?)\]/g,(_,w,k)=>`<tspan fill="${({r:RE,y:YE,b:BL})[k]}">${w}</tspan>`)}</text>`};
+// 文字は、るーいのように詰める: カナのすき間を詰め(view.html の palt と letter-spacing)、ひらがなの後ろの空白は消す
+const TS=s=>s.replace(/([ぁ-ん](?:\|[rby]\])?) /g,'$1');
+const T=(x,y,s,z=80,c=WH,a='middle')=>{s=TS(s);if(z<74)throw 'small '+s;return `<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" fill="${c}" stroke="#0c0c14" stroke-width="${z*.12}" paint-order="stroke" stroke-linejoin="round" filter="url(#ts)">${s.replace(/\[(.+?)\|(.+?)\]/g,(_,w,k)=>`<tspan fill="${({r:RE,y:YE,b:BL})[k]}">${w}</tspan>`)}</text>`};
 // 物に書いてある字(絵の一部)
 const t_=(x,y,s,z,c=INK,e='')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle" fill="${c}" ${e}>${s}</text>`;
 const lg=(id,...st)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${st.map(([o,c,a=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;

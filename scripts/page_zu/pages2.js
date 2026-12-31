@@ -10,7 +10,7 @@ const HTB={'police-officer':'#3C5796','man-office-worker':'#39415a','woman-offic
 const HITO=(n,x,y,s)=>`<g transform="translate(${x} ${y+s*.02}) scale(${s/112})">${HW('M-40 62Q-42 26 0 24Q42 26 40 62Z',HTB[n]||'#fff')}${/office|police/.test(n)?PN('M-11 25L0 44L11 25Z','#fff')+L('M0 42V58','#D6303C',6):''}${C(0,-14,32,'#fff',`stroke="${INK}" stroke-width="4"`)}${C(-11,-13,3.6,INK,'')}${C(11,-13,3.6,INK,'')}${n=='man-beard'||n=='old-man'?'':L('M-6 0Q0 5 6 0',INK,3.4)}${HTM[n]}</g>`;
 const RUN=(x,y,s)=>{const b='M2 -18L-8 22M-4 -8L-32 6L-40 -12M0 -10L22 8L38 -4M-8 22L18 34L10 60M-8 22L-22 44L-48 42';return `<g transform="translate(${x} ${y}) scale(${s/124})">${L(b,INK,22)}${L(b,'#fff',14)}${C(10,-40,22,'#fff',`stroke="${INK}" stroke-width="4"`)}${C(14,-42,3.4,INK,'')}${C(25,-42,3.4,INK,'')}${E_(21,-31,3.4,5,INK,'')}</g>`};
 const EM=(n,x,y,s=130,r=0,flip=0)=>{if(n in HTM)return HITO(n,x,y,s);if(/running/.test(n))return RUN(x,y,s);if(!EMO[n])throw 'icon '+n;return `<g transform="translate(${x} ${y}) scale(${flip?-s/32:s/32} ${s/32}) translate(-16 -16)">${EMO[n]}</g>`};
-const PH=(d)=>L(d,WH,8),SM=(x,y,s,z,c=INK,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${s}</text>`;
+const PH=(d)=>L(d,WH,8),SM=(x,y,s,z,c=INK,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}">${TS(s)}</text>`;
 const paper=(x,y,w,h,r=0,c='#FBF6E4')=>`<g transform="rotate(0)" filter="url(#sh)">${R(x,y,w,h,c,6,'')}</g>`;
 // ⑨ 新聞
 page(53,'新聞','b_yami.jpg','#1c1a16',.45);
