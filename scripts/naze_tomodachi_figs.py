@@ -409,6 +409,28 @@ def mienai():
 E_ = lambda x, y, a, b: f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{b}" fill="url(#mg)"/>'
 _v, _b = omoi()
 F.update({"kokuban0": kokuban0(), "mienai": mienai(), "omoi3": ("0 -12 1010 262", "".join(g(i * 340, 0, _b) for i in range(3)))})
+def chikyu():
+    """世界じゅうの人がつながっている地球"""
+    ps = ((96, 34), (170, 26), (214, 84), (196, 158), (120, 186), (46, 148), (36, 78), (126, 104))
+    e = ((0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 0), (7, 0), (7, 2), (7, 4), (7, 6), (7, 3), (1, 7), (5, 7))
+    b = CI(126, 106, 98, "#3E8FD0", W4) + P("M60 58Q92 20 136 40Q146 66 116 82Q100 112 72 106Q44 92 60 58Z", "#6CBF6A", "") + P("M140 112Q184 94 212 124Q200 168 164 178Q136 156 140 112Z", "#6CBF6A", "")
+    b += "".join(L(f"M{ps[x][0]} {ps[x][1]}L{ps[y][0]} {ps[y][1]}", "#fff", 3.5) for x, y in e)
+    return ("0 0 252 214", b + "".join(CI(x, y, 19, Y if k == 7 else "#fff", W4) + CI(x - 6, y - 3, 2.6, INK, "") + CI(x + 6, y - 3, 2.6, INK, "") + L(f"M{x-6} {y+5}Q{x} {y+10} {x+6} {y+5}", INK, 2.6) for k, (x, y) in enumerate(ps)))
+
+
+def narabu(n, c):
+    """教室のn人(1列8人。下の段からうまる)。同じ大きさの人なので、人数の差がかたまりの大きさで分かる"""
+    s = "".join(g(i % 8 * 34, 216 - i // 8 * 36, CI(14, 9, 9, c, "") + P("M2 33Q2 19 14 19Q26 19 26 33Z", c, "")) for i in range(n))
+    return ("-6 -4 276 262", s + L("M0 256H264", "#C98A4B", 7) + L("M0 -2H1", "#ffffff10", 2))
+
+
+def ken():
+    """ビタミン剤の引きかえ券"""
+    return ("-4 -4 158 84", P("M0 0H150V26A12 12 0 0 0 150 50V76H0V50A12 12 0 0 0 0 26Z", "#FFF6DA", W4) + L("M104 8V68", "#C9A25A", 4, 'stroke-dasharray="7 7"') + f'<g transform="rotate(-35 54 38)">{R(22, 24, 64, 28, RD, 14, W4)}{P("M54 24H72a14 14 0 0 1 0 28H54Z", "#fff", "")}</g>')
+
+
+L = lambda d, c="#fff", w=5, x="": f'<path d="{d}" stroke="{c}" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round" {x}/>'
+F.update({"chikyu": chikyu(), "hito31": narabu(31, B), "hito56": narabu(56, Y), "ken": ken()})
 if __name__ == "__main__":
     os_.RITTAI = True
     os_.main()

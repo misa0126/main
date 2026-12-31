@@ -600,11 +600,20 @@ def ushi(k):
     """0: 牛 1: 食べてしまった牛(ステーキ)"""
     a = g(0, 24, cow(), 1.3)
     if k:
-        a = f'<g opacity=".38">{a}</g>' + L("M172 86H226M210 70L226 86L210 102", "#fff", 7)
+        a = P("M14 60H36V34H132V22H172V76H140V152H20V76Z", "none", 'stroke="none"') + g(0, 24, cow("#8E96A6"), 1.3) + L("M34 40L130 140M130 40L34 140", RD, 13) + L("M172 86H226M210 70L226 86L210 102", "#fff", 7)
         a += E(322, 104, 84, 34, "#F4F6FA") + E(322, 100, 62, 23, "#DDE3EC", 0, "") + P("M276 90Q288 64 326 70Q368 68 370 92Q366 114 330 112Q286 116 276 90Z", "#9A5236") + P("M292 90Q300 78 322 82Q318 98 300 100Z", "#F3DCC0", "")
     return ("-4 0 416 150", a + L("M-2 2H-1M410 148H411", "#ffffff10", 2))
 
 
+def ronbun():
+    """計算だらけの論文を前に、2人の学者が頭をかかえる"""
+    q = lambda x, y: T(x, y, "?", 46, Y)
+    w = f'stroke="{INK}" stroke-width="3.5"'
+    m = lambda x: bo(x, 78, 1.75, "#fff", to.SAD, to.UP) + CI(x - 12, 49, 10, "none", w) + CI(x + 12, 49, 10, "none", w)
+    return ("0 -6 470 206", g(160, 0, paper()[1]) + m(66) + m(404) + q(120, 34) + q(350, 34))
+
+
+F.update({"ronbun": ronbun()})
 F.update({"ushi0": ushi(0), "ushi1": ushi(1), "hiro1": hiro_b(1), "hiro2": hiro_b(2), "hitor": hitor()})
 if __name__ == "__main__":
     os_.RITTAI = True
