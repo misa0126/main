@@ -1,9 +1,12 @@
 """No.130「なぜ最初の仏教には仏像がなかったのか」の自作の絵。
 PYTHONPATH=. python scripts/butsuzou_figs.py scripts/naze_butsuzou_scenes.txt <作業フォルダ>
 決まり: シーソーくらいの作り込み。棒人間・影・仕掛けは使わない。人は顔だけ。名前は区切り表の文字と矢印で付ける。
-同じ場所で入れかわる絵(uma1〜3・heya0/1・ueru0〜2・seki0/1・me0〜2・map_a/b)は、まわりの枠を同じ大きさにそろえてある"""
-import functools
+四角い枠の中に場面を描かない(ユーザーの希望。2027年1月1日「四角で書いてるイラストはいやだから使いたくない」)。背景の上にじかに置き、地図は下地いっぱいに敷く。
+主役は丸い足あとの石(stone)。最初から最後まで同じ絵で出す"""
 import importlib.util
+import math
+import sys
+import tempfile
 from pathlib import Path
 
 sp = importlib.util.spec_from_file_location("heikei", Path(__file__).with_name("heikei_b_figs.py"))
@@ -35,12 +38,6 @@ def L(d, c=INK, w=4):
 
 def g(x, y, s, k=1.0, rot=0, flip=False):
     return f'<g transform="translate({x} {y}) rotate({rot}) scale({-k if flip else k} {k})">{s}</g>'
-
-
-def panel(w, h, inner, bg, i=[0]):
-    """角の丸い1枚の場面"""
-    i[0] += 1
-    return (f"0 0 {w} {h}", f'<defs><clipPath id="c{i[0]}"><rect x="3" y="3" width="{w-6}" height="{h-6}" rx="16"/></clipPath></defs><g clip-path="url(#c{i[0]})"><rect width="{w}" height="{h}" fill="{bg}"/>{inner}</g><rect x="3" y="3" width="{w-6}" height="{h-6}" rx="16" fill="none" {K}/>')
 
 
 # ---- 部品 ----
@@ -134,31 +131,36 @@ def hachi(x, y, k=1.0):
     return g(x, y, P("M8 30Q10 96 60 100H100Q150 96 152 30Z", "#4F7F86") + C(80, 30, 72, "#2E4F57", ry=16) + C(80, 27, 72, "none", ry=16) + L("M26 58Q34 80 54 86", "#A8D4D6", 6), k)
 
 
-# ---- 城を出る場面: 砂岩の1枚の浮彫 ----
-def relief(body):
-    s = R(0, 0, 820, 24, SAND2, 0, "") + R(0, 306, 820, 40, SAND2, 0) + "".join(C(x, 13, 6, SAND3, "") for x in range(24, 820, 34))
-    s += P("M14 306V120H92V306Z", SAND2) + "".join(P(f"M{x} 120V100H{x+18}V120Z", SAND2) for x in (14, 44, 74)) + P("M34 306V216Q54 188 74 216V306Z", "#8C5B30")
-    return panel(820, 346, s + body, SAND)
-
-
-V["uma1"] = relief(kasa(240, 176, .96) + uma(140, 120) + hito(412, 272, .72, "mage") + hito(486, 272, .72, "mage") + hito(560, 272, .72, "mage") + leafs(716, 308, .86))
-V["uma2"] = relief(g(100, 150, uma(0, 0, .72)) + g(262, 150, uma(0, 0, .72)) + g(424, 150, uma(0, 0, .72)) + kasa(172, 192, .74) + kasa(334, 192, .74) + kasa(496, 192, .74) + R(634, 186, 120, 116, STONE, 10) + feet(646, 194, .6) + hito(784, 280, .5, "mage", me=False))
-V["uma3"] = relief(uma(360, 120, 1, flip=True) + hito(560, 274, .72, "mage", me=False) + R(634, 186, 120, 116, STONE, 10) + feet(646, 194, .6) + kasa(694, 180, .84))
+# ---- 城を出る場面: 1頭ずつ足していく ----
+V["shiro"] = ("0 90 110 220", P("M10 306V130H100V306Z", SAND2) + "".join(P(f"M{x} 131V108H{x+20}V131Z", SAND2) for x in (10, 45, 80)) + P("M34 306V216Q55 184 76 216V306Z", "#8C5B30"))
+V["umak"] = ("10 -104 210 298", kasa(104, 64, 1.0) + uma(0, 0))
+V["umal"] = ("0 0 210 194", uma(214, 0, 1, flip=True))
+V["kasa"] = ("-68 -166 136 170", kasa(0, 0))
+V["hito"] = ("-46 -66 92 114", hito(0, 0, 1, "mage", me=False))
+V["hito3"] = ("-50 -66 330 116", hito(0, 0, 1, "naga") + hito(115, 0, 1, "mage") + hito(230, 0, 1, "kata"))
 
 # ---- オープニングと1〜2章 ----
 V["nomi"] = ("0 0 250 230", P("M70 206Q62 120 92 104H148Q176 120 168 206Z", STONE) + R(50, 204, 140, 22, STONE2) + L("M92 122Q118 160 166 158", STONE2, 6) + C(120, 62, 34, STONE, ry=38) + P("M84 56Q84 18 120 18T156 56Q138 40 120 40T84 56Z", STONE2) + C(108, 64, 4, INK, "") + C(132, 64, 4, INK, "") + L("M108 82q12 8 24 0")
              + g(196, 120, P("M-34 -8H8L20 0L8 8H-34Z", "#8FA0B5"), 1, 180) + g(226, 128, R(-16, -26, 32, 48, WOOD2, 6) + R(-6, 20, 12, 70, WOOD), 1, 0))
-V["fuda"] = ("0 0 250 230", R(114, 120, 22, 106, WOOD) + R(20, 14, 210, 120, "#F4E3C0", 8) + g(74, 26, bud(0, 0, .44, halo=False)) + L("M78 32L172 124M172 32L78 124", "#D9483B", 10) + C(34, 28, 4, INK, "") + C(216, 28, 4, INK, ""))
-V["seat"] = panel(250, 230, R(0, 190, 250, 40, "#C9A45C", 0) + leafs(125, 192, .86) + R(70, 168, 110, 30, STONE) + R(82, 156, 86, 14, PK, 6), "#BFE6F5")
-V["kawa"] = panel(250, 230, "".join(L(f"M{x-20} {y}q15 -14 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0", "#CDEFFC", 6) for x, y in ((-10, 34), (-30, 66), (-10, 166), (-30, 198))) + P("M0 96H250V136H0Z", SAND3) + L("M50 96V136M110 96V136M170 96V136M226 96V136", SAND2, 4), "#4FA3CF")
-V["hashigo"] = panel(250, 230, P("M0 0H250V44Q228 62 204 46Q180 66 154 46Q128 66 100 46Q74 66 48 46Q22 62 0 44Z", "#fff") + R(0, 204, 250, 26, "#C9A45C", 0) + LL("M78 50V206M172 50V206", "#E0B070", 9) + "".join(LL(f"M78 {y}H172", "#E0B070", 9) for y in (66, 96, 126, 156, 186)) + g(114, 22, foot(k=.3)) + g(114, 142, foot(k=.3)), "#9CCBE8")
+V["dame"] = ("-10 -10 220 250", bud(0, 0) + C(100, 112, 104, "none", f'stroke="{INK}" stroke-width="24"') + LL("M30 40L170 186", "#D9483B", 14) + C(100, 112, 104, "none", 'stroke="#D9483B" stroke-width="15"'))
+V["seat"] = ("0 0 250 220", leafs(125, 196, .94) + R(70, 172, 110, 34, STONE) + R(82, 158, 86, 16, PK, 6))
+V["kawa"] = ("0 40 260 150", C(130, 116, 124, "#4FA3CF", ry=68) + L("M46 84q12 -12 24 0t24 0M150 70q12 -12 24 0t24 0M50 158q12 -12 24 0t24 0M150 164q12 -12 24 0t24 0", "#CDEFFC", 6) + P("M2 104H258V130H2Z", SAND3) + L("M50 104V130M104 104V130M158 104V130M212 104V130", SAND2, 4))
+V["hashigo"] = ("20 0 210 240", LL("M84 40V232M166 40V232", "#E0B070", 10) + "".join(LL(f"M84 {y}H166", "#E0B070", 10) for y in (74, 110, 146, 182, 218)) + P("M36 50Q22 20 58 18Q72 -4 104 8Q134 -8 160 12Q200 6 206 34Q216 54 188 56H56Q42 58 36 50Z", "#fff") + g(112, 54, foot(k=.34)) + g(112, 172, foot(k=.34)))
 V["sole"] = ("0 0 190 190", g(2, 4, feet(0, 0, 1.12, HADA, "#D9483B")))
 V["rinne"] = ("0 0 300 300", "".join(g(150, 150, L("M-42 -102A110 110 0 0 1 42 -102", "#fff", 9) + P("M34 -122L66 -94L26 -82Z", "#fff", ""), 1, a) for a in (45, 135, 225, 315))
                + n.kao(150, 46, "aka", .72) + n.kao(256, 150, "ko", .72) + n.kao(150, 254, "haha", .72) + n.kao(46, 150, "jiji", .72))
 V["honoo"] = ("0 0 170 230", R(50, 110, 70, 96, "#FFF6E0", 6) + P("M50 112Q62 140 70 122Q84 150 96 120Q108 136 120 112Z", "#F3DDB0") + R(28, 204, 114, 22, GOLD, 8) + L("M85 110V92", INK, 6) + LL("M85 78Q62 62 84 44T82 8", "#D5DAE4", 6))
 V["zo"] = ("-4 -4 208 226", bud(0, 0))
-V["stone"] = ("0 0 230 220", P("M16 40Q18 12 48 12H184Q212 12 214 42L220 184Q218 208 190 208H42Q12 208 10 182Z", STONE) + P("M10 176Q60 190 120 184T220 178L220 184Q218 208 190 208H42Q12 208 10 182Z", STONE2, "") + feet(36, 18, .98))
 
+
+def ishi(fx=1.0, fy=1.0):
+    """丸い足あとの石"""
+    w, h = 160 * .84 * fx, 170 * .84 * fy
+    return ("0 0 230 226", C(115, 120, 108, STONE2, ry=102) + C(115, 108, 108, STONE, ry=102) + f'<g transform="translate({115-w/2:.1f} {108-h/2:.1f}) scale({.84*fx} {.84*fy})">{feet(0, 0)}</g>')
+
+
+V["stone"], V["stoneL"], V["stoneS"] = ishi(), ishi(1, 1.14), ishi(1, .56)
+V["stone10"] = ("0 0 1210 480", "".join(g(x * 245, y * 244, V["stone"][1]) for y in (0, 1) for x in range(5)))
 
 def hon(x, y, c, w=150):
     return R(x, y, w, 20, "#F6E8C6", 3) + R(x, y - 3, w, 7, c, 3) + R(x, y + 17, w, 7, c, 3) + R(x + w * .28, y - 3, 7, 27, GOLD, 1, "") + R(x + w * .68, y - 3, 7, 27, GOLD, 1, "")
@@ -172,35 +174,30 @@ V["okyo"] = ("0 0 440 300", "".join(hon(10 + (i * 7) % 18, 272 - i * 27, c, 130)
 
 # ---- 3章 ----
 def heya(front):
-    s = R(0, 280, 640, 66, "#C9A45C", 0) + leafs(66, 286, .9) + leafs(584, 286, .9)
+    s = LL("M-40 290H680", "#C9A45C", 10) + leafs(66, 286, .9) + leafs(584, 286, .9)
     s += P("M132 284V110H508V284Z", "#E8CFA4") + P("M104 116L320 24L536 116Z", "#B5583C") + L("M150 102H490M206 78H434M262 54H378", "#8C3F29", 4)
     s += P("M248 284V172Q320 120 392 172V284Z", "#4A3527") + R(276, 242, 88, 22, WOOD) + R(284, 230, 72, 14, PK, 6)
-    return panel(640, 346, s + front, "#BFE6F5")
+    return ("-56 14 752 290", s + front)
 
 
 V["heya0"] = heya(hito(176, 262, .62, "naga") + hana(216, 268, 1.1) + hito(464, 262, .62, "mage") + hana(424, 268, 1.1, "#F2923A"))
-V["heya1"] = heya("".join(hana(x, y, 1.25, c) for x, y, c in ((230, 296, PK), (262, 302, "#F2923A"), (294, 294, "#fff"), (326, 304, PK), (358, 295, "#C58BE0"), (392, 302, "#F2923A"), (246, 322, "#C58BE0"), (280, 326, PK), (314, 328, "#F2923A"), (348, 326, "#fff"), (380, 324, PK), (410, 322, "#C58BE0"), (212, 318, "#fff"))) + hito(78, 292, .56, "naga", me=False) + hito(562, 292, .56, "mage", me=False))
+V["heya1"] = heya("".join(hana(x, y - 38, 1.25, c) for x, y, c in ((230, 296, PK), (262, 302, "#F2923A"), (294, 294, "#fff"), (326, 304, PK), (358, 295, "#C58BE0"), (392, 302, "#F2923A"), (246, 322, "#C58BE0"), (280, 326, PK), (314, 328, "#F2923A"), (348, 326, "#fff"), (380, 324, PK), (410, 322, "#C58BE0"), (212, 318, "#fff"))) + hito(176, 262, .62, "naga", me=False) + hito(464, 262, .62, "mage", me=False))
 V["hako"] = ("0 0 180 210", P("M30 190Q20 110 90 104Q160 110 150 190Z", GOLD) + R(16, 186, 148, 20, GOLD, 6) + P("M40 108Q44 62 90 58Q136 62 140 108Z", "#F7D77E") + R(28, 102, 124, 14, GOLD, 6) + P("M80 58L90 22L100 58Z", GOLD) + C(90, 18, 9, YE) + "".join(C(x, 148, 9, c) for x, c in ((58, BL), (90, PK), (122, BL))))
 V["ki"] = ("0 0 210 220", R(38, 196, 134, 20, STONE, 6) + leafs(105, 198, .94))
 
 
-def mon(body, night=False):
-    s = (C(300, 54, 26, "#FFF1B8", "") if night else "") + R(0, 276, 640, 70, "#4B6B52" if night else "#C9A45C", 0)
-    s += "".join(R(x, 124, 28, 156, SAND) for x in (388, 568)) + R(366, 124, 252, 22, SAND2) + R(376, 92, 232, 20, SAND2) + C(492, 78, 14, GOLD) + R(0, 228, 0, 0, SAND)
-    return panel(640, 346, s + body, "#27375E" if night else "#BFE6F5")
-
-
 mi = lambda x, y, k=1: g(x, y, C(0, 0, 13, "#B05A7E") + L("M0 -13Q4 -22 12 -22", GR2, 5), k)
-V["ueru0"] = mon(leafs(96, 284, 1.1) + mi(60, 196) + mi(130, 186) + L("M176 206Q250 116 320 236", YE, 7) + P("M308 226L324 254L336 222Z", YE, "") + P("M290 286Q322 264 356 286Z", WOOD2) + mi(322, 268, .9))
-V["ueru1"] = mon(leafs(96, 284, 1.1) + leafs(300, 290, 1.36))
-V["ueru2"] = mon(leafs(96, 284, 1.1) + leafs(300, 290, 1.36) + R(236, 280, 128, 24, STONE) + R(250, 268, 100, 14, PK, 6) + C(300, 266, 84, "#FFF1B8", 'fill-opacity=".45"', 70), True)
+V["mon"] = ("0 0 264 220", "".join(R(x, 52, 28, 164, SAND) for x in (30, 206)) + R(6, 56, 252, 22, SAND2) + R(16, 24, 232, 20, SAND2) + C(132, 12, 11, GOLD))
+V["mi_ki"] = ("0 0 210 220", leafs(105, 216, .98) + mi(60, 130) + mi(104, 150) + mi(150, 128))
+V["me"] = ("0 0 110 70", P("M6 64Q55 26 104 64Z", WOOD2) + L("M55 48V26", GR2, 7) + P("M55 28Q34 30 28 10Q52 8 55 28ZM55 28Q76 30 82 10Q58 8 55 28Z", "#9AD08C"))
+V["ooki"] = ("0 0 210 220", leafs(105, 216, .98))
+V["ooki_s"] = ("0 0 210 220", leafs(105, 216, .98) + R(46, 186, 118, 28, STONE) + R(58, 172, 94, 16, PK, 6))
 
 
 def stupa(x, y, k=1.0, c=STONE3):
     return g(x, y, R(-44, -8, 88, 12, STONE2) + P("M-38 -8Q-38 -60 0 -60T38 -8Z", c) + R(-9, -72, 18, 13, STONE) + LL("M0 -72V-88", WOOD, 3) + P("M-14 -84Q0 -96 14 -84Z", YE), k)
 
 
-import math
 V["wakeru"] = ("0 0 340 320", "".join(LL(f"M{170+52*math.cos(a):.0f} {166+46*math.sin(a):.0f}L{170+84*math.cos(a):.0f} {166+80*math.sin(a):.0f}", BL, 5) for a in [math.pi * i / 4 + .39 for i in range(8)])
                + "".join(stupa(170 + 126 * math.cos(a), 196 + 118 * math.sin(a), .74) for a in [math.pi * i / 4 + .39 for i in range(8)]) + g(132, 122, V["hako"][1], .42))
 
@@ -210,6 +207,8 @@ for k_, c_ in (("maru", BL), ("maruw", "#fff")):
 for k_, c_ in (("batsu", PK), ("batsuw", "#fff")):
     V[k_] = ("0 0 100 100", LL("M18 18L82 82M82 18L18 82", c_, 16))
 
+V["aka"] = ("0 0 100 100", n.kao(50, 52, "aka", 1))
+V["rin"] = ("0 0 200 200", C(100, 100, 78, "none", f'stroke="{INK}" stroke-width="32"') + "".join(g(100, 100, LL("M0 -20V-76", GOLD, 9), 1, a) for a in range(0, 360, 45)) + C(100, 100, 78, "none", f'stroke="{GOLD}" stroke-width="22"') + C(100, 100, 24, GOLD))
 
 # ---- 4章 ----
 def sweater(c, c2, kira=False, k2=""):
@@ -239,8 +238,6 @@ def tokei(old):
 V["tokei0"], V["tokei1"] = tokei(True), tokei(False)
 
 # ---- 5章 ----
-V["nobiru"] = ("0 0 520 240", P("M10 54Q12 20 50 20H196Q226 20 228 54L232 190Q230 222 196 222H46Q14 222 8 190Z", STONE) + P("M290 54Q292 20 330 20H476Q506 20 508 54L512 190Q510 222 476 222H326Q294 222 288 190Z", STONE)
-               + f'<g transform="translate(46 28) scale(.9 1.1)">{feet(0, 0)}</g>' + f'<g transform="translate(328 78) scale(.9 .56)">{feet(0, 0)}</g>' + LL("M262 40V206M248 58L262 38L276 58", YE, 6) + LL("M276 0", YE, 6))
 V["hachi"] = ("0 4 160 100", hachi(0, 0))
 V["zou1"] = ("0 -52 210 190", zou(0, 0, 1, True) + R(46, 3, 72, 13, PK, 5) + hachi(42, -48, .5))
 V["zou8"] = ("0 0 650 210", "".join(zou(205 + (i % 4) * 96 + (40 if i < 4 else 0), 24 if i < 4 else 98, .56) for i in range(8)) + LL("M152 128H212", WOOD, 5) + R(18, 112, 140, 22, WOOD) + C(50, 152, 28, "#C48A55") + C(126, 152, 28, "#C48A55") + "".join(L(f"M{x} 126V178M{x-26} 152H{x+26}", WOOD2, 5) for x in (50, 126)) + hachi(38, 32, .78))
@@ -249,106 +246,55 @@ V["gap"] = ("0 0 620 330", L("M44 12V300H600", "#fff", 7) + LL("M52 262Q240 250 
 
 
 # ---- 6〜8章 ----
-V["zos"] = ("0 0 470 250", "".join(g(x, y, R(0, 92, 96, 20, "#B98A5B") + P("M-8 20L48 -14L104 20Z", "#B5583C") + LL("M6 22V92M90 22V92", "#E8CFA4", 7) + bud(17, 22, .32), 1) for x, y in ((14, 20), (130, 20), (246, 20), (362, 20), (72, 138), (188, 138), (304, 138))))
+V["zos"] = ("-4 -4 488 250", "".join(g(x, y, bud(0, 0), .52) for x, y in ((0, 0), (124, 0), (248, 0), (372, 0), (62, 122), (186, 122), (310, 122))))
 
 
-def seki(body):
-    return panel(640, 346, R(0, 270, 640, 76, "#B98A5B", 0) + R(0, 0, 640, 30, "#B5583C", 0) + "".join(R(x, 30, 26, 246, "#D9A25E") for x in (20, 596)) + P("M78 30Q96 120 52 200V30ZM562 30Q544 120 588 200V30Z", PK) + body, "#F3DDB0")
-
-
-dai = lambda x: R(x, 236, 190, 46, WOOD) + R(x + 16, 222, 158, 18, PK, 8)
 WD, WD2 = "#C98F55", "#E3B37C"
-V["seki0"] = seki(dai(230) + bud(240, 20, .96, WD, WD2, halo=False) + hito(140, 262, .8, "o") + hana(190, 288, 1.2) + hito(520, 268, .62, "mage") + hana(478, 288, 1.2, "#F2923A"))
+V["dai"] = ("0 218 198 68", R(4, 236, 190, 46, WOOD) + R(20, 222, 158, 18, PK, 8))
+V["dai_zo"] = ("0 24 198 262", V["dai"][1] + bud(3, 20, .96, WD, WD2, halo=False))
+V["ou"] = ("-50 -76 100 130", hito(0, 0, 1, "o"))
 stand = P("M30 250Q20 150 62 108H118Q160 150 150 250Z", WD2) + L("M70 110Q84 190 146 200M52 130Q60 220 96 250", "#A9713C", 4) + P("M66 250H84V262H62ZM98 250H116L120 262H98Z", WD2)
 atama = "".join((C(60, 72, 7, "{c}", ry=15), C(120, 72, 7, "{c}", ry=15), C(90, 66, 31, "{c}", ry=35), P("M58 60Q58 26 76 24Q76 8 90 8Q104 8 104 24Q122 26 122 60Q108 42 90 42Q72 42 58 60Z", "#4A4F63"), L("M70 68Q77 74 84 68M96 68Q103 74 110 68M82 86Q90 92 98 86", INK, 3.6)))
-V["seki1"] = seki(dai(96) + g(268, 60, stand + LL("M58 130Q86 160 96 130M122 130Q96 160 92 130", WD2, 15) + atama.replace("{c}", WD2), .96)
-                  + C(526, 140, 74, "#FFF1B8") + g(436, 60, stand.replace(WD2, "#F2923A").replace("#A9713C", "#B9601C") + LL("M58 130Q86 160 96 130M122 130Q96 160 92 130", HADA, 15) + atama.replace("{c}", HADA), .96))
+ude = "M58 130Q86 160 96 130M122 130Q96 160 92 130"
+V["tatsu"] = ("10 2 160 264", stand + LL(ude, WD2, 15) + atama.replace("{c}", WD2))
+V["honnin"] = ("4 -22 172 288", C(90, 62, 76, "#FFF1B8") + stand.replace(WD2, "#F2923A").replace("#A9713C", "#B9601C") + LL(ude, HADA, 15) + atama.replace("{c}", HADA))
 
 
-def daibutsu(body, hitomi):
-    """大仏の顔(右を大きく)と目"""
-    s = P("M470 346Q420 300 428 190Q434 40 600 20Q760 24 800 130V346Z", "#C79A3C") + P("M430 150Q436 20 600 2Q760 4 820 110Q720 76 620 84Q500 92 430 150Z", "#3E4560")
-    s += P("M438 150Q404 150 410 200Q414 262 440 290Q452 250 440 150Z", "#C79A3C") + L("M424 184Q420 226 436 262", "#7A5A1C", 5)
-    s += "".join(C(x, y, 15, "#59618A", f'stroke="{INK}" stroke-width="3"') for x, y in ((466, 92), (500, 62), (540, 40), (584, 26), (630, 24), (676, 30), (720, 44), (514, 96), (556, 74), (600, 60), (648, 58), (696, 66), (744, 74), (770, 60)))
-    s += P("M474 190Q530 148 604 190Q538 226 474 190Z", "#FBF6E6") + P("M668 190Q728 152 790 190Q736 222 668 190Z", "#FBF6E6")
+def daibutsu(hitomi):
+    """大仏の顔まるごと・足場のお坊さん・筆。x 246〜760、y 0〜346"""
+    A, B = "#C79A3C", "#7A5A1C"
+    s = C(600, 46, 70, "#3E4560", ry=42) + C(600, 150, 152, "#3E4560", ry=124)
+    s += P("M462 150Q436 146 440 200Q444 262 468 282Q480 240 474 160ZM738 150Q764 146 760 200Q756 262 732 282Q720 240 726 160Z", A)
+    s += P("M468 170Q472 104 600 104Q728 104 732 170Q744 338 600 342Q456 338 468 170Z", A)
+    for y, xs in ((28, (572, 600, 628)), (54, (544, 572, 600, 628, 656)), (80, (512, 542, 571, 600, 629, 658, 688)), (106, (486, 514, 686, 714)), (134, (468, 732))):
+        s += "".join(C(x, y, 14, "#59618A", f'stroke="{INK}" stroke-width="3"') for x in xs)
+    s += P("M494 196Q536 162 580 196Q536 224 494 196ZM620 196Q664 162 706 196Q664 224 620 196Z", "#FBF6E6")
     if hitomi:
-        s += C(540, 188, 17, INK, "")
-    s += L("M470 158Q536 122 610 156M664 156Q726 126 792 158", "#7A5A1C", 7) + L("M640 182Q630 232 612 246Q636 264 660 248", "#7A5A1C", 6) + L("M590 296Q636 314 684 296", "#7A3A1C", 7)
-    return panel(820, 346, s + body, "#5B3F35")
+        s += C(538, 194, 15, INK, "")
+    s += L("M490 168Q536 138 584 166M616 166Q664 138 710 168", B, 7) + L("M596 190Q590 234 578 246Q600 262 622 246", B, 6) + L("M560 290Q600 308 640 290", "#7A3A1C", 7) + C(600, 138, 8, "#F7E7B0")
+    fude = g(520, 196, P("M0 0L-34 -14Q-42 0 -34 14Z", "#22252E") + R(-170, -10, 138, 20, "#C48A55", 6) + R(-46, -13, 14, 26, GOLD, 3), 1, -12)
+    return ("246 0 522 346", s + fude + hito(330, 142, .78, "bo") + R(262, 176, 136, 14, WOOD) + LL("M284 190V340M376 190V340M284 250H376", WOOD, 9))
 
 
-fude = lambda: g(516, 192, P("M0 0L-34 -14Q-42 0 -34 14Z", "#22252E") + R(-170, -10, 138, 20, "#C48A55", 6) + R(-46, -13, 14, 26, GOLD, 3), 1, -12)
-bou = lambda: L("M262 0V160M398 0V160", "#E8CFA4", 5) + hito(330, 120, .78, "bo") + R(250, 154, 160, 14, WOOD)
-himo = LL("M352 226Q300 306 240 262T120 272T20 250", "#3D74C7", 7)
-V["me0"] = daibutsu(fude() + bou(), False)
-V["me1"] = daibutsu(himo + fude() + bou(), False)
+himo = LL("M352 232Q300 312 240 268T120 278T20 256", "#3D74C7", 7)
 te_ = lambda x, y: g(x, y, R(-20, -13, 40, 27, HADA, 11) + L("M-8 -11V6M3 -11V6", INK, 3))
-V["me2"] = daibutsu(hito(60, 216, .62, "kan") + hito(140, 214, .6, "naga") + hito(216, 204, .58, "bo") + himo + te_(60, 277) + te_(140, 267) + te_(216, 252) + fude() + bou(), True)
+V["me0"], V["me1"] = daibutsu(False), daibutsu(True)
+V["himo"] = ("14 226 344 86", himo)
+V["himo3"] = ("14 158 344 154", hito(60, 222, .62, "kan") + hito(140, 220, .6, "naga") + hito(216, 210, .58, "bo") + himo + te_(60, 283) + te_(140, 273) + te_(216, 258))
 V["saidan"] = ("0 0 420 300", P("M60 90L210 14L360 90Z", GOLD) + R(84, 88, 252, 130, "#8C3F3F") + R(104, 104, 212, 100, "#5A2A2A") + "".join(hon(146, y, c, 128) for y, c in ((178, "#3F6C8C"), (151, "#55795A"), (124, "#3F6C8C"))) + R(56, 216, 308, 26, GOLD) + R(76, 240, 268, 50, "#A85A3A")
                + "".join(g(x, 216, R(-9, -34, 18, 34, "#FFF6E0", 3) + P("M0 -62Q12 -46 0 -36Q-12 -46 0 -62Z", "#F2923A")) for x in (70, 350)) + hana(128, 268, 1.2) + hana(210, 268, 1.2, "#F2923A") + hana(292, 268, 1.2))
-V["ishidan"] = panel(640, 346, leafs(60, 210, 1.0) + leafs(580, 210, 1.0) + "".join(R(x, 8, 30, 130, "#D9483B") for x in (226, 384)) + R(190, 2, 260, 26, "#D9483B") + R(212, 44, 216, 18, "#D9483B")
-                      + "".join(P(f"M{196-i*58} {112+i*78}H{444+i*58}L{470+i*58} {162+i*78}H{170-i*58}Z", STONE3) + P(f"M{170-i*58} {162+i*78}H{470+i*58}V{190+i*78}H{170-i*58}Z", STONE2) for i in range(3))
-                      + "".join(f'<g transform="translate({x} {y}) scale({a} {b})">{feet(0, 0, 1, "#8F877B", "#D9483B")}</g>' for x, y, a, b in ((270, 115, .62, .26), (262, 193, .72, .26), (254, 271, .82, .26))), "#BFE6F5")
-
-
-# ---- 地図(海岸線は Natural Earth) ----
-@functools.lru_cache(1)
-def land():
-    import cartopy.io.shapereader as sr
-    get = lambda nm, c="physical": [r.geometry for r in sr.Reader(sr.natural_earth("50m", c, nm)).records()]
-    return get("land"), [(r.attributes.get("name") or "", r.geometry) for r in sr.Reader(sr.natural_earth("50m", "physical", "rivers_lake_centerlines")).records()]
-
-
-def chizu(x0, x1, y0, y1, w, h, body):
-    """body(xy) に 経度・緯度 → 画面 の関数を渡す"""
-    from shapely.geometry import box
-    my = lambda la: math.degrees(math.log(math.tan(math.pi / 4 + math.radians(la) / 2)))
-    xy = lambda lo, la: ((lo - x0) / (x1 - x0) * w, (my(y1) - my(la)) / (my(y1) - my(y0)) * h)
-    b, (ls, rs) = box(x0 - 2, y0 - 2, x1 + 2, y1 + 2), land()
-    pth = lambda cs: "M" + "L".join("%.1f %.1f" % xy(*c[:2]) for c in cs)
-    s = ""
-    for q in ls:
-        q = q.intersection(b)
-        for p in getattr(q, "geoms", [q]):
-            if p.geom_type == "Polygon" and p.area > .05:
-                s += P(pth(p.exterior.coords) + "Z", "#D9C792", f'stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"')
-    for nm, q in rs:
-        if nm in ("Ganges", "Indus", "Yamuna", "Brahmaputra", "Padma"):
-            q = q.intersection(b)
-            s += "".join(L(pth(p.coords), "#4FA3CF", 4) for p in getattr(q, "geoms", [q]) if p.geom_type == "LineString")
-    return panel(w, h, s + body(xy), "#5FA9CE")
-
-
-def ten(xy, lo, la, c=BL, r=10):
-    x, y = xy(lo, la)
-    return C(round(x), round(y), r, c)
-
-
-def maps():
-    def a(b):
-        def f(xy):
-            x, y = xy(83, 26)
-            x2, y2 = xy(84.99, 24.7)
-            x3, y3 = xy(71.57, 34.01)
-            s = C(round(x), round(y), 62, BL, f'fill-opacity=".6" stroke="{INK}" stroke-width="3"', 44) + C(round(x2), round(y2), 10, "#fff")
-            if b:
-                s += LL(f"M{x2-14:.0f} {y2-12:.0f}Q{(x2+x3)/2+40:.0f} {(y2+y3)/2-36:.0f} {x3+20:.0f} {y3+6:.0f}M{x3+46:.0f} {y3-4:.0f}L{x3+18:.0f} {y3+5:.0f}L{x3+32:.0f} {y3+32:.0f}", YE, 6) + C(round(x3), round(y3), 16, YE)
-            return s
-        return f
-    V["map_a"], V["map_b"] = chizu(62, 96, 6, 38, 620, 620 * .92, a(False)), chizu(62, 96, 6, 38, 620, 620 * .92, a(True))
-    V["map4"] = chizu(79.5, 88.5, 23.2, 28.6, 400, 290, lambda xy: "".join(ten(xy, lo, la, BL, 13) for lo, la in ((83.28, 27.47), (84.99, 24.7), (83.02, 25.38), (83.89, 26.74))))
-
-    def nara(xy):
-        p = [xy(84.99, 24.7), xy(108.94, 34.27), xy(135.8, 34.68)]
-        s = ""
-        for (x, y), (x2, y2) in zip(p, p[1:]):
-            s += LL(f"M{x+14:.0f} {y-10:.0f}Q{(x+x2)/2:.0f} {min(y, y2)-46:.0f} {x2-16:.0f} {y2-12:.0f}M{x2-42:.0f} {y2-24:.0f}L{x2-14:.0f} {y2-11:.0f}L{x2-34:.0f} {y2+10:.0f}", YE, 6)
-        return s + "".join(g(x - 20, y - 22, feet(0, 0, .26)) for x, y in p)
-    V["map_n"] = chizu(72, 152, 8, 44, 860, 480, nara)
+V["ishidan"] = ("-46 -2 736 344", leafs(50, 226, 1.0) + leafs(590, 226, 1.0) + "".join(R(x, 8, 30, 130, "#D9483B") for x in (226, 384)) + R(190, 2, 260, 26, "#D9483B") + R(212, 44, 216, 18, "#D9483B")
+                 + "".join(P(f"M{196-i*58} {112+i*78}H{444+i*58}L{470+i*58} {162+i*78}H{170-i*58}Z", STONE3) + P(f"M{170-i*58} {162+i*78}H{470+i*58}V{184+i*78}H{170-i*58}Z", STONE2) for i in range(3))
+                 + "".join(f'<g transform="translate({x} {y}) scale({a} {b})">{feet(0, 0, 1, "#8F877B", "#D9483B")}</g>' for x, y, a, b in ((270, 115, .62, .26), (262, 193, .72, .26), (254, 271, .82, .26))))
 
 
 if __name__ == "__main__":
-    maps()
     os_.FIG = V
     os_.RITTAI = False
+    # 地図は下地いっぱいに敷く。Natural Earth は1回だけ取って使い回す
+    ne = Path(tempfile.gettempdir()) / "natural_earth"
+    ne.mkdir(exist_ok=True)
+    sys.argv[3:] = [str(ne)]
+    os_.MAPS = {"map_in": lambda p, d: os_.region(p, d, 80, 24, 32, (), (), (("ブッダガヤ", 84.99, 24.7), ("ガンダーラ", 71.57, 34.01), ("マトゥラー", 77.67, 27.5))),
+                "map_e": lambda p, d: os_.region(p, d, 110, 30, 34, (), (), (("インド", 84.99, 24.7), ("長安", 108.94, 34.27), ("奈良", 135.8, 34.68)))}
     os_.main()
