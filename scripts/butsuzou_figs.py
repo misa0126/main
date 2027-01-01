@@ -181,7 +181,8 @@ def heya(front):
 
 
 V["heya0"] = heya(hito(176, 262, .62, "naga") + hana(216, 268, 1.1) + hito(464, 262, .62, "mage") + hana(424, 268, 1.1, "#F2923A"))
-V["heya1"] = heya("".join(hana(x, y - 38, 1.25, c) for x, y, c in ((230, 296, PK), (262, 302, "#F2923A"), (294, 294, "#fff"), (326, 304, PK), (358, 295, "#C58BE0"), (392, 302, "#F2923A"), (246, 322, "#C58BE0"), (280, 326, PK), (314, 328, "#F2923A"), (348, 326, "#fff"), (380, 324, PK), (410, 322, "#C58BE0"), (212, 318, "#fff"))) + hito(176, 262, .62, "naga", me=False) + hito(464, 262, .62, "mage", me=False))
+# 前の絵は残して、変わる所だけを上に足す絵(ユーザーの希望。2027年1月1日)。位置は kasane() が計算する
+V["hana_y"] = ("-56 14 752 290", "".join(hana(x, y - 38, 1.25, c) for x, y, c in ((262, 302, "#F2923A"), (294, 294, "#fff"), (326, 304, PK), (358, 295, "#C58BE0"), (384, 302, "#F2923A"), (258, 322, "#C58BE0"), (286, 326, PK), (316, 328, "#F2923A"), (348, 326, "#fff"), (378, 324, PK))))
 V["hako"] = ("0 0 180 210", P("M30 190Q20 110 90 104Q160 110 150 190Z", GOLD) + R(16, 186, 148, 20, GOLD, 6) + P("M40 108Q44 62 90 58Q136 62 140 108Z", "#F7D77E") + R(28, 102, 124, 14, GOLD, 6) + P("M80 58L90 22L100 58Z", GOLD) + C(90, 18, 9, YE) + "".join(C(x, 148, 9, c) for x, c in ((58, BL), (90, PK), (122, BL))))
 V["ki"] = ("0 0 210 220", R(38, 196, 134, 20, STONE, 6) + leafs(105, 198, .94))
 
@@ -191,7 +192,7 @@ V["mon"] = ("0 0 264 220", "".join(R(x, 52, 28, 164, SAND) for x in (30, 206)) +
 V["mi_ki"] = ("0 0 210 220", leafs(105, 216, .98) + mi(60, 130) + mi(104, 150) + mi(150, 128))
 V["me"] = ("0 0 110 70", P("M6 64Q55 26 104 64Z", WOOD2) + L("M55 48V26", GR2, 7) + P("M55 28Q34 30 28 10Q52 8 55 28ZM55 28Q76 30 82 10Q58 8 55 28Z", "#9AD08C"))
 V["ooki"] = ("0 0 210 220", leafs(105, 216, .98))
-V["ooki_s"] = ("0 0 210 220", leafs(105, 216, .98) + R(46, 186, 118, 28, STONE) + R(58, 172, 94, 16, PK, 6))
+V["seki"] = ("0 0 210 220", R(46, 186, 118, 28, STONE) + R(58, 172, 94, 16, PK, 6))
 
 
 def stupa(x, y, k=1.0, c=STONE3):
@@ -251,7 +252,7 @@ V["zos"] = ("-4 -4 488 250", "".join(g(x, y, bud(0, 0), .52) for x, y in ((0, 0)
 
 WD, WD2 = "#C98F55", "#E3B37C"
 V["dai"] = ("0 218 198 68", R(4, 236, 190, 46, WOOD) + R(20, 222, 158, 18, PK, 8))
-V["dai_zo"] = ("0 24 198 262", V["dai"][1] + bud(3, 20, .96, WD, WD2, halo=False))
+V["zo_ki"] = ("0 24 198 262", bud(3, 20, .96, WD, WD2, halo=False))
 V["ou"] = ("-50 -76 100 130", hito(0, 0, 1, "o"))
 stand = P("M30 250Q20 150 62 108H118Q160 150 150 250Z", WD2) + L("M70 110Q84 190 146 200M52 130Q60 220 96 250", "#A9713C", 4) + P("M66 250H84V262H62ZM98 250H116L120 262H98Z", WD2)
 atama = "".join((C(60, 72, 7, "{c}", ry=15), C(120, 72, 7, "{c}", ry=15), C(90, 66, 31, "{c}", ry=35), P("M58 60Q58 26 76 24Q76 8 90 8Q104 8 104 24Q122 26 122 60Q108 42 90 42Q72 42 58 60Z", "#4A4F63"), L("M70 68Q77 74 84 68M96 68Q103 74 110 68M82 86Q90 92 98 86", INK, 3.6)))
@@ -260,7 +261,7 @@ V["tatsu"] = ("10 2 160 264", stand + LL(ude, WD2, 15) + atama.replace("{c}", WD
 V["honnin"] = ("4 -22 172 288", C(90, 62, 76, "#FFF1B8") + stand.replace(WD2, "#F2923A").replace("#A9713C", "#B9601C") + LL(ude, HADA, 15) + atama.replace("{c}", HADA))
 
 
-def daibutsu(hitomi):
+def daibutsu():
     """大仏の顔まるごと・足場のお坊さん・筆。x 246〜760、y 0〜346"""
     A, B = "#C79A3C", "#7A5A1C"
     s = C(600, 46, 70, "#3E4560", ry=42) + C(600, 150, 152, "#3E4560", ry=124)
@@ -269,8 +270,6 @@ def daibutsu(hitomi):
     for y, xs in ((28, (572, 600, 628)), (54, (544, 572, 600, 628, 656)), (80, (512, 542, 571, 600, 629, 658, 688)), (106, (486, 514, 686, 714)), (134, (468, 732))):
         s += "".join(C(x, y, 14, "#59618A", f'stroke="{INK}" stroke-width="3"') for x in xs)
     s += P("M494 196Q536 162 580 196Q536 224 494 196ZM620 196Q664 162 706 196Q664 224 620 196Z", "#FBF6E6")
-    if hitomi:
-        s += C(538, 194, 15, INK, "")
     s += L("M490 168Q536 138 584 166M616 166Q664 138 710 168", B, 7) + L("M596 190Q590 234 578 246Q600 262 622 246", B, 6) + L("M560 290Q600 308 640 290", "#7A3A1C", 7) + C(600, 138, 8, "#F7E7B0")
     fude = g(520, 196, P("M0 0L-34 -14Q-42 0 -34 14Z", "#22252E") + R(-170, -10, 138, 20, "#C48A55", 6) + R(-46, -13, 14, 26, GOLD, 3), 1, -12)
     return ("246 0 522 346", s + fude + hito(330, 142, .78, "bo") + R(262, 176, 136, 14, WOOD) + LL("M284 190V340M376 190V340M284 250H376", WOOD, 9))
@@ -278,14 +277,31 @@ def daibutsu(hitomi):
 
 himo = LL("M352 232Q300 312 240 268T120 278T20 256", "#3D74C7", 7)
 te_ = lambda x, y: g(x, y, R(-20, -13, 40, 27, HADA, 11) + L("M-8 -11V6M3 -11V6", INK, 3))
-V["me0"], V["me1"] = daibutsu(False), daibutsu(True)
-V["himo"] = ("14 226 344 86", himo)
-V["himo3"] = ("14 158 344 154", hito(60, 222, .62, "kan") + hito(140, 220, .6, "naga") + hito(216, 210, .58, "bo") + himo + te_(60, 283) + te_(140, 273) + te_(216, 258))
+V["me0"] = daibutsu()
+V["hitomi"] = ("246 0 522 346", P("M494 196Q536 162 580 196Q536 224 494 196Z", "#FBF6E6") + C(538, 194, 15, INK, "") + C(543, 189, 4, "#fff", "") + L("M490 168Q536 138 584 166", "#7A5A1C", 7) + g(520, 196, P("M0 0L-34 -14Q-42 0 -34 14Z", "#22252E"), 1, -12))
+V["himo"] = ("14 158 344 154", himo)
+V["te3"] = ("14 158 344 154", hito(60, 222, .62, "kan") + hito(140, 220, .6, "naga") + hito(216, 210, .58, "bo") + te_(60, 283) + te_(140, 273) + te_(216, 258))
 V["saidan"] = ("0 0 420 300", P("M60 90L210 14L360 90Z", GOLD) + R(84, 88, 252, 130, "#8C3F3F") + R(104, 104, 212, 100, "#5A2A2A") + "".join(hon(146, y, c, 128) for y, c in ((178, "#3F6C8C"), (151, "#55795A"), (124, "#3F6C8C"))) + R(56, 216, 308, 26, GOLD) + R(76, 240, 268, 50, "#A85A3A")
                + "".join(g(x, 216, R(-9, -34, 18, 34, "#FFF6E0", 3) + P("M0 -62Q12 -46 0 -36Q-12 -46 0 -62Z", "#F2923A")) for x in (70, 350)) + hana(128, 268, 1.2) + hana(210, 268, 1.2, "#F2923A") + hana(292, 268, 1.2))
-V["ishidan"] = ("-46 -2 736 344", leafs(50, 226, 1.0) + leafs(590, 226, 1.0) + "".join(R(x, 8, 30, 130, "#D9483B") for x in (226, 384)) + R(190, 2, 260, 26, "#D9483B") + R(212, 44, 216, 18, "#D9483B")
-                 + "".join(P(f"M{196-i*58} {112+i*78}H{444+i*58}L{470+i*58} {162+i*78}H{170-i*58}Z", STONE3) + P(f"M{170-i*58} {162+i*78}H{470+i*58}V{184+i*78}H{170-i*58}Z", STONE2) for i in range(3))
-                 + "".join(f'<g transform="translate({x} {y}) scale({a} {b})">{feet(0, 0, 1, "#8F877B", "#D9483B")}</g>' for x, y, a, b in ((270, 115, .62, .26), (262, 193, .72, .26), (254, 271, .82, .26))))
+
+
+def kasane(moto, ue, x, y, h):
+    """もとの絵(moto)を 位置=x,y 高さ=h で置いたとき、変わる所だけの絵(ue)をぴったり重ねる「位置」と「高さ」を出す。
+    2つの絵は同じ viewBox の目盛りで描く。「大仏+ひも」は viewBox が違ってもよい(目盛りが同じなら)"""
+    import json
+    import subprocess
+    def hako(name):
+        vb, body = V[name]
+        js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();"
+              "await p.setViewportSize({width:1000,height:700});await p.setContent(" + json.dumps(
+                  f'<body style="margin:0;background:transparent"><svg viewBox="-100 -100 1000 700" width="1000" height="700">{body}</svg>') +
+              ");process.stdout.write(await p.screenshot({omitBackground:true}));await b.close()})()")
+        import io
+        from PIL import Image
+        return Image.open(io.BytesIO(subprocess.run(["node", "-e", js], capture_output=True, check=True).stdout)).getbbox()
+    a, b = hako(moto), hako(ue)
+    k = h / (a[3] - a[1])
+    return (round(x + ((b[0] + b[2]) - (a[0] + a[2])) / 2 * k * 1080 / 1920, 2), round(y + ((b[1] + b[3]) - (a[1] + a[3])) / 2 * k, 2), round((b[3] - b[1]) * k, 2))
 
 
 if __name__ == "__main__":

@@ -1334,7 +1334,8 @@ async function ovRender0(o, BW, BH, H) {
   if (o.kind === "幕" && o.paper) return { c: zkPaper(BW * ZK_PANEL.w / 100, BH * ZK_PANEL.h / 100), ax: 0.5, ay: 0, band: true };
   if (o.kind === "幕" && o.dimmer) {
     const c = zkCanvas(BW * ZK_PANEL.w / 100, BH * ZK_PANEL.h / 100), ctx = c.getContext("2d");
-    ctx.fillStyle = "rgba(0,0,0,0.74)"; ctx.fillRect(0, 0, c.width, c.height);
+    // 「戻す」がない暗転は、前の図に戻らないので濃くして、後ろの古い文字が透けて見えないようにする(2027年1月1日)
+    ctx.fillStyle = `rgba(0,0,0,${o.until == null ? 0.93 : 0.74})`; ctx.fillRect(0, 0, c.width, c.height);
     return { c, ax: 0.5, ay: 0, band: true };
   }
   if (o.kind === "幕") {
